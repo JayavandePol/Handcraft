@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kade: one board for the whole yard</title>
+<meta name="description" content="Every truck, dock and delay on one board that the whole yard can read. Drag through a day and watch it run. A design from the skill; the product does not exist.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=B612:wght@400;700&amp;family=B612+Mono:wght@400;700&amp;display=swap">
+<link rel="stylesheet" href="../../kit/base.css">
+<style>
+:root {
+  color-scheme: dark; --paper: #1d2226; --surface: #262d32; --well: #101315; --ink: #eef1ee; --muted: #a9b3b6; --accent: #ffae1a; --on-accent: #17130a; --late: #ff7a59; --go: #8fdca8; --yard: #3b4449; --lane: #7c878b; --focus: #ffae1a;
+  --font-display: "B612", system-ui, sans-serif; --font-body: "B612", system-ui, sans-serif; --font-flap: "B612 Mono", ui-monospace, monospace;
+  --display-weight: 700; --display-tracking: -.045em; --display-leading: .95; --edge: clamp(16px, 3.4vw, 56px);
+  --text-hero: clamp(2.5rem, 1.2rem + 4.6vw, 5.6rem); --text-section: clamp(2rem, 1.2rem + 3.2vw, 4.2rem);
+}
+.wrap { max-width: 1480px; margin-inline: auto; padding-inline: var(--edge); }
+header .wrap { display: flex; align-items: center; gap: 8px 32px; min-height: 68px; } header a { display: inline-flex; min-height: 44px; align-items: center; text-decoration: none; } header a:hover { text-decoration: underline; }
+.mark { font-weight: 700; font-size: 1.5rem; letter-spacing: -.05em; margin-right: auto; }
+.btn { display: inline-flex; align-items: center; min-height: 52px; padding: 8px 24px; background: var(--accent); color: var(--on-accent); border: 0; border-radius: 4px; font-weight: 700; text-decoration: none; transition: transform 90ms; } .btn:hover { background: #ffc04d; } .btn:active { transform: translateY(2px); } header .btn { min-height: 44px; padding: 4px 18px; }
+/* the board */
+.board { background: var(--well); border-radius: 10px; padding: clamp(12px, 1.7vw, 26px); box-shadow: inset 0 0 0 1px #000, inset 0 2px 18px #000, 0 1px 0 #3a4348; container-type: inline-size; }
+.rows { display: grid; gap: .5cqw; } .row { display: grid; grid-template-columns: repeat(33, 1fr); gap: .3cqw; } .head { font-size: max(.875rem, 1.05cqw); color: var(--muted); padding-bottom: 4px; } .head span { white-space: nowrap; }
+.flap { position: relative; aspect-ratio: 5/7.6; border-radius: .35cqw; background: linear-gradient(#2b3134 0 49%, #07090a 49% 51%, #23292c 51%); display: grid; place-items: center; font: 700 2.5cqw/1 var(--font-flap); color: var(--ink); overflow: hidden; perspective: 12cqw; }
+.flap::after { content: ""; position: absolute; inset: 49% 0 auto; height: 2%; background: #07090a; z-index: 2; } .flap.none { background: linear-gradient(#1a1e20 0 49%, #07090a 49% 51%, #171b1d 51%); }
+.flap i { position: absolute; inset: 0 0 50%; overflow: hidden; background: #353d41; transform-origin: 50% 100%; border-radius: .35cqw .35cqw 0 0; animation: fall 150ms linear both; font-style: normal; z-index: 1; } .flap i::before { content: attr(data-c); position: absolute; inset: 0 0 -100%; display: grid; place-items: center; }
+@keyframes fall { to { transform: rotateX(-92deg); filter: brightness(.35); } }
+.is-late .s { color: var(--late); } .is-go .s { color: var(--go); } .is-now .s { color: var(--accent); }
+/* time control */
+.day { position: sticky; bottom: 0; z-index: 6; background: color-mix(in srgb, var(--paper) 96%, transparent); border-top: 1px solid var(--yard); } .day .wrap { display: grid; grid-template-columns: auto 1fr auto; gap: 8px 28px; align-items: center; min-height: 84px; }
+.day output { font: 700 clamp(1.7rem, 1rem + 2vw, 2.8rem)/1 var(--font-flap); color: var(--accent); } .day button { min-width: 108px; min-height: 48px; background: none; border: 1px solid var(--muted); border-radius: 4px; padding: 4px 16px; } .day button:hover { background: var(--surface); }
+input[type=range] { appearance: none; width: 100%; height: 48px; background: none; margin: 0; cursor: ew-resize; } input[type=range]::-webkit-slider-runnable-track { height: 16px; border-radius: 2px; background: repeating-linear-gradient(90deg, var(--muted) 0 1px, transparent 1px calc((100% - 1px)/30)) 0 0/100% 8px no-repeat, linear-gradient(var(--yard), var(--yard)) 0 100%/100% 2px no-repeat; } input[type=range]::-webkit-slider-thumb { appearance: none; width: 22px; height: 40px; margin-top: -12px; background: var(--accent); border-radius: 3px; border: 0; } input[type=range]::-moz-range-track { height: 2px; background: var(--muted); } input[type=range]::-moz-range-thumb { width: 22px; height: 40px; background: var(--accent); border-radius: 3px; border: 0; }
+.say { display: grid; gap: 24px 64px; padding-block: clamp(28px, 4vw, 56px) clamp(56px, 6vw, 96px); align-items: end; } .say p { font-size: 1.25rem; max-width: 34ch; margin-bottom: 20px; }
+/* the yard */
+.yard { background: var(--yard); padding-block: clamp(64px, 7vw, 120px); } .yard .top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px 64px; align-items: end; margin-bottom: 36px; } .yard .top p { max-width: 36ch; font-size: 1.125rem; }
+.plan { width: 100%; height: auto; font-family: var(--font-flap); } .truck { transition: transform 900ms cubic-bezier(.4,0,.2,1), opacity 400ms; } .planbox { overflow-x: auto; } 
+/* one late truck */
+.late { padding-block: clamp(72px, 8vw, 140px); } .late .wrap { display: grid; gap: 40px 72px; } .late ol { display: grid; } .late li { display: grid; grid-template-columns: 6.2rem 1fr; gap: 24px; padding: 18px 0; border-top: 1px solid var(--yard); align-items: baseline; } .late li b { font: 700 1.75rem/1 var(--font-flap); color: var(--late); } .late li:nth-child(n+3) b { color: var(--go); } .late li span { font-size: 1.25rem; line-height: 1.4; } .late li small { display: block; color: var(--muted); font-size: 1rem; margin-top: 4px; }
+.late h2 { position: sticky; top: 40px; }
+/* price */
+.price { background: var(--accent); color: var(--on-accent); padding-block: clamp(64px, 7vw, 112px); } .price .wrap { display: grid; gap: 32px 72px; align-items: end; } .price output { font: 700 clamp(5.4rem, 2rem + 14vw, 15rem)/.8 var(--font-display); letter-spacing: -.07em; display: block; font-variant-numeric: tabular-nums; } .docks { display: grid; grid-template-columns: repeat(12, 1fr); gap: 6px; margin: 20px 0 24px; } .docks button { aspect-ratio: 1/1.7; min-width: 0; border: 2px solid var(--on-accent); background: none; border-radius: 3px 3px 0 0; padding: 0; font: 700 1rem/1 var(--font-flap); color: inherit; min-height: 44px; } .docks .on { background: var(--on-accent); color: var(--accent); } .price .btn { background: var(--on-accent); color: var(--ink); } .price { --focus: #17130a; }
+footer { padding-block: 40px 56px; color: var(--muted); } footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 40px; justify-content: space-between; }
+@media (min-width: 900px) { .say { grid-template-columns: 1fr auto; } .late .wrap, .price .wrap { grid-template-columns: 5fr 7fr; } }
+@media (max-width: 700px) { .row { grid-template-columns: repeat(22, 1fr); gap: 1px; } .v { display: none; } .flap { font-size: 4cqw; } .head { white-space: nowrap; } header nav { display: none !important; } .day .wrap { grid-template-columns: auto 1fr auto; gap: 12px; } .day button { padding-inline: 12px; } .plan { min-width: 780px; } .docks { grid-template-columns: repeat(6, 1fr); } .docks button { aspect-ratio: 1/1.2; } .late li { grid-template-columns: 5rem 1fr; gap: 14px; } .late li b { font-size: 1.4rem; } .late h2 { position: static; } }
+@media (prefers-reduced-motion: reduce) { .flap i { display: none; } .truck { transition: none; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header><div class="wrap"><a class="mark" href="#main">kade</a><nav style="display:flex;gap:28px" aria-label="On this page"><a href="#yard">The yard</a><a href="#late">When one is late</a><a href="#price">Price</a></nav><a class="btn" href="#price">Count your docks</a></div></header>
+<main id="main">
+  <section><div class="wrap"><div class="board" role="img" aria-labelledby="sum"><div class="row head" aria-hidden="true"><span style="grid-column:1/6">Time</span><span style="grid-column:7/16">From or to</span><span class="v" style="grid-column:15/22">Plate</span><span class="dk" style="grid-column:span 2">Dock</span></div><div class="rows" id="rows" aria-hidden="true"></div></div><p class="sr-only" id="sum"></p></div>
+  <div class="wrap say"><h1>One board for the whole yard</h1><div><p>Drivers, forklifts and the office all read the same seven lines. Drag the day and see.</p><a class="btn" href="#price">Count your docks</a></div></div></section>
+  <section class="yard" id="yard"><div class="wrap"><div class="top"><h2>The same day<br>from above</h2><p>A truck that moves on the board moves on the floor. Nobody walks over to look.</p></div><div class="planbox" tabindex="0" role="region" aria-label="Plan of the yard"><svg class="plan" viewBox="0 0 1360 480" id="plan" role="img" aria-label="Twelve docks along a warehouse, with the trucks that stand there now"></svg></div></div></section>
+  <section class="late" id="late"><div class="wrap"><h2>When a truck is late, nobody has to call</h2><ol>
+    <li><b>09:10</b><span>The truck from Lyon stands still outside Antwerp<small>Its own tracker says so. Nobody typed anything.</small></span></li>
+    <li><b>09:11</b><span>The board turns red and shows the new time<small>11:40 instead of 10:20</small></span></li>
+    <li><b>09:11</b><span>Dock 7 goes to the truck for Oslo, which is early<small>Kade proposes it, your planner taps yes</small></span></li>
+    <li><b>09:12</b><span>Both drivers get a text with their dock<small>In French and in Norwegian</small></span></li>
+    <li><b>11:38</b><span>Lyon backs in at dock 4<small>Two people are waiting there, not twelve</small></span></li></ol></div></section>
+  <section class="price" id="price"><div class="wrap"><div><h2>How many docks have you got?</h2><div class="docks" id="docks" role="group" aria-label="Number of docks"></div><p style="font-size:1.125rem">€38 per dock per month. Screens, drivers and colleagues are free, because a board only works if everybody looks at it.</p></div><div><output id="sumprice" aria-live="polite"></output><p style="margin:24px 0;font-size:1.25rem">a month, for the whole yard</p><a class="btn" href="#main">Run the day again</a></div></div></section>
+</main>
+<div class="day"><div class="wrap"><output id="clock" for="t">06:40</output><label><span class="sr-only">Time of day</span><input type="range" id="t" min="300" max="1200" value="400" step="5"></label><button id="play" aria-pressed="false">Run the day</button></div></div>
+<footer><div class="wrap"><span>Kade does not exist. Made as a design for the skill.</span><span>Best read from twelve metres.</span></div></footer>
+<script type="module">
+const $ = (s) => document.querySelector(s), calm = matchMedia('(prefers-reduced-motion: reduce)'), small = matchMedia('(max-width: 700px)');
+// planned, place, plate, dock, minutes at the dock, in or out, delay known from, new time, new dock
+const runs = [[335,'GDANSK','GD 771 KN',2,70,'IN'],[360,'UTRECHT','V-402-XB',5,45,'OUT'],[385,'LILLE','FR-118-QA',9,60,'IN'],[410,'BREMEN','HB KL 204',3,55,'OUT'],[445,'MILANO','GA 552 TR',7,80,'IN'],[480,'GHENT','1-WKD-90',1,40,'OUT'],[515,'KRAKOW','KR 9M442',11,90,'IN'],[555,'ROTTERDAM','B-77-PLK',5,35,'OUT'],[620,'LYON','EV-907-GS',7,60,'IN',550,700,4],[650,'OSLO','EK 48210',7,50,'OUT'],[690,'COLOGNE','K TR 1190',2,45,'IN'],[735,'BREDA','V-918-TT',9,30,'OUT'],[780,'VALENCIA','4471 LKM',12,95,'IN'],[830,'AALBORG','CX 31 904',6,60,'OUT'],[885,'PRAGUE','7AK 5520',3,75,'IN'],[930,'CALAIS','FR-640-ZE',8,40,'OUT'],[980,'TILBURG','V-233-RR',1,30,'IN'],[1030,'BASEL','BS 20 417',10,70,'OUT'],[1085,'LEEDS','YK72 HVD',4,60,'IN'],[1140,'HAMBURG','HH P 8810',6,55,'OUT']];
+const hhmm = (m) => `${String(m / 60 | 0).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
+const at = (r, t) => { const [p, place, plate, dock, stay, way, known, real, newDock] = r, late = known && t >= known, start = late ? real : p, d = late ? newDock : dock; return { p, place, plate, way, late, start, dock: d, end: start + stay, state: t >= start + stay ? 'gone' : t >= start + stay - 10 ? 'go' : t >= start ? 'now' : t >= start - 15 ? 'gate' : 'due' }; };
+const cols = () => small.matches ? [[5, 'time'], [1], [9, 'place'], [2, 'dock', 's'], [1], [4, 'word', 's']] : [[5, 'time'], [1], [9, 'place'], [1], [9, 'plate'], [1], [2, 'dock', 's'], [1], [4, 'word', 's']];
+const ROWS = 7, rows = $('#rows'); let flaps = [];
+const build = () => { const cs = cols(); rows.innerHTML = Array.from({ length: ROWS }, () => `<div class="row">${cs.map(([n, , c]) => `<span class="flap ${c || ''}"></span>`.repeat(n)).join('')}</div>`).join(''); flaps = [...rows.children].map((r) => [...r.children]); flaps.flat().forEach((f) => { f.c = ' '; }); document.querySelector('.dk').style.gridColumn = small.matches ? '16 / 23' : '27 / 34'; document.querySelector('.v').style.gridColumn = '17 / 26'; };
+const turn = (f, c, wait) => { if (f.want === c) return; f.want = c; const old = f.c; f.c = c; const put = () => { f.textContent = f.want === ' ' ? '' : f.want; f.classList.toggle('none', f.want === ' '); if (!calm.matches && old !== ' ') { const i = document.createElement('i'); i.dataset.c = old; f.append(i); i.onanimationend = () => i.remove(); } }; calm.matches ? put() : setTimeout(put, wait); };
+const words = { due: 'DUE', gate: 'GATE', now: 'BUSY', go: 'DONE', gone: 'GONE' }; let now = 400;
+function show(t) {
+  now = t; const all = runs.map((r) => at(r, t)), list = all.filter((r) => r.state !== 'gone' || t - r.end < 15).sort((a, b) => a.start - b.start).slice(0, ROWS), cs = cols();
+  for (let y = 0; y < ROWS; y++) { const r = list[y], text = cs.map(([n, k]) => { const v = !r ? '' : { time: hhmm(r.start), place: r.place, plate: r.plate, dock: String(r.dock).padStart(2), word: r.late && r.state === 'due' ? 'LATE' : words[r.state] }[k] ?? ''; return v.slice(0, n).padEnd(n); }).join('');
+    [...text].forEach((c, x) => turn(flaps[y][x], c, x * 12 + y * 35)); rows.children[y].className = `row ${!r ? '' : r.late && r.state === 'due' ? 'is-late' : r.state === 'now' || r.state === 'gate' ? 'is-now' : r.state === 'go' ? 'is-go' : ''}`; }
+  $('#clock').textContent = hhmm(t); $('#t').value = t; $('#t').setAttribute('aria-valuetext', hhmm(t)); $('#sum').textContent = `At ${hhmm(t)}: ` + list.map((r) => `${hhmm(r.start)} ${r.place}, dock ${r.dock}, ${r.late && r.state === 'due' ? 'late' : words[r.state].toLowerCase()}`).join('; ');
+  all.forEach((r, i) => { const g = trucks[i], x = 62 + (r.dock - 1) * 106, here = ['now', 'go'].includes(r.state), near = r.state === 'gate'; g.style.transform = `translate(${here ? x : near ? x : r.state === 'gone' ? 1500 : -260}px, ${here ? 118 : 300}px)`; g.style.opacity = here || near ? 1 : 0; });
+}
+const NS = 'http://www.w3.org/2000/svg', plan = $('#plan'); plan.innerHTML = `<rect width="1360" height="108" fill="#1d2226"/><text x="40" y="66" fill="#a9b3b6" font-size="22">Warehouse</text>` + Array.from({ length: 12 }, (_, i) => { const x = 40 + i * 106; return `<rect x="${x + 16}" y="92" width="76" height="20" fill="#ffae1a"/><path d="M${x + 4} 124V286M${x + 104} 124V286" stroke="#7c878b" stroke-width="2"/><text x="${x + 54}" y="324" text-anchor="middle" font-size="28" font-weight="700" fill="#eef1ee">${i + 1}</text>`; }).join('') + `<path d="M0 420H1360" stroke="#a9b3b6" stroke-width="3" stroke-dasharray="34 26"/>`;
+const trucks = runs.map((r) => { const g = document.createElementNS(NS, 'g'); g.setAttribute('class', 'truck'); g.innerHTML = `<rect x="2" y="6" width="64" height="118" rx="3" fill="${r[5] === 'IN' ? '#eef1ee' : '#8fdca8'}"/><path d="M2 34H66M2 64H66M2 94H66" stroke="#1d2226" stroke-opacity=".18" stroke-width="2"/><rect x="6" y="130" width="56" height="34" rx="7" fill="#101315"/><rect x="12" y="148" width="44" height="10" rx="3" fill="#5d7078"/><text transform="translate(42 ${116}) rotate(-90)" font-size="19" font-weight="700" fill="#1d2226">${r[1].slice(0, 9)}</text>`; plan.append(g); return g; });
+build(); show(400);
+$('#t').oninput = (e) => { stop(); show(+e.target.value); };
+let run = 0; const stop = () => { clearInterval(run); run = 0; $('#play').setAttribute('aria-pressed', 'false'); $('#play').textContent = small.matches ? 'Run' : 'Run the day'; };
+$('#play').onclick = () => { if (run) return stop(); $('#play').setAttribute('aria-pressed', 'true'); $('#play').textContent = 'Stop'; if (now >= 1195) now = 300; run = setInterval(() => { if (now >= 1200) return stop(); show(now + 5); }, 420); };
+const docks = $('#docks'); docks.innerHTML = Array.from({ length: 12 }, (_, i) => `<button aria-label="${i + 1} docks">${i + 1}</button>`).join(''); const pick = (n) => { [...docks.children].forEach((b, i) => { b.classList.toggle('on', i < n); b.setAttribute('aria-pressed', String(i === n - 1)); }); $('#sumprice').textContent = `€${n * 38}`; }; [...docks.children].forEach((b, i) => b.onclick = () => pick(i + 1)); pick(6);
+stop(); small.addEventListener('change', () => { build(); show(now); stop(); });
+</script>
+</body>
+</html>
