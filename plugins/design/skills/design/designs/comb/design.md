@@ -1,7 +1,7 @@
 ---
 name: comb
 lead: photo
-for: beekeeper, honey farm, vineyard by vintage, tea garden by flush, cider maker, any maker whose product changes with the season
+for: beekeeper, honey, apiary, honey farm, vineyard by vintage, tea garden by flush, cider maker, any maker whose harvest changes with the season
 feel: warm, sunny, patient
 opens: a photo of a beekeeper at the hives in a pale wax frame, on a ground the colour of honey, with a honeycomb drawn around the keeper and filled in bands, one band for each flower of the summer
 shows: a fortnight slider from April to September that fills the comb in the colour of that fortnight's honey, what was in flower and what became of it, then a shelf of what is left to put aside for Saturday
