@@ -115,5 +115,8 @@ Every photo in these designs is in the public domain under CC0 and comes from Wi
 | fetch | earnest.webp | Rodion Kutsaev | [Earnest dog in the grass (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Earnest_dog_in_the_grass_(Unsplash).jpg) |
 | fetch | fluff.webp | Mpho Mojapelo | [Walkhaven Dog Park, Johannesburg, South Africa (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Walkhaven_Dog_Park,_Johannesburg,_South_Africa_(Unsplash).jpg) |
 | fetch | top.webp | Gabriel Jimenez | [Top Dog (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Top_Dog_(Unsplash).jpg) |
+| cleaver | board.webp | Armando Ascorve Morales | [Madison Grill Butcher (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Madison_Grill_Butcher_(Unsplash).jpg) |
+| cleaver | counter.webp | Lukas Budimaier | [Butcher's Shop (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Butcher's_Shop_(Unsplash).jpg) |
+| cleaver | steak.webp | Sebastián LP | [Lima Region, Peru (Unsplash IXW0ICdqSf4).jpg](https://commons.wikimedia.org/wiki/File:Lima_Region,_Peru_(Unsplash_IXW0ICdqSf4).jpg) |
 
 `lido/photo/caustic.webp` was made from the board photo above. All other pictures in the designs are drawn or rendered with code in this repository.

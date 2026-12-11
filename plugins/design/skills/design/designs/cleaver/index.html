@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fennick &amp; Daughter, butchers: cut two fingers thick</title>
+<meta name="description" content="A family butcher. The headline is written on the chopping board, the shop's ink stamp sits on the meat, and you mark your own cuts on the sirloin in the photo. A design from the skill; the shop is invented.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;700&amp;family=Public+Sans:wght@400;500;700&amp;display=swap">
+<link rel="stylesheet" href="../../kit/base.css">
+<style>
+:root {
+  --paper: #f0eeea; --surface: #fff; --ink: #2a1d18; --muted: #5a4d47; --accent: #4f3a8f; --on-accent: #fff; --focus: #4f3a8f;
+  --font-display: "Zilla Slab", Rockwell, serif; --font-body: "Public Sans", system-ui, sans-serif; --display-weight: 700; --display-tracking: -.01em; --display-leading: 1; --text-body: 1.0625rem; --edge: clamp(18px, 4vw, 64px);
+  --ink-stamp: #cbbcff; --tile: #23272b;
+}
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 6px 22px; border: 0; background: var(--accent); color: #fff; font-weight: 700; text-decoration: none; cursor: pointer; } .btn:hover { background: #3d2c72; } .btn:active { translate: 0 2px; }
+.top { display: flex; gap: 24px; align-items: center; min-height: 64px; padding: 0 var(--edge); }
+.top a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); font-weight: 700; text-decoration: none; } .top a:hover { text-decoration: underline; text-underline-offset: .25em; }
+.top a:first-child { margin-right: auto; font: 700 1.375rem/1 var(--font-display); }
+/* the opening: the photo is cut to keep the board, and the headline is written on the board */
+.board { position: relative; height: min(calc(100svh - 160px), 66.667vw); overflow: hidden; container-type: inline-size; }
+.board .in { position: absolute; left: 0; bottom: 0; width: 100%; aspect-ratio: 1800 / 1200; }
+.board img { display: block; width: 100%; height: 100%; max-width: none; }
+.stamp { position: absolute; left: 31.6%; top: 59.5%; width: 9.6%; aspect-ratio: 1.6; display: grid; place-content: center; text-align: center; border: max(3px, .3cqw) solid var(--ink-stamp); border-radius: 50%; color: var(--ink-stamp); rotate: -9deg; opacity: .9; font: 700 max(12px, 1.45cqw)/1 var(--font-display); }
+.stamp small { display: block; margin-top: .2em; font-size: .62em; font-weight: 500; }
+.open { position: relative; }
+.open h1 { position: absolute; left: 3vw; top: calc(min(100svh - 160px, 66.667vw) - 11.6vw); margin: 0; font-size: 4.6vw; color: var(--ink); max-width: none; }
+.under { display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center; padding: 18px var(--edge); }
+.under p { max-width: 58ch; }
+/* mark the cut: a close crop of the same sirloin, the cuts drawn in the photo's own pixels */
+.cut { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 64px); align-items: center; padding: clamp(56px, 8vw, 112px) var(--edge); }
+.cut h2, .counter h2 { font-size: clamp(2rem, 1rem + 2.6vw, 3.25rem); }
+.meat { position: relative; aspect-ratio: 1050 / 450; overflow: hidden; background: #d9c6b2; }
+.meat .in { position: absolute; inset: 0; }
+.meat img { position: absolute; width: 171.43%; max-width: none; left: -38.1%; top: -122.2%; }
+.meat svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.meat .take { stroke: #fff; stroke-width: 6; } .meat .rest { stroke: #fff; stroke-width: 3; stroke-dasharray: 14 10; opacity: .75; }
+.meat .num { fill: var(--ink); font: 700 40px var(--font-body); text-anchor: middle; }
+.ctl > p { margin-top: 12px; color: var(--muted); }
+.row { margin-top: 22px; } .row label { display: flex; justify-content: space-between; gap: 12px; font-weight: 700; } .row output { font-variant-numeric: tabular-nums; }
+.row input[type=range] { width: 100%; min-height: 44px; accent-color: var(--accent); }
+.qty { display: flex; align-items: center; gap: 0; margin-top: 8px; } .qty button { width: 48px; height: 48px; border: 2px solid var(--ink); background: transparent; font: 700 1.375rem/1 var(--font-body); color: var(--ink); cursor: pointer; } .qty button:hover:not(:disabled) { background: #fff; } .qty button:disabled { opacity: .35; cursor: default; }
+.qty output { min-width: 4.5em; text-align: center; font-weight: 700; font-size: 1.1875rem; font-variant-numeric: tabular-nums; }
+.slip { margin-top: 24px; padding: 18px 20px; background: #fff; font-variant-numeric: tabular-nums; } .slip b { display: block; font: 700 1.375rem/1.2 var(--font-display); } .slip p { margin-top: 6px; color: var(--muted); }
+.ctl .btn { margin-top: 18px; } .done { margin-top: 12px; min-height: 1.5em; font-weight: 700; color: var(--accent); }
+/* the counter: the photo across the page, its price tags written out below */
+.counter { padding-bottom: clamp(56px, 8vw, 112px); }
+.counter img { width: 100%; height: clamp(260px, 42vw, 560px); object-fit: cover; object-position: 50% 45%; max-width: none; }
+.counter .t { padding: clamp(32px, 4vw, 56px) var(--edge) 0; }
+.prices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 clamp(20px, 3vw, 48px); margin: 24px 0 0; padding: 0; list-style: none; }
+.prices li { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; padding: 12px 0; border-bottom: 1px solid #cfc8c1; font-variant-numeric: tabular-nums; } .prices b { font-weight: 700; } .prices small { display: block; color: var(--muted); font-size: .875rem; }
+/* closing: the cooked steak on dark tiles, hours on the same dark */
+footer { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); background: var(--tile); color: #eee8e3; }
+footer .t { padding: clamp(48px, 7vw, 96px) var(--edge); align-self: center; }
+footer .big { font: 700 clamp(2rem, 1rem + 2.6vw, 3.25rem)/1.05 var(--font-display); max-width: 14ch; }
+footer dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 22px; margin: 24px 0 0; } footer dt { font-weight: 700; } footer dd { margin: 0; }
+footer .end { margin-top: 30px; color: #bdb3ad; font-size: .9375rem; }
+footer img { width: 100%; height: 100%; min-height: 380px; max-width: none; object-fit: cover; object-position: 40% 60%; }
+@media (max-width: 900px) {
+  .board { height: 74vw; } .board .in { width: 150%; left: -24%; }
+  .stamp { left: 30%; width: 11.5%; font-size: 12px; letter-spacing: -.02em; } .stamp small { display: none; }
+  .open h1 { position: static; padding: 22px var(--edge) 0; font-size: clamp(2.25rem, 1rem + 6vw, 3.25rem); }
+  .cut { grid-template-columns: 1fr; } .meat { aspect-ratio: 861 / 450; margin-inline: calc(-1 * var(--edge)); } .meat .in { width: 122%; left: -13%; right: auto; }
+  .prices { grid-template-columns: 1fr; }
+  footer { grid-template-columns: 1fr; } footer img { height: 64vw; min-height: 0; }
+}
+@media (max-width: 480px) { .top a:not(:first-child):not(:last-child) { display: none; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the cuts</a>
+<nav class="top" aria-label="Main"><a href="#top">Fennick &amp; Daughter</a><a href="#cut">Mark the cut</a><a href="#counter">The counter</a><a href="#hours">Hours</a></nav>
+<header class="open" id="top">
+  <div class="board">
+    <div class="in">
+      <img src="photo/board.webp" srcset="photo/board-s.webp 900w, photo/board.webp 1800w" sizes="(max-width: 900px) 150vw, 100vw" width="1800" height="1200" alt="A butcher's hand holds a piece of sirloin on a pale wooden block.">
+      <span class="stamp" aria-hidden="true">FENNICK<small>since 1961</small></span>
+    </div>
+  </div>
+  <h1>Cut two fingers thick</h1>
+  <div class="under"><p>Or as thick as you say. Fennick &amp; Daughter, on the same corner since 1961: beef from two farms we can drive to, hung for four weeks, cut at the block while you wait.</p><a class="btn" href="#cut">Mark your cut</a></div>
+</header>
+<main id="main">
+  <section class="cut" id="cut" aria-labelledby="cut-h">
+    <div class="meat" id="meat"><div class="in">
+      <img src="photo/board.webp" width="1800" height="1200" alt="The same sirloin, close up, with your cuts marked on it." loading="lazy">
+      <svg viewBox="400 550 1050 450" aria-hidden="true">
+        <defs>
+          <clipPath id="body"><path d="M558 648 L740 636 L812 700 L1100 716 L1362 700 L1368 862 L1344 936 L1200 946 L1000 934 L800 905 L650 882 L560 858 Z"/></clipPath>
+          <mask id="hand" maskUnits="userSpaceOnUse" x="400" y="550" width="1050" height="450"><rect x="400" y="550" width="1050" height="450" fill="#fff"/><path d="M736 600 L804 600 L808 800 L788 838 L752 838 L734 800 Z M934 650 L1002 650 L1002 884 L986 920 L950 920 L934 884 Z" fill="#000"/></mask>
+        </defs>
+        <g id="lines" clip-path="url(#body)" mask="url(#hand)"></g>
+        <g id="nums"></g>
+      </svg>
+    </div></div>
+    <form class="ctl" id="ctl" onsubmit="return false">
+      <h2 id="cut-h">Mark the cut</h2>
+      <p>This sirloin is 24 cm long and weighs 1.6 kg, at €38 a kilo. Choose the thickness; the lines show where the knife goes.</p>
+      <div class="row"><label for="thick">Thickness <output id="thickOut" for="thick">4 cm, two fingers</output></label><input id="thick" type="range" min="1.5" max="6" step=".5" value="4"></div>
+      <div class="row"><label id="qtyL">How many you take</label><div class="qty" role="group" aria-labelledby="qtyL"><button type="button" id="less" aria-label="One fewer">−</button><output id="qty" aria-live="polite">2 of 6</output><button type="button" id="more" aria-label="One more">+</button></div></div>
+      <div class="slip" id="slip"><b>2 steaks of 4 cm: 533 g, €20.25</b><p>€10.13 each. Sear all sides, then 12 minutes in the oven at 180°C.</p></div>
+      <button class="btn" type="button" id="hold">Put them aside for me</button>
+      <p class="done" id="done" aria-live="polite"></p>
+    </form>
+  </section>
+  <section class="counter" id="counter" aria-labelledby="counter-h">
+    <img src="photo/counter.webp" srcset="photo/counter-s.webp 900w, photo/counter.webp 1600w" sizes="100vw" width="1600" height="1067" alt="A chilled counter full of beef, each cut with a small price tag." loading="lazy">
+    <div class="t">
+      <h2 id="counter-h">In the counter this week</h2>
+      <ul class="prices">
+        <li><span><b>Entrecôte</b><small>rib eye, on or off the bone</small></span><span>€42 / kg</span></li>
+        <li><span><b>Côte de boeuf</b><small>for two, about 1.1 kg</small></span><span>€36 / kg</span></li>
+        <li><span><b>Rumsteck</b><small>rump, lean, good for the grill</small></span><span>€29 / kg</span></li>
+        <li><span><b>Sirloin</b><small>the one in the photo above</small></span><span>€38 / kg</span></li>
+        <li><span><b>Rolled brisket</b><small>tied, for a slow Sunday</small></span><span>€19 / kg</span></li>
+        <li><span><b>Mince</b><small>ground in front of you</small></span><span>€14 / kg</span></li>
+      </ul>
+    </div>
+  </section>
+</main>
+<footer id="hours">
+  <div class="t">
+    <p class="big">The block is open six days</p>
+    <dl><dt>Tue to Fri</dt><dd>08:00 to 18:00</dd><dt>Saturday</dt><dd>07:30 to 16:00</dd><dt>Phone</dt><dd>030 555 0161, to order ahead</dd></dl>
+    <p class="end">Fennick &amp; Daughter does not exist. Made as a design for the skill, with photos that are free to use.</p>
+  </div>
+  <img src="photo/steak.webp" srcset="photo/steak-s.webp 800w, photo/steak.webp 1400w" sizes="(max-width: 900px) 100vw, 55vw" width="1400" height="786" alt="A thick steak, cut open and pink inside, on a wooden board with pepper and rosemary." loading="lazy">
+</footer>
+<noscript><p style="padding: 16px var(--edge)">Without JavaScript the cuts are not drawn. Ask at the block: we cut any thickness.</p></noscript>
+<script type="module">
+const $ = (s) => document.querySelector(s);
+const NS = 'http://www.w3.org/2000/svg';
+// the sirloin in the photo: the red meat runs from x 560 to 1360, which is 24 cm
+const L = 560, R = 1360, CM = (R - L) / 24, KG = 1.6, EUR = 38;
+const thick = $('#thick'); let qty = 2;
+const fingers = { 1: 'one finger', 1.5: 'one and a half fingers', 2: 'two fingers', 2.5: 'two and a half fingers', 3: 'three fingers' };
+const eur = (n) => '€' + n.toFixed(2);
+function draw() {
+  const th = +thick.value, n = Math.floor(24 / th); qty = Math.max(1, Math.min(qty, n));
+  const g = th * 1000 * KG / 24, gq = Math.round(g * qty);
+  $('#thickOut').textContent = `${th} cm, ${fingers[Math.round(th) / 2]}`;
+  $('#qty').textContent = `${qty} of ${n}`;
+  $('#less').disabled = qty <= 1; $('#more').disabled = qty >= n;
+  const cook = th < 2.5 ? 'Hot pan, two minutes a side.' : th < 4 ? 'Hot pan, four minutes a side, then rest for five.' : 'Sear all sides, then 12 minutes in the oven at 180°C.';
+  $('#slip').innerHTML = `<b>${qty} ${qty === 1 ? 'steak' : 'steaks'} of ${th} cm: ${gq} g, ${eur(gq / 1000 * EUR)}</b><p>${eur(g / 1000 * EUR)} each. ${cook}</p>`;
+  const lines = $('#lines'), nums = $('#nums'); lines.replaceChildren(); nums.replaceChildren();
+  for (let k = 1; k <= n; k++) {
+    const x = L + k * th * CM;
+    if (x < R - 2) { const l = document.createElementNS(NS, 'line'); l.setAttribute('x1', x - 4); l.setAttribute('x2', x + 4); l.setAttribute('y1', 620); l.setAttribute('y2', 960); l.setAttribute('class', k <= qty ? 'take' : 'rest'); lines.append(l); }
+    if (k <= qty) { const t = document.createElementNS(NS, 'text'); t.setAttribute('x', x - th * CM / 2 + 4); t.setAttribute('y', 990); t.setAttribute('class', 'num'); t.textContent = k; nums.append(t); }
+  }
+  $('#done').textContent = '';
+}
+thick.addEventListener('input', draw);
+$('#less').addEventListener('click', () => { qty--; draw(); });
+$('#more').addEventListener('click', () => { qty++; draw(); });
+$('#hold').addEventListener('click', () => { const th = +thick.value; $('#done').textContent = `Put aside: ${qty} ${qty === 1 ? 'steak' : 'steaks'} of ${th} cm, under your name until 18:00 today. Pay at the till.`; });
+draw();
+</script>
+</body>
+</html>
