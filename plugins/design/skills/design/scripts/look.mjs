@@ -118,12 +118,13 @@ const audit = (phone) => {
   const px = (c) => { cx.clearRect(0, 0, 1, 1); cx.fillStyle = c; cx.fillRect(0, 0, 1, 1); const d = cx.getImageData(0, 0, 1, 1).data; return [d[0], d[1], d[2], d[3] / 255]; };
   const over = (a, b) => [0, 1, 2].map((i) => a[i] * a[3] + b[i] * (1 - a[3])).concat(1);
   const lum = (c) => { const [r, g, b] = c.map((v) => { v /= 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
-  const bad = new Map(); let unsure = 0;
+  const bad = new Map(); let unsure = 0, onStage = 0; const live = [...document.querySelectorAll('[data-stage="live"]')];
   for (const e of document.querySelectorAll('body *')) {
     if (![...e.childNodes].some((n) => n.nodeType === 3 && n.nodeValue.trim()) || !seen(e) || e.closest('svg, option, script, style')) continue;
     const s = getComputedStyle(e); if (parseFloat(s.opacity) < 0.1) continue;
-    const stack = []; let image = false;
-    for (let p = e; p; p = p.parentElement) { const ps = getComputedStyle(p); if (ps.backgroundImage !== 'none' && /url|gradient/.test(ps.backgroundImage)) { image = true; break; } const c = px(ps.backgroundColor); if (c[3] > 0) stack.push(c); if (c[3] === 1) break; }
+    const stack = []; let image = false, stage = false;
+    for (let p = e; p; p = p.parentElement) { const ps = getComputedStyle(p); if (ps.backgroundImage !== 'none' && /url|gradient/.test(ps.backgroundImage)) { image = true; break; } const c = px(ps.backgroundColor); if (c[3] > 0) stack.push(c); if (c[3] === 1) break; if (live.some((s) => p.contains(s) && !s.contains(e) && ((a, b) => a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top)(s.getBoundingClientRect(), e.getBoundingClientRect()))) { stage = true; break; } }
+    if (stage) { onStage++; continue; }
     if (image || s.mixBlendMode !== 'normal') { unsure++; continue; }
     const bg = stack.reverse().reduce((b, c) => over(c, b), [255, 255, 255, 1]), fg = over(px(s.color), bg), [x, y] = [lum(fg), lum(bg)].sort((p, q) => q - p), r = (x + 0.05) / (y + 0.05);
     const fs = parseFloat(s.fontSize), need = fs >= 24 || (fs >= 18.66 && +s.fontWeight >= 700) ? 3 : 4.5;
@@ -132,10 +133,12 @@ const audit = (phone) => {
   }
   bad.forEach((t) => say('FIX', t)); if (unsure > 3) say('LOOK', `${unsure} texts sit on a picture or gradient: check their contrast by eye in the sheet`);
 
+  if (onStage > 1) say('LOOK', 'Text passes over a 3D stage: check in the sheets that it stays readable everywhere');
+
   // text over text
   const heads = [...document.querySelectorAll('h1,h2,h3,p,a,button,li')].filter((e) => seen(e) && e.innerText?.trim() && ![...e.children].some((c) => /^(H\d|P|A|BUTTON|LI|UL)$/.test(c.tagName)));
   const boxes = heads.map((e) => { const g = document.createRange(); g.selectNodeContents(e); const r = g.getBoundingClientRect(); return { e, r }; }).filter((b) => b.r.width && b.r.top < innerHeight && b.r.bottom > 0);
-  let laps = 0; for (let i = 0; i < boxes.length && laps < 3; i++) for (let j = i + 1; j < boxes.length && laps < 3; j++) { const a = boxes[i].r, b = boxes[j].r, w = Math.min(a.right, b.right) - Math.max(a.left, b.left), h = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top); if (w > 8 && h > 8 && !boxes[i].e.contains(boxes[j].e) && !boxes[j].e.contains(boxes[i].e) && !boxes[i].e.closest('[style*="fixed"], header, nav') && !boxes[j].e.closest('header, nav')) { laps++; say('LOOK', `Text over text: ${name(boxes[i].e)} and ${name(boxes[j].e)}`); } }
+  let laps = 0; for (let i = 0; i < boxes.length && laps < 3; i++) for (let j = i + 1; j < boxes.length && laps < 3; j++) { const a = boxes[i].r, b = boxes[j].r, w = Math.min(a.right, b.right) - Math.max(a.left, b.left), h = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top); if (w > 8 && h > Math.max(8, Math.min(a.height, b.height) * 0.3) && !boxes[i].e.contains(boxes[j].e) && !boxes[j].e.contains(boxes[i].e) && !boxes[i].e.closest('[style*="fixed"], header, nav') && !boxes[j].e.closest('header, nav')) { laps++; say('LOOK', `Text over text: ${name(boxes[i].e)} and ${name(boxes[j].e)}`); } }
 
   // fingers
   if (phone) { const small = [...document.querySelectorAll('a,button,input:not([type=hidden]),select,[role=button]')].filter((e) => seen(e) && !(e.tagName === 'A' && getComputedStyle(e).display === 'inline')).map((e) => ({ e, r: e.getBoundingClientRect() })).filter(({ r }) => r.height < 44 || r.width < 24);

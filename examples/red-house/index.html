@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The red house: six rooms on the edge of the dunes</title>
+<meta name="description" content="A small hotel forty kilometres from the last paved road. The sun sets while you read. An example page made with the handcraft design skill.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Suez+One&amp;family=Assistant:wght@400..700&amp;display=swap">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="../../plugins/design/skills/design/kit/base.css">
+<style>
+.wrap { max-width: var(--measure); margin-inline: auto; padding-inline: var(--edge); width: 100%; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 12px 24px; border: 0; border-radius: var(--radius-control); background: var(--ink); color: var(--paper); font-weight: 700; text-decoration: none; transition: transform 120ms; }
+.btn:active { transform: scale(.98); } .btn:hover { text-decoration: underline; }
+header { position: fixed; inset: 0 0 auto; z-index: 5; } header.away { visibility: hidden; } header .wrap { display: flex; justify-content: flex-end; gap: 32px; align-items: center; min-height: 72px; font-weight: 700; }
+header a { display: inline-flex; min-height: 44px; align-items: center; } .clock { font: 400 1.5rem/1 var(--font-display); font-variant-numeric: tabular-nums; }
+.day { position: relative; }
+.route { position: absolute; inset: 0; pointer-events: none; } .holder { position: sticky; top: 0; height: 100svh; }
+.holder .stage { height: 100%; } .holder .stage__still { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hour { position: relative; z-index: 1; min-height: 150svh; } .hour > .wrap { padding-top: 15svh; }
+.hour h1 { font-size: clamp(3.1rem, 1rem + 9vw, 9.6rem); line-height: .9; max-width: 9ch; } .hour h2 { max-width: 13ch; font-size: clamp(2.2rem, 1.2rem + 4.6vw, 5.4rem); }
+.hour p { margin-top: 18px; max-width: 36ch; font-size: 1.2rem; } .hour .btn { margin-top: 24px; }
+.rooms { position: relative; z-index: 1; min-height: 190svh; }
+.rooms .in { position: sticky; top: 0; min-height: 100svh; display: grid; align-content: center; padding-block: 84px 24px; }
+.rooms h2 { font-size: clamp(1.9rem, 1.2rem + 2.2vw, 3.2rem); margin-bottom: 18px; }
+.rooms ul { max-width: 520px; } .rooms li { border-top: 2px solid color-mix(in srgb, var(--ink) 45%, transparent); } .rooms li:last-child { border-bottom: 2px solid color-mix(in srgb, var(--ink) 45%, transparent); }
+.rooms button { width: 100%; min-height: 60px; padding: 9px 0; border: 0; background: none; display: grid; grid-template-columns: 1fr auto; gap: 0 16px; text-align: left; align-items: baseline; } .rooms button > * { transition: translate 200ms var(--ease-out, ease-out); }
+.rooms button b { font: 400 1.35rem/1.2 var(--font-display); } .rooms button span { grid-column: 1; } .rooms button i { grid-row: 1; grid-column: 2; font-style: normal; font-weight: 700; }
+.rooms button:is(:hover, :focus-visible, [aria-pressed="true"]) :is(b, span) { translate: 16px 0; } .rooms button[aria-pressed="true"] b { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: .2em; }
+.ask { position: relative; z-index: 2; background: #43190d; color: #ffe9d2; padding-block: var(--space-section); }
+.ask .wrap { display: grid; gap: var(--space-6) var(--space-7); } .ask form { display: grid; gap: 18px; }
+.ask label { display: grid; gap: 6px; font-weight: 700; } .ask :is(input, select) { min-height: 52px; padding: 10px 14px; border: 2px solid #ffe9d2; border-radius: 10px; background: #43190d; color: #ffe9d2; width: 100%; color-scheme: dark; }
+.ask .btn { background: #f2b98a; color: #43190d; } .ask :focus-visible { outline-color: #f2b98a; } .ask output { font-weight: 700; min-height: 1.6em; }
+footer { background: #f6d3b4; color: #43190d; position: relative; z-index: 2; padding-block: var(--space-section) var(--space-6); } footer p:first-child { font: 400 clamp(2.4rem, 1rem + 6vw, 7rem)/.95 var(--font-display); letter-spacing: -.02em; max-width: 12ch; }
+footer .small { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; margin-top: var(--space-8); } footer a { display: inline-flex; min-height: 44px; align-items: center; }
+@media (min-width: 900px) { .ask .wrap { grid-template-columns: 1fr 1fr; } .ask form { grid-template-columns: 1fr 1fr; } .ask form > :is(.btn, output, .full) { grid-column: 1 / -1; } }
+@media (max-width: 899px) { header { inset: auto 0 0; background: var(--ink); color: var(--paper); } header .wrap { justify-content: space-between; min-height: 60px; } .holder { --foot: 60px; } .rooms .in { padding-bottom: 76px !important; } .hour > .wrap { padding-top: 13svh; } .rooms .in { align-content: end; } .rooms button { min-height: 48px; padding-block: 5px; } .rooms button b { font-size: 1.15rem; } .rooms button span { font-size: .9375rem; } .rooms h2 { margin-bottom: 8px; } }
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
+</head>
+<body>
+<a class="skip" href="#rooms">Skip to the rooms</a>
+<header><div class="wrap"><a href="#top" class="clock" aria-label="The red house, to the top"><span id="clock">17:40</span></a><a href="#ask">Ask for a room</a></div></header>
+<main id="top">
+  <div class="day" id="day">
+    <div class="route"><div class="holder"><div class="stage" id="dunes"><img class="stage__still" src="dunes.webp" width="1440" height="900" alt="Orange dunes at the end of the afternoon, with a small red house on a ridge in the distance"></div></div></div>
+    <section class="hour"><div class="wrap"><h1>Sleep in the red house</h1><p>Six rooms on the edge of the dunes, forty kilometres from the last paved road.</p><a class="btn" href="#rooms">See the six rooms</a></div></section>
+    <section class="hour"><div class="wrap"><h2>The road stops, and we pick you up</h2><p>Leave your car at the petrol station in the village. The drive across takes an hour and there is water on the back seat.</p></div></section>
+    <section class="hour"><div class="wrap"><h2>Supper is when the sun is gone</h2><p>One long table, one pot, bread from the oven behind the house. Tell us in the morning what you do not eat.</p></div></section>
+    <section class="hour"><div class="wrap"><h2>Then somebody turns off the generator</h2><p>From ten o'clock there are candles in the rooms and a ladder to the roof. There are blankets at the top.</p></div></section>
+    <section class="rooms" id="rooms"><div class="wrap in"><h2>Each window is a room</h2><ul id="list">
+      <li><button aria-pressed="false"><b>The baker's</b><i>€95</i><span>Small, and warm from the oven wall</span></button></li>
+      <li><button aria-pressed="false"><b>The long one</b><i>€110</i><span>Three beds in a row, for families</span></button></li>
+      <li><button aria-pressed="false"><b>Beside the ladder</b><i>€105</i><span>First on the roof at night</span></button></li>
+      <li><button aria-pressed="false"><b>The stable</b><i>€90</i><span>Its own door, no stairs, wide bed</span></button></li>
+      <li><button aria-pressed="false"><b>Upstairs, east</b><i>€125</i><span>The sun wakes you at six</span></button></li>
+      <li><button aria-pressed="false"><b>Upstairs, west</b><i>€125</i><span>A window full of dunes</span></button></li>
+    </ul></div></section>
+  </div>
+  <section class="ask" id="ask"><div class="wrap"><h2>Which nights do you want to be here?</h2><form id="form">
+    <label>Arriving<input type="date" name="from" required></label><label>Nights<input type="number" name="nights" min="1" max="21" value="2" inputmode="numeric" required></label>
+    <label class="full">Room<select name="room" id="room"></select></label><label class="full">Your email address<input type="email" name="email" autocomplete="email" required></label>
+    <button class="btn">Ask if it is free</button><output id="reply"></output></form></div></section>
+</main>
+<footer><div class="wrap"><p>Breakfast is at seven.</p><div class="small"><span>The red house does not exist. It is an example made with the handcraft design skill.</span><a href="https://github.com/JayavandePol/Handcraft">See how it was made</a></div></div></footer>
+
+<script type="module">
+const $ = (s) => document.querySelector(s), root = document.documentElement, rows = [...document.querySelectorAll('#list button')];
+rows.forEach((b) => $('#room').append(new Option(b.querySelector('b').textContent)));
+$('#form').onsubmit = (e) => { e.preventDefault(); $('#reply').textContent = 'This is an example, so nothing was sent.'; };
+let chosen = -1, pointed = -1, stage;
+rows.forEach((b, i) => { const at = (v) => () => { pointed = v; stage?.wake(); }; b.onpointerenter = b.onfocus = at(i); b.onpointerleave = b.onblur = at(-1);
+  b.onclick = () => { chosen = chosen === i ? -1 : i; rows.forEach((r, k) => r.setAttribute('aria-pressed', String(k === chosen))); $('#room').selectedIndex = Math.max(0, chosen); stage?.wake(); }; });
+
+const [THREE, { createStage, beat }, { terrain }, { house }] = await Promise.all([import('three'), import('../../plugins/design/skills/design/kit/stage.js'), import('../../plugins/design/skills/design/kit/scenes/terrain.js'), import('./house.js')]);
+/* the evening: scroll position, minutes after midnight, sky, sunlight, its strength, light from the sky, height of the sun */
+const evening = [
+  [0.00, 1060, '#f2b98a', '#ffd19a', 3.4, 0.62, 5.4], [0.26, 1130, '#ef9d66', '#ffae62', 3.2, 0.5, 3.2], [0.44, 1190, '#b24a30', '#ff7a3c', 1.9, 0.34, 0.6],
+  [0.58, 1230, '#57233a', '#c0604f', 0.7, 0.24, -1.6], [0.72, 1290, '#1e1a38', '#8fa2e0', 0.55, 0.16, -4], [1.00, 1325, '#171430', '#8fa2e0', 0.5, 0.14, -5]];
+const inks = ['#2b0e06', '#fff0dc'], c1 = new THREE.Color(), c2 = new THREE.Color();
+const light = (c) => 0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b;
+let last = '';
+
+stage = await createStage($('#dunes'), {
+  light: { name: 'window', fill: 0.25 }, fov: 38, track: '#day',
+  build({ scene, camera, rig, renderer }) {
+    renderer.toneMapping = THREE.NoToneMapping; // the haze has to be exactly the colour of the page behind it
+    const land = terrain({ scene, kind: 'dunes', low: '#8a3d22', high: '#ffc489', fog: '#f2b98a', size: 110, detail: 440, seed: 11 });
+    land.mesh.castShadow = false;
+    const h = house(), hx = 3.4, hz = -13; h.group.position.set(hx, land.height(hx, hz) + 0.9, hz); h.group.rotation.y = -0.32; h.group.scale.setScalar(0.8); scene.add(h.group);
+    const s = rig.key.shadow; s.mapSize.set(1024, 1024); Object.assign(s.camera, { left: -9, right: 9, top: 9, bottom: -9, near: 1, far: 60 }); rig.key.target = h.group;
+    const sun = new THREE.Mesh(new THREE.CircleGeometry(3.1, 64), new THREE.MeshBasicMaterial({ color: '#fff0cf', fog: false })); scene.add(sun);
+    const n = 900, p = new Float32Array(n * 3); for (let i = 0; i < n; i++) { const a = Math.random() * 6.283, e = 0.03 + Math.random() ** 1.4 * 1.2; p.set([Math.sin(a) * Math.cos(e) * 80, Math.sin(e) * 80, -Math.abs(Math.cos(a) * Math.cos(e)) * 80], i * 3); }
+    const stars = new THREE.Points(new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(p, 3)), new THREE.PointsMaterial({ size: 2.1, sizeAttenuation: false, color: '#fff2dd', transparent: true, opacity: 0, fog: false, depthWrite: false })); scene.add(stars);
+    const eye = new THREE.Vector3(), look = new THREE.Vector3(), glow = new Array(6).fill(0);
+    return { update({ scroll, pointer, aspect, time, dt, still }) {
+      const wide = aspect > 1; let i = 0; while (i < evening.length - 2 && scroll > evening[i + 1][0]) i++;
+      const A = evening[i], B = evening[i + 1], u = Math.min(1, Math.max(0, (scroll - A[0]) / (B[0] - A[0]))), mix = (k) => A[k] + (B[k] - A[k]) * u;
+      const sky = c1.set(A[2]).lerp(c2.set(B[2]), u); scene.fog.color.copy(sky);
+      const css = `#${sky.getHexString()}`, ink = 1.05 / (light(sky) + 0.05) > (light(sky) + 0.05) / 0.058 ? inks[1] : inks[0];
+      if (css + ink !== last) { last = css + ink; root.style.setProperty('--paper', css); root.style.setProperty('--ink', ink); }
+      $('header').classList.toggle('away', scroll > 0.997); const m = Math.round(mix(1)); $('#clock').textContent = `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}`;
+      rig.key.color.set(A[3]).lerp(c2.set(B[3]), u); rig.key.intensity = mix(4); scene.environmentIntensity = mix(5); rig.fill.intensity = 0.25 * mix(5) / 0.6;
+      const night = beat(scroll, 0.5, 0.7); rig.key.position.set(-14, 4 + Math.max(mix(6), 0) * 1.6 + night * 8, hz + 12 - night * 4);
+      sun.position.set(wide ? 19 : 12.5, mix(6) * 2.2 + 1, -58); sun.material.color.set('#fff0cf').lerp(c2.set('#ffc861'), beat(scroll, 0, 0.25)).lerp(c2.set('#ff6a2c'), beat(scroll, 0.25, 0.46)); sun.visible = mix(6) > -3; sun.lookAt(camera.position);
+      stars.material.opacity = beat(scroll, 0.52, 0.72); stars.rotation.y = still ? 0 : time * 0.002;
+
+      const go = beat(scroll, 0, 0.78), near = beat(scroll, 0.62, 0.84), hy = h.group.position.y;
+      eye.set(-1 + go * (wide ? 1.2 : 3.6), 5.4 - go * 1.6, 17 - go * 18.5); eye.x += pointer.x * 0.25; eye.y += pointer.y * 0.12;
+      look.set(hx * (wide ? 0.25 + go * 0.15 : 0.35 + go * 0.65) - near * (wide ? 0.5 : 0), (wide ? 3.6 : 3) + (hy - 2.2) * go - near * (wide ? 0.9 : 3.1), hz);
+      eye.y = Math.max(eye.y, land.height(eye.x, eye.z) + 1.5); camera.position.copy(eye); camera.lookAt(look);
+      const on = pointed >= 0 ? pointed : chosen; h.lamp.intensity = night * 9;
+      h.windows.forEach((w, k) => { const want = night * (on < 0 ? 1.5 : on === k ? 3.4 : 0.12); glow[k] += (want - glow[k]) * (still ? 1 : Math.min(1, dt * 9)); w.material.emissiveIntensity = glow[k]; });
+    } };
+  },
+});
+</script>
+</body>
+</html>

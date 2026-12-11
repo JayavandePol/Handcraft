@@ -64,11 +64,12 @@ update({ scroll }) {
 
 ## 4. One object through the whole page
 
-Put the stage in a wrapper over the full length of the page and let it stick; the sections scroll past it.
+Lay a track over the full length of the journey and let the stage stick inside it; the sections scroll past. `<div class="journey"><div class="route"><div class="holder"><div class="stage">…</div></div></div><section>…</section></div>`
 
 ```css
 .journey { position: relative; }
-.journey > .holder { position: sticky; top: 0; height: 100svh; z-index: 0; margin-bottom: -100svh; pointer-events: none; }
+.route { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.holder { position: sticky; top: 0; height: 100svh; }
 .journey > section { position: relative; z-index: 1; min-height: 100svh; }
 .holder .stage { height: 100%; }
 ```
@@ -80,7 +81,7 @@ createStage(el, { track: '.journey', build({ scene }) { …
     o.position.set(aspect > 1 ? mix('x') : 0, mix('y') + (aspect > 1 ? 0 : 1), 0); o.rotation.y = mix('r'); o.scale.setScalar(mix('s') * (aspect > 1 ? 1 : .7));
   } }; } });
 ```
-Leave the side empty where the object stands. Text never runs over it on a phone: there the object takes the top half.
+`examples/lata` (an object) and `examples/red-house` (a place, with the sky as the page's own colour) in the repository work this way. Leave the side empty where the object stands. Text never runs over it on a phone: there the object takes the top half.
 
 ## 5. Scenes
 
@@ -89,7 +90,7 @@ Leave the side empty where the object stands. Text never runs over it on a phone
 - `planes({ scene, images, layout })` → return it as it is from `build`. Keep the pictures as a list of links in the HTML too.
 - `sheet({ map, size, cloth })` → `mesh`, `set(time, curl, wind)`.
 - `field({ scene, kind, paper, shade, light })` → return it as it is. `recolor()` for other colours.
-- `terrain({ scene, kind, low, high, fog })` → move the camera yourself; `fog` equals the page's colour there so that the horizon disappears into the page. For the sea call `update(time)`.
+- `terrain({ scene, kind, low, high, fog })` → move the camera yourself; `fog` equals the page's colour so that the horizon disappears into the page; for an exact match set `renderer.toneMapping = THREE.NoToneMapping` in `build`. For the sea call `update(time)`.
 - `points({ forms, colors })` → `mesh`, `set(scroll, time)`, `resize`.
 
 `kit/lab.html` shows all of them at once; open it to see what a setting does.

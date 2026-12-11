@@ -1,0 +1,40 @@
+/* Theme: mesa (handcraft design). Change values here, nowhere else. */
+:root {
+  color-scheme: light;
+
+  --paper: #f2b98a;
+  --surface: #f6cba6;
+  --ink: #43190d;
+  --muted: #6d3f2b;
+  --accent: #0b5d63;          /* fills and large type only: 4.4:1 on paper */
+  --on-accent: #ffffff;
+  --accent-2: #a92e14;        /* 3.9:1 on paper */
+  --rule: color-mix(in srgb, var(--ink) 22%, transparent);
+  --focus: var(--ink);
+
+  --font-display: "Suez One", sans-serif;
+  --font-body: "Assistant", system-ui, sans-serif;
+  --display-weight: 400;
+  --display-case: none;
+  --display-tracking: -0.02em;
+  --display-leading: 1;
+
+  --text-hero: clamp(2.75rem, 1rem + 8vw, 8.5rem);
+  --text-section: clamp(2rem, 1.2rem + 3.4vw, 4.5rem);
+  --text-title: clamp(1.2rem, 1.05rem + .6vw, 1.6rem);
+  --text-body: clamp(1rem, .96rem + .2vw, 1.125rem);
+  --text-small: .875rem;
+
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 24px;
+  --space-6: 32px; --space-7: 48px; --space-8: 72px;
+  --space-section: clamp(72px, 4rem + 6vw, 176px);
+  --edge: clamp(18px, 4vw, 64px);
+  --measure: 1320px;
+
+  --radius: 10px;
+  --radius-control: 10px;
+
+  --dur-enter: 1200ms;
+  --dur-state: 320ms;
+  --ease: var(--ease-out);
+}

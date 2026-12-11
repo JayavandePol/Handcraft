@@ -9,7 +9,7 @@ export function terrain({ scene, kind = 'dunes', low = '#6f4a35', high = '#f0c79
   let s = seed;
   const n = new SimplexNoise({ random: () => { s = (s * 16807) % 2147483647; return s / 2147483647; } });
   const height = {
-    dunes: (x, z) => (1 - Math.sqrt(n.noise(x * 0.07, z * 0.045) ** 2 + 0.004)) ** 2 * 2.6 + n.noise(x * 0.3, z * 0.22) * 0.16,
+    dunes: (x, z) => (1 - Math.sqrt(n.noise(x * 0.07, z * 0.045) ** 2 + 0.02)) ** 2 * 2.6 + n.noise(x * 0.3, z * 0.22) * 0.16,
     peaks: (x, z) => { let a = 1, f = 0.06, o = 0; for (let i = 0; i < 6; i++) { o += a * (1 - Math.abs(n.noise(x * f, z * f))); a *= 0.42; f *= 2.05; } return Math.max(0, o - 0.8) ** 1.7 * 6; },
     sea: () => 0,
   }[kind];
