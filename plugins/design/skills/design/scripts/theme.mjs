@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /*
- * theme.mjs: pick, look at and install a theme. Node 18+, no packages.
+ * theme.mjs: pick, look at and install a theme. Node 22, no packages.
  *
  *   node theme.mjs pick "natural wine bar in Ghent" [--n 5] [--mode dark|light] [--not a,b]
  *   node theme.mjs list [family]
@@ -151,10 +151,10 @@ const commands = {
     if (kit.includes('3d')) console.log(`<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>\n\nDelete the scenes the page does not import.`);
   },
   check() {
-    const css = readFileSync(args[0] || die('Give a token file'), 'utf8'), v = (n) => css.match(new RegExp(`--${n}:\\s*(#[0-9a-f]{6})`, 'i'))?.[1];
+    const css = readFileSync(args[0] || die('Give a token file'), 'utf8'), v = (n) => { const h = css.match(new RegExp(`--${n}:\\s*#([0-9a-f]{6}|[0-9a-f]{3})(?![0-9a-f])`, 'i'))?.[1]; return h && `#${h.length === 3 ? h.replace(/./g, '$&$&') : h}`; };
     let bad = 0;
     for (const [a, b, min] of [['ink', 'paper', 4.5], ['ink', 'surface', 4.5], ['muted', 'paper', 4.5], ['muted', 'surface', 4.5], ['on-accent', 'accent', 4.5], ['accent', 'paper', 3]]) {
-      if (!v(a) || !v(b)) { console.log(`skip  ${a} on ${b}: needs six-digit hex values`); continue; }
+      if (!v(a) || !v(b)) { console.log(`skip  ${a} on ${b}: missing, or not a hex value`); continue; }
       const r = ratio(v(a), v(b)); if (r < min) bad++; console.log(`${r < min ? 'FAIL' : 'ok  '}  ${a} on ${b}  ${r.toFixed(2)} (needs ${min})`);
     }
     process.exit(bad ? 1 : 0);

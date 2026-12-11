@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /*
  * check.mjs: reads the code of a page and reports what makes it look generated,
- * or what breaks it. Node 18+, no packages.
+ * or what breaks it. Node 22, no packages.
  *
  *   node check.mjs <file or folder> [more...] [--json] [--allow id,id]
  *
