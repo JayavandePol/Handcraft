@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saltwater: an open-air pool cut into the rocks</title>
+<meta name="description" content="Fifty metres of sea water, no heating, no music. Pick a lane and an hour. A design from the skill; the pool is invented.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Krona+One&amp;family=Figtree:wght@400;600;800&amp;display=swap">
+<link rel="stylesheet" href="../../kit/base.css">
+<style>
+:root {
+  --paper: #f4f8f9; --surface: #fff; --ink: #06263f; --muted: #3c5a70; --water: #1793cf; --deep: #0b3a5e; --rope: #e8352b; --accent: #c9241b; --on-accent: #fff; --focus: #06263f;
+  --font-display: "Krona One", sans-serif; --font-body: "Figtree", system-ui, sans-serif; --display-weight: 400; --display-tracking: -.065em; --display-leading: .96; --text-body: 1.1875rem; --edge: clamp(16px, 2.6vw, 44px);
+}
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 60px; padding: 8px 28px; border: 0; background: var(--accent); color: #fff; font-weight: 800; text-decoration: none; border-radius: 3px; } .btn:hover { background: #a3160f; } .btn:active { translate: 0 2px; }
+/* the whole first screen is the photo */
+.open { position: relative; height: 100svh; min-height: 620px; color: #fff; background: #1c5f94; overflow: clip; --focus: #fff; } .open > picture img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 30% 78%; }
+.open nav { position: absolute; inset: 0 0 auto; display: flex; justify-content: space-between; padding: 10px var(--edge); } .open nav a { color: #fff; font-weight: 800; text-decoration: none; display: inline-flex; min-height: 44px; align-items: center; text-shadow: 0 1px 10px rgb(4 40 80 / .55); } .open nav a:hover { text-decoration: underline; text-underline-offset: .25em; }
+.open h1 { position: absolute; left: calc(var(--edge) - .05em); top: clamp(64px, 11svh, 110px); margin: 0; font-size: min(16vw, 34svh); text-shadow: 0 2px 34px rgb(5 50 105 / .35); white-space: nowrap; }
+.fact { position: absolute; right: 0; bottom: 0; background: var(--paper); color: var(--ink); padding: clamp(18px, 2vw, 30px) var(--edge) clamp(18px, 2vw, 30px) clamp(18px, 2.4vw, 38px); display: flex; gap: 22px 40px; align-items: center; --focus: #06263f; } .fact p { font-weight: 600; max-width: 25ch; line-height: 1.35; }
+/* the water today */
+.today { display: grid; background: var(--deep); color: #fff; } .today .pic { position: relative; min-height: 60svh; } .today img { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; } .now { padding: clamp(48px, 6vw, 110px) var(--edge); display: grid; align-content: center; gap: 22px; } .now strong { font: 400 clamp(6.5rem, 17vw, 17rem)/.82 var(--font-display); letter-spacing: -.1em; margin-left: -.05em; } .now p { font-size: 1.375rem; line-height: 1.35; max-width: 30ch; } .now ol { display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px; align-items: end; height: 130px; margin-top: 18px; max-width: 560px; } .now li { position: relative; height: var(--h); display: grid; align-items: end; justify-items: center; font-weight: 600; font-size: .9375rem; } .now li span { position: absolute; top: 100%; padding-top: 6px; } .now li b { position: absolute; bottom: 100%; font-weight: 600; } .now li::before { content: ""; position: absolute; inset: 0; background: #3f86b4; } .now li.on::before { background: #fff; }
+/* pick a lane */
+.lanes { padding-block: clamp(72px, 8vw, 130px) 0; } .lanes .head { padding-inline: var(--edge); display: flex; flex-wrap: wrap; gap: 24px 60px; align-items: end; justify-content: space-between; } .lanes h2 { font-size: clamp(2.5rem, 1rem + 5.4vw, 6.4rem); } .hour { display: grid; gap: 4px; font-weight: 600; width: min(100%, 420px); } .hour output { font: 400 2rem var(--font-display); letter-spacing: -.05em; } input[type=range] { appearance: none; width: 100%; height: 44px; background: linear-gradient(var(--ink), var(--ink)) center/100% 3px no-repeat; cursor: grab; margin: 0; } input[type=range]::-webkit-slider-thumb { appearance: none; width: 34px; height: 34px; border-radius: 50%; background: var(--rope); border: 4px solid #fff; box-shadow: 0 0 0 2px var(--ink); } input[type=range]::-moz-range-thumb { width: 26px; height: 26px; border-radius: 50%; background: var(--rope); border: 4px solid #fff; box-shadow: 0 0 0 2px var(--ink); }
+.pool { margin-top: 44px; background: #6fd0ee url(photo/caustic.webp) center/900px; color: var(--ink); border-top: 14px solid #fff; box-shadow: 0 -2px 0 #b9cfd9; } .lane { position: relative; display: grid; grid-template-columns: minmax(150px, 21%) 1fr auto; gap: 18px; align-items: center; width: 100%; min-height: clamp(96px, 13svh, 128px); padding: 0 var(--edge); border: 0; background: none; text-align: left; border-bottom: 14px solid #0000; border-image: repeating-linear-gradient(90deg, var(--rope) 0 26px, #fff 26px 30px, var(--rope) 30px 56px, #f7f2ea 56px 82px, #fff 82px 86px) 14; } .lane:last-child { border-image: none; border-bottom: 0; } .lane > span:first-child { font: 400 clamp(1.25rem, 2.2vw, 2rem) var(--font-display); letter-spacing: -.05em; } .lane small { display: block; font: 600 1rem var(--font-body); letter-spacing: 0; } .lane i { position: relative; height: 60px; display: block; border-top: 5px solid rgb(6 50 90 / .55); top: 28px; grid-area: 1 / 2; } .lane em { grid-area: 1 / 3; font-style: normal; font-weight: 800; min-width: 92px; text-align: right; } .lane:hover { background: rgb(255 255 255 / .28); } .lane[aria-pressed=true] { background: rgb(255 255 255 / .88); } .sw { position: absolute; bottom: 34px; left: 0; width: 54px; height: 22px; } .sw.run { animation: swim var(--t) linear var(--d) infinite; } @keyframes swim { 0% { left: 0; scale: 1 1; } 49% { left: calc(100% - 54px); scale: 1 1; } 50% { left: calc(100% - 54px); scale: -1 1; } 99% { left: 0; scale: -1 1; } 100% { left: 0; } }
+.choice { display: flex; flex-wrap: wrap; gap: 18px 40px; align-items: center; justify-content: space-between; padding: 28px var(--edge); background: #fff; } .choice p { font-size: 1.375rem; font-weight: 600; line-height: 1.3; } .quiet { background: none; border: 2px solid; min-height: 48px; padding: 6px 20px; font-weight: 600; border-radius: 3px; }
+/* after dark */
+.dark { position: relative; min-height: 100svh; color: #fff; display: grid; align-items: end; overflow: clip; background: #061a20; } .dark img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 40% 50%; } .dark div { position: relative; padding: var(--edge); padding-bottom: clamp(32px, 5vw, 76px); } .dark h2 { font-size: clamp(2.75rem, 1rem + 7.4vw, 8.6rem); } .dark p { margin-top: 16px; font-size: 1.375rem; line-height: 1.35; max-width: 34ch; }
+/* rules on the board */
+.rules { display: grid; background: #a79fb8; } .rules .pic { position: relative; min-height: 70svh; } .rules img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% 50%; } .rules .txt { background: #efe7c8; padding: clamp(48px, 6vw, 110px) var(--edge); display: grid; gap: 30px; align-content: center; } .rules h2 { font-size: clamp(2.25rem, 1rem + 3.4vw, 4.6rem); } .rules li { display: flex; justify-content: space-between; gap: 24px; border-top: 2px solid var(--ink); padding: 14px 0; font-size: 1.25rem; } .rules li b { font-weight: 800; white-space: nowrap; }
+footer { background: var(--ink); color: #dcebf3; padding: 26px var(--edge); display: flex; flex-wrap: wrap; gap: 8px 48px; justify-content: space-between; }
+@media (min-width: 900px) { .today { grid-template-columns: 7fr 6fr; min-height: 96svh; } .rules { grid-template-columns: 6fr 6fr; } }
+@media (max-width: 899px) { .open { background: var(--paper); } .open > picture img { object-position: 24% 50%; } .open h1 { font-size: 15.6vw; top: 60px; color: var(--ink); text-shadow: none; } .open nav a { color: var(--ink); text-shadow: none; } .fact { left: 0; flex-direction: column; align-items: stretch; gap: 14px; padding: 18px var(--edge) 20px; } .fact p { max-width: none; } .lane { grid-template-columns: 1fr auto; gap: 0 12px; padding-block: 12px 4px; } .lane em { grid-area: 1 / 2; } .lane i { grid-area: 2 / 1 / 3 / 3; height: 40px; top: 20px; } .sw { bottom: 18px; } }
+@media (prefers-reduced-motion: reduce) { .sw.run { animation: none; left: var(--x); } }
+.still .sw { animation-play-state: paused; }
+</style>
+</head>
+<body>
+<a class="skip" href="#lanes">Skip to the lanes</a>
+<main>
+  <section class="open">
+    <picture><img src="photo/pool.webp" width="1920" height="1920" alt="A sea pool on the rocks, seen from above: five black lane lines, one person walking along the edge, open sea behind" fetchpriority="high"></picture>
+    <nav aria-label="Main"><a href="#prices">Prices</a><a href="#lanes">Pick a lane</a></nav>
+    <h1>Saltwater</h1>
+    <div class="fact"><p>Fifty metres of sea between four walls. Open from first light.</p><a class="btn" href="#lanes">Pick a lane</a></div>
+  </section>
+  <section class="today"><div class="pic"><img src="photo/ladder.webp" srcset="photo/ladder-s.webp 900w, photo/ladder.webp 1920w" sizes="(max-width: 899px) 100vw, 54vw" width="1920" height="1280" loading="lazy" alt="A ladder wrapped in coloured wool, going down into a choppy grey-blue sea"></div>
+    <div class="now"><strong>14°</strong><p>That is the sea this morning. We do not heat it, we only tell you.</p><ol aria-label="Water temperature per month, in degrees"><li style="--h:38%"><b>8</b><span>J</span></li><li style="--h:34%"><b>7</b><span>F</span></li><li style="--h:38%"><b>8</b><span>M</span></li><li style="--h:48%"><b>10</b><span>A</span></li><li style="--h:57%"><b>12</b><span>M</span></li><li class="on" style="--h:67%"><b>14</b><span>J</span></li><li style="--h:80%"><b>17</b><span>J</span></li><li style="--h:85%"><b>18</b><span>A</span></li><li style="--h:80%"><b>17</b><span>S</span></li><li style="--h:67%"><b>14</b><span>O</span></li><li style="--h:53%"><b>11</b><span>N</span></li><li style="--h:43%"><b>9</b><span>D</span></li></ol></div></section>
+  <section class="lanes" id="lanes"><div class="head"><h2>Who is in?</h2><label class="hour"><span>Tomorrow at <output id="hh">07:00</output></span><input type="range" id="hour" min="6" max="21" value="7" aria-label="Hour of the day"></label></div>
+    <div class="pool" id="pool" role="group" aria-label="Choose a lane"></div>
+    <div class="choice"><p id="say" role="status">Pull the hour, then choose a lane.</p><div style="display:flex;gap:12px;flex-wrap:wrap"><button class="quiet" id="pause" aria-pressed="false">Stop the swimmers</button><button class="btn" id="book" disabled style="opacity:.5">Keep my spot</button></div></div></section>
+  <section class="dark"><img src="photo/swimmer.webp" srcset="photo/swimmer-s.webp 900w, photo/swimmer.webp 1920w" sizes="100vw" width="1920" height="1282" loading="lazy" alt="Somebody stretching out under water in a dark pool, seen from above"><div><h2>Thursdays, lights out</h2><p>From ten until midnight the lamps stay off. You swim by the moon, or by feel.</p></div></section>
+  <section class="rules" id="prices"><div class="pic"><img src="photo/board.webp" width="1280" height="853" loading="lazy" alt="A cream diving board over rippling lilac water"></div><div class="txt"><h2>On the board</h2><ul><li><span>One swim</span><b>€6</b></li><li><span>Ten swims, they never expire</span><b>€48</b></li><li><span>Over seventy, or under ten</span><b>free</b></li><li><span>Towel, dry when you get it</span><b>€2</b></li><li><span>Radio, phone calls, whistles</span><b>no</b></li></ul></div></section>
+</main>
+<footer><span>Saltwater does not exist. Made as a design for the skill, with photos that are free to use.</span><span>Closed when the waves come over the wall.</span></footer>
+<script type="module">
+const $ = (s) => document.querySelector(s), names = [['Slow', 'Breaststroke and talking'], ['Steady', 'You overtake now and then'], ['Fast', 'Nobody waits at the wall'], ['No lane', 'Float, dive, stare at the sky']];
+// how many swim per lane on each hour from 6 to 21; a lane holds eight
+const busy = [[1, 3, 5, 8, 7, 6, 5, 3, 3, 4, 5, 4, 3, 2, 2, 1], [4, 6, 5, 3, 2, 3, 6, 5, 3, 2, 4, 7, 8, 6, 4, 2], [5, 8, 6, 2, 1, 2, 7, 6, 2, 1, 3, 8, 8, 5, 3, 1], [0, 0, 1, 2, 4, 5, 6, 7, 8, 8, 8, 6, 4, 3, 2, 1]], pace = [34, 22, 13, 46];
+const cap = ['#e8352b', '#06263f', '#f5c518', '#fff', '#e8352b', '#06263f', '#f5c518', '#fff'];
+let h = 7, pick = -1;
+const man = (c) => `<svg viewBox="0 0 54 22" width="54" height="22" aria-hidden="true"><path d="M2 17q8-4 16-1t14-3" fill="none" stroke="#b5734d" stroke-width="5" stroke-linecap="round"/><path d="M30 14Q40 2 52 12" fill="none" stroke="#b5734d" stroke-width="4" stroke-linecap="round"/><circle cx="37" cy="13" r="6" fill="${c}" stroke="#06263f" stroke-width="1.5"/></svg>`;
+function draw(all) {
+  const t = String(h).padStart(2, '0') + ':00'; $('#hh').textContent = t; $('#hour').setAttribute('aria-valuetext', t);
+  if (all) $('#pool').innerHTML = names.map((n, i) => `<button class="lane" data-i="${i}" aria-pressed="${i === pick}"><span>${n[0]}<small>${n[1]}</small></span><em></em><i></i></button>`).join('');
+  document.querySelectorAll('.lane').forEach((l, i) => { const n = busy[i][h - 6]; l.setAttribute('aria-pressed', i === pick); l.querySelector('em').textContent = n >= 8 ? 'Full' : n ? `${n} in` : 'Empty'; const box = l.querySelector('i'); if (+box.dataset.n !== n) { box.dataset.n = n; box.innerHTML = Array.from({ length: n }, (_, k) => `<span class="sw run" style="--t:${pace[i] + k % 3 * 2}s;--d:-${(k * pace[i] / n * 1.07).toFixed(1)}s;--x:${(k + .5) / n * 88}%">${man(cap[(k + i) % 8])}</span>`).join(''); } });
+  if (pick < 0) return; const n = busy[pick][h - 6], full = n >= 8; $('#say').textContent = full ? `${names[pick][0]} is full at ${t}. Try an hour later.` : `${names[pick][0]}, tomorrow at ${t}. ${n ? `You and ${n} other${n > 1 ? 's' : ''}.` : 'All to yourself.'}`; $('#book').disabled = full; $('#book').style.opacity = full ? .5 : 1;
+}
+draw(true);
+$('#hour').addEventListener('input', (e) => { h = +e.target.value; draw(); });
+$('#pool').addEventListener('click', (e) => { const l = e.target.closest('.lane'); if (l) { pick = +l.dataset.i; draw(); } });
+$('#book').addEventListener('click', () => { $('#say').textContent = 'This is a design, so there is no pool. The spot would have been yours.'; });
+const pool = $('#pool'); $('#pause').addEventListener('click', (e) => { const p = pool.classList.toggle('still'); e.target.setAttribute('aria-pressed', p); e.target.textContent = p ? 'Let them swim' : 'Stop the swimmers'; });
+new IntersectionObserver(([e]) => { pool.style.visibility = ''; document.querySelectorAll('.sw').forEach((s) => s.style.animationPlayState = e.isIntersecting ? '' : 'paused'); }).observe(pool);
+</script>
+</body>
+</html>
