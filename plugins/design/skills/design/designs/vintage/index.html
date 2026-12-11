@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kalkhang: every bottle is one year long</title>
+<meta name="description" content="A small vineyard on limestone terraces. Scroll or drag through the year and see what happens in the rows each month. A design from the skill; the vineyard is invented.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&amp;family=Wix+Madefor+Text:wght@400;600;700&amp;display=swap">
+<link rel="stylesheet" href="../../kit/base.css">
+<style>
+:root {
+  --paper: #f3efe4; --surface: #fbf8f1; --ink: #23201b; --muted: #5d564b; --accent: #6b2234; --on-accent: #fff; --focus: #6b2234;
+  --font-display: "Young Serif", Georgia, serif; --font-body: "Wix Madefor Text", system-ui, sans-serif; --display-weight: 400; --display-tracking: -.01em; --display-leading: 1; --text-body: 1.0625rem; --edge: clamp(18px, 4vw, 64px);
+  --label: #fbf8f1; --rail: 88px;
+}
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 6px 24px; border: 0; background: var(--accent); color: #fff; font-weight: 700; text-decoration: none; } .btn:hover { background: #4f1726; } .btn:active { translate: 0 2px; } .btn:disabled { background: #d8d1c4; color: #4a443b; cursor: default; }
+/* the year: a long section, a stage that stays, six photos that take turns, a label that does not move */
+.year { position: relative; height: 560svh; background: #2b2a24; }
+.stage { position: sticky; top: 0; height: 100svh; overflow: clip; }
+.shots img { position: absolute; inset: 0; width: 100%; height: calc(100% - var(--rail)); object-fit: cover; opacity: 0; transition: opacity 700ms ease; }
+.shots img.on { opacity: 1; }
+.shots .feb { object-position: 50% 70%; } .shots .may { object-position: 50% 60%; } .shots .jul { object-position: 60% 60%; } .shots .sep { object-position: 40% 40%; } .shots .oct { object-position: 50% 70%; } .shots .nov { object-position: 50% 60%; }
+.top { position: absolute; z-index: 2; left: 0; right: 0; top: 0; display: flex; gap: 24px; align-items: center; min-height: 68px; padding: 0 var(--edge); }
+.top a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; background: var(--label); color: var(--ink); font-weight: 600; text-decoration: none; } .top a:first-child { margin-right: auto; font: 1.375rem/1 var(--font-display); } .top a:hover { text-decoration: underline; text-underline-offset: .25em; }
+.label { position: absolute; z-index: 1; left: var(--edge); top: 50%; translate: 0 calc(-50% - var(--rail) / 2); width: min(380px, 34vw); padding: 30px 30px 28px; background: var(--label); color: var(--ink); text-align: center; outline: 1px solid var(--ink); outline-offset: -10px; }
+.label .house { font: 1.125rem/1 var(--font-display); color: var(--accent); }
+.label h1 { margin-top: 14px; font-size: clamp(2.25rem, 1.2rem + 2.2vw, 3.5rem); line-height: .98; }
+.label .vin { margin-top: 12px; padding: 8px 0; border-block: 1px solid var(--ink); font-size: .9375rem; }
+.label .month { margin-top: 18px; font: clamp(1.75rem, 1rem + 1.6vw, 2.5rem)/1 var(--font-display); color: var(--accent); }
+.label .rows { margin-top: 10px; line-height: 1.45; min-height: 4.35em; }
+.label .cellar { margin-top: 8px; font-size: .9375rem; color: var(--muted); min-height: 2.9em; }
+.label .btn { margin-top: 18px; }
+.rail { position: absolute; left: 0; right: 0; bottom: 0; height: var(--rail); padding: 4px var(--edge) 0; background: var(--paper); }
+.rail input { display: block; width: 100%; height: 44px; margin: 0; accent-color: var(--accent); cursor: pointer; }
+.rail ol { display: grid; grid-template-columns: repeat(12, 1fr); padding: 0; margin: 2px 0 0; list-style: none; font-size: .875rem; color: var(--muted); }
+.rail li { text-align: center; } .rail li.now { color: var(--accent); font-weight: 700; } .rail li span { display: none; }
+.rail ol { margin-inline: -1.6%; } /* the thumb travels inside the track, the labels follow it */
+/* the wines: three bottles from three parts of the slope, on paper */
+.wines { padding: clamp(64px, 8vw, 128px) var(--edge); background: var(--paper); }
+.wines h2 { font-size: clamp(2.5rem, 1rem + 3.4vw, 4.75rem); max-width: 14ch; }
+.wines .lede { margin-top: 14px; max-width: 46ch; line-height: 1.55; color: var(--muted); }
+.wines ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 3vw, 48px); margin-top: 48px; padding: 0; list-style: none; }
+.wines li { padding-top: 18px; border-top: 1px solid var(--ink); }
+.wines li b { display: block; font: clamp(1.75rem, 1rem + 1.4vw, 2.375rem)/1.05 var(--font-display); }
+.wines li .grape { margin-top: 6px; font-weight: 600; } .wines li p { margin-top: 10px; line-height: 1.5; color: var(--muted); }
+.wines li .price { margin-top: 14px; font: 1.75rem/1 var(--font-display); color: var(--accent); }
+/* the harvest: a photo of full crates beside a short form */
+.pick { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); background: var(--surface); }
+.pick > img { width: 100%; height: 100%; min-height: 560px; object-fit: cover; object-position: 50% 70%; }
+.pick .t { padding: clamp(48px, 6vw, 104px) var(--edge); }
+.pick h2 { font-size: clamp(2.25rem, 1rem + 3vw, 4.25rem); max-width: 12ch; }
+.pick .lede { margin-top: 14px; max-width: 42ch; line-height: 1.55; }
+.days { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin: 28px 0 0; padding: 0; border: 0; }
+.days legend { margin-bottom: 10px; font-weight: 700; }
+.days label { display: grid; place-items: center; gap: 2px; min-height: 76px; padding: 8px 4px; border: 1px solid var(--ink); background: var(--paper); cursor: pointer; text-align: center; }
+.days label b { font: 1.5rem/1 var(--font-display); } .days label small { font-size: .8125rem; color: var(--muted); }
+.days label:has(input:checked) { background: var(--accent); color: #fff; border-color: var(--accent); } .days label:has(input:checked) small { color: #f2dfe3; }
+.days label:has(input:disabled) { opacity: .55; cursor: default; text-decoration: line-through; }
+.days label:has(input:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; }
+.days input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.hands { display: flex; align-items: center; gap: 16px; margin-top: 22px; }
+.hands span { font-weight: 700; margin-right: auto; }
+.hands button { width: 48px; height: 48px; border: 1px solid var(--ink); background: var(--paper); font: 1.5rem/1 var(--font-display); cursor: pointer; } .hands button:disabled { opacity: .4; cursor: default; }
+.hands output { min-width: 2ch; text-align: center; font: 2rem/1 var(--font-display); }
+.note { margin-top: 18px; min-height: 3em; line-height: 1.5; }
+.pick .btn { margin-top: 10px; }
+/* the slope: the words on paper, the terraces from the air below them */
+footer { background: var(--paper); color: var(--ink); }
+footer .t { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px 48px; padding: clamp(56px, 7vw, 112px) var(--edge) clamp(28px, 3vw, 48px); }
+footer .big { max-width: 16ch; font: clamp(2.5rem, 1rem + 4vw, 5.5rem)/.98 var(--font-display); }
+footer .hrs { max-width: 30ch; font-size: 1.125rem; line-height: 1.5; font-weight: 600; }
+footer img { display: block; width: 100%; height: clamp(300px, 44vw, 720px); object-fit: cover; object-position: 50% 70%; }
+footer .row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; padding: 16px var(--edge); font-size: .9375rem; }
+@media (max-width: 860px) {
+  :root { --rail: 80px; }
+  .top a:not(:first-child):not(:last-child) { display: none; }
+  .label { left: 12px; right: 12px; top: 76px; translate: none; width: auto; padding: 20px 20px 18px; outline-offset: -7px; }
+  .label h1 { font-size: clamp(1.875rem, 1rem + 4vw, 2.5rem); margin-top: 8px; }
+  .label .vin { margin-top: 8px; padding: 5px 0; font-size: .875rem; }
+  .label .month { margin-top: 12px; font-size: 1.625rem; }
+  .label .rows { font-size: 1rem; min-height: 4.35em; }
+  .label .cellar { display: none; }
+  .label .btn { margin-top: 12px; min-height: 46px; }
+  .rail li { font-size: .8125rem; } .rail li i { display: none; } .rail li span { display: inline; }
+  .wines ol { grid-template-columns: 1fr; }
+  .pick { grid-template-columns: 1fr; } .pick > img { min-height: 0; height: 62vw; }
+  .days { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  footer img { height: 90vw; }
+}
+@media (prefers-reduced-motion: reduce) { .shots img { transition: none; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the wines</a>
+<header class="year" id="year">
+  <div class="stage">
+    <div class="shots" aria-hidden="true">
+      <img class="feb on" src="photo/feb.webp" srcset="photo/feb-s.webp 900w, photo/feb.webp 1600w" sizes="100vw" width="1600" height="1060" alt="">
+      <img class="may" src="photo/may.webp" srcset="photo/may-s.webp 900w, photo/may.webp 1600w" sizes="100vw" width="1600" height="1067" alt="" loading="lazy">
+      <img class="jul" src="photo/jul.webp" srcset="photo/jul-s.webp 900w, photo/jul.webp 1600w" sizes="100vw" width="1600" height="1067" alt="" loading="lazy">
+      <img class="sep" src="photo/sep.webp" srcset="photo/sep-s.webp 900w, photo/sep.webp 1600w" sizes="100vw" width="1600" height="1068" alt="" loading="lazy">
+      <img class="oct" src="photo/oct.webp" srcset="photo/oct-s.webp 900w, photo/oct.webp 1600w" sizes="100vw" width="1600" height="1067" alt="" loading="lazy">
+      <img class="nov" src="photo/nov.webp" srcset="photo/nov-s.webp 900w, photo/nov.webp 1400w" sizes="100vw" width="1400" height="1050" alt="" loading="lazy">
+    </div>
+    <nav class="top" aria-label="Main"><a href="#year">Kalkhang</a><a href="#main">Wines</a><a href="#pick">Harvest</a><a href="#door">Cellar door</a></nav>
+    <div class="label">
+      <p class="house">Kalkhang</p>
+      <h1>Every bottle is one year long</h1>
+      <p class="vin">Vintage 2026, four hectares of limestone terraces</p>
+      <p class="month" id="mName" aria-live="polite">January</p>
+      <p class="rows" id="mRows">Pruning starts. The vines are bare and the cut wood is burnt in the rows.</p>
+      <p class="cellar" id="mCellar">In the cellar: the new wine rests on its lees.</p>
+      <a class="btn" href="#pick">Pick with us in October</a>
+    </div>
+    <div class="rail">
+      <label class="sr-only" for="m">Month of the year</label>
+      <input id="m" type="range" min="0" max="11" step="1" value="0" aria-valuetext="January">
+      <ol aria-hidden="true"><li class="now"><i>Jan</i><span>J</span></li><li><i>Feb</i><span>F</span></li><li><i>Mar</i><span>M</span></li><li><i>Apr</i><span>A</span></li><li><i>May</i><span>M</span></li><li><i>Jun</i><span>J</span></li><li><i>Jul</i><span>J</span></li><li><i>Aug</i><span>A</span></li><li><i>Sep</i><span>S</span></li><li><i>Oct</i><span>O</span></li><li><i>Nov</i><span>N</span></li><li><i>Dec</i><span>D</span></li></ol>
+    </div>
+  </div>
+</header>
+<main id="main">
+  <section class="wines" aria-labelledby="wines-h">
+    <h2 id="wines-h">Three wines from one slope</h2>
+    <p class="lede">The slope is steep enough that every row is picked by hand. The top terraces get the wind and give the leanest wine; the bottom ones keep the heat.</p>
+    <ol>
+      <li><b>Kalkhang</b><p class="grape">Grüner Veltliner, middle terraces</p><p>Picked in the second week of October. Pepper, green apple, made in steel.</p><p class="price">€14</p></li>
+      <li><b>Steinterrasse</b><p class="grape">Riesling, the top four rows</p><p>Picked last, late October. Lime and wet stone. Keeps for ten years.</p><p class="price">€19</p></li>
+      <li><b>Unten</b><p class="grape">Zweigelt, the bottom terrace</p><p>Turns dark in August, picked in late September. Cherries, light, serve it cool.</p><p class="price">€12</p></li>
+    </ol>
+  </section>
+  <section class="pick" id="pick" aria-labelledby="pick-h">
+    <img src="photo/oct.webp" srcset="photo/oct-s.webp 900w, photo/oct.webp 1600w" sizes="(max-width: 860px) 100vw, 50vw" width="1600" height="1067" alt="A crate heaped with ripe white grapes in low autumn sun, yellow vine leaves behind it." loading="lazy">
+    <div class="t">
+      <h2 id="pick-h">Pick with us next October</h2>
+      <p class="lede">Five Saturdays, from half past seven until the crates are in. Gloves, shears and lunch in the rows are ours. Every picker takes home a bottle of the year they picked.</p>
+      <form id="form" novalidate>
+        <fieldset class="days"><legend>Saturday in October 2027</legend>
+          <label><input type="radio" name="d" value="2" data-left="9"><b>2</b><small>9 places</small></label>
+          <label><input type="radio" name="d" value="9" data-left="3"><b>9</b><small>3 places</small></label>
+          <label><input type="radio" name="d" value="16" data-left="0" disabled><b>16</b><small>full</small></label>
+          <label><input type="radio" name="d" value="23" data-left="12"><b>23</b><small>12 places</small></label>
+          <label><input type="radio" name="d" value="30" data-left="6"><b>30</b><small>Riesling, 6</small></label>
+        </fieldset>
+        <div class="hands"><span id="handsL">Pickers</span><button type="button" id="less" aria-label="One picker fewer">&minus;</button><output id="n" aria-labelledby="handsL">2</output><button type="button" id="more" aria-label="One picker more">+</button></div>
+        <p class="note" id="note" aria-live="polite">Choose a Saturday. The 16th is already full.</p>
+        <button class="btn" id="go" type="submit" disabled>Hold the places</button>
+      </form>
+    </div>
+  </section>
+</main>
+<footer id="door">
+  <div class="t">
+    <p class="big">The cellar door is at the foot of the terraces</p>
+    <p class="hrs">Saturdays 11:00 to 17:00, April to December. Taste all three for €6.</p>
+  </div>
+  <img src="photo/nov.webp" srcset="photo/nov-s.webp 900w, photo/nov.webp 1400w" sizes="100vw" width="1400" height="1050" alt="The terraces from the air in November: yellow rows of vines on a steep slope above a railway, a road and a river." loading="lazy">
+  <div class="row"><span>Kalkhang does not exist. Made as a design for the skill, with photos that are free to use.</span><span>Sold only to people over 18.</span></div>
+</footer>
+<noscript><p style="padding: 16px var(--edge); background: var(--paper)">Without JavaScript the year stays in January and the harvest form cannot hold places. The wines and the hours are all above.</p></noscript>
+<script type="module">
+const $ = (s) => document.querySelector(s);
+const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const shot = ['feb', 'feb', 'feb', 'may', 'may', 'jul', 'jul', 'sep', 'sep', 'oct', 'nov', 'nov'];
+const rows = [
+  'Pruning starts. The vines are bare and the cut wood is burnt in the rows.',
+  'Pruning in the fog. Every vine is cut back to one cane and two spare buds.',
+  'The canes are bent and tied to the lowest wire before the sap rises.',
+  'Bud break. We read the frost forecast every night until the middle of May.',
+  'Shoots reach the second wire. Twice a year we light candles against frost.',
+  'Flowering, about ten days. Nobody walks the rows; rain now costs grapes.',
+  'Trimming the tops and taking leaves off the morning side for sun.',
+  'The Zweigelt turns dark. We cut away a third of the bunches.',
+  'We taste grapes every other day. The Zweigelt is picked at the end of the month.',
+  'Harvest by hand in 20 kg crates, pressed the same afternoon.',
+  'The leaves turn yellow and fall. Compost goes down between the rows.',
+  'Nothing grows. We mend the stone walls of the terraces.',
+];
+const cellar = [
+  'In the cellar: the new wine rests on its lees.',
+  'In the cellar: last year\'s wine is racked off its lees.',
+  'In the cellar: the Grüner is bottled.',
+  'In the cellar: the Riesling is bottled; the door opens.',
+  'In the cellar: the first tastings of the new bottles.',
+  'In the cellar: quiet. Open on Saturdays.',
+  'In the cellar: the tanks are cleaned for autumn.',
+  'In the cellar: crates and press checked.',
+  'In the cellar: the first red ferments in open vats.',
+  'In the cellar: everything ferments at once. It smells of bread.',
+  'In the cellar: the white wines finish fermenting in steel.',
+  'In the cellar: the young wine settles. We taste it at Christmas.',
+];
+const year = $('#year'), m = $('#m'), imgs = [...document.querySelectorAll('.shots img')], lis = [...document.querySelectorAll('.rail li')];
+let cur = -1;
+function show(i) {
+  if (i === cur) return; cur = i;
+  imgs.forEach((im) => im.classList.toggle('on', im.classList.contains(shot[i])));
+  lis.forEach((li, k) => li.classList.toggle('now', k === i));
+  $('#mName').textContent = months[i]; $('#mRows').textContent = rows[i]; $('#mCellar').textContent = cellar[i];
+  m.value = i; m.setAttribute('aria-valuetext', months[i]);
+}
+// scrolling through the tall header walks the year, a twelfth of it per month
+const span = () => year.offsetHeight - innerHeight;
+function fromScroll() {
+  const p = Math.min(1, Math.max(0, (scrollY - year.offsetTop) / span()));
+  show(Math.min(11, Math.floor(p * 12)));
+}
+addEventListener('scroll', fromScroll, { passive: true }); addEventListener('resize', fromScroll);
+// the rail moves the page to the matching place, so scroll and rail never disagree
+m.addEventListener('input', () => {
+  const i = +m.value; show(i);
+  const p = i === 0 ? 0 : (i + .5) / 12;
+  scrollTo({ top: year.offsetTop + p * span(), behavior: 'instant' });
+  cur = -1; show(i);
+});
+fromScroll();
+// the harvest form
+const form = $('#form'), note = $('#note'), go = $('#go'), out = $('#n');
+let n = 2;
+function day() { return form.querySelector('[name=d]:checked'); }
+function update() {
+  const d = day(); const left = d ? +d.dataset.left : 12;
+  if (n > left) n = left;
+  out.value = n; $('#less').disabled = n <= 1; $('#more').disabled = n >= Math.min(6, left);
+  go.disabled = !d; go.textContent = 'Hold the places'; delete go.dataset.done;
+  if (!d) { note.textContent = 'Choose a Saturday. The 16th is already full.'; return; }
+  const riesling = d.value === '30';
+  note.textContent = `${n} ${n === 1 ? 'picker' : 'pickers'} on Saturday ${d.value} October${riesling ? ', in the Riesling at the top, which is the steepest day' : ''}. ${left - n} ${left - n === 1 ? 'place' : 'places'} left after you. Six at most per group.`;
+}
+form.addEventListener('change', update);
+$('#less').addEventListener('click', () => { n = Math.max(1, n - 1); update(); });
+$('#more').addEventListener('click', () => { n += 1; update(); });
+form.addEventListener('submit', (e) => {
+  e.preventDefault(); const d = day(); if (!d) return;
+  note.textContent = `Held: ${n} ${n === 1 ? 'place' : 'places'} on ${d.value} October 2027. We write in September with the start time; if the grapes are early, we move the day with you.`;
+  go.disabled = true; go.textContent = 'Places held';
+});
+update();
+</script>
+</body>
+</html>
