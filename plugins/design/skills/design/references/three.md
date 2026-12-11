@@ -134,6 +134,7 @@ The canvas is `aria-hidden`; the still's `alt` and the text say what it shows. W
 |---|---|
 | Grey, flat, plastic | Use a rig, lower the `fill`, more difference in `roughness`, add a bevel |
 | Colours differ from the CSS | Textures need `SRGBColorSpace` (`artwork` does this). `matte` comes closest; gloss adds light |
+| Dark printed colours look milky | The lid or label mirrors the softbox: `envMapIntensity: 0.4` on that material, or more `roughness` |
 | Floats | `rig.floor(y)` exactly at the bottom of the object |
 | Cut off | Raise `distance`, or move and scale per `aspect` |
 | Jagged pattern in shadows | Raise `normalBias` a little, or let a thin sheet only cast |

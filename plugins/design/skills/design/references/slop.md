@@ -80,7 +80,7 @@ Also, by eye: objects that float and bob for no reason, plastic-looking models i
 
 ## Broken
 
-`no-alt`, `no-focus`, `fake-button`, `nameless-control`, `nameless-frame`, `no-zoom`, `no-calm`, `no-select`, `one-h1`, `no-lang`, `no-viewport`, `no-title`, `dead-link`, `no-size`, `vh`, `z-war`: each message says what to do. These have nothing to do with taste.
+`no-alt`, `no-focus`, `fake-button`, `nameless-control`, `nameless-frame`, `no-zoom`, `no-calm`, `no-select`, `one-h1`, `no-lang`, `no-viewport`, `no-title`, `no-description`, `no-main`, `dead-link`, `no-size`, `vh`, `z-war`: each message says what to do. These have nothing to do with taste.
 
 ## When taste and the rule disagree
 

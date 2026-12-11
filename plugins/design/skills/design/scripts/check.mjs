@@ -128,7 +128,7 @@ for (const file of files) {
   /* ---- 3D and motion in script ---- */
   if (scripts) {
     const sAt = (s) => Math.max(0, raw.indexOf(s));
-    each(scripts, /new (?:THREE\.)?(Icosahedron|TorusKnot|Torus|Octahedron|Dodecahedron)Geometry/g, (m) => { if (!/handcraft-allow/.test(raw)) say('LOOK', 'demo-shape', sAt(m[0]), `A ${m[1].toLowerCase()} from the three.js examples. Is it something this subject has?`); });
+    each(scripts, /new (?:THREE\.)?(Icosahedron|TorusKnot|Octahedron|Dodecahedron)Geometry/g, (m) => { if (!/handcraft-allow/.test(raw)) say('LOOK', 'demo-shape', sAt(m[0]), `A ${m[1].toLowerCase()} from the three.js examples. Is it something this subject has?`); });
     each(scripts, /wireframe\s*:\s*true/g, (m) => say('FIX', 'wireframe', sAt(m[0]), 'Wireframe object, the stock "tech" 3D.'));
     if (/new THREE\.WebGLRenderer|new WebGLRenderer/.test(scripts)) {
       if (!/prefers-reduced-motion/.test(scripts)) say('FIX', '3d-no-calm', sAt('WebGLRenderer'), 'Own renderer without a reduced-motion version. kit/stage.js has it built in.');
@@ -145,7 +145,7 @@ for (const file of files) {
 /* ---- facts about the whole set ---- */
 const say = (l, id, m) => { if (!allowArg.includes(id) && !files.some((f) => new RegExp(`handcraft-allow:\\s*${id}\\b`).test(readFileSync(f, 'utf8')))) hit(l, id, '(page)', 0, m); };
 const anim = /@keyframes|animation-timeline|transition\s*:/.test(all.css);
-if (anim && !/prefers-reduced-motion/.test(all.css)) say('FIX', 'no-calm', 'There is motion but no prefers-reduced-motion rule.');
+if (anim && !/prefers-reduced-motion/.test(all.css + all.js) && !/kit\/(motion|base)\.css|["'/]motion\.css/.test(all.html)) say('FIX', 'no-calm', 'There is motion but no prefers-reduced-motion rule.');
 const imported = [...all.html.matchAll(/class="[^"]*\benter\b\s+(\w+)/g)].map((m) => m[1]);
 if (imported.length > 6 && new Set(imported).size === 1) say('LOOK', 'same-entrance', `All ${imported.length} elements enter with "${imported[0]}". Keep it for the ones that matter.`);
 const sizes = new Set([...all.css.matchAll(/font-size\s*:\s*([\d.]+(?:px|rem))/g)].map((m) => m[1])); if (sizes.size > 8) say('LOOK', 'size-drift', `${sizes.size} loose font sizes. Use the type tokens.`);

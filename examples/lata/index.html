@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lata: six Portuguese fish tins, sold by the box</title>
+<meta name="description" content="Sardines, mackerel, tuna and cod in printed tins. Fill a box of six. An example page made with the handcraft design skill.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&amp;family=Karla:wght@400..700&amp;display=swap">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="../../plugins/design/skills/design/kit/base.css">
+<link rel="stylesheet" href="../../plugins/design/skills/design/kit/motion.css">
+<style>
+@property --paper { syntax: "<color>"; inherits: true; initial-value: #f3c613; }
+html { transition: --paper .6s var(--ease-in-out); }
+.wrap { max-width: var(--measure); margin-inline: auto; padding-inline: var(--edge); }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 12px 24px; border: 0; border-radius: var(--radius-control); background: var(--ink); color: var(--paper); font-weight: 700; text-decoration: none; transition: transform var(--dur-press); }
+.btn:hover { text-decoration: underline; text-underline-offset: .2em; }
+.btn:active { transform: translateY(2px); }
+.btn:disabled { opacity: 1; background: transparent; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); cursor: not-allowed; }
+
+.bar { position: absolute; inset: 0 0 auto; z-index: 5; }
+.bar .wrap { display: flex; justify-content: space-between; align-items: center; min-height: 72px; font-weight: 700; }
+.bar a { display: inline-flex; align-items: center; min-height: 44px; }
+
+/* one tin travels from the name, through the opening, to the box */
+.journey { position: relative; }
+.holder { position: sticky; top: 0; height: 100svh; margin-bottom: -100svh; z-index: 1; pointer-events: none; }
+.holder .stage { height: 100%; }
+.holder .stage__still { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.open { overflow-x: clip; height: 100svh; min-height: 560px; position: relative; display: grid; grid-template-rows: 1fr auto; }
+.open h1 { align-self: center; text-align: center; font-size: min(33vw, 62svh); line-height: .74; letter-spacing: -.055em; text-indent: -.055em; color: var(--ink); transform: translateY(-6%); }
+.facts { position: relative; z-index: 2; display: flex; flex-wrap: wrap; gap: var(--space-5); align-items: end; justify-content: space-between; padding-bottom: var(--space-6); }
+.facts p { font-size: clamp(1.1rem, 1rem + .6vw, 1.45rem); line-height: 1.35; max-width: 24ch; font-weight: 700; }
+
+.beat { position: relative; z-index: 2; min-height: 130svh; display: flex; align-items: center; }
+.beat > div { width: min(100%, 400px); }
+.beat h2 { font-size: clamp(2rem, 1.2rem + 3vw, 3.9rem); }
+.beat p { margin-top: var(--space-4); font-size: 1.15rem; }
+.beat.right > div { margin-left: auto; }
+
+.fill { position: relative; z-index: 3; background: var(--ink); color: #ffe9c0; padding-block: var(--space-section); }
+.fill .wrap { display: grid; gap: var(--space-7); }
+.fill h2 { max-width: 12ch; }
+.shelf { align-content: start; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5) var(--space-4); }
+.shelf button { display: grid; gap: 10px; width: 100%; padding: 0; border: 0; background: none; text-align: left; color: inherit; }
+.shelf canvas { width: 100%; height: auto; aspect-ratio: 1.54; border-radius: 22% / 34%; box-shadow: 0 0 0 4px #cfcac0, 0 10px 0 4px #6d6250; transition: transform var(--dur-state) var(--ease-snap), box-shadow var(--dur-state) var(--ease-snap); }
+.shelf button:hover canvas { transform: translateY(-4px); box-shadow: 0 0 0 4px #cfcac0, 0 14px 0 4px #6d6250; }
+.shelf button:active canvas { transform: translateY(7px); box-shadow: 0 0 0 4px #cfcac0, 0 3px 0 4px #6d6250; }
+.shelf b { display: block; line-height: 1.25; margin-top: 12px; }
+.fill :focus-visible { outline-color: #ffe9c0; }
+.box { background: #b98a4e; color: #1b1508; padding: clamp(16px, 2vw, 28px); align-self: start; }
+.slots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding: 12px; background: #8d6534; box-shadow: inset 0 8px 0 #6f4d24; }
+.slots li { aspect-ratio: 1.54; display: grid; border-radius: 22% / 34%; box-shadow: inset 0 0 0 2px #6f4d24; }
+.slots button { position: relative; padding: 0; border: 0; background: none; border-radius: inherit; }
+.slots canvas { width: 100%; height: 100%; border-radius: 22% / 34%; box-shadow: 0 0 0 3px #cfcac0; }
+.slots button::after { content: "Take out"; position: absolute; inset: 0; display: grid; place-items: center; border-radius: inherit; background: #1b1508; color: #ffe9c0; font-weight: 700; opacity: 0; }
+.slots button:is(:hover, :focus-visible)::after { opacity: 1; }
+.sum { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin: 18px 0 14px; font-weight: 700; font-size: 1.15rem; }
+.box .btn { width: 100%; background: #1b1508; color: #ffe9c0; } .box .btn:disabled { background: transparent; color: #1b1508; box-shadow: inset 0 0 0 2px #1b1508; }
+.box small { display: block; margin-top: 12px; font-size: var(--text-small); }
+
+.ways { position: relative; z-index: 3; background: var(--paper); padding-block: var(--space-section); }
+.ways li { border-top: 4px solid var(--ink); padding-block: clamp(18px, 2.4vw, 34px); display: grid; gap: 8px; }
+.ways li:last-child { border-bottom: 4px solid var(--ink); }
+.ways h2 { font-size: var(--text-title); margin-bottom: var(--space-5); }
+.ways h3 { font-size: clamp(1.9rem, .6rem + 5.4vw, 5.6rem); line-height: .95; }
+.end { position: relative; z-index: 3; background: #c9230f; color: #fff3d6; padding-block: var(--space-section) var(--space-6); }
+.end p:first-child { font: 400 clamp(2.4rem, .4rem + 8.4vw, 9rem)/.9 var(--font-display); letter-spacing: -.03em; max-width: none; text-wrap: balance; }
+.end .small { margin-top: var(--space-8); display: flex; flex-wrap: wrap; gap: 12px 32px; justify-content: space-between; } .end .small a { display: inline-flex; align-items: center; min-height: 44px; }
+@media (min-width: 900px) {
+  .fill .wrap { grid-template-columns: minmax(0, 1.7fr) minmax(300px, 1fr); } .fill h2 { grid-column: 1 / -1; }
+  .shelf { grid-template-columns: repeat(3, minmax(0, 1fr)); } .box { position: sticky; top: 24px; }
+  .ways li { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); align-items: end; }
+}
+@media (max-width: 899px) { .beat { align-items: end; padding-bottom: 10svh; } .beat > div, .beat.right > div { width: auto; margin: 0; } .facts .btn { width: 100%; } .open h1 { transform: translateY(-14%); } }
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
+</head>
+<body>
+<a class="skip" href="#box">Skip to the tins</a>
+<header class="bar"><div class="wrap"><a href="#top" aria-label="Lata, to the top">Lisbon, Cais do Sodré</a><a href="#box">Your box: <span data-count>&nbsp;0 of 6</span></a></div></header>
+<main id="top">
+  <div class="journey" id="journey">
+    <div class="holder"><div class="stage" id="tin"><img class="stage__still" src="tin.webp" width="1440" height="900" alt="Red and yellow tin of sardines in olive oil, with a drawn fish on the lid"></div></div>
+    <section class="open">
+      <h1>LATA</h1>
+      <div class="wrap facts" style="width:100%"><p>Six kinds of fish from the Portuguese coast, in printed tins.</p><a class="btn" href="#box">Fill a box of six</a></div>
+    </section>
+    <section class="beat wrap"><div><h2>Five to a tin, head beside tail</h2><p>Sardines are packed by hand. A machine tears the skin, and the skin is where the flavour sits.</p></div></section>
+    <section class="beat wrap right"><div><h2>Leave it in the dark</h2><p>The oil goes on working for years and softens the bones. Turn the tin over now and then, so that both sides get their share.</p></div></section>
+  </div>
+  <section class="fill" id="box"><div class="wrap">
+    <h2>Put six in the box</h2>
+    <ul class="shelf" id="shelf"></ul>
+    <noscript><ul><li>Sardines in olive oil, €5.50</li><li>Sardines, tomato and chilli, €5.90</li><li>Mackerel in mustard, €6.40</li><li>Horse mackerel with lemon, €5.90</li><li>Tuna in its own juice, €7.80</li><li>Cod with chickpeas, €8.20</li></ul></noscript>
+    <div class="box" aria-labelledby="yours"><h3 id="yours" style="font-size:1.3rem;margin-bottom:14px">Your box</h3><ol class="slots" id="slots"></ol>
+      <p class="sum" aria-live="polite"><span data-left>Room for six</span><span data-sum>€0.00</span></p>
+      <button class="btn" id="order" disabled>Add six more tins</button>
+      <small>Shipping in the Netherlands and Belgium is included in the price.</small></div>
+  </div></section>
+  <section class="ways"><div class="wrap"><h2>What to do with an open tin</h2><ul>
+    <li><h3>Toast, butter, done</h3><p>Thick toast, cold butter, the fish whole on top. Pour the oil from the tin over it.</p></li>
+    <li><h3>Into warm potatoes</h3><p>Crush boiled potatoes with the oil, add parsley and the fish at the very end.</p></li>
+    <li><h3>With a small fork</h3><p>From the tin, standing at the counter, with a glass of something cold.</p></li>
+  </ul></div></section>
+</main>
+<footer class="end"><div class="wrap"><p>Open it over the sink.</p><div class="small"><span>This shop does not exist. It is an example made with the handcraft design skill.</span><a href="https://github.com/JayavandePol/Handcraft">See how it was made</a></div></div></footer>
+
+<script type="module">
+import { range, lid } from './range.js';
+await Promise.all(['400 40px "Bowlby One"', '700 20px Karla'].map((f) => document.fonts.load(f)));
+const $ = (s) => document.querySelector(s), euro = (n) => `€${n.toFixed(2)}`;
+const art = (t, w) => { const c = document.createElement('canvas'); c.width = w; c.height = Math.round(w / 1.54); lid(c.getContext('2d'), c.width, c.height, t); return c; };
+
+const box = []; let stage, tinObject, maps = {};
+const show = (t) => { document.documentElement.style.setProperty('--paper', t.paper); if (tinObject) { tinObject.paint(maps[t.id], t.lid); stage.wake(); } };
+const draw = () => {
+  $('#slots').replaceChildren(...Array.from({ length: 6 }, (_, i) => { const li = document.createElement('li'), t = box[i]; if (!t) return li;
+    const b = document.createElement('button'); b.setAttribute('aria-label', `Take out ${t.name}`); b.append(art(t, 320)); b.onclick = () => { box.splice(i, 1); draw(); $('#order').focus({ preventScroll: true }); }; li.append(b); return li; }));
+  const left = 6 - box.length; $('[data-count]').textContent = ` ${box.length} of 6`; $('[data-sum]').textContent = euro(box.reduce((a, t) => a + t.price, 0));
+  $('[data-left]').textContent = left ? `Room for ${left} more` : 'The box is full'; const o = $('#order'); o.disabled = left > 0; o.textContent = left ? `Add ${left} more ${left === 1 ? 'tin' : 'tins'}` : 'Order this box';
+};
+for (const t of range) { const li = document.createElement('li'), b = document.createElement('button'), s = document.createElement('span'); b.append(art(t, 640), s); s.innerHTML = `<b>${t.name}</b>${euro(t.price)}`; b.onclick = () => { if (box.length < 6) box.push(t); show(t); draw(); }; li.append(b); $('#shelf').append(li); }
+$('#order').onclick = () => { $('[data-left]').textContent = 'This is an example, so nothing was ordered'; };
+draw();
+
+const [{ createStage, beat }, { artwork }, { tin }] = await Promise.all([import('../../plugins/design/skills/design/kit/stage.js'), import('../../plugins/design/skills/design/kit/objects.js'), import('./tin.js')]);
+stage = await createStage($('#tin'), {
+  light: 'softbox', track: '#journey', distance: 11,
+  async build({ scene, rig }) {
+    for (const t of range) maps[t.id] = await artwork({ width: 1540, height: 1000, draw: (c, w, h) => lid(c, w, h, t) });
+    tinObject = tin(maps.azeite); const o = tinObject.group; scene.add(o);
+    return { update({ time, scroll, pointer, aspect }) {
+      const wide = aspect > 1, a = beat(scroll, 0.02, 0.28), open = beat(scroll, 0.26, 0.5), b = beat(scroll, 0.56, 0.76), end = beat(scroll, 0.86, 1);
+      const side = wide ? 1.75 : 0, up = wide ? 0 : 1.35;
+      o.position.set(a * side - b * side * 2, a * up + end * 0.3, 0);
+      o.rotation.set(-0.62 + a * 0.28 + pointer.y * -0.06, -0.42 + a * 0.3 + b * 0.55 + pointer.x * 0.12 + Math.sin(time * 0.5) * 0.02 * (1 - a), 0.2 - a * 0.28 + b * 0.36);
+      o.scale.setScalar((wide ? 1.12 : 0.74) + (wide ? a * 0.02 : -a * 0.06));
+      tinObject.open(open * 0.86);
+    } };
+  },
+});
+</script>
+</body>
+</html>
