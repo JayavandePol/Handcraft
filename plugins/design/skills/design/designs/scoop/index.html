@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Halfmelt: ice cream churned this morning, gone by tonight</title>
+<meta name="description" content="Twelve flavours made each morning in small tubs. See what is left in the counter and put a cone aside. A design from the skill; the parlour is invented.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shrikhand&amp;family=Outfit:wght@400;500;700;800&amp;display=swap">
+<link rel="stylesheet" href="../../kit/base.css">
+<style>
+:root {
+  --paper: #f7ecef; --surface: #fff; --ink: #2b0f1a; --muted: #5b3a46; --accent: #3d6a2c; --on-accent: #fff; --focus: #2b0f1a;
+  --font-display: "Shrikhand", Georgia, serif; --font-body: "Outfit", system-ui, sans-serif; --display-weight: 400; --display-tracking: -.01em; --display-leading: 1; --text-body: 1.125rem; --edge: clamp(18px, 4vw, 64px);
+  --pink: #e98aa2; --pistachio: #d5e3bd; --steel: #b9bfc4;
+}
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 54px; padding: 6px 28px; border: 0; border-radius: 27px; background: var(--ink); color: #fff; font-weight: 700; text-decoration: none; } .btn:hover { background: #4d1d30; } .btn:active { translate: 0 2px; } .btn:disabled { background: #c9b9be; color: #4d3a41; cursor: default; }
+/* the cone is held up from behind the counter: its wrist goes under the next section */
+.open { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .85fr); min-height: 100svh; padding: 0 var(--edge); background: linear-gradient(165deg, #e07f98 0%, #eda3b6 55%, #f4c9d5 100%); }
+.open nav { grid-column: 1 / -1; display: flex; gap: 28px; align-items: center; min-height: 76px; } .open nav a { display: inline-flex; align-items: center; min-height: 48px; font-weight: 700; text-decoration: none; } .open nav a:first-child { margin-right: auto; font: 1.5rem/1 var(--font-display); } .open nav a:hover { text-decoration: underline; text-underline-offset: .25em; }
+.open .t { align-self: center; padding-bottom: 12svh; } .open h1 { font-size: clamp(3rem, 1rem + 4.8vw, 6.75rem); line-height: .98; max-width: 11ch; } .open .t p { margin-top: 22px; font-size: 1.3125rem; line-height: 1.4; max-width: 30ch; } .open .t .btn { margin-top: 28px; } .open .t small { display: block; margin-top: 18px; font-size: 1rem; font-weight: 500; }
+.cone { position: absolute; right: clamp(0px, 9vw, 180px); bottom: -22svh; height: 112svh; width: auto; max-width: none; pointer-events: none; animation: up 900ms cubic-bezier(.2,.8,.2,1) both; }
+@keyframes up { from { translate: 0 8svh; } }
+/* the counter: steel lip, then the tubs behind glass */
+.counter { position: relative; z-index: 2; background: var(--pistachio); color: #1d2a14; padding: 0 var(--edge) clamp(56px, 7vw, 110px); border-top: 16px solid var(--steel); box-shadow: inset 0 3px 0 #e3e7ea; }
+.counter .head { display: grid; grid-template-columns: 1fr auto; gap: 24px 48px; align-items: end; padding: clamp(44px, 6vw, 90px) 0 30px; } .counter h2 { font-size: clamp(2.5rem, 1rem + 3.6vw, 4.75rem); max-width: 12ch; } .counter .head p { max-width: 36ch; line-height: 1.45; }
+.size { display: flex; gap: 6px; padding: 5px; border-radius: 34px; background: #fff; } .size label { position: relative; display: inline-flex; align-items: center; min-height: 50px; padding: 0 22px; border-radius: 26px; font-weight: 700; cursor: pointer; } .size input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; } .size label:has(:checked) { background: #1d2a14; color: #fff; } .size label:has(:focus-visible) { outline: 3px solid #1d2a14; outline-offset: 2px; }
+.tubs { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; } .tub { display: grid; gap: 10px; padding: 0; border: 0; background: none; text-align: left; color: inherit; }
+.tub .well { position: relative; height: 150px; border: 3px solid #fff; border-radius: 4px 4px 12px 12px; background: linear-gradient(#ffffff99, #ffffff40); overflow: hidden; } .tub .well::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: var(--l); background: var(--c); border-top: 6px solid color-mix(in srgb, var(--c), #000 12%); } .tub.speck .well::after { background: radial-gradient(#2a1a12 18%, transparent 24%) 0 0 / 9px 9px, var(--c); }
+.tub b { font-size: 1.0625rem; line-height: 1.2; } .tub span { font-size: .9375rem; color: #3d4d30; } .tub[aria-pressed=true] .well { border-color: #1d2a14; box-shadow: 0 0 0 3px #1d2a14; } .tub[aria-pressed=true] b::before { content: "✓ "; } .tub:hover:not(:disabled) .well { border-color: #1d2a14; } .tub:disabled { cursor: default; } .tub:disabled .well { background: #ffffff55; } .tub:disabled b { text-decoration: line-through; }
+.order { display: flex; flex-wrap: wrap; gap: 16px 28px; align-items: center; margin-top: 30px; padding: 20px 24px; border-radius: 16px; background: #fff; } .order p { flex: 1 1 30ch; font-size: 1.1875rem; line-height: 1.4; } .order strong { font-weight: 800; }
+/* tasting: tall photo on the left, the words beside it */
+.taste { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1fr); background: var(--paper); } .taste img { width: 100%; height: 100%; max-height: 980px; object-fit: cover; object-position: 50% 40%; } .taste .t { align-self: center; padding: clamp(48px, 7vw, 120px) var(--edge); display: grid; gap: 22px; } .taste h2 { font-size: clamp(2.5rem, 1rem + 3.6vw, 4.75rem); max-width: 12ch; } .taste .t > p { max-width: 36ch; line-height: 1.5; }
+.facts { display: grid; gap: 0; max-width: 40ch; border-top: 2px solid var(--ink); } .facts li { display: flex; justify-content: space-between; gap: 18px; padding: 12px 0; border-bottom: 1px solid #d7c2c9; } .facts b { font-weight: 800; }
+/* dropped: the photo runs wide, the words sit in its dark half */
+.drop { position: relative; background: #0f1418; color: #f1ece6; --focus: #f4c9d5; } .drop img { width: 100%; height: clamp(420px, 52vw, 900px); object-fit: cover; object-position: 30% 50%; } .drop .t { position: absolute; top: 50%; right: var(--edge); translate: 0 -62%; width: min(40%, 520px); display: grid; gap: 20px; } .drop h2 { font-size: clamp(2.5rem, 1rem + 3.6vw, 5rem); } .drop p { line-height: 1.5; color: #d8d1ca; }
+footer { padding: clamp(56px, 7vw, 110px) var(--edge) 36px; background: var(--pink); } footer .big { font: clamp(2.75rem, 1rem + 5vw, 7.5rem)/1 var(--font-display); } footer .row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px; margin-top: 48px; padding-top: 18px; border-top: 2px solid var(--ink); font-size: 1rem; }
+@media (max-width: 1100px) { .tubs { grid-template-columns: repeat(4, 1fr); } }
+@media (max-width: 760px) {
+  .open { grid-template-columns: 1fr; min-height: 0; padding-bottom: 60svh; } .open nav { gap: 18px; } .open nav a:not(:first-child):not(:last-child) { display: none; } .open .t { padding-bottom: 0; } .open .t p { font-size: 1.1875rem; }
+  .cone { height: 74svh; right: 50%; translate: 50% 0; bottom: -16svh; } @keyframes up { from { translate: 50% 6svh; } }
+  .counter .head { grid-template-columns: 1fr; } .tubs { grid-template-columns: repeat(3, 1fr); gap: 10px; } .tub .well { height: 110px; } .tub b { font-size: 1rem; }
+  .taste { grid-template-columns: 1fr; } .taste img { height: 62svh; }
+  .drop img { height: 56svh; object-position: 38% 50%; } .drop .t { position: static; translate: none; width: auto; padding: 8px var(--edge) 64px; }
+}
+@media (prefers-reduced-motion: reduce) { .cone { animation: none; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the counter</a>
+<header class="open">
+  <nav aria-label="Main"><a href="#main">Halfmelt</a><a href="#main">Counter</a><a href="#taste">Tasting</a><a href="#hours">Hours</a></nav>
+  <div class="t">
+    <h1>Made this morning, gone by tonight</h1>
+    <p>Twelve flavours, made in four-litre tubs between eight and eleven. When a tub is empty it stays empty until tomorrow.</p>
+    <a class="btn" href="#main">See what is left</a>
+    <small>Quay Street 14 · open 12 to 22</small>
+  </div>
+  <img class="cone" src="photo/cone-cut.webp" width="644" height="1460" alt="A hand holds up a waffle cone with two scoops of cinnamon ice cream.">
+</header>
+<main id="main">
+<section class="counter" aria-labelledby="c-h">
+  <div class="head">
+    <div><h2 id="c-h">What is left in the counter</h2><p>Counted at 15:40. A full tub is about forty-five scoops. Pick your flavours and we hold the cone for fifteen minutes.</p></div>
+    <div class="size" role="radiogroup" aria-label="Cone or cup"><label><input type="radio" name="size" value="cone" checked>Cone, 2 scoops</label><label><input type="radio" name="size" value="cup">Cup, 3 scoops</label></div>
+  </div>
+  <div class="tubs" id="tubs">
+    <button class="tub" type="button" aria-pressed="false" data-n="Pistachio" style="--c:#a9c27a;--l:64%"><span class="well"></span><b>Pistachio</b><span>about 29 left</span></button>
+    <button class="tub" type="button" aria-pressed="false" data-n="Blood orange" style="--c:#d9542e;--l:22%"><span class="well"></span><b>Blood orange sorbet</b><span>about 10 left</span></button>
+    <button class="tub" type="button" aria-pressed="false" data-n="Salted caramel" style="--c:#c58a4a;--l:38%"><span class="well"></span><b>Salted caramel</b><span>about 17 left</span></button>
+    <button class="tub" type="button" aria-pressed="false" data-n="Brown bread" style="--c:#9a6b44;--l:80%"><span class="well"></span><b>Brown bread</b><span>about 36 left</span></button>
+    <button class="tub" type="button" aria-pressed="false" data-n="Strawberry basil" style="--c:#e7889a;--l:12%"><span class="well"></span><b>Strawberry and basil</b><span>about 5 left</span></button>
+    <button class="tub" type="button" aria-pressed="false" data-n="Dark chocolate" style="--c:#4a2a1e;--l:46%"><span class="well"></span><b>Dark chocolate</b><span>about 21 left</span></button>
+    <button class="tub" type="button" aria-pressed="false" data-n="Vanilla" style="--c:#f3e6c2;--l:70%"><span class="well"></span><b>Vanilla pod</b><span>about 31 left</span></button>
+    <button class="tub" type="button" aria-pressed="false" data-n="Hazelnut" style="--c:#b48a5e;--l:52%"><span class="well"></span><b>Hazelnut</b><span>about 23 left</span></button>
+    <button class="tub" type="button" aria-pressed="false" data-n="Lemon" style="--c:#efe08a;--l:28%"><span class="well"></span><b>Lemon sorbet</b><span>about 13 left</span></button>
+    <button class="tub speck" type="button" aria-pressed="false" data-n="Stracciatella" style="--c:#f2efe6;--l:58%"><span class="well"></span><b>Stracciatella</b><span>about 26 left</span></button>
+    <button class="tub" type="button" disabled data-n="Rhubarb ripple" style="--c:#e6a0b0;--l:0%"><span class="well"></span><b>Rhubarb ripple</b><span>gone at 14:10</span></button>
+    <button class="tub" type="button" disabled data-n="Coffee" style="--c:#7a5238;--l:0%"><span class="well"></span><b>Coffee</b><span>gone at 15:25</span></button>
+  </div>
+  <div class="order">
+    <p id="say" aria-live="polite">Pick two flavours for a cone. <strong>€4,20</strong></p>
+    <button class="btn" id="hold" type="button" disabled>Hold my cone</button>
+  </div>
+</section>
+<section class="taste" id="taste" aria-labelledby="t-h">
+  <img src="photo/bowls.webp" width="1100" height="1661" alt="A bowl of caramel ice cream with a spoon, beside small bowls of mango and pistachio." loading="lazy">
+  <div class="t">
+    <h2 id="t-h">Tasting is free and nobody counts</h2>
+    <p>Ask for a little spoon and try as many as you like. The green is Bronte pistachio and nothing else; the orange is mango from the first box of the week.</p>
+    <ul class="facts" role="list">
+      <li><span>Milk</span><b>from one farm, 9 km away</b></li>
+      <li><span>Sugar</span><b>about a third less than usual</b></li>
+      <li><span>Vegan</span><b>every sorbet, and the chocolate</b></li>
+      <li><span>Batch</span><b>4 litres, never more</b></li>
+    </ul>
+  </div>
+</section>
+<section class="drop" aria-labelledby="d-h">
+  <img src="photo/dropped.webp" srcset="photo/dropped-s.webp 800w, photo/dropped.webp 1920w" sizes="100vw" width="1920" height="1280" alt="An empty waffle cone lies upside down in a white bowl on a wooden table." loading="lazy">
+  <div class="t">
+    <h2 id="d-h">Dropped it?</h2>
+    <p>Bring back the cone within ten minutes and we fill it again, same flavours, once per visit. It happens about twice a day, mostly on the step outside.</p>
+  </div>
+</section>
+</main>
+<footer id="hours"><p class="big">Open 12 to 22,<br>or until the tubs are empty</p><div class="row"><span>Halfmelt does not exist. Made as a design for the skill, with photos that are free to use.</span><span>Closed on Mondays. The machines need a day off too.</span></div></footer>
+<script type="module">
+const tubs = [...document.querySelectorAll('.tub')], say = document.getElementById('say'), hold = document.getElementById('hold');
+const price = { cone: [0, 2.6, 4.2], cup: [0, 2.6, 4.2, 5.8] };
+const eur = (n) => '€' + n.toFixed(2).replace('.', ',');
+const list = (a) => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a.at(-1);
+let picked = [];
+const size = () => document.querySelector('[name=size]:checked').value;
+function show(note) {
+  const max = size() === 'cone' ? 2 : 3, kind = size() === 'cone' ? 'cone' : 'cup';
+  picked = picked.slice(0, max);
+  tubs.forEach((t) => t.setAttribute('aria-pressed', picked.includes(t.dataset.n)));
+  if (!picked.length) { say.innerHTML = `Pick ${max === 2 ? 'two flavours for a cone' : 'three flavours for a cup'}. <strong>${eur(price[kind][max])}</strong>`; hold.disabled = true; return; }
+  const left = max - picked.length;
+  say.innerHTML = `${kind[0].toUpperCase() + kind.slice(1)} with ${list(picked.map((p) => p.toLowerCase()))}. <strong>${eur(price[kind][picked.length])}</strong>` + (note ? ` ${note}` : left ? ` One more fits${left > 1 ? ', or two' : ''}.` : '');
+  hold.disabled = false; hold.textContent = `Hold my ${kind}`;
+}
+tubs.forEach((t) => t.addEventListener('click', () => {
+  const n = t.dataset.n, max = size() === 'cone' ? 2 : 3;
+  if (picked.includes(n)) { picked = picked.filter((p) => p !== n); return show(); }
+  if (picked.length === max) { picked.shift(); picked.push(n); return show(`Full, so ${picked.length === 2 ? 'the first one' : 'your first pick'} went back.`); }
+  picked.push(n); show();
+}));
+document.querySelectorAll('[name=size]').forEach((r) => r.addEventListener('change', () => {
+  const gone = picked.slice(size() === 'cone' ? 2 : 3);
+  show(gone.length ? `A cone holds two, so ${gone[0].toLowerCase()} went back.` : '');
+}));
+hold.addEventListener('click', () => {
+  const at = new Date(Date.now() + 15 * 60000).toTimeString().slice(0, 5);
+  say.innerHTML = `Held until <strong>${at}</strong>. Say “${picked[0].toLowerCase()}” at the counter and pay there. ${eur(price[size()][picked.length])}`;
+  hold.disabled = true;
+});
+</script>
+</body>
+</html>
