@@ -74,5 +74,9 @@ Every photo in these designs is in the public domain under CC0 and comes from Wi
 | quiet | room.webp | Samuel Zeller | [Reading room (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Reading_room_(Unsplash).jpg) |
 | quiet | desk.webp (crop of the same photo) | Samuel Zeller | [Reading room (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Reading_room_(Unsplash).jpg) |
 | quiet | floor.webp | Tu Tram Pham | [White library tall windows (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:White_library_tall_windows_(Unsplash).jpg) |
+| swell | sundown.webp | Frank McKenna | [Surfer at sundown (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Surfer_at_sundown_(Unsplash).jpg) |
+| swell | pair.webp | Arnaud Mesureur | [Torquay beach surfers (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Torquay_beach_surfers_(Unsplash).jpg) |
+| swell | paddle.webp | Cameron Kirby | [Surfer in water (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Surfer_in_water_(Unsplash).jpg) |
+| swell | above.webp | Ishan (seefromthesky) | [Surfer from above (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Surfer_from_above_(Unsplash).jpg) |
 
 `lido/photo/caustic.webp` was made from the board photo above. All other pictures in the designs are drawn or rendered with code in this repository.
