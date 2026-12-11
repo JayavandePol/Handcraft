@@ -5,7 +5,7 @@
  *   engrave   swelling lines and cross-hatching, like a banknote or an old paper
  *   halftone  dots on a turned grid
  *   dither    two values, hard pixels
- *   duotone   two inks, smooth
+ *   duotone   two inks, smooth: darks in ink, lights in ink2 (or paper)
  *   riso      two inks that miss each other by a hair
  *
  *   const c = press(image, { kind: 'engrave', width: 1800, ink: '#17130e' });
@@ -45,8 +45,8 @@ export function press(source, { kind = 'engrave', width = 1600, height, ink = '#
   o.globalCompositeOperation = 'multiply';
   if (kind === 'engrave') { const a = angle ?? 12; for (const [d, f] of [[a, 0.04], [a + 58, 0.5], [a - 38, 0.76]]) o.drawImage(layer(lines(d, f), ink), 0, 0); }
   else if (kind === 'halftone') o.drawImage(layer(dots(angle ?? 22), ink), 0, 0);
-  else if (kind === 'duotone') { o.globalCompositeOperation = 'source-over'; o.drawImage(layer((x, y) => at(x, y), ink), 0, 0); }
-  else if (kind === 'riso') { o.drawImage(layer((x, y) => at(x, y) * 0.9 - 0.15 + Math.random() * 0.12, ink2), 0, 0); o.drawImage(layer(dots(angle ?? 35), ink), ...shift); }
+  else if (kind === 'duotone') { o.globalCompositeOperation = 'source-over'; o.fillStyle = paper || ink2; o.fillRect(0, 0, w, h); o.drawImage(layer((x, y) => at(x, y), ink), 0, 0); } // the lights in ink2 (or the paper), the darks in ink
+  else if (kind === 'riso') { o.drawImage(layer((x, y) => Math.min(0.9, at(x, y) * 1.4 + 0.05) + Math.random() * 0.1 - 0.05, ink2), 0, 0); o.drawImage(layer(dots(angle ?? 35), ink), ...shift); } // a flat second ink under the dots, a hair out of register
   else if (kind === 'dither') {
     const n = Math.max(1, Math.round(cell / 2)), cols = Math.ceil(w / n), rows = Math.ceil(h / n), v = new Float32Array(cols * rows), on = new Uint8Array(cols * rows);
     for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) v[y * cols + x] = at(x * n + n / 2, y * n + n / 2);
