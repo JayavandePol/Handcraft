@@ -49,7 +49,7 @@ const to = (s, w, h) => { box.dataset.s = s; word.textContent = w; tip.textConte
 hit.addEventListener('click', () => {
   const s = box.dataset.s;
   if (s === 'set') { clearTimeout(timer); return to('idle', 'False', 'Too early. At a real race they would send you off. Press to try again.'); }
-  if (s === 'go') { const ms = Math.round(performance.now() - t0), sec = (ms / 1000).toFixed(3); best = Math.min(best, ms); return to('idle', sec, ms < 100 ? 'Faster than a tenth of a second counts as a false start. Nobody hears that fast.' : ms < 200 ? 'That is what sprinters do. Are you sure you belong with us?' : ms < 320 ? `Good ears. Your best so far is ${(best / 1000).toFixed(3)}. Press to go again.` : `You were admiring the photo. Your best so far is ${(best / 1000).toFixed(3)}. Press to go again.`); }
+  if (s === 'go') { const ms = Math.round(performance.now() - t0), sec = (ms / 1000).toFixed(3); if (ms >= 100) best = Math.min(best, ms); return to('idle', sec, ms < 100 ? 'Faster than a tenth of a second counts as a false start. Nobody hears that fast.' : ms < 200 ? 'That is what sprinters do. Are you sure you belong with us?' : ms < 320 ? `Good ears. Your best so far is ${(best / 1000).toFixed(3)}. Press to go again.` : `You were admiring the photo. Your best so far is ${(best / 1000).toFixed(3)}. Press to go again.`); }
   to('set', 'Set', 'Wait for the light.'); timer = setTimeout(() => { to('go', 'Go', 'Now!'); t0 = performance.now(); }, 1400 + Math.random() * 2400);
 });
 new IntersectionObserver(([e]) => { if (!e.isIntersecting && box.dataset.s !== 'idle') { clearTimeout(timer); to('idle', 'Ready', 'Press when you are. The picture goes dark, and when it goes bright you press again.'); } }).observe(box);
