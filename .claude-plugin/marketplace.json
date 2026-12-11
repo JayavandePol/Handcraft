@@ -11,7 +11,7 @@
     {
       "name": "design",
       "source": "./plugins/design",
-      "description": "Design interfaces with a point of view, from first direction to final check.",
+      "description": "Design and build pages that look made by a studio: 100 themes, scroll and motion scenes, real-time 3D, shop guides and a check against generated-looking design.",
       "category": "design"
     }
   ]

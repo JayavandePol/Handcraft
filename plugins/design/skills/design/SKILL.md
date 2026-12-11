@@ -6,7 +6,7 @@ argument-hint: "[what to design | review <path> | redesign <path> | themes <word
 
 # Design
 
-Make one page that could only belong to this subject, and build it so well that nothing distracts from it. The tools are in `${CLAUDE_SKILL_DIR}`; below, `$S` stands for that folder.
+Make one page that could only belong to this subject, and build it so well that nothing distracts from it. The tools and guides are in `${CLAUDE_SKILL_DIR}`; paths such as `references/…`, `scripts/…` and `kit/…` start there.
 
 ## Which job
 
@@ -31,7 +31,7 @@ Read the project first: framework, tokens, components, content, pictures, `CLAUD
 
 ### 2. Choose
 ```bash
-node "$S/scripts/theme.mjs" pick "<what, for whom, where>" --n 5
+node "${CLAUDE_SKILL_DIR}/scripts/theme.mjs" pick "<what, for whom, where>" --n 5
 ```
 Choose on material and light, not on the first hit. An existing brand wins from any theme. Nothing fits? `direction.md` shows how to make a theme in eight lines.
 
@@ -43,7 +43,7 @@ Write the real text before the layout: `references/craft.md`, Words. Decide per 
 
 ### 5. Build
 ```bash
-node "$S/scripts/theme.mjs" add <slug> <dir> --kit motion,3d   # or --kit motion, or --kit none
+node "${CLAUDE_SKILL_DIR}/scripts/theme.mjs" add <slug> <dir> --kit motion,3d   # or --kit motion, or --kit none
 ```
 This writes `tokens.css` and copies `base.css`, `motion.*` and the 3D files. In an existing project you take over the values and only the parts you need.
 
@@ -56,8 +56,8 @@ Read what you need, when you need it:
 
 ### 6. Check
 ```bash
-node "$S/scripts/check.mjs" <dir>            # reads the code
-node "$S/scripts/look.mjs" <page or url>     # opens it in Chrome, takes pictures, tests
+node "${CLAUDE_SKILL_DIR}/scripts/check.mjs" <dir>            # reads the code
+node "${CLAUDE_SKILL_DIR}/scripts/look.mjs" <page or url>     # opens it in Chrome, takes pictures, tests
 ```
 Every FIX goes. Every LOOK gets an answer. Then **open the sheets** in `.look/` with your own eyes; the scripts cannot see whether it is beautiful. Ask yourself:
 

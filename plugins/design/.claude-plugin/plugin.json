@@ -1,12 +1,12 @@
 {
   "name": "design",
-  "version": "0.1.0",
-  "description": "Design interfaces with a point of view, from first direction to final check.",
+  "version": "0.2.0",
+  "description": "Design and build pages that look made by a studio: 100 themes, scroll and motion scenes, real-time 3D, shop guides and a check against generated-looking design.",
   "author": {
     "name": "JayavandePol"
   },
   "homepage": "https://github.com/JayavandePol/Handcraft",
   "repository": "https://github.com/JayavandePol/Handcraft",
   "license": "MIT",
-  "keywords": ["design", "ui", "frontend"]
+  "keywords": ["design", "frontend", "themes", "animation", "3d", "threejs", "shopify", "woocommerce", "prestashop"]
 }
