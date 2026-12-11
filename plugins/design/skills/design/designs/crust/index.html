@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Early: bread from one wood oven, out at six</title>
+<meta name="description" content="A bakery that bakes through the night. See what is out of the oven when you come by, and put a loaf aside. A design from the skill; the bakery is invented.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&amp;family=Libre+Franklin:wght@400;600;800&amp;display=swap">
+<link rel="stylesheet" href="../../kit/base.css">
+<style>
+:root {
+  --paper: #f5f4f0; --surface: #fff; --ink: #2a1a10; --muted: #6b5644; --crust: #7a3d17; --accent: #1d4f91; --on-accent: #fff; --focus: #2a1a10;
+  --font-display: "Alfa Slab One", Georgia, serif; --font-body: "Libre Franklin", system-ui, sans-serif; --display-weight: 400; --display-tracking: -.02em; --display-leading: .9; --text-body: 1.1875rem; --edge: clamp(16px, 3.2vw, 56px);
+}
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 6px 28px; border: 0; background: var(--accent); color: #fff; font-weight: 800; text-decoration: none; border-radius: 4px; } .btn:hover { background: #153b6d; } .btn:active { translate: 0 2px; } .btn:disabled { background: #cdbfb2; color: #5b4a3c; cursor: default; }
+/* the word is cut out of the loaf */
+.open { min-height: 100svh; display: grid; grid-template-rows: auto 1fr auto; padding: 0 var(--edge) clamp(24px, 4svh, 48px); }
+.open nav { display: flex; justify-content: space-between; align-items: center; min-height: 72px; } .open nav a { display: inline-flex; align-items: center; min-height: 48px; font-weight: 800; text-decoration: none; } .open nav a:first-child { font: 400 1.75rem var(--font-display); } .open nav a:hover { text-decoration: underline; text-underline-offset: .25em; }
+.open h1 { align-self: center; margin: 0 -.03em; font-size: min(36vw, 54svh); line-height: .86; letter-spacing: -.02em; color: var(--crust); background: url(photo/crust.webp) 50% 50% / cover; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; text-align: center; }
+.open .loaf { display: none; }
+.open .foot { display: grid; grid-template-columns: 1fr auto auto; gap: 20px 48px; align-items: end; border-top: 3px solid var(--ink); padding-top: 22px; } .open .foot p { font-size: 1.375rem; line-height: 1.3; max-width: 34ch; font-weight: 600; } .open dl { display: grid; grid-template-columns: auto auto; gap: 2px 18px; font-size: 1.0625rem; } .open dt { color: var(--muted); } .open dd { margin: 0; font-weight: 600; }
+/* what is out when you come */
+.oven { display: grid; background: #161310; color: #f3e9dc; --focus: #f3c48a; } .oven .pic { position: relative; min-height: 56svh; } .oven .pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 30% 50%; }
+.oven .t { padding: clamp(56px, 7vw, 120px) var(--edge); display: grid; gap: 26px; align-content: center; } .oven h2 { font-size: clamp(2.75rem, 1rem + 4.4vw, 5.5rem); }
+.come { display: grid; gap: 4px; font-weight: 600; } .come output { font: 400 clamp(3.25rem, 2rem + 3vw, 5rem)/1 var(--font-display); color: #f3c48a; } .come input { appearance: none; width: 100%; height: 44px; margin: 0; cursor: grab; background: linear-gradient(90deg, #f3c48a var(--p, 12%), #3a3029 0) center/100% 4px no-repeat; } .come input::-webkit-slider-thumb { appearance: none; width: 30px; height: 30px; border-radius: 50%; background: #f3c48a; border: 5px solid #161310; box-shadow: 0 0 0 2px #f3c48a; } .come input::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; background: #f3c48a; border: 5px solid #161310; }
+.loaves li { display: grid; grid-template-columns: 1fr auto auto; gap: 2px 18px; align-items: center; padding: 14px 0; border-top: 1px solid #43382f; } .loaves b { font-size: 1.3125rem; } .loaves small { grid-column: 1; color: #c3b4a3; font-size: 1rem; } .loaves .st { grid-row: 1 / 3; grid-column: 2; font-weight: 600; text-align: right; min-width: 9ch; } .loaves .st.no { color: #9a8b7c; } .loaves .st.in { color: #f3c48a; }
+.keep { grid-row: 1 / 3; grid-column: 3; display: flex; align-items: center; gap: 4px; } .keep button { width: 44px; height: 44px; border: 1px solid #f3e9dc; border-radius: 4px; background: none; font-size: 1.375rem; line-height: 1; } .keep button:hover { background: #f3e9dc; color: #161310; } .keep output { min-width: 2ch; text-align: center; font-weight: 800; font-size: 1.25rem; }
+.bag { display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center; justify-content: space-between; border-top: 1px solid #43382f; padding-top: 22px; } .bag p { max-width: 36ch; line-height: 1.35; } .oven .btn { background: #f3c48a; color: #161310; } .oven .btn:hover { background: #ffd9a8; } .oven .btn:disabled { background: #3a3029; color: #a39282; }
+/* the white of the photo is the white of the page */
+.held { display: grid; align-items: center; background: #fafbfb; } .held img { width: 100%; height: 100%; object-fit: cover; object-position: 30% 50%; } .held .t { padding: clamp(48px, 6vw, 110px) var(--edge); display: grid; gap: 22px; } .held h2 { font-size: clamp(2.5rem, 1rem + 3.6vw, 4.75rem); color: var(--crust); } .held p { font-size: 1.25rem; line-height: 1.45; max-width: 34ch; }
+/* the night, spaced as the night is long */
+.night { display: grid; background: #0c0c0c; color: #ece4d8; } .night .pic img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; max-height: 100svh; } .night .t { padding: clamp(56px, 7vw, 120px) var(--edge); } .night h2 { font-size: clamp(2.75rem, 1rem + 4.4vw, 5.5rem); color: #f3c48a; } .night ol { position: relative; margin-top: 40px; border-left: 2px solid #4a4038; padding-left: 26px; } .night li { position: relative; height: calc(var(--h) * 6.4svh); min-height: 64px; } .night li::before { content: ""; position: absolute; left: -33px; top: .35em; width: 12px; height: 12px; border-radius: 50%; background: #f3c48a; } .night time { font: 400 1.75rem/1 var(--font-display); display: block; } .night li span { display: block; margin-top: 6px; color: #c9bcac; max-width: 32ch; }
+footer { padding: clamp(56px, 7vw, 110px) var(--edge) 28px; } footer .big { font: 400 clamp(2.5rem, 1rem + 5.6vw, 6.5rem)/.95 var(--font-display); letter-spacing: -.02em; color: var(--crust); } footer .row { display: flex; flex-wrap: wrap; gap: 8px 48px; justify-content: space-between; margin-top: 48px; padding-top: 18px; border-top: 1px solid #d8cdbf; color: var(--muted); }
+@media (min-width: 900px) { .oven { grid-template-columns: 5fr 6fr; } .oven .pic { position: sticky; top: 0; height: 100svh; } .held { grid-template-columns: 7fr 5fr; min-height: 86svh; } .held img { min-height: 86svh; } .night { grid-template-columns: 5fr 7fr; } .night .pic { position: sticky; top: 0; height: 100svh; } }
+@media (max-width: 759px) {
+  .open h1 { -webkit-text-fill-color: currentColor; background: none; font-size: 31vw; margin-top: 8px; text-align: left; align-self: start; } /* photo letters only when they are big enough to read the crust */
+  .open .loaf { display: block; width: calc(100% + var(--edge) * 2); margin: 0 calc(var(--edge) * -1) 22px; height: 30svh; object-fit: cover; object-position: 40% 50%; }
+  .open .foot { grid-template-columns: 1fr; } .open .foot .btn { width: 100%; }
+  .loaves li { grid-template-columns: 1fr auto; } .loaves .st { grid-row: auto; grid-column: 1; text-align: left; } .keep { grid-row: 1 / 4; grid-column: 2; }
+  .held img { aspect-ratio: 4/3; height: auto; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#oven">Skip to the bread</a>
+<main>
+  <section class="open">
+    <nav aria-label="Main"><a href="#main" id="main">Early</a><a href="#oven">Put a loaf aside</a></nav>
+    <h1>Crust</h1>
+    <img class="loaf" src="photo/crust.webp" width="1536" height="540" alt="The top of a dark loaf, split open along a crack" fetchpriority="high">
+    <div class="foot"><p>One wood oven, lit at three. What it bakes is out at six and mostly gone by noon.</p><dl><dt>Open</dt><dd>6:00 to 13:00</dd><dt>Closed</dt><dd>Mondays</dd></dl><a class="btn" href="#oven">See what is out</a></div>
+  </section>
+  <section class="oven" id="oven"><div class="pic"><img src="photo/shelves.webp" srcset="photo/shelves-s.webp 900w, photo/shelves.webp 1920w" sizes="(max-width: 899px) 100vw, 46vw" width="1920" height="1278" loading="lazy" alt="Long tin loaves cooling on dark wooden shelves"></div>
+    <div class="t"><h2>When do you come by?</h2>
+      <label class="come"><span>Tomorrow at</span><output id="clock">07:30</output><input type="range" id="at" min="2" max="15" value="5" aria-label="Time you come by"></label>
+      <ul class="loaves" id="loaves"><li><b>Dark rye, €6,20</b><small>1 kilo, sour and dense</small><span class="st">About 19 left</span><span class="keep"><button data-k="0" data-d="-1" aria-label="One Dark rye less">−</button><output aria-label="Dark rye put aside">0</output><button data-k="0" data-d="1" aria-label="One Dark rye more">+</button></span></li><li><b>Country round, €5,40</b><small>White and wholemeal, open crumb</small><span class="st">About 41 left</span><span class="keep"><button data-k="1" data-d="-1" aria-label="One Country round less">−</button><output aria-label="Country round put aside">0</output><button data-k="1" data-d="1" aria-label="One Country round more">+</button></span></li><li><b>Spelt tin, €5,80</b><small>Cracks on top, soft inside</small><span class="st">About 24 left</span><span class="keep"><button data-k="2" data-d="-1" aria-label="One Spelt tin less">−</button><output aria-label="Spelt tin put aside">0</output><button data-k="2" data-d="1" aria-label="One Spelt tin more">+</button></span></li><li><b>Seeded, €6,00</b><small>Sunflower, flax, pumpkin</small><span class="st">About 30 left</span><span class="keep"><button data-k="3" data-d="-1" aria-label="One Seeded less">−</button><output aria-label="Seeded put aside">0</output><button data-k="3" data-d="1" aria-label="One Seeded more">+</button></span></li><li><b>Baguette, €2,40</b><small>Second batch at eleven</small><span class="st">About 39 left</span><span class="keep"><button data-k="4" data-d="-1" aria-label="One Baguette less">−</button><output aria-label="Baguette put aside">0</output><button data-k="4" data-d="1" aria-label="One Baguette more">+</button></span></li></ul>
+      <div class="bag"><p id="say" role="status">At 07:30 everything is still there. Saturdays are different.</p><button class="btn" id="go" disabled>Keep them for me</button></div></div></section>
+  <section class="held"><img src="photo/hands.webp" width="1600" height="1067" loading="lazy" alt="Two hands hold a round sourdough loaf in a linen cloth">
+    <div class="t"><h2>A day to make, a week to eat</h2><p>The starter is fed at ten in the evening. The dough rests for eighteen hours, so the bread keeps until next Sunday. Wrap it in a cloth, never in plastic.</p></div></section>
+  <section class="night"><div class="pic"><img src="photo/flour.webp" width="1200" height="1798" loading="lazy" alt="A hand lets flour fall into a glass bowl, in the dark"></div>
+    <div class="t"><h2>While you sleep</h2><ol><li style="--h:3"><time>22:00</time><span>Feed the starter. Flour, water, nothing else.</span></li><li style="--h:5"><time>01:00</time><span>Shape two hundred loaves by hand.</span></li><li style="--h:2.5"><time>03:00</time><span>Light the oven with beech. It needs two hours to reach 280 degrees.</span></li><li style="--h:1"><time>05:40</time><span>The rye comes out first. The street smells of it.</span></li></ol></div></section>
+</main>
+<footer><p class="big">Open at six,<br>until the bread runs out</p><div class="row"><span>Early does not exist. Made as a design for the skill, with photos that are free to use.</span><span>Yesterday's bread half price, from eleven.</span></div></footer>
+<script type="module">
+const $ = (s) => document.querySelector(s);
+// name, what it is, price, minute it comes out (after 5:00), how many, how many go per hour
+const loaves = [['Dark rye', '1 kilo, sour and dense', 6.2, 40, 40, 7], ['Country round', 'White and wholemeal, open crumb', 5.4, 70, 60, 9], ['Spelt tin', 'Cracks on top, soft inside', 5.8, 110, 30, 6], ['Seeded', 'Sunflower, flax, pumpkin', 6, 150, 30, 5], ['Baguette', 'Second batch at eleven', 2.4, 120, 50, 14]];
+const mine = loaves.map(() => 0), hh = (i) => { const m = 300 + i * 30; return `${String(Math.floor(m / 60)).padStart(2, '0')}:${m % 60 ? '30' : '00'}`; };
+const left = (l, i) => { const m = i * 30; if (m < l[3]) return -1; const n = Math.round(l[4] - (m - l[3]) / 60 * l[5] * 1.6 + (l[0] === 'Baguette' && m >= 360 ? 40 : 0)); return Math.max(0, n); };
+function draw() {
+  const i = +$('#at').value, t = hh(i); $('#clock').textContent = t; $('#at').setAttribute('aria-valuetext', t); $('#at').style.setProperty('--p', (i - 2) / 13 * 100 + '%');
+  $('#loaves').innerHTML = loaves.map((l, k) => { const n = left(l, i), out = `${String(5 + Math.floor(l[3] / 60)).padStart(2, '0')}:${String(l[3] % 60).padStart(2, '0')}`; const st = n < 0 ? `<span class="st in">Out at ${out}</span>` : n === 0 ? '<span class="st no">Gone by then</span>' : `<span class="st">About ${n} left</span>`; return `<li><b>${l[0]}, €${l[2].toFixed(2).replace('.', ',')}</b><small>${l[1]}</small>${st}<span class="keep"><button data-k="${k}" data-d="-1" aria-label="One ${l[0]} less">−</button><output aria-label="${l[0]} put aside">${mine[k]}</output><button data-k="${k}" data-d="1" aria-label="One ${l[0]} more">+</button></span></li>`; }).join('');
+  const n = mine.reduce((a, b) => a + b, 0), sum = mine.reduce((a, b, k) => a + b * loaves[k][2], 0), gone = loaves.filter((l, k) => left(l, i) === 0 && !mine[k]).map((l) => l[0].toLowerCase());
+  $('#go').disabled = !n;
+  $('#say').textContent = n ? `${n} loa${n > 1 ? 'ves' : 'f'} with your name on, ready at ${t}. €${sum.toFixed(2).replace('.', ',')}, pay when you collect.` : gone.length === loaves.length ? `At ${t} the shelves are empty. Put your loaves aside now.` : gone.length ? `At ${t} the ${gone.length > 1 ? gone.slice(0, -1).join(', the ') + ' and the ' + gone.at(-1) + ' are' : gone[0] + ' is'} gone. Put one aside now.` : i < 3 ? `At ${t} most of it is still in the oven. Come a little later, or put it aside.` : `At ${t} everything is still there. Saturdays are different.`;
+}
+$('#at').addEventListener('input', draw);
+$('#loaves').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const k = +b.dataset.k; mine[k] = Math.max(0, Math.min(6, mine[k] + +b.dataset.d)); draw(); document.querySelector(`[data-k="${k}"][data-d="${b.dataset.d}"]`).focus(); });
+$('#go').addEventListener('click', () => { $('#say').textContent = 'This is a design, so no oven is lit. Buy a good loaf somewhere today.'; });
+draw();
+</script>
+</body>
+</html>
