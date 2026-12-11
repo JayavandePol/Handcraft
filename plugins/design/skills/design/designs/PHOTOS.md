@@ -88,5 +88,11 @@ Every photo in these designs is in the public domain under CC0 and comes from Wi
 | fade | back.webp, side.webp (crop) | Jake Davies | [White Paint (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:White_Paint_(Unsplash).jpg) |
 | fade | clip.webp | Phùng Hải | [Head shaved by barber (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Head_shaved_by_barber_(Unsplash).jpg) |
 | fade | pole.webp | Dan Gold | [Baber's pole up close (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Baber's_pole_up_close_(Unsplash).jpg) |
+| vintage | feb.webp | Karsten Würth | [Karsten Würth (@inf1783) 2016-02-14 (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Karsten_W%C3%BCrth_(%40inf1783)_2016-02-14_(Unsplash).jpg) |
+| vintage | may.webp | Karsten Würth | [Vineyard during sunset (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Vineyard_during_sunset_(Unsplash).jpg) |
+| vintage | jul.webp | Tim Mossholder | [Vineyard and hills (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Vineyard_and_hills_(Unsplash).jpg) |
+| vintage | sep.webp | Ian Schneider | [A bunch of grapes on a vine.jpg](https://commons.wikimedia.org/wiki/File:A_bunch_of_grapes_on_a_vine.jpg) |
+| vintage | oct.webp | Thomas Schaefer | [Grapes (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Grapes_(Unsplash).jpg) |
+| vintage | nov.webp | Chris De Wit | [Dürnstein, Austria (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:D%C3%BCrnstein,_Austria_(Unsplash).jpg) |
 
 `lido/photo/caustic.webp` was made from the board photo above. All other pictures in the designs are drawn or rendered with code in this repository.
