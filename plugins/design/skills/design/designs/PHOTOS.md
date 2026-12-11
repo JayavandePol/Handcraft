@@ -78,5 +78,8 @@ Every photo in these designs is in the public domain under CC0 and comes from Wi
 | swell | pair.webp | Arnaud Mesureur | [Torquay beach surfers (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Torquay_beach_surfers_(Unsplash).jpg) |
 | swell | paddle.webp | Cameron Kirby | [Surfer in water (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Surfer_in_water_(Unsplash).jpg) |
 | swell | above.webp | Ishan (seefromthesky) | [Surfer from above (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Surfer_from_above_(Unsplash).jpg) |
+| linework | reach.webp | Alex Wong | [Outstretched Arm (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Outstretched_Arm_(Unsplash).jpg) |
+| linework | drawing.webp | Allef Vinicius | [Allef Vinicius 2017-01-29 (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Allef_Vinicius_2017-01-29_(Unsplash).jpg) |
+| linework | water.webp | Prabuddha Sharma | [Prabuddha Sharma 2016 (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Prabuddha_Sharma_2016_(Unsplash).jpg) |
 
 `lido/photo/caustic.webp` was made from the board photo above. All other pictures in the designs are drawn or rendered with code in this repository.
