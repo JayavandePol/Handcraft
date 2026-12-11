@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coin Hall: nine old machines, one of them right here</title>
+<meta name="description" content="Play Moth, then come and play the real ones. A design from the skill; the hall does not exist, the game does.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jersey+10&amp;family=Pixelify+Sans:wght@500;700&amp;display=swap">
+<link rel="stylesheet" href="../../kit/base.css">
+<style>
+:root {
+  --paper: #24123a; --ink: #ffe9c7; --surface: #160a26; --muted: #cdb0d6; --hot: #ff5d5d; --mint: #58e0b0; --accent: #ffe9c7; --on-accent: #24123a; --focus: #58e0b0;
+  --font-display: "Jersey 10", monospace; --font-body: "Pixelify Sans", monospace; --body-weight: 500; --display-weight: 400; --display-tracking: 0; --display-leading: .74; --text-body: 1.25rem; --edge: clamp(14px, 2.4vw, 40px);
+}
+body { line-height: 1.35; font-variant-ligatures: none; } .wrap { max-width: 1500px; margin-inline: auto; padding-inline: var(--edge); } canvas { image-rendering: pixelated; }
+.btn { min-height: 56px; padding: 8px 26px; border: 0; background: var(--accent); color: var(--on-accent); font: 700 1.375rem/1 var(--font-body); box-shadow: inset 0 -8px 0 #d3a97b; text-decoration: none; display: inline-flex; align-items: center; clip-path: polygon(0 8px, 4px 8px, 4px 4px, 8px 4px, 8px 0, calc(100% - 8px) 0, calc(100% - 8px) 4px, calc(100% - 4px) 4px, calc(100% - 4px) 8px, 100% 8px, 100% calc(100% - 8px), calc(100% - 4px) calc(100% - 8px), calc(100% - 4px) calc(100% - 4px), calc(100% - 8px) calc(100% - 4px), calc(100% - 8px) 100%, 8px 100%, 8px calc(100% - 4px), 4px calc(100% - 4px), 4px calc(100% - 8px), 0 calc(100% - 8px)); }
+.btn:hover { background: #fff; } .btn:active { box-shadow: none; padding-top: 14px; } .btn:focus-visible { background: var(--mint); outline: 4px solid var(--on-accent); outline-offset: -8px; }
+/* the machine */
+.machine { background: var(--surface); } .screen { position: relative; height: min(calc(100svh - 92px), 900px); min-height: 480px; overflow: clip; } .screen canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: crosshair; } .playing canvas { touch-action: none; } .screen canvas:focus-visible { outline: 4px solid var(--mint); outline-offset: -8px; }
+.hud { position: absolute; inset: 14px var(--edge) auto; display: flex; justify-content: space-between; font: 400 2.25rem/1 var(--font-display); pointer-events: none; } .hud b { color: var(--mint); font-weight: 400; }
+.attract { position: absolute; inset: 0; display: grid; align-content: end; justify-items: start; padding: 0 var(--edge) clamp(24px, 5vh, 56px); pointer-events: none; } .attract h1 { font-size: clamp(7rem, 27vw, 30rem); line-height: .62; margin-bottom: .14em; } .attract .row { display: flex; flex-wrap: wrap; gap: 14px 34px; align-items: center; } .attract .btn { pointer-events: auto; } .attract p { max-width: 36ch; text-wrap: balance; } .playing .attract { display: none; }
+.bar { min-height: 92px; display: flex; align-items: center; background: var(--hot); color: #24123a; --focus: #24123a; } .bar .wrap { width: 100%; display: flex; flex-wrap: wrap; gap: 4px 34px; justify-content: space-between; align-items: center; font-size: 1.375rem; } .bar b { font: 400 2.75rem/1 var(--font-display); } .bar a { min-height: 44px; display: inline-flex; align-items: center; }
+/* the others, standing on the carpet */
+.hall { padding-block: clamp(64px, 7vw, 110px); } .hall h2, .come h2 { font-size: clamp(4.6rem, 1rem + 12vw, 14rem); } .floor { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 54px; background: conic-gradient(#2e1849 25%, #341c52 0 50%, #2e1849 0 75%, #341c52 0) 0 0/96px 96px; padding: 34px 0; } .game { display: grid; justify-items: center; gap: 4px; padding: 20px 12px 26px; text-align: center; align-content: end; } .game canvas { width: 200px; height: 300px; } .game b { font: 400 2.375rem/1 var(--font-display); margin-top: 8px; } .game span { max-width: 24ch; color: var(--muted); } .game:hover canvas { animation: hop 400ms steps(3) 1; } @keyframes hop { 50% { transform: translateY(-12px); } }
+.scores { background: var(--mint); color: #24123a; padding-block: clamp(60px, 6vw, 100px); --focus: #24123a; } .scores .wrap { display: grid; gap: 30px 80px; align-items: start; } .scores h2 { font-size: clamp(4rem, 1rem + 8vw, 10rem); } .scores ol { font: 400 clamp(2.2rem, 1rem + 2.6vw, 3.8rem)/1.02 var(--font-display); } .scores li { display: grid; grid-template-columns: 1.2em 1fr auto; border-bottom: 4px dotted #24123a; padding: 8px 0; } .scores li.you { background: #24123a; color: var(--mint); padding-inline: 10px; margin-inline: -10px; }
+.come { padding-block: clamp(64px, 7vw, 110px) 26px; } .come .g { display: grid; gap: 20px 60px; margin: 34px 0 60px; } .come .g p { max-width: 28ch; font-size: 1.5rem; } .come .end { border-top: 4px solid #4a2d6b; padding-top: 18px; color: var(--muted); max-width: none; }
+@media (min-width: 900px) { .scores .wrap { grid-template-columns: 1fr 1.2fr; } .come .g { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 899px) { .floor { grid-template-columns: 1fr 1fr; } .game canvas { width: 120px; height: 180px; } .game b { font-size: 1.875rem; } .game span { font-size: 1.0625rem; } .attract h1 { font-size: 46vw; } .bar .wrap { padding-block: 10px; font-size: 1.125rem; } .bar b { font-size: 2.25rem; } }
+@media (prefers-reduced-motion: reduce) { .game:hover canvas { animation: none; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#hall">Skip to the machines</a>
+<main>
+  <section class="machine" aria-label="Moth, the game"><div class="screen" id="screen"><canvas id="c" tabindex="0" role="img" aria-label="Moth, a game. Move with the mouse, a finger or the arrow keys. Collect light, avoid the spiders. Escape stops."></canvas>
+    <div class="hud" aria-hidden="true"><span>Light <b id="pts">0</b></span><span>Best <b id="best">0</b></span></div>
+    <div class="attract"><h1 id="title">Moth</h1><div class="row"><button class="btn" id="go">Insert coin</button><p id="hint" role="status">You are a moth. Eat the light, stay off the threads. Mouse, finger or arrow keys.</p></div></div></div>
+    <div class="bar"><div class="wrap"><b>Coin Hall</b><span>Nine machines from before you could save.</span><a href="#come">Open tonight till one</a></div></div></section>
+  <section class="hall" id="hall"><div class="wrap"><h2>The other eight</h2><div class="floor" id="floor">
+    <div class="game"><canvas width="40" height="60" aria-hidden="true"></canvas><b>Ferry Rush</b><span>The bridge is always up</span></div><div class="game"><canvas width="40" height="60" aria-hidden="true"></canvas><b>Dr. Cabbage</b><span>Surgery, with vegetables</span></div><div class="game"><canvas width="40" height="60" aria-hidden="true"></canvas><b>Lift 9</b><span>It does not stop at 9</span></div><div class="game"><canvas width="40" height="60" aria-hidden="true"></canvas><b>Goat Post</b><span>Deliver it before he eats it</span></div><div class="game"><canvas width="40" height="60" aria-hidden="true"></canvas><b>Tax Run</b><span>Two players, one receipt</span></div><div class="game"><canvas width="40" height="60" aria-hidden="true"></canvas><b>Night Baker</b><span>Out of order since 1994</span></div><div class="game"><canvas width="40" height="60" aria-hidden="true"></canvas><b>Snow Plough</b><span>Very slow, very hard</span></div><div class="game"><canvas width="40" height="60" aria-hidden="true"></canvas><b>Quiet Please</b><span>A library. Good luck</span></div></div></div></section>
+  <section class="scores"><div class="wrap"><div><h2>Wall of shame</h2><p style="font-size:1.5rem;max-width:26ch;margin-top:22px">Every game you play counts. Your best one goes up here and stays in your own browser.</p></div><ol id="table"><li><span>1</span><span>Mrs. Pool</span><span>61</span></li><li><span>2</span><span>Otto, 11</span><span>44</span></li><li><span>3</span><span>The plumber</span><span>27</span></li><li><span>4</span><span>The cat</span><span>9</span></li></ol></div></section>
+  <section class="come" id="come"><div class="wrap"><h2>Bring coins</h2><div class="g"><p>Thursday to Sunday, from four till one. Under the cinema, down the red stairs.</p><p>A coin is fifty cents and gives one game. Nobody has ever needed only one.</p><p>If a machine eats your coin, kick it. The spot is marked.</p></div><p class="end">Coin Hall does not exist. Made as a design for the skill. The game and all drawings are code.</p></div></section>
+</main>
+<script type="module" src="moth.js"></script>
+</body>
+</html>
