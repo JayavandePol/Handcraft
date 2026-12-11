@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saturday Stall 14: come late, pay less</title>
+<meta name="description" content="A vegetable stall at the Saturday market. Today's prices run along the top like a ticker and fall as the morning goes on; tap the tags in the photo to fill a bag. A design from the skill; the stall is invented.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&amp;family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&amp;family=DM+Mono:wght@500&amp;display=swap">
+<link rel="stylesheet" href="../../kit/base.css">
+<style>
+:root {
+  --paper: #f3f2ee; --surface: #fff; --ink: #17251c; --muted: #4b5a50; --accent: #1f5f3a; --on-accent: #fff; --focus: #1f5f3a;
+  --font-display: "Gloock", Georgia, serif; --font-body: "DM Sans", system-ui, sans-serif; --mono: "DM Mono", ui-monospace, monospace;
+  --display-weight: 400; --display-tracking: -.01em; --display-leading: 1; --text-body: 1.0625rem; --edge: clamp(18px, 4vw, 64px);
+  --board: #17251c; --chalk: #f1efe6; --yolk: #ffd54a;
+}
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 4px 18px; border: 2px solid var(--chalk); background: transparent; color: var(--chalk); font: 700 .9375rem var(--font-body); cursor: pointer; } .btn:hover { background: rgb(255 255 255 / .1); } .btn:disabled { opacity: .45; cursor: default; }
+/* the ticker: today's prices for the hour you choose, running along the top */
+.ticker { display: flex; align-items: stretch; background: var(--board); color: var(--chalk); font: 500 .9375rem/1 var(--mono); border-bottom: 3px solid var(--yolk); }
+.ticker .run { display: flex; width: max-content; animation: run 48s linear infinite; } .ticker:hover .run, .ticker.still .run { animation-play-state: paused; }
+.ticker .clip { flex: 1; min-width: 0; overflow: hidden; }
+.ticker .pause { flex: none; order: 2; width: 56px; min-height: 46px; border: 0; border-left: 1px solid #33473a; background: var(--board); color: var(--yolk); font: 700 1rem var(--font-body); cursor: pointer; } .ticker .pause:hover { background: #24382b; }
+.ticker ul { display: flex; margin: 0; padding: 0; list-style: none; } .ticker li { display: flex; gap: .6em; align-items: center; padding: 15px 22px; white-space: nowrap; border-right: 1px solid #33473a; }
+.ticker .up { color: #ff9a7a; } .ticker .down { color: #8fe0a8; } .ticker .out { color: #9aa79e; text-decoration: line-through; }
+@keyframes run { to { translate: -50% 0; } }
+@media (prefers-reduced-motion: reduce) { .ticker .run { animation: none; width: auto; } .ticker .pause { display: none; } .ticker ul + ul { display: none; } .ticker ul { flex-wrap: wrap; } }
+.top { display: flex; gap: 22px; align-items: center; min-height: 60px; padding: 0 var(--edge); }
+.top a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); font-weight: 700; text-decoration: none; } .top a:hover { text-decoration: underline; text-underline-offset: .25em; }
+.top a:first-child { margin-right: auto; font: 1.5rem/1 var(--font-display); }
+/* the stall: tags sit on the produce in the photo, the chalk board stands over the soft red onions */
+.stall { position: relative; aspect-ratio: 1920 / 1180; overflow: hidden; container-type: inline-size; }
+.stall .in { position: absolute; inset: 0 0 auto; aspect-ratio: 1920 / 1280; }
+.stall img { display: block; width: 100%; height: 100%; max-width: none; }
+.tag { position: absolute; translate: -50% -50%; display: grid; min-width: 44px; min-height: 44px; padding: 5px 10px 6px; border: 0; background: var(--chalk); color: var(--ink); font: 500 max(12px, .95cqw)/1.2 var(--font-body); text-align: left; box-shadow: 0 3px 10px rgb(0 0 0 / .35); cursor: pointer; rotate: var(--r, -2deg); }
+.tag b { font-weight: 700; } .tag span { font-family: var(--mono); }
+.tag:hover { background: #fff; } .tag:active { translate: -50% calc(-50% + 2px); }
+.tag[data-n]:not([data-n="0"])::after { content: attr(data-n); position: absolute; right: -10px; top: -10px; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: #fff; font: 700 .8125rem/1 var(--font-body); }
+.tag:disabled { opacity: .6; cursor: default; } .tag:disabled span { text-decoration: line-through; }
+.board { position: absolute; left: 61%; top: 33%; width: 35%; padding: clamp(18px, 2cqw, 32px); background: var(--board); color: var(--chalk); box-shadow: 0 12px 30px rgb(0 0 0 / .35); }
+.board h1 { font-size: 4.4cqw; color: var(--chalk); }
+.board .lede { margin-top: 10px; color: #cfd6cf; font-size: max(.9375rem, 1.05cqw); }
+.when { margin-top: 16px; } .when label { display: flex; justify-content: space-between; font-weight: 700; } .when output { font-family: var(--mono); color: var(--yolk); }
+.when input { width: 100%; min-height: 44px; accent-color: var(--yolk); }
+.bag { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin-top: 6px; padding-top: 12px; border-top: 1px dashed #4d6355; }
+.bag p { flex: 1 1 12em; font-weight: 700; } .bag p span { display: block; font-weight: 400; color: #cfd6cf; font-size: .9375rem; }
+/* where it grows: a plain table */
+.farms { padding: clamp(56px, 8vw, 112px) var(--edge); display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(28px, 5vw, 88px); align-items: start; }
+.farms h2 { font-size: clamp(2rem, 1rem + 2.6vw, 3.5rem); max-width: 12ch; } .farms .t p { margin-top: 14px; color: var(--muted); max-width: 40ch; }
+.farms table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; } .farms th, .farms td { padding: 14px 12px 14px 0; text-align: left; border-bottom: 1px solid #cfd2c9; vertical-align: top; } .farms th { font-size: .875rem; color: var(--muted); } .farms td:last-child, .farms th:last-child { text-align: right; padding-right: 0; font-family: var(--mono); }
+.farms td small { display: block; color: var(--muted); font-size: .9375rem; }
+footer { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, .7fr); background: var(--board); color: var(--chalk); }
+footer .t { padding: clamp(48px, 7vw, 96px) var(--edge); align-self: center; }
+footer .big { font: clamp(2rem, 1rem + 3vw, 3.75rem)/1 var(--font-display); max-width: 15ch; }
+footer dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 22px; margin: 24px 0 0; } footer dt { font-weight: 700; } footer dd { margin: 0; }
+footer .end { margin-top: 30px; color: #aab6ad; font-size: .9375rem; }
+footer img { width: 100%; height: 100%; min-height: 460px; max-width: none; object-fit: cover; }
+@media (max-width: 900px) {
+  .stall { aspect-ratio: auto; overflow: visible; container-type: normal; } .stall .wrap { position: relative; aspect-ratio: 1150 / 1100; overflow: hidden; container-type: inline-size; } .stall .in { width: 167%; }
+  .tag { font-size: max(12px, 1.6cqw); } .tag.far { display: none; }
+  .board { position: static; width: auto; box-shadow: none; padding: 24px var(--edge) 28px; } .board h1 { font-size: clamp(2.25rem, 1rem + 6vw, 3.25rem); } .board .lede { font-size: 1rem; }
+  .farms { grid-template-columns: 1fr; }
+  footer { grid-template-columns: 1fr; } footer img { height: 90vw; min-height: 0; order: -1; }
+}
+@media (min-width: 901px) { .stall .wrap { position: absolute; inset: 0; } }
+@media (max-width: 480px) { .top a:not(:first-child):not(:last-child) { display: none; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the stall</a>
+<div class="ticker" id="ticker" aria-label="Prices for the hour you choose"><button class="pause" id="pause" type="button" data-pause aria-label="Stop the prices moving" aria-pressed="false">❚❚</button><div class="clip"><div class="run" id="run"><ul id="tick"><li><span>Lemongrass</span><span>bunch €1.20</span><span class="">= €0.00</span></li><li><span>Garlic</span><span>3 heads €1.50</span><span class="down">▼ €0.10</span></li><li><span>Shallots</span><span>500 g €1.80</span><span class="up">▲ €0.10</span></li><li><span>Chillies</span><span>100 g €0.90</span><span class="">= €0.00</span></li><li><span>Cucumbers</span><span>2 for €1.00</span><span class="down">▼ €0.10</span></li><li><span>Bitter gourd</span><span>500 g €2.40</span><span class="up">▲ €0.20</span></li><li><span>Limes</span><span>6 for €1.20</span><span class="down">▼ €0.10</span></li><li><span>Red onions</span><span>1 kg €1.60</span><span class="">= €0.00</span></li></ul><ul aria-hidden="true" id="tick2"><li><span>Lemongrass</span><span>bunch €1.20</span><span class="">= €0.00</span></li><li><span>Garlic</span><span>3 heads €1.50</span><span class="down">▼ €0.10</span></li><li><span>Shallots</span><span>500 g €1.80</span><span class="up">▲ €0.10</span></li><li><span>Chillies</span><span>100 g €0.90</span><span class="">= €0.00</span></li><li><span>Cucumbers</span><span>2 for €1.00</span><span class="down">▼ €0.10</span></li><li><span>Bitter gourd</span><span>500 g €2.40</span><span class="up">▲ €0.20</span></li><li><span>Limes</span><span>6 for €1.20</span><span class="down">▼ €0.10</span></li><li><span>Red onions</span><span>1 kg €1.60</span><span class="">= €0.00</span></li></ul></div></div></div>
+<nav class="top" aria-label="Main"><a href="#top">Stall 14</a><a href="#farms">The farms</a><a href="#hours">Saturday</a></nav>
+<header class="stall" id="top">
+  <div class="wrap">
+    <div class="in">
+      <img src="photo/produce.webp" srcset="photo/produce-s.webp 900w, photo/produce.webp 1920w" sizes="(max-width: 900px) 167vw, 100vw" width="1920" height="1280" alt="A market stall heaped with lemongrass, limes, bitter gourd, garlic, shallots and cucumbers, with soft red onions in front.">
+      <button class="tag" type="button" data-k="lemongrass" style="left:14%;top:21%;--r:-3deg"><b>Lemongrass</b><span>bunch €1.20</span></button>
+      <button class="tag" type="button" data-k="garlic" style="left:38%;top:20%;--r:2deg"><b>Garlic</b><span>3 heads €1.50</span></button>
+      <button class="tag" type="button" data-k="shallots" style="left:51%;top:13%;--r:-2deg"><b>Shallots</b><span>500 g €1.80</span></button>
+      <button class="tag far" type="button" data-k="chillies" style="left:79%;top:10%;--r:3deg"><b>Chillies</b><span>100 g €0.90</span></button>
+      <button class="tag far" type="button" data-k="cucumbers" style="left:70%;top:25%;--r:-1deg"><b>Cucumbers</b><span>2 for €1.00</span></button>
+      <button class="tag" type="button" data-k="gourd" style="left:50%;top:50%;--r:2deg"><b>Bitter gourd</b><span>500 g €2.40</span></button>
+      <button class="tag" type="button" data-k="limes" style="left:15%;top:74%;--r:-2deg"><b>Limes</b><span>6 for €1.20</span></button>
+      <button class="tag" type="button" data-k="onions" style="left:46%;top:83%;--r:3deg"><b>Red onions</b><span>1 kg €1.60</span></button>
+    </div>
+  </div>
+  <div class="board">
+    <h1>Come late, pay less</h1>
+    <p class="lede">Prices go down after twelve, and by the last hour what is left is half price. Pick when you come; tap a tag to put it in your bag.</p>
+    <div class="when"><label for="hour">You come at <output id="hourOut" for="hour">09:00</output></label><input id="hour" type="range" min="14" max="27" step="1" value="18"></div>
+    <div class="bag"><p id="bag" aria-live="polite">Your bag is empty<span>Tap a tag in the photo.</span></p><button class="btn" type="button" id="empty" disabled>Empty the bag</button></div>
+  </div>
+</header>
+<main id="main">
+  <section class="farms" id="farms" aria-labelledby="farms-h">
+    <div class="t"><h2 id="farms-h">Grown less than an hour away</h2><p>Four farms bring their harvest on Friday evening. What does not sell goes to the food bank at two.</p></div>
+    <table>
+      <thead><tr><th scope="col">Farm</th><th scope="col">What they bring</th><th scope="col">Distance</th></tr></thead>
+      <tbody>
+        <tr><td>Greenhouse on the dyke<small>since 1994</small></td><td>Lemongrass, chillies, bitter gourd</td><td>18 km</td></tr>
+        <tr><td>Clay field farm<small>organic since 2008</small></td><td>Garlic, shallots, red onions</td><td>31 km</td></tr>
+        <tr><td>The glasshouses<small>two brothers</small></td><td>Cucumbers</td><td>9 km</td></tr>
+        <tr><td>Import, by ship<small>the one thing we cannot grow</small></td><td>Limes</td><td>far</td></tr>
+      </tbody>
+    </table>
+  </section>
+</main>
+<footer id="hours">
+  <div class="t">
+    <p class="big">Saturday, 07:00 to 14:00, by the fountain</p>
+    <dl><dt>Stall</dt><dd>Number 14, between the cheese and the fish</dd><dt>Pay</dt><dd>Cash or card</dd><dt>Flowers</dt><dd>Next door at stall 15, two bunches for €9</dd></dl>
+    <p class="end">Stall 14 does not exist. Made as a design for the skill, with photos that are free to use.</p>
+  </div>
+  <img src="photo/bunch.webp" width="770" height="1067" alt="Buckets of hydrangeas, red tulips and hyacinths at a flower stall." loading="lazy">
+</footer>
+<noscript><p style="padding: 16px var(--edge)">Without JavaScript the prices do not run and the bag stays empty. The tags show the morning prices.</p></noscript>
+<script type="module">
+const $ = (s) => document.querySelector(s);
+// morning price, unit, yesterday's price, and when it sells out (half hours from midnight)
+const P = { lemongrass: ['Lemongrass', 1.2, 'bunch', 1.2], garlic: ['Garlic', 1.5, '3 heads', 1.6], shallots: ['Shallots', 1.8, '500 g', 1.7], chillies: ['Chillies', .9, '100 g', .9, 24], cucumbers: ['Cucumbers', 1, '2 for', 1.1], gourd: ['Bitter gourd', 2.4, '500 g', 2.2, 26], limes: ['Limes', 1.2, '6 for', 1.3], onions: ['Red onions', 1.6, '1 kg', 1.6] };
+const bag = {};
+const eur = (n) => '€' + n.toFixed(2);
+const hm = (h) => `${String(Math.floor(h / 2)).padStart(2, '0')}:${h % 2 ? '30' : '00'}`;
+const factor = (h) => h >= 26 ? .5 : h >= 24 ? .8 : 1;
+function price(k, h) { const [, p] = P[k]; return Math.round(p * factor(h) * 20) / 20; }
+const out = (k, h) => P[k][4] && h >= P[k][4];
+function render() {
+  const h = +$('#hour').value; $('#hourOut').textContent = hm(h);
+  const items = Object.keys(P).map((k) => {
+    const [name, , unit, y] = P[k], p = price(k, h);
+    if (out(k, h)) return `<li><span class="out">${name}</span> sold out</li>`;
+    const d = p - y, cls = d > .001 ? 'up' : d < -.001 ? 'down' : '', arrow = d > .001 ? '▲' : d < -.001 ? '▼' : '=';
+    return `<li><span>${name}</span><span>${unit} ${eur(p)}</span><span class="${cls}">${arrow} ${eur(Math.abs(d))}</span></li>`;
+  }).join('');
+  $('#tick').innerHTML = items; $('#tick2').innerHTML = items;
+  document.querySelectorAll('.tag').forEach((t) => {
+    const k = t.dataset.k, s = t.querySelector('span');
+    s.textContent = out(k, h) ? 'sold out' : `${P[k][2]} ${eur(price(k, h))}`; t.disabled = out(k, h);
+    if (out(k, h)) bag[k] = 0; t.dataset.n = bag[k] || 0;
+    t.setAttribute('aria-label', `${P[k][0]}, ${s.textContent}${bag[k] ? `, ${bag[k]} in your bag` : ''}`);
+  });
+  const ks = Object.keys(bag).filter((k) => bag[k]), n = ks.reduce((a, k) => a + bag[k], 0), sum = ks.reduce((a, k) => a + bag[k] * price(k, h), 0), full = ks.reduce((a, k) => a + bag[k] * P[k][1], 0);
+  $('#empty').disabled = !n;
+  $('#bag').innerHTML = n ? `${n} ${n === 1 ? 'thing' : 'things'}, ${eur(sum)}<span>${sum < full - .001 ? `${eur(full - sum)} less than at nine. ` : ''}${ks.map((k) => `${bag[k]} × ${P[k][0].toLowerCase()}`).join(', ')}</span>` : 'Your bag is empty<span>Tap a tag in the photo.</span>';
+}
+document.querySelectorAll('.tag').forEach((t) => t.addEventListener('click', () => { const k = t.dataset.k; bag[k] = Math.min(9, (bag[k] || 0) + 1); render(); }));
+$('#empty').addEventListener('click', () => { for (const k in bag) bag[k] = 0; render(); });
+$('#hour').addEventListener('input', render);
+$('#pause').addEventListener('click', () => { const on = $('#ticker').classList.toggle('still'); $('#pause').setAttribute('aria-pressed', on); $('#pause').textContent = on ? '▶' : '❚❚'; $('#pause').setAttribute('aria-label', on ? 'Let the prices move' : 'Stop the prices moving'); });
+render();
+</script>
+</body>
+</html>
