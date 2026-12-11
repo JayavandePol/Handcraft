@@ -121,5 +121,8 @@ Every photo in these designs is in the public domain under CC0 and comes from Wi
 | bite | band.webp | Gabriel Silvério | [Smile with Freckles (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Smile_with_Freckles_(Unsplash).jpg) |
 | bite | window.webp | Brooke Cagle | [Smiling woman by a window (Unsplash NoRsyXmHGpI).jpg](https://commons.wikimedia.org/wiki/File:Smiling_woman_by_a_window_(Unsplash_NoRsyXmHGpI).jpg) |
 | bite | smile.webp | michael (m_minimal) | [Always smile (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Always_smile_(Unsplash).jpg) |
+| plan | slab.webp | Samuel Zeller | [Concrete slab architecture (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Concrete_slab_architecture_(Unsplash).jpg) |
+| plan | bauhaus.webp | Samuel Zeller | [White Bauhaus architecture (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:White_Bauhaus_architecture_(Unsplash).jpg) |
+| plan | concrete.webp | Lance Anderson | [Concrete architecture (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Concrete_architecture_(Unsplash).jpg) |
 
 `lido/photo/caustic.webp` was made from the board photo above. All other pictures in the designs are drawn or rendered with code in this repository.
