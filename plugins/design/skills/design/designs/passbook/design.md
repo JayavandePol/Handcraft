@@ -1,5 +1,6 @@
 ---
 name: passbook
+lead: tool
 for: finance app, budgeting, bookkeeping, receipts, insurance, subscriptions, energy bill
 feel: fresh, honest, light
 opens: a paper object enters under a fixed slot, and scrolling feeds it through

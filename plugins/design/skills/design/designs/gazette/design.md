@@ -1,5 +1,6 @@
 ---
 name: gazette
+lead: type
 for: newspaper, magazine, local news, newsletter, town, festival paper, archive, satire
 feel: dry, dense, trustworthy, a little funny
 opens: a full front page: masthead, one lead story, a side column

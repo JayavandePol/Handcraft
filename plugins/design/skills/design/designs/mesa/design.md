@@ -1,5 +1,6 @@
 ---
 name: mesa
+lead: 3d
 for: hotel, travel, retreat, desert, restaurant with a view, real estate, nature
 feel: slow, warm, cinematic
 opens: a landscape from edge to edge with the building small in it

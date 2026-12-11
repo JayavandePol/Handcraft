@@ -1,5 +1,6 @@
 ---
 name: whitecube
+lead: 3d
 for: gallery, museum, artist, photographer, portfolio, exhibition, architecture
 feel: quiet, spacious, precise
 opens: a room you stand in, with the title on the floor

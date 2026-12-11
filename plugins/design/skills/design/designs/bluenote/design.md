@@ -1,5 +1,6 @@
 ---
 name: bluenote
+lead: drawing
 for: music, concert, club, festival, theatre, event, radio, podcast, record label
 feel: rhythmic, bold, playful
 opens: a poster of cut paper in four strips above a bar with the giant title

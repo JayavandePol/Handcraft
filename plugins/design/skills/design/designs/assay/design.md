@@ -1,5 +1,6 @@
 ---
 name: assay
+lead: drawing
 for: health, laboratory, clinic, test results, report, education, public information
 feel: calm, clear, adult
 opens: one plain sentence with the outcome, above a rack of twelve tubes

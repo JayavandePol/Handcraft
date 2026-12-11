@@ -1,5 +1,6 @@
 ---
 name: tin
+lead: 3d
 for: canned food, deli, pantry, grocery, packaging, coffee, condiments, small shop
 feel: cheerful, graphic, appetising
 opens: one product turns in front of its own name

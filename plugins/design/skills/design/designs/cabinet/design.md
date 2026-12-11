@@ -1,5 +1,6 @@
 ---
 name: cabinet
+lead: tool
 for: game, arcade, kids, toy, retro, event, bar, museum of technology
 feel: cheeky, quick, nostalgic
 opens: a playable game that fills the first screen

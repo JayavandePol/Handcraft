@@ -1,5 +1,6 @@
 ---
 name: switchboard
+lead: tool
 for: automation, integrations, api, software, tools, audio gear, workflow
 feel: handy, concrete, a bit stubborn
 opens: a working tool under the headline: pull a cable and something happens

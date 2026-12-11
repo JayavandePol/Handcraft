@@ -1,0 +1,43 @@
+# Where the photos come from
+
+Every photo in these designs is in the public domain under CC0 and comes from Wikimedia Commons. They were cropped, resized and sometimes cut out. The people in them have nothing to do with the invented companies: keep it that way, and replace the photos with your own when you build something real.
+
+| Design | File | Photographer | Source |
+|---|---|---|---|
+| petal | crown | Autumn Goodman | [Mother Nature, Summer (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Mother_Nature,_Summer_(Unsplash).jpg) |
+| petal | magenta | Mira Bozhko | [Gorgeous bouquet on purple background (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Gorgeous_bouquet_on_purple_background_(Unsplash).jpg) |
+| petal | tulips | Gábor Juhász | [Tulip-bouquet-vienna (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Tulip-bouquet-vienna_(Unsplash).jpg) |
+| petal | peonies | Mira Bozhko | [Dense pink peonies (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Dense_pink_peonies_(Unsplash).jpg) |
+| petal | ranunculus | Fabio Issao | [Flower bouquet and prisms (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Flower_bouquet_and_prisms_(Unsplash).jpg) |
+| petal | arms | rawpixel.com | [Woman holding a bouquet of tulips (Rawpixel.com 2017-04-27 Unsplash pgi0LPOM FI).jpg](https://commons.wikimedia.org/wiki/File:Woman_holding_a_bouquet_of_tulips_(Rawpixel.com_2017-04-27_Unsplash_pgi0LPOM_FI).jpg) |
+| lido | pool | E C | [Infinity pool by the sea (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Infinity_pool_by_the_sea_(Unsplash).jpg) |
+| lido | ladder | Samuel Zeller | [Colorful ladder to ocean (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Colorful_ladder_to_ocean_(Unsplash).jpg) |
+| lido | board | Markus Spiske | [A close up of a swimming pool with water by Markus Spiske (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:A_close_up_of_a_swimming_pool_with_water_by_Markus_Spiske_(Unsplash).jpg) |
+| lido | swimmer | chrissie kremer | [Early morning swimmer (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Early_morning_swimmer_(Unsplash).jpg) |
+| blackbox | powder | Miguel Salgado | [Ballet dancer and powder (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Ballet_dancer_and_powder_(Unsplash).jpg) |
+| blackbox | leap | Miguel Salgado | [Ballet dancer in Matosinhos (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Ballet_dancer_in_Matosinhos_(Unsplash).jpg) |
+| blackbox | turn | Hudson Hintze | [BALLERINA DANCING (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:BALLERINA_DANCING_(Unsplash).jpg) |
+| blackbox | feet | Adam Littman Davis | [Monochrome Ballet Feet (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Monochrome_Ballet_Feet_(Unsplash).jpg) |
+| foghorn | tower | Ioan Schlosser | [Bavaria Building In Fog (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Bavaria_Building_In_Fog_(Unsplash).jpg) |
+| foghorn | hills | Yannick Pulver | [Sea of Fog (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Sea_of_Fog_(Unsplash).jpg) |
+| foghorn | boats | Mario Ho | [Placid lake boats (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Placid_lake_boats_(Unsplash).jpg) |
+| foghorn | forest | Thomas Griesbeck | [Heavy fog above a forest (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Heavy_fog_above_a_forest_(Unsplash).jpg) |
+| foghorn | stove | paul morris | [After The Earthquake (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:After_The_Earthquake_(Unsplash).jpg) |
+| wheel | wheel | Jared Sluyter | [Making pottery (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Making_pottery_(Unsplash).jpg) |
+| wheel | dark | SwapnIl Dwivedi | [Mud games (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Mud_games_(Unsplash).jpg) |
+| wheel | bottles | Jessica Ruscello | [Large ceramic bottles (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Large_ceramic_bottles_(Unsplash).jpg) |
+| heat | ready | William Stitt | [The Runner (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:The_Runner_(Unsplash).jpg) |
+| heat | baton | Braden Collum | [Relay runner (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Relay_runner_(Unsplash).jpg) |
+| heat | above | Marvin Ronsdorf | [Berlin, Deutschland (Unsplash sX9 SHIqH4w).jpg](https://commons.wikimedia.org/wiki/File:Berlin,_Deutschland_(Unsplash_sX9_SHIqH4w).jpg) |
+| heat | final | Matt Lee | [Girls racing on track (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Girls_racing_on_track_(Unsplash).jpg) |
+| lens | observer | Mari Lezhava | [Observer (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Observer_(Unsplash).jpg) |
+| lens | round | Pete Bellis | [Statement Piece Glasses (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Statement_Piece_Glasses_(Unsplash).jpg) |
+| lens | square | Ante Samarzija | [Stuttgart, Germany (Unsplash kll4Y1o2ZVg).jpg](https://commons.wikimedia.org/wiki/File:Stuttgart,_Germany_(Unsplash_kll4Y1o2ZVg).jpg) |
+| lens | sun | Pete Bellis | [Faux Fur Fashion (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Faux_Fur_Fashion_(Unsplash).jpg) |
+| lens | old | Angelina Litvin | [Man with a white beard and glasses, by Angelina Litvin, 2015-10-05 (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Man_with_a_white_beard_and_glasses,_by_Angelina_Litvin,_2015-10-05_(Unsplash).jpg) |
+| shade | tomato | Evaldas Daugintis | [Klaipėda, Lithuania (Unsplash -usiHqEOjLM).jpg](https://commons.wikimedia.org/wiki/File:Klaip%C4%97da,_Lithuania_(Unsplash_-usiHqEOjLM).jpg) |
+| shade | lemon | Thomas Hafeneth | [Lemon shadow (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Lemon_shadow_(Unsplash).jpg) |
+| shade | heirloom | Anda Ambrosini | [Anda Ambrosini 2015 (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Anda_Ambrosini_2015_(Unsplash).jpg) |
+| shade | plates | Fabrizio Magoni | [Gourmet Chef (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Gourmet_Chef_(Unsplash).jpg) |
+
+`lido/photo/caustic.webp` was made from the board photo above. All other pictures in the designs are drawn or rendered with code in this repository.

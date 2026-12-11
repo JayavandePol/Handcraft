@@ -1,5 +1,6 @@
 ---
 name: reactor
+lead: 3d
 for: energy, battery, machine, industry, engineering, hardware, construction, infrastructure
 feel: loud, solid, plain-spoken
 opens: a giant headline with the machine standing in front of it

@@ -1,5 +1,6 @@
 ---
 name: selvedge
+lead: 3d
 for: textile, fashion, fabric, interior, upholstery, paper, craft material, shop by the metre
 feel: tactile, calm, sensual
 opens: the material fills the screen from edge to edge, the title lies over it

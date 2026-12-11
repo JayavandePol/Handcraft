@@ -1,5 +1,6 @@
 ---
 name: flightdeck
+lead: tool
 for: logistics, operations, planning, transport, warehouse, booking, schedule, live data, b2b software
 feel: sharp, busy, under control
 opens: the product itself across the full width: a split-flap board, with the headline below it

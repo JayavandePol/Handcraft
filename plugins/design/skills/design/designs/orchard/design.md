@@ -1,5 +1,6 @@
 ---
 name: orchard
+lead: 3d
 for: fruit, food producer, farm, wine, garden, adopt, varieties, market
 feel: ripe, warm, generous
 opens: five real objects in a row, the chosen one in front of its own name
