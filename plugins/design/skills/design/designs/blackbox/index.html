@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ash, a dance evening by Company Norde</title>
+<meta name="description" content="Three dances in the dark. Move the lamp, choose a night. A design from the skill; the company is invented.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Six+Caps&amp;family=Instrument+Sans:wght@400;600&amp;display=swap">
+<link rel="stylesheet" href="../../kit/base.css">
+<style>
+:root {
+  color-scheme: dark; --paper: #000; --surface: #111; --ink: #ece8e1; --muted: #a39d94; --accent: #ff9d1c; --on-accent: #1a0d00; --focus: #ff9d1c;
+  --font-display: "Six Caps", "Arial Narrow", sans-serif; --font-body: "Instrument Sans", system-ui, sans-serif; --display-weight: 400; --display-tracking: 0; --display-leading: .98; --display-case: uppercase; --text-body: 1.125rem; --edge: clamp(16px, 2.4vw, 40px);
+}
+a { text-underline-offset: .3em; } .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 58px; padding: 6px 30px; border: 0; background: var(--accent); color: var(--on-accent); font-weight: 600; text-decoration: none; } .btn:hover { background: #ffb652; } .btn:active { scale: .98; } .btn:disabled { background: #2a2622; color: var(--muted); }
+/* the dancer is light, so she stands in front of the letters without being cut out */
+.open { position: relative; height: 100svh; min-height: 640px; overflow: clip; isolation: isolate; } .open h1 { position: absolute; inset: 44px calc(var(--edge) * .8) 92px; margin: 0; display: flex; justify-content: space-between; align-items: center; color: var(--accent); font-size: min(84svh, 66vw); line-height: 1; } .open h1 span:nth-of-type(3) { translate: 88% 0; } .open img { position: absolute; left: 44%; top: 50%; translate: -50% -49%; height: 104svh; width: auto; max-width: none; } .open p { position: absolute; bottom: var(--edge); max-width: 24ch; line-height: 1.35; } .open p:nth-of-type(1) { left: var(--edge); } .open .btn { position: absolute; right: var(--edge); bottom: var(--edge); }
+nav { position: absolute; inset: 0 0 auto; z-index: 5; display: flex; justify-content: space-between; padding: 8px var(--edge); } nav a { display: inline-flex; align-items: center; min-height: 48px; font-weight: 600; text-decoration: none; } nav a:hover { text-decoration: underline; }
+/* three dances, three distances */
+.dance { position: relative; min-height: 100svh; display: grid; padding: clamp(60px, 8vw, 120px) var(--edge); overflow: clip; isolation: isolate; } .dance h2 { font-size: clamp(11rem, 40vw, 44rem); } .dance p { max-width: 34ch; font-size: 1.25rem; line-height: 1.45; } .dance small { display: block; margin-top: 12px; font-size: 1rem; color: var(--muted); }
+.one { align-content: end; } .one img { position: absolute; right: 3vw; top: 50%; translate: 0 -50%; height: 88%; width: auto; max-width: none; z-index: 1; } .one h2 { color: #6e685f; margin-left: -.02em; } .one > div { position: relative; z-index: 2; display: grid; gap: 22px; }
+.two { background: #0f0e14; align-items: center; min-height: 112svh; } .two img { position: absolute; left: 50%; top: 0; translate: -50% 0; height: 100%; width: min(100%, 78svh); object-fit: cover; } .two > div { position: relative; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 30px; } .two h2 { color: var(--ink); font-size: clamp(8rem, 26vw, 29rem); }
+/* a lamp you can move */
+.lamp { position: relative; height: 112svh; min-height: 640px; overflow: clip; touch-action: pan-y; cursor: none; background: #000; } .lamp img { position: absolute; inset: 0 0 0 auto; width: min(100%, 118svh); height: 100%; object-fit: cover; object-position: 50% 60%; } .lamp .dim { -webkit-mask: linear-gradient(90deg, #0000, #000 30%); mask: linear-gradient(90deg, #0000, #000 30%); } .lamp .lit { -webkit-mask: radial-gradient(circle var(--r, 30vmin) at var(--x, 46%) var(--y, 44%), #000 35%, #0000 100%); mask: radial-gradient(circle var(--r, 30vmin) at var(--x, 46%) var(--y, 44%), #000 35%, #0000 100%); } .lamp .dim { opacity: .09; } .lamp .words { position: absolute; left: var(--edge); bottom: var(--edge); z-index: 2; } .lamp h2 { font-size: clamp(8rem, 24vw, 26rem); color: var(--accent); } .lamp label { position: absolute; z-index: 3; right: var(--edge); bottom: var(--edge); width: min(44vw, 300px); display: grid; font-weight: 600; } .lamp input { accent-color: var(--accent); height: 44px; width: 100%; cursor: pointer; }
+/* nights */
+.nights { padding: clamp(72px, 9vw, 140px) var(--edge); } .nights h2 { font-size: clamp(9rem, 27vw, 30rem); color: #c96a00; } .nights ul { margin-top: 40px; } .night { width: 100%; display: grid; grid-template-columns: 1.2fr 1fr 1.6fr 92px; gap: 8px 24px; align-items: center; min-height: 92px; padding: 10px 0; border: 0; border-top: 1px solid #4a453e; background: none; text-align: left; font-size: 1.25rem; } .night b { font: 400 4.25rem/.9 var(--font-display); letter-spacing: .01em; text-transform: uppercase; } .night:hover:not(:disabled) b, .night[aria-pressed=true] b { color: var(--accent); } .night[aria-pressed=true] { box-shadow: inset 0 -1px 0 var(--accent), inset 0 1px 0 var(--accent); } .night:disabled { color: var(--muted); cursor: default; } .night span:last-child { font-weight: 600; text-align: right; } .house { display: flex; gap: 3px; height: 30px; } .house i { flex: 1; background: #37332d; } .house i.f { background: var(--ink); } .night[aria-pressed=true] .house i.y { background: var(--accent); }
+.pay { display: flex; flex-wrap: wrap; gap: 20px 40px; align-items: center; justify-content: space-between; border-top: 1px solid #4a453e; padding-top: 30px; } .pay p { font-size: 1.375rem; } .count { display: flex; align-items: center; gap: 6px; } .count button { width: 52px; height: 52px; border: 1px solid var(--ink); background: none; font-size: 1.5rem; } .count button:hover { background: var(--ink); color: #000; } .count output { min-width: 3ch; text-align: center; font-size: 1.375rem; font-weight: 600; }
+footer { border-top: 1px solid #4a453e; color: var(--muted); padding: 26px var(--edge); display: flex; flex-wrap: wrap; gap: 8px 48px; justify-content: space-between; }
+@supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) { .one h2 { animation: pass linear both; animation-timeline: view(); } @keyframes pass { from { translate: 22% 0; } to { translate: -8% 0; } } .open h1 { animation: rise linear both; animation-timeline: scroll(); animation-range: 0 100svh; } @keyframes rise { to { translate: 0 -22%; } } } }
+@media (max-width: 899px), (max-aspect-ratio: 1/1) { .open h1 { font-size: 112vw; bottom: 18%; } .open h1 span:nth-of-type(3) { translate: 14% 0; } .open img { height: auto; width: 104vw; top: 43%; left: 45%; } .open p:nth-of-type(1) { right: var(--edge); max-width: none; bottom: calc(var(--edge) + 74px); } .open .btn { left: var(--edge); } .one img { height: auto; width: 96vw; top: 32%; right: 2vw; } .one h2 { font-size: 64vw; } .two h2 { font-size: 46vw; } .two { align-items: end; } .lamp h2 { font-size: 40vw; } .lamp .words { bottom: 110px; } .lamp label { left: var(--edge); width: auto; } .night { grid-template-columns: 1fr auto; } .night b { font-size: 3.5rem; } .night span:nth-of-type(1) { text-align: right; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#nights">Skip to the nights</a>
+<nav aria-label="Main"><a href="#main">Company Norde</a><a href="#nights">Nights</a></nav>
+<main id="main">
+  <section class="open"><h1><span class="sr-only">Ash</span><span aria-hidden="true">a</span><span aria-hidden="true">s</span><span aria-hidden="true">h</span></h1><img src="photo/powder.webp" srcset="photo/powder-s.webp 800w, photo/powder.webp 1500w" sizes="(max-width: 899px) 112vw, 110vh" width="1500" height="1787" alt="A kneeling dancer throws her head forward, white powder flies from her hair" fetchpriority="high"><p>Three dances with one lamp and eleven kilos of flour.</p><a class="btn" href="#nights">Choose a night</a></section>
+  <section class="dance one"><img src="photo/leap.webp" width="1300" height="1470" loading="lazy" alt="A dancer in a white tutu hangs in the air, arms and legs spread wide"><div><h2>Float</h2><p>She jumps and the music stops. It only goes on when she lands.<small>Nine minutes, one dancer</small></p></div></section>
+  <section class="dance two"><img src="photo/turn.webp" width="1000" height="1500" loading="lazy" alt="A small figure in white on an empty stage, one arm raised"><div><h2>Far</h2><p>Danced at the back wall, forty metres away from you. You will lean forward.<small>Fourteen minutes, one dancer</small></p></div></section>
+  <section class="lamp" id="lamp"><img class="dim" src="photo/feet.webp" width="1000" height="1333" loading="lazy" alt=""><img class="lit" src="photo/feet.webp" width="1000" height="1333" loading="lazy" alt="Two feet in worn ballet shoes, up on the toes"><div class="words"><h2>Flour</h2><p style="max-width:30ch">All of them, with one lamp. Move it.</p></div><label>Lamp<input type="range" id="beam" min="0" max="100" value="46" aria-label="Move the lamp from left to right"></label></section>
+  <section class="nights" id="nights"><h2>Four nights</h2><ul id="list"></ul><div class="pay"><p id="say" role="status">Choose a night to see what is left.</p><div style="display:flex;flex-wrap:wrap;gap:20px;align-items:center"><div class="count" role="group" aria-label="Number of seats"><button id="less" aria-label="One seat less">−</button><output id="n">2</output><button id="more" aria-label="One seat more">+</button></div><button class="btn" id="buy" disabled>Take these seats</button></div></div></section>
+</main>
+<footer><span>Company Norde does not exist. Made as a design for the skill, with photos that are free to use.</span><span>Please do not wear black. The flour wins.</span></footer>
+<script type="module">
+const $ = (s) => document.querySelector(s), lamp = $('#lamp');
+const aim = (x, y) => { const im = lamp.querySelector('.lit'), w = lamp.clientWidth; lamp.style.setProperty('--x', (x / 100 * w - im.offsetLeft) + 'px'); if (y !== undefined) lamp.style.setProperty('--y', y + '%'); };
+lamp.addEventListener('pointermove', (e) => { const r = lamp.getBoundingClientRect(); if (e.target.id === 'beam') return; const x = (e.clientX - r.left) / r.width * 100; aim(x, (e.clientY - r.top) / r.height * 100); $('#beam').value = x; });
+$('#beam').addEventListener('input', (e) => aim(+e.target.value));
+// forty rows of three seats: what is sold, per night
+const nights = [['Wed 4', '20:00', 78], ['Thu 5', '20:00', 120], ['Fri 6', '20:00', 114], ['Sat 7', '17:00', 51]], SEATS = 120, PRICE = 24; let at = -1, n = 2;
+function draw() {
+  $('#n').textContent = n;
+  $('#list').innerHTML = nights.map(([d, t, sold], i) => { const left = SEATS - sold; return `<li><button class="night" data-i="${i}" aria-pressed="${i === at}" ${left ? '' : 'disabled'}><b>${d}</b><span>${t}</span><span class="house" aria-hidden="true">${Array.from({ length: 40 }, (_, k) => `<i class="${k * 3 < sold ? 'f' : i === at && k * 3 < sold + n ? 'y' : ''}"></i>`).join('')}</span><span>${left ? left + ' left' : 'Sold out'}</span></button></li>`; }).join('');
+  if (at < 0) return; const left = SEATS - nights[at][2]; n = Math.min(n, left); $('#n').textContent = n; $('#say').textContent = `${n} seat${n > 1 ? 's' : ''} on ${nights[at][0]}, €${n * PRICE}.${n === left ? ' That is all there is.' : ''}`; $('#buy').disabled = false;
+}
+$('#list').addEventListener('click', (e) => { const b = e.target.closest('.night'); if (b) { at = +b.dataset.i; draw(); document.querySelector(`.night[data-i="${at}"]`).focus(); } });
+$('#less').addEventListener('click', () => { n = Math.max(1, n - 1); draw(); }); $('#more').addEventListener('click', () => { n = Math.min(at < 0 ? 8 : Math.min(8, SEATS - nights[at][2]), n + 1); draw(); });
+$('#buy').addEventListener('click', () => { $('#say').textContent = 'This is a design, so nothing was sold. The flour is real, though.'; });
+draw();
+</script>
+</body>
+</html>
