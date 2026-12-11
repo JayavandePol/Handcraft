@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weft Row: cloth by the metre</title>
+<meta name="description" content="Four cloths from one loom. Pick one, look at the threads, and see what fits on the length you order. A design from the skill; the mill does not exist.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;600&amp;family=Sorts+Mill+Goudy:ital@0;1&amp;display=swap">
+<link rel="stylesheet" href="../../kit/base.css">
+<style>
+:root {
+  --paper: #c9cfce; --ink: #1c2224; --surface: #e4e8e6; --muted: #3f494b; --dye: #a5352a; --on-dye: #fff; --accent: var(--ink); --on-accent: #f2f5f3; --focus: #1c2224;
+  --font-display: "Sorts Mill Goudy", Georgia, serif; --font-body: "Albert Sans", system-ui, sans-serif; --display-weight: 400; --display-tracking: -.035em; --display-leading: .86; --text-body: 1.125rem; --edge: clamp(16px, 2.6vw, 44px);
+}
+.wrap { max-width: 1560px; margin-inline: auto; padding-inline: var(--edge); }
+.btn { display: inline-flex; align-items: center; min-height: 54px; padding: 6px 28px; border: 0; background: var(--accent); color: var(--on-accent); font-weight: 600; text-decoration: none; transition: background-color 200ms; } .btn:hover { background: #3c474a; } .btn:active { translate: 0 2px; }
+/* the rail */
+.rail { position: relative; height: 100svh; min-height: 640px; max-height: 1120px; overflow: clip; --focus: #fff; } .rail .stage, .rail .stage__still { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; } .rail .stage { cursor: pointer; }
+.rail header { position: absolute; z-index: 3; inset: 0 0 auto; background: var(--paper); } .rail header .wrap { display: flex; justify-content: space-between; align-items: center; min-height: 60px; } header a { display: inline-flex; min-height: 44px; align-items: center; text-decoration: none; font-weight: 600; --focus: #1c2224; } header a:hover { text-decoration: underline; text-underline-offset: .3em; } header a:first-child { font: 400 1.5rem/1 var(--font-display); }
+.rail h1 { position: absolute; z-index: 2; left: var(--edge); bottom: 112px; color: #fff; font-size: clamp(4.4rem, 15.4vw, 18.5rem); pointer-events: none; font-style: italic; } .rail h1 span { display: block; margin-left: .9em; }
+.swatches { position: absolute; z-index: 3; inset: auto 0 0; background: var(--paper); --focus: #1c2224; } .swatches .wrap { display: grid; grid-template-columns: repeat(4, 1fr) auto; gap: 0 26px; align-items: stretch; min-height: 88px; } .swatches button:not(.btn) { border: 0; background: none; text-align: left; padding: 12px 0; display: grid; align-content: center; border-top: 5px solid transparent; } .swatches button b { font: 400 1.5rem/1.1 var(--font-display); } .swatches button span { color: var(--muted); } .swatches button:hover b { font-style: italic; } .swatches [aria-pressed=true] { border-top-color: var(--c) !important; } .swatches .btn { align-self: center; }
+/* the threads */
+.close { position: relative; height: 320vh; background: #15191a; color: #f2f5f3; --focus: #f2f5f3; } .close .hold { position: sticky; top: 0; height: 100svh; overflow: clip; } .close .stage { position: absolute; inset: 0; } .close .word { position: absolute; left: var(--edge); bottom: 36px; max-width: 25rem; opacity: 0; translate: 0 18px; transition: opacity 320ms, translate 320ms; background: #15191a; padding: 20px 26px 26px; } .close .word h2, .close .word h3 { font-size: clamp(2.6rem, 1rem + 3.6vw, 5rem); margin-bottom: 14px; line-height: .95; } .close [data-at="0"] .w0, .close [data-at="1"] .w1, .close [data-at="2"] .w2 { opacity: 1; translate: 0 0; } .close .w0 { max-width: none; } .close .w0 h2 { font-size: clamp(3.4rem, 1rem + 7vw, 9rem); margin: 0; }
+/* the length */
+.cut { padding-block: clamp(64px, 7vw, 120px); } .cut h2 { font-size: clamp(3.2rem, 1rem + 8vw, 10rem); margin-bottom: .34em; } .tape { width: 100%; display: block; overflow: visible; height: auto; } .tape text { font: 600 15px var(--font-body); fill: var(--ink); }
+.cut label { display: block; font-weight: 600; margin-top: 22px; } .cut input { appearance: none; width: 100%; height: 56px; margin: 0; background: none; cursor: ew-resize; } .cut input::-webkit-slider-runnable-track { height: 3px; background: var(--ink); } .cut input::-webkit-slider-thumb { appearance: none; width: 44px; height: 44px; margin-top: -21px; border: 0; background: var(--ink); clip-path: polygon(50% 0, 100% 34%, 100% 100%, 0 100%, 0 34%); } .cut input::-moz-range-track { height: 3px; background: var(--ink); } .cut input::-moz-range-thumb { width: 44px; height: 44px; border: 0; border-radius: 0; background: var(--ink); clip-path: polygon(50% 0, 100% 34%, 100% 100%, 0 100%, 0 34%); }
+.bill { display: grid; gap: 24px 60px; align-items: end; margin-top: 30px; } .bill .fits { font: 400 clamp(1.9rem, 1rem + 2.4vw, 3.4rem)/1.04 var(--font-display); letter-spacing: -.02em; max-width: 24ch; } .bill .sum { display: flex; gap: 30px; align-items: end; } .bill .sum b { font: 400 clamp(3.4rem, 1rem + 5vw, 6.4rem)/.8 var(--font-display); letter-spacing: -.04em; }
+footer { background: var(--ink); color: #dfe5e3; padding: 24px 0; } footer .wrap { display: flex; flex-wrap: wrap; gap: 6px 40px; justify-content: space-between; }
+@media (min-width: 900px) { .bill { grid-template-columns: 1fr auto; } }
+@media (max-width: 899px) { .rail h1 { bottom: 196px; font-size: 24vw; } .rail h1 span { margin-left: .3em; } .swatches .wrap { grid-template-columns: 1fr 1fr; gap: 0 18px; padding-bottom: 12px; } .swatches button:not(.btn) { padding: 7px 0; } .swatches button span { font-size: .9375rem; } .swatches .btn { display: none; } .tape text { font-size: 34px; } .tape .s { display: none; } .bill .sum { flex-wrap: wrap; } }
+@media (prefers-reduced-motion: reduce) { .close { height: auto; } .close .hold { position: static; height: auto; padding: 60px var(--edge); } .close .stage { position: relative; height: 60vh; } .close .word { position: static; opacity: 1; translate: none; } }
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
+</head>
+<body>
+<a class="skip" href="#cut">Skip to ordering</a>
+<main id="main">
+  <section class="rail"><header><div class="wrap"><a href="#main">Weft Row</a><a href="#cut">Order a length</a></div></header>
+    <div class="stage" id="rail"><img class="stage__still" src="rail.webp" width="1440" height="900" alt="Four lengths of cloth hanging side by side from a rail: rust red, indigo, moss green and undyed grey"></div>
+    <h1>Feel this <span>one first</span></h1>
+    <div class="swatches"><div class="wrap" id="pick"><button data-i="0" aria-pressed="true"><b>Madder</b><span>Twill, €38 a metre</span></button><button data-i="1" aria-pressed="false"><b>Harbour</b><span>Herringbone, €46</span></button><button data-i="2" aria-pressed="false"><b>Moss</b><span>Plain weave, €29</span></button><button data-i="3" aria-pressed="false"><b>Undyed</b><span>Basket weave, €34</span></button><a class="btn" href="#cut">Order a length</a></div></div></section>
+  <section class="close" id="close"><div class="hold" id="hold" data-at="0"><div class="stage" id="threads"></div>
+    <div class="word w0"><h2>Come closer</h2></div>
+    <div class="word w1"><h3 id="wname">Two over, two under</h3><p id="wtext">Each thread steps one to the side. That makes the slanted line, and it makes rain run off.</p></div>
+    <div class="word w2"><h3>Wool from two farms</h3><p>The light thread runs the length of the cloth and is spun tight. The dyed one crosses it and is left soft.</p></div></div></section>
+  <section class="cut" id="cut"><div class="wrap"><h2>How much is enough?</h2><svg class="tape" viewBox="0 0 1400 420" role="img" aria-labelledby="fits" id="tape"></svg><label>Length<input type="range" id="len" min="5" max="50" value="18" step="1" aria-valuetext="1.8 metres"></label>
+    <div class="bill"><p class="fits" id="fits" aria-live="polite">1.8 metres of Madder is a shirt, and a cushion from what is left.</p><div class="sum"><b id="sum">€68</b><button class="btn" id="add">Cut it for me</button></div></div><p id="done" role="status" style="margin-top:14px;min-height:1.6em"></p></div></section>
+</main>
+<footer><div class="wrap"><span>Weft Row does not exist. Made as a design for the skill.</span><span>Wash cold. Forgive it the first time.</span></div></footer>
+<script type="module" src="cloth.js"></script>
+</body>
+</html>
