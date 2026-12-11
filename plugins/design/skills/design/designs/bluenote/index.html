@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cellar 41: four nights, one band you put together</title>
+<meta name="description" content="Switch on the bass, the drums, the piano and the horn. Then pick a night and a table. A design from the skill; the club does not exist.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Gothic:wdth@75..100&amp;family=Schibsted+Grotesk:wght@400;500;700&amp;display=swap">
+<link rel="stylesheet" href="../../kit/base.css">
+<style>
+:root {
+  --paper: #f1e7d3; --ink: #10131a; --surface: #10131a; --blue: #1f4ed8; --sky: #7fb2f0; --orange: #f2571d; --sun: #f6b21b; --muted: #4a4a47; --accent: #f2571d; --on-accent: #10131a; --focus: #1f4ed8;
+  --font-display: "League Gothic", Impact, sans-serif; --font-body: "Schibsted Grotesk", system-ui, sans-serif; --display-weight: 400; --display-tracking: -.012em; --display-leading: .8; --text-body: 1.125rem; --edge: clamp(14px, 1.8vw, 30px);
+}
+h1, h2, .huge { text-transform: uppercase; }
+.btn { display: inline-flex; align-items: center; min-height: 54px; padding: 6px 24px; border: 0; background: var(--accent); color: var(--on-accent); font-weight: 700; text-decoration: none; } .btn:hover { background: var(--sun); } .btn:active { translate: 0 2px; }
+/* the band: four strips of paper, each one is a switch */
+.poster { height: 100svh; min-height: 660px; max-height: 1180px; display: grid; grid-template-rows: 1fr auto; background: var(--ink); }
+.band { display: grid; grid-template-columns: 1.15fr .8fr 1.3fr .9fr; background: var(--ink); overflow: clip; }
+.part { --off: #d9cdb6; --shape: #bfb198; --two: #a99a80; position: relative; border: 0; padding: 0; background: var(--off); color: var(--ink); overflow: clip; transition: background-color 260ms; text-align: left; }
+.part svg { position: absolute; inset: 0; width: 100%; height: 100%; } .part .say { position: absolute; left: 14px; top: 12px; font: 700 1rem/1.2 var(--font-body); z-index: 2; } .part .say b { display: block; font-weight: 400; }
+.part:focus-visible { outline: 5px solid var(--paper); outline-offset: -8px; }
+.part[aria-pressed=true] { background: var(--bg); --shape: var(--s1); --two: var(--s2); } .part .a { fill: var(--shape); } .part .b { fill: var(--two); } .part .l { fill: none; } .part path, .part rect, .part circle { transition: fill 260ms, stroke 260ms; } .part:hover:not([aria-pressed=true]) { --off: #e5dac4; }
+.bass { --bg: var(--blue); --s1: var(--ink); --s2: var(--sky); } .drums { --bg: var(--sun); --s1: var(--orange); --s2: var(--ink); } .keys { --bg: var(--paper); --s1: var(--ink); --s2: var(--orange); } .horn { --bg: var(--orange); --s1: var(--sun); --s2: var(--ink); } .bass[aria-pressed=true] .say { color: #fff; } .keys .say { background: var(--off); padding: 6px 10px; left: 4px !important; top: 6px !important; } .keys[aria-pressed=true] .say { background: var(--bg); }
+.cut { fill: var(--off); } .part[aria-pressed=true] .cut { fill: var(--bg); }
+.hit { transform-box: fill-box; transform-origin: center; } .ray { transform-origin: 96px 558px; transform: scale(.55); }
+.under { color: var(--paper); padding: 1.6vw var(--edge) .6vw; display: grid; grid-template-columns: auto 1fr; gap: 0 clamp(24px, 4vw, 80px); align-items: end; --focus: #f6b21b; } .under h1 { font-size: 30.5vw; line-height: .735; white-space: nowrap; margin-left: -.02em; } .under div { display: grid; gap: 14px; justify-items: start; padding-bottom: 1.4vw; } .under p { font-size: clamp(1.125rem, 1.6vw, 1.625rem); line-height: 1.25; max-width: 20ch; } .under a { color: inherit; display: inline-flex; min-height: 44px; align-items: center; }
+/* four nights, four posters */
+.nights { padding: clamp(60px, 7vw, 120px) var(--edge) clamp(40px, 5vw, 80px); } .nights h2, .room h2 { font-size: clamp(4.4rem, 15vw, 17rem); margin-bottom: .22em; } .wall { display: grid; gap: 14px; grid-template-columns: repeat(12, 1fr); }
+.bill { position: relative; min-height: 560px; border: 0; padding: 18px; text-align: left; overflow: clip; display: flex; flex-direction: column; justify-content: space-between; color: var(--ink); } .bill .huge { font: 400 10rem/.78 var(--font-display); position: relative; display: block; } .bill .p { font-weight: 500; position: relative; max-width: 25ch; background: inherit; padding: 8px 10px 8px 0; margin-bottom: -8px; } .bill svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.bill[aria-pressed=true]::after { content: "Your night"; position: absolute; right: 14px; top: 14px; background: var(--paper); color: var(--ink); padding: 8px 12px; font-weight: 700; rotate: 3deg; } .bill svg .m { transition: translate 500ms cubic-bezier(.2,.8,.2,1), rotate 500ms cubic-bezier(.2,.8,.2,1); } .bill:hover svg .m { translate: var(--mx, 0) var(--my, 0); rotate: var(--mr, 0deg); }
+.n1 { grid-column: span 5; background: var(--sky); } .n2 { grid-column: span 7; background: var(--ink); color: var(--paper); } .n3 { grid-column: span 8; background: var(--orange); } .n4 { grid-column: span 4; background: var(--paper); box-shadow: inset 0 0 0 3px var(--ink); }
+/* the room */
+.room { background: var(--blue); color: #fff; padding: clamp(60px, 7vw, 120px) var(--edge) clamp(40px, 5vw, 80px); --focus: #fff; } .room .g { display: grid; gap: 30px 60px; } .room svg { width: 100%; height: auto; display: block; } .room text { font: 400 34px var(--font-display); text-transform: uppercase; }
+.table { cursor: pointer; } .table circle.t { fill: #163cae; transition: fill 160ms; } .table text { fill: #fff; } .table:hover circle.t { fill: var(--ink); } .table[aria-checked=true] circle.t { fill: var(--sun); } .table[aria-checked=true] text { fill: var(--ink); } .table[aria-disabled=true] { opacity: .38; cursor: default; } .table:focus-visible { outline: none; } .table:focus-visible circle.t { stroke: #fff; stroke-width: 5; }
+.ticket { background: var(--paper); color: var(--ink); padding: 22px; display: grid; gap: 14px; align-content: space-between; --focus: #1f4ed8; mask: radial-gradient(circle 13px at 0 62%, #0000 98%, #000) 0 0/51% 100% no-repeat, radial-gradient(circle 13px at 100% 62%, #0000 98%, #000) 100% 0/51% 100% no-repeat; } .ticket .huge { font: 400 clamp(5rem, 9vw, 9rem)/.78 var(--font-display); } .ticket dl { display: flex; justify-content: space-between; font-weight: 500; border-top: 2px dashed var(--ink); padding-top: 18px; } .ticket dd { font: 400 3.4rem/.8 var(--font-display); }
+footer { background: var(--ink); color: var(--paper); padding: 22px var(--edge); display: flex; flex-wrap: wrap; gap: 8px 40px; justify-content: space-between; }
+@media (min-width: 900px) { .room .g { grid-template-columns: 1fr 340px; } }
+@media (max-width: 899px) { .band { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; } .under { grid-template-columns: 1fr; padding-top: 14px; } .under h1 { font-size: 39.5vw; } .under div { grid-template-columns: auto auto; justify-content: start; gap: 8px 20px; padding: 18px 0 12px; } .under p { grid-column: 1/-1; max-width: 34ch; } .bill { grid-column: 1/-1; min-height: 440px; } .bill .huge { font-size: 8rem; } .part .say { font-size: .9375rem; } .room text { font-size: 40px; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#nights">Skip to the nights</a>
+<main>
+  <div class="poster"><section class="band" id="band" aria-label="Put the band together">
+    <button class="part bass" data-p="bass" aria-pressed="true"><span class="say">Bass<b>Ines Mora</b></span><svg viewBox="0 0 400 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path class="b" d="M60 900C-30 770 70 690 92 610 60 520 130 430 204 430s150 88 116 180c24 80 118 158 30 290Z"/><path class="a" d="M184-20h40l8 560h-56Z"/><path class="a" d="M112 660c-24 26-20 60 6 66-14-26-8-46-6-66ZM296 660c24 26 20 60-6 66 14-26 8-46 6-66ZM168 716h72l10 26H158Z"/><g fill="none" stroke="#f1e7d3" stroke-width="3"><path class="string" d="M194 0V720"/><path class="string" d="M204 0V720"/><path class="string" d="M214 0V720"/></g></svg></button>
+    <button class="part drums" data-p="drums" aria-pressed="true"><span class="say">Drums<b>Tom Achterberg</b></span><svg viewBox="0 0 300 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g class="hit"><circle class="a" cx="170" cy="250" r="190"/><circle class="b" cx="170" cy="250" r="26"/></g><g class="hit"><circle class="b" cx="90" cy="640" r="150"/><circle class="cut" cx="90" cy="640" r="112"/></g><path class="b" d="M300 430 40 560l8 14 262-118Z"/></svg></button>
+    <button class="part keys" data-p="keys" aria-pressed="true"><span class="say">Piano<b>Oda Lindqvist</b></span><svg viewBox="0 0 520 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true" id="keys"></svg></button>
+    <button class="part horn" data-p="horn" aria-pressed="true"><span class="say">Horn<b>Pell Okafor</b></span><svg viewBox="0 0 320 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g class="ray"><path class="a" d="M96 558 820 60V240ZM96 558 820 360V540ZM96 558 820 680V860ZM96 558 560 1200H330ZM96 558 520-240H300ZM96 558 190-300H-10Z"/></g><circle class="b" cx="96" cy="558" r="104"/><circle class="cut" cx="96" cy="558" r="64"/><circle class="b" cx="96" cy="558" r="24"/></svg></button>
+  </section>
+  <div class="under"><h1>Till two</h1><div><p>Four nights in March at Cellar 41. Tear a player off the poster, or put one back.</p><button class="btn" id="play" aria-pressed="false">Start the band</button><a href="#nights">Pick a night</a></div></div></div>
+  <section class="nights" id="nights"><h2>Four nights</h2><div class="wall" id="wall" role="group" aria-label="Choose a night">
+    <button class="bill n1" data-n="Thu 12" data-who="Mora plays alone" aria-pressed="false"><svg viewBox="0 0 500 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path class="m" style="--my:-16px" d="M300 600V60h60v540Z" fill="#10131a"/><circle class="m" style="--mx:-22px" cx="330" cy="330" r="120" fill="#1f4ed8"/></svg><span class="huge">Thu<br>12</span><span class="p">Ines Mora, one bass, no microphone. Bring a coat, we turn the heating off.</span></button>
+    <button class="bill n2" data-n="Fri 13" data-who="All four" aria-pressed="true"><svg viewBox="0 0 720 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g class="m" style="--mx:-18px"><path d="M300 600 420 0h80L380 600Z" fill="#f2571d"/><path d="M420 600 540 0h80L500 600Z" fill="#f6b21b"/><path d="M540 600 660 0h80L620 600Z" fill="#1f4ed8"/></g></svg><span class="huge">Fri<br>13</span><span class="p">All four. They have never played this set the same way twice, or well.</span></button>
+    <button class="bill n3" data-n="Sat 14" data-who="Okafor, loud" aria-pressed="false"><svg viewBox="0 0 820 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g class="m" style="--mx:20px"><path d="M370 280 940-60V80ZM370 280 940 170V290ZM370 280 940 400V560ZM370 280 680 640H520Z" fill="#f6b21b"/></g><circle cx="400" cy="280" r="84" fill="#10131a"/><circle cx="400" cy="280" r="50" fill="#f2571d"/></svg><span class="huge">Sat<br>14</span><span class="p">Pell Okafor, louder than agreed. The neighbours have tickets.</span></button>
+    <button class="bill n4" data-n="Sun 15" data-who="Lindqvist, slowly" aria-pressed="false"><svg viewBox="0 0 400 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path class="m" style="--my:20px" d="M236 0h54v250h-54ZM318 0h54v250h-54Z" fill="#10131a"/><path d="M0 360h400v26H0Z" fill="#f2571d"/></svg><span class="huge">Sun<br>15</span><span class="p">Oda Lindqvist plays slowly. Home by eleven.</span></button></div></section>
+  <section class="room" id="room"><h2>Sit close</h2><div class="g"><svg viewBox="0 0 1000 620" role="radiogroup" aria-label="Choose a table" id="plan"></svg><div class="ticket"><div><p id="who">All four</p><p class="huge" id="night">Fri 13</p></div><p id="seat" style="max-width:26ch">Table 7. Best sound in the room, says the bar.</p><dl><dt>Two seats,<br>two drinks</dt><dd id="cost">€58</dd></dl><button class="btn" id="book" style="justify-content:center">Hold this table</button><p id="held" role="status"></p></div></div></section>
+</main>
+<footer><span>Cellar 41 does not exist. Made as a design for the skill.</span><span>Last tram at 02:12. They wait if you wave.</span></footer>
+<script type="module" src="band.js"></script>
+</body>
+</html>
