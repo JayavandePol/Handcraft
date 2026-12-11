@@ -36,11 +36,16 @@ export function lightRig(THREE, renderer, scene, name = 'softbox', { shadows = t
     box.position.set(...pos); box.lookAt(0, 0, 0);
     room.add(box); trash.push(geo, mat);
   }
-  const pmrem = new THREE.PMREMGenerator(renderer);
-  const env = pmrem.fromScene(room, 0.035);
-  scene.environment = env.texture;
+  let env = null;
+  const bake = () => { // lives on the graphics card only, so a lost context means baking it again
+    env?.dispose();
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    env = pmrem.fromScene(room, 0.035);
+    scene.environment = env.texture;
+    pmrem.dispose(); trash.forEach((t) => t.dispose());
+  };
+  bake();
   scene.environmentIntensity = spec.env;
-  trash.forEach((t) => t.dispose()); pmrem.dispose();
 
   const key = new THREE.DirectionalLight(opts.keyColor || spec.keyColor || '#ffffff', spec.keyPower);
   key.position.set(...spec.key);
@@ -55,7 +60,7 @@ export function lightRig(THREE, renderer, scene, name = 'softbox', { shadows = t
   fill.position.set(-1, 1.5, 9); scene.add(fill);
 
   return {
-    key, fill, env: env.texture,
+    key, fill, bake, get env() { return env.texture; },
     /** A floor that shows only the shadow, so the object sits on the page itself. */
     floor(y = -1.5, opacity = 0.28) {
       const m = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.ShadowMaterial({ opacity }));

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motion lab: every entrance, scroll scene and CSS depth class</title>
+<meta name="description" content="Test page for motion.css and motion.js. Serve the kit folder over http and open this file.">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="motion.css">
+<style>
+@property --paper { syntax: "<color>"; inherits: true; initial-value: #e8edf0; }
+:root { --paper: #e8edf0; --ink: #14202b; --accent: #c93113; --on-accent: #fff; --font-display: "Arial Black", sans-serif; --font-body: system-ui, sans-serif; --display-weight: 900; --display-tracking: -.03em; --display-leading: 1; --text-hero: clamp(2.4rem, 8vw, 7rem); --text-section: clamp(1.8rem, 4vw, 3.4rem); --text-title: 1.4rem; transition: --paper .7s; }
+[data-world="plum"] { --paper: #f1b6c6; }
+section { padding: 90px 24px; position: relative; background: var(--paper); } .row { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 24px; }
+.b { width: 180px; height: 130px; background: #14202b; color: #fff; display: grid; place-items: center; } .stack .b, .grow .b { width: 100%; height: 60vh; } .c1 { background: #8e2412; } .c2 { background: #17614b; } .c3 { background: #23407e; }
+.js .chapters li { opacity: 1; } @media (prefers-reduced-motion: no-preference) { .js .chapters li { position: absolute; inset: 40vh 24px auto; opacity: 0; transition: opacity .3s; } .js .chapters li.on { opacity: 1; } }
+.bar { position: absolute; left: 0; bottom: 0; height: 10px; width: calc(var(--p) * 100%); background: var(--accent); }
+.cuboid > .b { width: auto; height: auto; } .cuboid > :is(.left, .right) { width: var(--d); } .cuboid > :is(.top, .bottom) { height: var(--d); }
+.flipper { border: 0; padding: 0; background: none; perspective: 900px; }
+</style>
+</head>
+<body>
+<main>
+<section><h1 data-rise>Every way to move, one after the other</h1>
+  <div class="row"><div class="enter wipe b" style="--i:0">wipe</div><div class="enter develop b c1" style="--i:1">develop</div><div class="enter settle b c2" style="--i:2">settle</div><div class="enter unfold b c3" style="--i:3">unfold</div><div class="enter stamp b" style="--i:4">stamp</div>
+  <svg class="enter draw" style="--i:5" width="180" height="130" viewBox="0 0 180 130" role="img" aria-label="A drawn wave"><path pathLength="1" d="M10 70 Q50 -20 90 70 T170 70" fill="none" stroke="currentColor" stroke-width="6"/></svg></div></section>
+<section><h2>tilt, cuboid, flip, fan</h2><div class="row" style="gap:70px;padding:30px">
+  <div class="tilt b c3" id="tilt"><span style="--lift:50">tilt</span></div>
+  <div class="cuboid" id="cuboid" style="--w:130px;--h:170px;--d:60px"><div class="front b">front</div><div class="back b"></div><div class="right b c1"></div><div class="left b c2"></div><div class="top b c3"></div><div class="bottom b"></div></div>
+  <button class="flipper" id="flip" aria-pressed="false" aria-label="Turn the card"><span class="flip"><span class="b">front</span><span class="b c1">back</span></span></button>
+  <div class="fan" id="fan" style="--n:4" tabindex="0" role="group" aria-label="Four cards"><div class="b" style="--i:0">1</div><div class="b c1" style="--i:1">2</div><div class="b c2" style="--i:2">3</div><div class="b c3" style="--i:3">4</div></div></div></section>
+<section data-world="plum"><h2>marquee, and the page changes colour</h2><div class="marquee" id="m" style="margin-top:20px"><div class="marquee__row"><span>Tonight at nine</span><span>Doors at eight</span><span>Bring a coat</span><span>The bar is open</span><span>Tonight at nine</span><span>Doors at eight</span><span>Bring a coat</span><span>The bar is open</span></div></div><button data-marquee-pause="#m" aria-pressed="false" style="min-height:44px;margin-top:16px">Pause</button></section>
+<section><h2>stack</h2><div class="stack" style="--n:3;margin-top:24px"><div class="b c1" style="--i:0">1</div><div class="b c2" style="--i:1">2</div><div class="b c3" style="--i:2">3</div></div></section>
+<div class="rail-pin" id="rail"><div class="rail-pin__hold"><h2 style="padding:24px">rail-pin</h2><ul class="rail-pin__row"><li class="b">1</li><li class="b c1">2</li><li class="b c2">3</li><li class="b c3">4</li><li class="b">5</li><li class="b c1">6</li><li class="b c2">7</li><li class="b c3">8</li><li class="b">9</li><li class="b c1">10</li><li class="b c2" id="last">11</li></ul></div></div>
+<div class="grow" id="grow"><div class="b c2">grow</div></div>
+<div class="chapters" id="ch"><div class="chapters__hold"><h2 style="padding:24px">chapters</h2><ol><li data-step-item>First step</li><li data-step-item>Second step</li><li data-step-item>Third step</li></ol><div class="bar"></div></div></div>
+<section class="depth" style="height:90vh;overflow:clip"><h2>depth and spin</h2><div class="b c1" style="--z:-.6;position:absolute;left:10%;top:40%">far</div><div class="b c3" style="--z:.8;position:absolute;left:40%;top:40%">near</div><div class="b spin" style="position:absolute;right:10%;top:40%">spin</div></section>
+<section class="curtain c1" style="height:80vh;background:#8e2412;color:#fff"><h2>curtain: this one sinks</h2></section>
+<section style="min-height:100vh;background:#14202b;color:#fff"><h2>and this one slides over it</h2></section>
+</main>
+<script type="module">
+import { enter, split, track, worlds, tilt, marquee } from './motion.js';
+document.fonts.ready.then(() => { split('[data-rise]'); enter(); track('#ch', { steps: 3 }); worlds(); tilt(); marquee(); document.querySelector('#flip').onclick = (e) => { const b = e.currentTarget; b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true')); }; document.documentElement.dataset.ready = '1'; });
+</script>
+</body>
+</html>

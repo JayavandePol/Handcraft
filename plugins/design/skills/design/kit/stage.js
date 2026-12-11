@@ -125,7 +125,7 @@ export async function createStage(host, options = {}) {
   const turn = (radians) => { target.dx += radians; target.vx = 0; wake(); };
 
   /* ---------- loop ---------- */
-  let raf = 0, prev = 0, visible = true, paused = false, settled = 0, slow = 0, frames = 0;
+  let raf = 0, prev = 0, inView = true, visible = true, paused = false, settled = 0, slow = 0, frames = 0;
   const still1 = () => reduced.matches || paused;
 
   function draw(dt) {
@@ -168,13 +168,13 @@ export async function createStage(host, options = {}) {
   }
 
   const seen = new IntersectionObserver(([e]) => {
-    visible = e.isIntersecting && !document.hidden;
+    inView = e.isIntersecting; visible = inView && !document.hidden;
     if (visible) wake(); else { cancelAnimationFrame(raf); raf = 0; }
   }, { rootMargin: '10%' });
-  const onHide = () => { visible = !document.hidden; if (visible) wake(); else { cancelAnimationFrame(raf); raf = 0; } };
+  const onHide = () => { visible = inView && !document.hidden; if (visible) wake(); else { cancelAnimationFrame(raf); raf = 0; } };
   const onReduce = () => { if (reduced.matches) freeze(); else { state.still = false; readScroll(); wake(); } };
   const onLost = (e) => { e.preventDefault(); cancelAnimationFrame(raf); raf = 0; host.dataset.stage = 'failed'; };
-  const onBack = () => { host.dataset.stage = 'live'; resize(); wake(); };
+  const onBack = () => { rig.bake(); host.dataset.stage = 'live'; resize(); wake(); };
   const onKey = (e) => {
     if (e.key === 'ArrowLeft') { turn(-0.4); e.preventDefault(); }
     if (e.key === 'ArrowRight') { turn(0.4); e.preventDefault(); }

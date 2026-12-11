@@ -85,10 +85,10 @@
 /* The next section slides over this one, which sinks back and darkens. */
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
-    .curtain { position: sticky; bottom: 0; animation: curtain linear both; animation-timeline: view(); animation-range: exit 0% exit 100%; }
+    .curtain { animation: curtain linear both; animation-timeline: view(); animation-range: exit 0% exit 100%; }
   }
 }
-@keyframes curtain { to { transform: scale(.93) translateY(6%); filter: brightness(.55); } }
+@keyframes curtain { to { transform: translateY(min(60%, 60svh)) scale(.93); filter: brightness(.55); } }
 
 /* Layers at different distances. --z: -1 is far (slow), 1 is near (fast). */
 @media (prefers-reduced-motion: no-preference) {

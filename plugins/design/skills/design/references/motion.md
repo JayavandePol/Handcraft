@@ -71,7 +71,7 @@ All run on the compositor with `animation-timeline`, and are ordinary sections w
 
 `track()` writes `--p` (0 to 1) and `data-step`, and puts `.on` on the current step. Style the rest state so that **all steps are visible and stacked** without script and with reduced motion; hide the others only under `.js` and `(prefers-reduced-motion: no-preference)`.
 
-`curtain` needs the following section to have a background and `position: relative`. An ancestor with `overflow: hidden` breaks every sticky scene: use `overflow: clip`.
+`curtain` needs the following section to have a background, `position: relative` and at least the same height. An ancestor with `overflow: hidden` breaks every sticky scene: use `overflow: clip`.
 
 **Change of world**: `worlds()` sets `data-world` on `<html>` as sections pass the middle. Register the colours with `@property` so they blend:
 
