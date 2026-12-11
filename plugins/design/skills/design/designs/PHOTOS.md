@@ -81,5 +81,9 @@ Every photo in these designs is in the public domain under CC0 and comes from Wi
 | linework | reach.webp | Alex Wong | [Outstretched Arm (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Outstretched_Arm_(Unsplash).jpg) |
 | linework | drawing.webp | Allef Vinicius | [Allef Vinicius 2017-01-29 (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Allef_Vinicius_2017-01-29_(Unsplash).jpg) |
 | linework | water.webp | Prabuddha Sharma | [Prabuddha Sharma 2016 (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Prabuddha_Sharma_2016_(Unsplash).jpg) |
+| reef | sail.webp | Andrew Neel | [WE MUST SAIL, NOT DRIFT (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:WE_MUST_SAIL,_NOT_DRIFT_(Unsplash).jpg) |
+| reef | heel.webp | Alin Meceanu | [Alin Meceanu 2014 (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Alin_Meceanu_2014_(Unsplash).jpg) |
+| reef | dock.webp | Zachary Young | [Zachary Young 2015-11-06 (Unsplash dtAKbP9O9U4).jpg](https://commons.wikimedia.org/wiki/File:Zachary_Young_2015-11-06_(Unsplash_dtAKbP9O9U4).jpg) |
+| reef | calm.webp | Autumn Mott | [Peaceful Sailboat Ride (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Peaceful_Sailboat_Ride_(Unsplash).jpg) |
 
 `lido/photo/caustic.webp` was made from the board photo above. All other pictures in the designs are drawn or rendered with code in this repository.
