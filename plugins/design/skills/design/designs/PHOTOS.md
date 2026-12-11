@@ -43,5 +43,11 @@ Every photo in these designs is in the public domain under CC0 and comes from Wi
 | crust | shelves | Clark Young | [Loaves of Bread (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Loaves_of_Bread_(Unsplash).jpg) |
 | crust | hands | Kate Remmer | [Man holding bread (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Man_holding_bread_(Unsplash).jpg) |
 | crust | flour | Gaelle Marcel | [Making Bread (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Making_Bread_(Unsplash).jpg) |
+| roast | green | Joshua Newton | [Joshua Newton 2016-10-01 (Unsplash XpyD7z6AP4g).jpg](https://commons.wikimedia.org/wiki/File:Joshua_Newton_2016-10-01_(Unsplash_XpyD7z6AP4g).jpg) |
+| roast | medium | Mark Daynes | [Coffee beans (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Coffee_beans_(Unsplash).jpg) |
+| roast | dark | www.Pixel.la | [A lot of coffee beans.jpg](https://commons.wikimedia.org/wiki/File:A_lot_of_coffee_beans.jpg) |
+| roast | pair | nousnou iwasaki | [Nousnou iwasaki 2015 (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Nousnou_iwasaki_2015_(Unsplash).jpg) |
+| roast | drum | bo smith | [Coffee beans 2015 (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Coffee_beans_2015_(Unsplash).jpg) |
+| roast | grind | Nathan Dumlao | [Just Grind it Out (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Just_Grind_it_Out_(Unsplash).jpg) |
 
 `lido/photo/caustic.webp` was made from the board photo above. All other pictures in the designs are drawn or rendered with code in this repository.
