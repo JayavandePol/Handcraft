@@ -8,8 +8,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&amp;family=Karla:wght@400..700&amp;display=swap">
 <link rel="stylesheet" href="tokens.css">
-<link rel="stylesheet" href="../../plugins/design/skills/design/kit/base.css">
-<link rel="stylesheet" href="../../plugins/design/skills/design/kit/motion.css">
+<link rel="stylesheet" href="../../kit/base.css">
+<link rel="stylesheet" href="../../kit/motion.css">
 <style>
 @property --paper { syntax: "<color>"; inherits: true; initial-value: #f3c613; }
 html { transition: --paper .6s var(--ease-in-out); }
@@ -125,7 +125,7 @@ for (const t of range) { const li = document.createElement('li'), b = document.c
 $('#order').onclick = () => { $('[data-left]').textContent = 'This is an example, so nothing was ordered'; };
 draw();
 
-const [{ createStage, beat }, { artwork }, { tin }] = await Promise.all([import('../../plugins/design/skills/design/kit/stage.js'), import('../../plugins/design/skills/design/kit/objects.js'), import('./tin.js')]);
+const [{ createStage, beat }, { artwork }, { tin }] = await Promise.all([import('../../kit/stage.js'), import('../../kit/objects.js'), import('./tin.js')]);
 stage = await createStage($('#tin'), {
   light: 'softbox', track: '#journey', distance: 11,
   async build({ scene, rig }) {

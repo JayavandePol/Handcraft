@@ -1,6 +1,6 @@
 /* A fish tin that opens: body, rim, a lid that rolls up round a key, five sardines in oil. */
 import * as THREE from 'three';
-import { finishes } from '../../plugins/design/skills/design/kit/objects.js';
+import { finishes } from '../../kit/objects.js';
 
 const W = 3.7, H = 2.4, D = 0.78, R = 0.82;
 

@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Suez+One&amp;family=Assistant:wght@400..700&amp;display=swap">
 <link rel="stylesheet" href="tokens.css">
-<link rel="stylesheet" href="../../plugins/design/skills/design/kit/base.css">
+<link rel="stylesheet" href="../../kit/base.css">
 <style>
 .wrap { max-width: var(--measure); margin-inline: auto; padding-inline: var(--edge); width: 100%; }
 .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 12px 24px; border: 0; border-radius: var(--radius-control); background: var(--ink); color: var(--paper); font-weight: 700; text-decoration: none; transition: transform 120ms; }
@@ -73,7 +73,7 @@ let chosen = -1, pointed = -1, stage;
 rows.forEach((b, i) => { const at = (v) => () => { pointed = v; stage?.wake(); }; b.onpointerenter = b.onfocus = at(i); b.onpointerleave = b.onblur = at(-1);
   b.onclick = () => { chosen = chosen === i ? -1 : i; rows.forEach((r, k) => r.setAttribute('aria-pressed', String(k === chosen))); $('#room').selectedIndex = Math.max(0, chosen); stage?.wake(); }; });
 
-const [THREE, { createStage, beat }, { terrain }, { house }] = await Promise.all([import('three'), import('../../plugins/design/skills/design/kit/stage.js'), import('../../plugins/design/skills/design/kit/scenes/terrain.js'), import('./house.js')]);
+const [THREE, { createStage, beat }, { terrain }, { house }] = await Promise.all([import('three'), import('../../kit/stage.js'), import('../../kit/scenes/terrain.js'), import('./house.js')]);
 /* the evening: scroll position, minutes after midnight, sky, sunlight, its strength, light from the sky, height of the sun */
 const evening = [
   [0.00, 1060, '#f2b98a', '#ffd19a', 3.4, 0.62, 5.4], [0.26, 1130, '#ef9d66', '#ffae62', 3.2, 0.5, 3.2], [0.44, 1190, '#b24a30', '#ff7a3c', 1.9, 0.34, 0.6],
