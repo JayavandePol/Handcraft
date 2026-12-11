@@ -1,7 +1,7 @@
 ---
 name: lens
 lead: person
-for: optician, glasses, doctor, dentist, lawyer, research, investigation, accountant, consultant, watchmaker
+for: optician, glasses, doctor, dentist, dental practice, lawyer, law firm, research, investigation, accountant, consultant, watchmaker
 feel: precise, human, dry
 opens: one face fills the screen, and a glass enlarges whatever you point at
 shows: one strong portrait, and details worth enlarging
