@@ -68,5 +68,8 @@ Every photo in these designs is in the public domain under CC0 and comes from Wi
 | scoop | cone-cut.webp (cut out) | Rachael Gorjestani | [Rachael Gorjestani 2016-10-26 (Unsplash HLt6jQLf J0).jpg](https://commons.wikimedia.org/wiki/File:Rachael_Gorjestani_2016-10-26_(Unsplash_HLt6jQLf_J0).jpg) |
 | scoop | bowls.webp | Andris Romanovskis | [Andris Romanovskis 2017 (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Andris_Romanovskis_2017_(Unsplash).jpg) |
 | scoop | dropped.webp | Evan Kirby | [Melting Ice Cream (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Melting_Ice_Cream_(Unsplash).jpg) |
+| curtain | curtain.webp | Jad Limcaco | [New Amsterdam Theatre, New York, United States (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:New_Amsterdam_Theatre,_New_York,_United_States_(Unsplash).jpg) |
+| curtain | hall.webp | chuttersnap | [Rehearsing for the violin concert (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Rehearsing_for_the_violin_concert_(Unsplash).jpg) |
+| curtain | aisle.webp | Charlie Foster | [Auditorium aisle (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Auditorium_aisle_(Unsplash).jpg) |
 
 `lido/photo/caustic.webp` was made from the board photo above. All other pictures in the designs are drawn or rendered with code in this repository.
