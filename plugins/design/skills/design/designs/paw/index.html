@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linden Street Vets: who is in the waiting room</title>
+<meta name="description" content="A small animal practice. The morning's waiting room is a ledger, and the blank tag on a corgi's collar takes your own pet's name. A design from the skill; the practice is invented.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap">
+<link rel="stylesheet" href="../../kit/base.css">
+<style>
+:root {
+  --paper: #f3f4f2; --surface: #fff; --ink: #18201d; --muted: #4f5955; --accent: #1b7a5c; --on-accent: #fff; --focus: #1b7a5c;
+  --font-display: "Sora", system-ui, sans-serif; --font-body: "IBM Plex Sans", system-ui, sans-serif; --display-weight: 800; --display-tracking: -.03em; --display-leading: .95; --text-body: 1.0625rem; --edge: clamp(18px, 4vw, 64px);
+  --studio: #343535; --on-studio: #eef0ee; --mint: #86d9bd;
+}
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 6px 22px; border: 0; background: var(--accent); color: #fff; font-weight: 600; text-decoration: none; cursor: pointer; } .btn:hover { background: #135d46; } .btn:active { translate: 0 2px; } .btn:disabled { background: #cfd5d2; color: #3f4744; cursor: default; }
+/* the waiting room: the dog on the left looks across at the morning's ledger, both on the photo's own studio grey */
+.open { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); min-height: 100svh; background: var(--studio); color: var(--on-studio); }
+.open > img { width: 100%; height: 100%; object-fit: cover; object-position: 54% 40%; -webkit-mask-image: linear-gradient(90deg, #000 70%, transparent); mask-image: linear-gradient(90deg, #000 70%, transparent); }
+.desk { display: grid; align-content: start; padding: 0 var(--edge) 48px clamp(8px, 2vw, 24px); }
+.desk nav { display: flex; gap: 22px; align-items: center; min-height: 72px; }
+.desk nav a { display: inline-flex; align-items: center; min-height: 44px; color: var(--on-studio); font-weight: 600; text-decoration: none; } .desk nav a:first-child { margin-right: auto; font: 800 1.25rem/1 var(--font-display); } .desk nav a:hover { text-decoration: underline; text-underline-offset: .25em; }
+.desk h1 { margin-top: clamp(16px, 5svh, 56px); font-size: clamp(2.5rem, 1rem + 3.4vw, 4.75rem); max-width: 12ch; }
+.desk .when { margin-top: 10px; color: #c2c8c5; }
+.ledger { width: 100%; margin-top: 22px; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.ledger th { padding: 6px 10px 6px 0; text-align: left; font-size: .8125rem; font-weight: 600; color: #b5bcb8; border-bottom: 1px solid #5d6260; }
+.ledger td { padding: 9px 10px 9px 0; border-bottom: 1px solid #4a4e4c; vertical-align: top; }
+.ledger td:first-child { font-weight: 600; width: 4.2em; } .ledger td small { display: block; color: #b5bcb8; font-size: .875rem; }
+.ledger td:last-child { text-align: right; padding-right: 0; white-space: nowrap; }
+.ledger .done td { color: #9aa29e; } .ledger .done td:last-child, .ledger .later td:last-child { color: #9aa29e; }
+.ledger .room td:last-child { color: var(--mint); font-weight: 600; }
+.ledger .wait td:last-child { color: #f0d58b; font-weight: 600; }
+.desk .acts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.desk .btn { background: var(--mint); color: #10241c; } .desk .btn:hover { background: #a6e6d0; }
+/* the tag: the blank tag on the corgi's collar, close up, takes the name you type */
+.tag { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 88px); align-items: center; padding: clamp(64px, 8vw, 128px) var(--edge); background: var(--paper); }
+.zoom { position: relative; aspect-ratio: 1; max-width: 620px; background: #777 url(photo/corgi.webp) 61.9% 72.5% / 900% auto no-repeat; }
+.zoom .face { position: absolute; left: 35.5%; top: 41%; width: 31.5%; height: 25%; display: grid; place-content: center; text-align: center; rotate: -2deg; color: #3d3f3f; text-shadow: 0 1px 0 rgb(255 255 255 / .7), 0 -1px 0 rgb(0 0 0 / .25); font-family: var(--font-display); font-weight: 700; line-height: 1.05; }
+.zoom .face b { font-size: var(--n, 2rem); } .zoom .face span { margin-top: 4px; font-size: clamp(.625rem, .4rem + .6vw, .9375rem); font-weight: 500; }
+.zoom p { position: absolute; left: 0; bottom: 0; padding: 8px 14px; background: var(--ink); color: #fff; font-size: .9375rem; }
+.tag h2 { font-size: clamp(2.5rem, 1rem + 3.2vw, 4.5rem); max-width: 12ch; }
+.tag .lede { margin-top: 14px; max-width: 42ch; line-height: 1.55; color: var(--muted); }
+.tag form { display: grid; gap: 16px; margin-top: 26px; max-width: 440px; }
+.tag label { display: grid; gap: 6px; font-weight: 600; } .tag label small { font-weight: 400; color: var(--muted); }
+.tag input[type=text], .tag input[type=tel] { min-height: 50px; padding: 0 14px; border: 2px solid #b9c1bd; background: var(--surface); font: inherit; } .tag input:focus { outline: 3px solid var(--focus); outline-offset: 1px; border-color: var(--ink); }
+.tag .note { min-height: 3em; line-height: 1.5; }
+/* the quiet room: a dog under a chair, and the promise beside it */
+.quiet { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); background: var(--surface); }
+.quiet .t { padding: clamp(48px, 6vw, 104px) var(--edge); }
+.quiet h2 { font-size: clamp(2.25rem, 1rem + 2.8vw, 4rem); max-width: 12ch; }
+.quiet ul { margin: 22px 0 0; padding: 0; list-style: none; } .quiet li { padding: 12px 0; border-top: 1px solid #d5dbd8; line-height: 1.5; } .quiet li b { display: block; }
+.quiet img { width: 100%; height: 100%; min-height: 460px; object-fit: cover; object-position: 50% 45%; }
+footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px 40px; padding: clamp(48px, 6vw, 88px) var(--edge) 32px; background: var(--studio); color: var(--on-studio); }
+footer .big { font: 800 clamp(2rem, 1rem + 2.4vw, 3.5rem)/1 var(--font-display); letter-spacing: -.03em; max-width: 16ch; }
+footer dl { display: grid; grid-template-columns: auto auto; gap: 6px 24px; margin: 0; } footer dt { font-weight: 600; } footer dd { margin: 0; color: #c2c8c5; }
+footer .end { flex-basis: 100%; padding-top: 18px; border-top: 1px solid #4a4e4c; color: #b5bcb8; font-size: .9375rem; }
+@media (max-width: 900px) {
+  .open { display: flex; flex-direction: column; min-height: 0; padding-bottom: 28px; }
+  .desk { display: contents; } .desk > * { margin-inline: var(--edge); } .desk .ledger { width: calc(100% - 2 * var(--edge)); }
+  .desk nav { order: -1; } .desk nav a:not(:first-child):not(:last-child) { display: none; }
+  .open > img { order: 0; height: 62vw; object-position: 54% 30%; -webkit-mask-image: linear-gradient(180deg, #000 72%, transparent); mask-image: linear-gradient(180deg, #000 72%, transparent); }
+  .desk h1, .desk .when, .desk .ledger, .desk .acts { order: 1; }
+  .desk h1 { margin-top: 0; font-size: clamp(2.25rem, 1rem + 6vw, 3rem); }
+  .ledger th:nth-child(3), .ledger td:nth-child(3) { display: none; }
+  .tag { grid-template-columns: 1fr; } .quiet { grid-template-columns: 1fr; } .quiet img { min-height: 0; height: 66vw; order: -1; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the tag</a>
+<header class="open">
+  <img src="photo/corgi.webp" srcset="photo/corgi-s.webp 900w, photo/corgi.webp 1800w" sizes="(max-width: 900px) 100vw, 48vw" width="1800" height="1200" alt="Black and white portrait of a corgi sitting against a grey studio wall, looking to the right, a blank tag on its collar.">
+  <div class="desk">
+    <nav aria-label="Main"><a href="#main">Linden Street Vets</a><a href="#main">Name tags</a><a href="#quiet">Scared dogs</a><a href="#hours">Hours</a></nav>
+    <h1>Who is in the waiting room</h1>
+    <p class="when" id="when">Monday morning at 10:20. Two vets, one nurse, one room for cats.</p>
+    <table class="ledger" id="ledger">
+      <thead><tr><th scope="col">Time</th><th scope="col">Patient</th><th scope="col">For</th><th scope="col">Now</th></tr></thead>
+      <tbody>
+        <tr data-t="08:30"><td>08:30</td><td>Bram<small>labrador, 9</small></td><td>Yearly jabs</td><td></td></tr>
+        <tr data-t="09:00"><td>09:00</td><td>Mies<small>cat, 14</small></td><td>Teeth</td><td></td></tr>
+        <tr data-t="09:30"><td>09:30</td><td>Otto<small>rabbit, 3</small></td><td>Nails</td><td></td></tr>
+        <tr data-t="09:50"><td>09:50</td><td>Pip<small>guinea pig, 2</small></td><td>Weighing</td><td></td></tr>
+        <tr data-t="10:10"><td>10:10</td><td>Saar<small>corgi, 5</small></td><td>Ear check</td><td></td></tr>
+        <tr data-t="10:30"><td>10:30</td><td>Duco<small>beagle, 7</small></td><td>Limping, left front</td><td></td></tr>
+        <tr data-t="10:50"><td>10:50</td><td>Fien<small>cat, 1</small></td><td>Stitches out</td><td></td></tr>
+        <tr data-t="11:20"><td>11:20</td><td>Kees<small>budgie, 4</small></td><td>Beak trim</td><td></td></tr>
+      </tbody>
+    </table>
+    <p class="acts"><a class="btn" href="#hours">Call for a time</a></p>
+  </div>
+</header>
+<main id="main">
+  <section class="tag" aria-labelledby="tag-h">
+    <div class="zoom" id="zoom" aria-hidden="true">
+      <div class="face"><b id="tName">SAAR</b><span id="tPhone">06 1234 5678</span></div>
+      <p>The tag on Saar's collar, close up</p>
+    </div>
+    <div>
+      <h2 id="tag-h">A name on the collar, while you wait</h2>
+      <p class="lede">Most lost dogs come home by their tag, not their chip. We engrave one at the desk in five minutes. Brass or steel, €9.</p>
+      <form id="form" novalidate>
+        <label for="name">Name on the tag<small>up to 10 letters</small><input id="name" type="text" maxlength="10" autocomplete="off" value="Saar"></label>
+        <label for="phone">Phone number<small>the one you answer</small><input id="phone" type="tel" maxlength="14" autocomplete="off" value="06 1234 5678"></label>
+        <p class="note" id="note" aria-live="polite">This is how it reads on a tag this size. Type your own.</p>
+        <p><button class="btn" id="go" type="submit">Engrave it at the desk</button></p>
+      </form>
+    </div>
+  </section>
+  <section class="quiet" id="quiet" aria-labelledby="quiet-h">
+    <div class="t">
+      <h2 id="quiet-h">For dogs that hide under the chair</h2>
+      <ul>
+        <li><b>The first or the last time of the day</b>so the waiting room is empty.</li>
+        <li><b>Wait in the car</b>and we call you in when the room is ready.</li>
+        <li><b>A treat before anything else</b>Bring the ones that work at home.</li>
+      </ul>
+    </div>
+    <img src="photo/under.webp" srcset="photo/under-s.webp 800w, photo/under.webp 1400w" sizes="(max-width: 900px) 100vw, 56vw" width="1400" height="933" alt="A white and brown dog lying flat under a dining chair, looking up at the camera." loading="lazy">
+  </section>
+</main>
+<footer id="hours">
+  <p class="big">Open every weekday, and on call at night</p>
+  <dl><dt>Mon to Fri</dt><dd>08:00 to 18:00</dd><dt>Saturday</dt><dd>09:00 to 12:00</dd><dt>Night</dt><dd>030 555 0123</dd></dl>
+  <p class="end">Linden Street Vets does not exist. Made as a design for the skill, with photos that are free to use; the animals' names are made up.</p>
+</footer>
+<noscript><p style="padding: 16px var(--edge)">Without JavaScript the ledger shows the times only and the tag keeps the sample name. Tags are €9 at the desk.</p></noscript>
+<script type="module">
+const $ = (s) => document.querySelector(s);
+// the ledger: each patient is done, in the room or waiting, as of a moment this morning
+const min = (hm) => { const [h, m] = hm.split(':').map(Number); return h * 60 + m; };
+const NOW = min('10:20');
+const rows = [...document.querySelectorAll('#ledger tbody tr')];
+rows.forEach((r, i) => {
+  const t = min(r.dataset.t), next = rows[i + 1] ? min(rows[i + 1].dataset.t) : t + 20;
+  const state = next <= NOW ? 'done' : t <= NOW ? 'room' : t - NOW <= 40 ? 'wait' : 'later';
+  r.className = state; r.lastElementChild.textContent = { done: 'home again', room: 'in room 1', wait: t - NOW <= 15 ? 'next' : 'waiting', later: 'not here yet' }[state];
+});
+// the tag: the name shrinks to stay on the face of the tag
+const name = $('#name'), phone = $('#phone'), face = $('#zoom .face'), note = $('#note'), go = $('#go');
+function engrave() {
+  const n = name.value.trim().replace(/\s+/g, ' ').toUpperCase(), p = phone.value.replace(/[^\d +]/g, '').trim();
+  $('#tName').textContent = n || ' '; $('#tPhone').textContent = p;
+  const w = face.getBoundingClientRect().width || 180;
+  face.style.setProperty('--n', Math.min(w / 3.2, (w * 1.35) / Math.max(3, n.length)) + 'px');
+  const digits = p.replace(/\D/g, '').length;
+  go.disabled = !n || digits < 8; go.textContent = 'Engrave it at the desk';
+  note.textContent = !n ? 'A tag without a name helps nobody. Type the name they answer to.'
+    : digits < 8 ? 'Add a phone number of at least eight digits; it is the line that brings them home.'
+    : `${n.length} letters and ${digits} digits fit on this tag. Steel or brass, €9, five minutes at the desk.`;
+}
+name.addEventListener('input', engrave); phone.addEventListener('input', engrave); addEventListener('resize', engrave);
+$('#form').addEventListener('submit', (e) => { e.preventDefault(); if (go.disabled) return; note.textContent = `Ordered: a tag for ${name.value.trim()}. Pick it up at the desk today; pay when you collect.`; go.disabled = true; go.textContent = 'Ordered'; });
+engrave();
+</script>
+</body>
+</html>

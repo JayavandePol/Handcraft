@@ -107,5 +107,7 @@ Every photo in these designs is in the public domain under CC0 and comes from Wi
 | scale | hand.webp | Tadas Mikuckis | [Piano time (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Piano_time_(Unsplash).jpg) |
 | scale | inside.webp | Markus Gjengaar | [Markus Gjengaar 2016 (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Markus_Gjengaar_2016_(Unsplash).jpg) |
 | scale | room.webp | Lauren Mancke | [Lauren Mancke 2016 (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Lauren_Mancke_2016_(Unsplash).jpg) |
+| paw | corgi.webp | Aaron Barnaby | [Monochrome vegas dog (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Monochrome_vegas_dog_(Unsplash).jpg) |
+| paw | under.webp | Mike Burke | [Bel Air, Maryland dog (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Bel_Air,_Maryland_dog_(Unsplash).jpg) |
 
 `lido/photo/caustic.webp` was made from the board photo above. All other pictures in the designs are drawn or rendered with code in this repository.
