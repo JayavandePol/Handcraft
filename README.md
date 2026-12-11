@@ -56,37 +56,81 @@ Ask for a page and you get one idea that belongs to your subject, instead of the
 
 ### What is in it
 
-| | |
-| :-- | :-- |
-| **46 complete designs** | Working pages, each with its own composition, type, copy and interaction, a design book that says what to take and what never to do, and a picture. The picker deals three that fit your brief, always led by different things, and skips the ones it used last. |
-| **Photos used well** | The whole first screen as a photo, a person cut out to stand in front of the name, a photo cropped to its own shape, text in the quiet part instead of under a dark veil, and never over a face. |
-| **86 palettes** | Colour and type for when you make a design of your own. |
-| **3D that belongs** | Cans, bottles, boxes, books, letters, cloth, landscapes and more, with studio light and real shadows. Your own models work too. Every 3D scene has a still picture behind it for slow phones. |
-| **Motion** | Seven ways to enter, seven scroll scenes and two dials, from completely still to cinematic. It respects reduced motion. |
-| **No generated look** | A list of what gives generated pages away, each with something better to do, and a script that finds it in your code. |
-| **A second pair of eyes** | Opens your page in Chrome at three widths, photographs it, and tests contrast, overflow, tap targets, empty 3D, missing script and more. |
-| **Shops** | Product pages, carts and checkouts, with notes for Shopify, WooCommerce and PrestaShop. |
+- **46 complete designs.** Working pages, each with its own composition, type, copy and interaction, a design book that says what to take and what never to do, and a picture. The picker deals three that fit your brief, always led by different things, and skips the ones it used last.
+- **Photos used well.** The whole first screen as a photo, a person cut out to stand in front of the name, a photo cropped to its own shape, text in the quiet part instead of under a dark veil, and never over a face.
+- **86 palettes.** Colour and type for when you make a design of your own.
+- **3D that belongs.** Cans, bottles, boxes, books, letters, cloth, landscapes and more, with studio light and real shadows. Your own models work too. Every 3D scene has a still picture behind it for slow phones.
+- **Motion.** Seven ways to enter, seven scroll scenes and two dials, from completely still to cinematic. It respects reduced motion.
+- **No generated look.** A list of what gives generated pages away, each with something better to do, and a script that finds it in your code.
+- **A second pair of eyes.** Opens your page in Chrome at three widths, photographs it, and tests contrast, overflow, tap targets, empty 3D, missing script and more.
+- **Shops.** Product pages, carts and checkouts, with notes for Shopify, WooCommerce and PrestaShop.
 
-**References are optional.** Add a link or a screenshot of something you like, and the skill takes the idea from it, not the pictures, text or code. It contains no real websites itself.
+### Steering it
+
+- **Two dials.** Motion and Depth both run from 0 to 3. Say "calmer" or "more 3D" at any time.
+- **References are optional.** Add a link or a screenshot of something you like, and the skill takes the idea from it, not the pictures, text or code. It contains no real websites itself.
 
 ```
 /design:design a site for my bakery, calm like https://example.com
 ```
 
-Two dials decide how far it goes. **Motion** and **Depth** both run from 0 to 3. Say "calmer" or "more 3D" at any time.
-
 ### The designs
 
-Every design is a whole page for a business that does not exist. Open the folder for its picture, its design book and its code.
+Every design is a whole page for a business that does not exist. Open a folder for its picture, its design book and its code.
 
-| Led by | Designs |
-| :-- | :-- |
-| **a photo** | [lido](plugins/design/skills/design/designs/lido) a sea pool, the whole screen is the photo · [foghorn](plugins/design/skills/design/designs/foghorn) a bell tower hotel above the fog · [wheel](plugins/design/skills/design/designs/wheel) a pottery class, cropped to the wheel · [shade](plugins/design/skills/design/designs/shade) a restaurant, the name lies on the plank · [crust](plugins/design/skills/design/designs/crust) a bakery, the name cut from a loaf · [roast](plugins/design/skills/design/designs/roast) a coffee roaster, raw and roasted side by side · [contact](plugins/design/skills/design/designs/contact) a wedding photographer on a contact sheet · [crimp](plugins/design/skills/design/designs/crimp) a climbing gym, routes ringed on the real holds · [scoop](plugins/design/skills/design/designs/scoop) an ice cream parlour with tubs that empty · [curtain](plugins/design/skills/design/designs/curtain) a theatre, the curtain parts as you scroll · [quiet](plugins/design/skills/design/designs/quiet) a library, a walk from the door to your desk · [swell](plugins/design/skills/design/designs/swell) a surf school, the tide comes up the sand · [reef](plugins/design/skills/design/designs/reef) a sailing school, the name on a sail · [fade](plugins/design/skills/design/designs/fade) a barbershop, the fade drawn on a head · [vintage](plugins/design/skills/design/designs/vintage) a vineyard through twelve months · [margin](plugins/design/skills/design/designs/margin) a second-hand bookshop with notes in the margin · [spoke](plugins/design/skills/design/designs/spoke) a bike repair shop with a repair slip · [bulb](plugins/design/skills/design/designs/bulb) a bulb grower, three tulip fields · [scale](plugins/design/skills/design/designs/scale) a piano school with keys you can hear · [paw](plugins/design/skills/design/designs/paw) a vet, the morning list beside a dog · [fetch](plugins/design/skills/design/designs/fetch) a shelter, a pile of prints that sorts to your home · [cleaver](plugins/design/skills/design/designs/cleaver) a butcher, cut the steak to your thickness · [bite](plugins/design/skills/design/designs/bite) a dentist, tap the tooth that hurts · [plan](plugins/design/skills/design/designs/plan) an architect, measure a facade in metres · [nave](plugins/design/skills/design/designs/nave) a choir, sing a note and find your part · [stall](plugins/design/skills/design/designs/stall) a market stall, prices that drop by the hour · [last](plugins/design/skills/design/designs/last) a shoemaker with a loupe over worn boots · [comb](plugins/design/skills/design/designs/comb) a beekeeper, the comb fills through the summer |
-| **a person** | [petal](plugins/design/skills/design/designs/petal) a florist, her crown is a letter · [blackbox](plugins/design/skills/design/designs/blackbox) a dance company, a body in front of type · [heat](plugins/design/skills/design/designs/heat) a running club with a start test · [lens](plugins/design/skills/design/designs/lens) an optician with a magnifier you move · [linework](plugins/design/skills/design/designs/linework) a tattoo studio, a ring sized in centimetres on an arm |
-| **type** | [gazette](plugins/design/skills/design/designs/gazette) a town paper as a front page |
-| **drawing** | [bluenote](plugins/design/skills/design/designs/bluenote) a jazz club in cut paper, with sound · [assay](plugins/design/skills/design/designs/assay) test results you can read |
-| **a working tool** | [flightdeck](plugins/design/skills/design/designs/flightdeck) a yard planner on a departure board · [passbook](plugins/design/skills/design/designs/passbook) a savings account as a paper book · [cabinet](plugins/design/skills/design/designs/cabinet) an arcade game that fills the screen · [switchboard](plugins/design/skills/design/designs/switchboard) automation with cables you pull |
-| **3D** | [tin](plugins/design/skills/design/designs/tin) a fish tin that opens as you scroll · [reactor](plugins/design/skills/design/designs/reactor) a battery in a steel box · [orchard](plugins/design/skills/design/designs/orchard) apple trees to adopt · [whitecube](plugins/design/skills/design/designs/whitecube) a gallery room you stand in · [selvedge](plugins/design/skills/design/designs/selvedge) cloth that moves in the wind · [mesa](plugins/design/skills/design/designs/mesa) a house in the dunes at sunset |
+<p align="center">
+  <img src="assets/design/new.webp" width="100%" alt="The 25 designs added in 0.4.0, each built around a photo: a bakery, a coffee roaster, a wedding photographer, a climbing gym, an ice cream parlour, a theatre, a library, a surf school, a tattoo studio, a sailing school, a barbershop, a vineyard, a bookshop, a bike repair shop, a bulb grower, a piano school, a vet, an animal shelter, a butcher, a dentist, an architect, a choir, a market stall, a shoemaker and a beekeeper">
+  <br><sub>New in 0.4.0: 25 designs built around a photo, each with something on it you can use.</sub>
+</p>
+
+**Led by a photo** (28)
+
+| Design | Page | Design | Page |
+| :-- | :-- | :-- | :-- |
+| [**lido**](plugins/design/skills/design/designs/lido) | a sea pool, the whole screen is the photo | [**foghorn**](plugins/design/skills/design/designs/foghorn) | a bell tower hotel above the fog |
+| [**wheel**](plugins/design/skills/design/designs/wheel) | a pottery class, cropped to the wheel | [**shade**](plugins/design/skills/design/designs/shade) | a restaurant, the name lies on the plank |
+| [**crust**](plugins/design/skills/design/designs/crust) | a bakery, the name cut from a loaf | [**roast**](plugins/design/skills/design/designs/roast) | a coffee roaster, raw and roasted side by side |
+| [**contact**](plugins/design/skills/design/designs/contact) | a wedding photographer on a contact sheet | [**crimp**](plugins/design/skills/design/designs/crimp) | a climbing gym, routes ringed on the real holds |
+| [**scoop**](plugins/design/skills/design/designs/scoop) | an ice cream parlour with tubs that empty | [**curtain**](plugins/design/skills/design/designs/curtain) | a theatre, the curtain parts as you scroll |
+| [**quiet**](plugins/design/skills/design/designs/quiet) | a library, a walk from the door to your desk | [**swell**](plugins/design/skills/design/designs/swell) | a surf school, the tide comes up the sand |
+| [**reef**](plugins/design/skills/design/designs/reef) | a sailing school, the name on a sail | [**fade**](plugins/design/skills/design/designs/fade) | a barbershop, the fade drawn on a head |
+| [**vintage**](plugins/design/skills/design/designs/vintage) | a vineyard through twelve months | [**margin**](plugins/design/skills/design/designs/margin) | a second-hand bookshop with notes in the margin |
+| [**spoke**](plugins/design/skills/design/designs/spoke) | a bike repair shop with a repair slip | [**bulb**](plugins/design/skills/design/designs/bulb) | a bulb grower, three tulip fields |
+| [**scale**](plugins/design/skills/design/designs/scale) | a piano school with keys you can hear | [**paw**](plugins/design/skills/design/designs/paw) | a vet, the morning list beside a dog |
+| [**fetch**](plugins/design/skills/design/designs/fetch) | a shelter, prints that sort to your home | [**cleaver**](plugins/design/skills/design/designs/cleaver) | a butcher, cut the steak to your thickness |
+| [**bite**](plugins/design/skills/design/designs/bite) | a dentist, tap the tooth that hurts | [**plan**](plugins/design/skills/design/designs/plan) | an architect, measure a facade in metres |
+| [**nave**](plugins/design/skills/design/designs/nave) | a choir, sing a note and find your part | [**stall**](plugins/design/skills/design/designs/stall) | a market stall, prices drop by the hour |
+| [**last**](plugins/design/skills/design/designs/last) | a shoemaker, a loupe over worn boots | [**comb**](plugins/design/skills/design/designs/comb) | a beekeeper, the comb fills all summer |
+
+**Led by a person** (5)
+
+| Design | Page | Design | Page |
+| :-- | :-- | :-- | :-- |
+| [**petal**](plugins/design/skills/design/designs/petal) | a florist, her crown is a letter | [**blackbox**](plugins/design/skills/design/designs/blackbox) | a dance company, a body in front of type |
+| [**heat**](plugins/design/skills/design/designs/heat) | a running club with a start test | [**lens**](plugins/design/skills/design/designs/lens) | an optician with a magnifier you move |
+| [**linework**](plugins/design/skills/design/designs/linework) | a tattoo studio, a ring sized on an arm |  | |
+
+**Led by type or drawing** (3)
+
+| Design | Page | Design | Page |
+| :-- | :-- | :-- | :-- |
+| [**gazette**](plugins/design/skills/design/designs/gazette) | a town paper as a front page | [**bluenote**](plugins/design/skills/design/designs/bluenote) | a jazz club in cut paper, with sound |
+| [**assay**](plugins/design/skills/design/designs/assay) | test results you can read |  | |
+
+**Led by a working tool** (4)
+
+| Design | Page | Design | Page |
+| :-- | :-- | :-- | :-- |
+| [**flightdeck**](plugins/design/skills/design/designs/flightdeck) | a yard planner on a departure board | [**passbook**](plugins/design/skills/design/designs/passbook) | a savings account as a paper book |
+| [**cabinet**](plugins/design/skills/design/designs/cabinet) | an arcade game that fills the screen | [**switchboard**](plugins/design/skills/design/designs/switchboard) | automation with cables you pull |
+
+**Led by 3D** (6)
+
+| Design | Page | Design | Page |
+| :-- | :-- | :-- | :-- |
+| [**tin**](plugins/design/skills/design/designs/tin) | a fish tin that opens as you scroll | [**reactor**](plugins/design/skills/design/designs/reactor) | a battery in a steel box |
+| [**orchard**](plugins/design/skills/design/designs/orchard) | apple trees to adopt | [**whitecube**](plugins/design/skills/design/designs/whitecube) | a gallery room you stand in |
+| [**selvedge**](plugins/design/skills/design/designs/selvedge) | cloth that moves in the wind | [**mesa**](plugins/design/skills/design/designs/mesa) | a house in the dunes at sunset |
 
 The photos are free of rights (CC0) and listed with their makers in [PHOTOS.md](plugins/design/skills/design/designs/PHOTOS.md). The people in them have nothing to do with the invented businesses.
 
@@ -101,7 +145,7 @@ The photos are free of rights (CC0) and listed with their makers in [PHOTOS.md](
 | <img src="assets/design/patchbay.webp" alt="Cables are dragged from one hole to another on a patch board"> | <img src="assets/design/red-house.webp" alt="The sun sets over the dunes while the camera moves to a red house"> |
 | A software tool whose front page is the product. The cables hang, swing and work with the keyboard. No canvas, only SVG. | Scrolling is the evening. The sun sets, the clock runs, and each window on the list lights up. |
 
-To open the designs yourself, clone the repository, run `npx serve .` in it and go to `/plugins/design/skills/design/designs/tin/`.
+**Try them yourself.** Clone the repository, run `npx serve .` in it and open `/plugins/design/skills/design/designs/tin/`, or any other design folder.
 
 ### Good to know
 
