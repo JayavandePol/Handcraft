@@ -1,7 +1,7 @@
 ---
 name: design
 description: Designs and builds websites, landing pages, shops, product pages, portfolios and app screens that look made by a studio, with 100 themes, scroll and motion scenes, real-time 3D and a check against generated-looking design. Use when the user asks to design, build, restyle, redesign or review the look of a page, component, web app or online shop (also Shopify, WooCommerce and PrestaShop), or asks for animation, 3D, a theme, or something that does not look like AI made it. Not for backend work or for visual changes of one line.
-argument-hint: "[what to design | review <path> | redesign <path> | themes <words>]"
+argument-hint: "[what to design, optionally with links or screenshots | review <path> | redesign <path> | themes <words>]"
 ---
 
 # Design
@@ -17,6 +17,7 @@ Make one page that could only belong to this subject, and build it so well that 
 | "nicer", "more modern", "fix the design" | `references/redesign.md`, Improve |
 | `redesign`, "start over" | `references/redesign.md`, Redesign, then the steps |
 | `themes`, "show me some styles" | `theme.mjs pick`, then `sheet`, and show the picture |
+| Something like a link or screenshot they give | `references/redesign.md`, With references, then the steps |
 | One component | Read the project's tokens, then steps 4, 5 and 6 for that part |
 | A small change in a page made with this | Change it, run both checks, done |
 
@@ -75,7 +76,7 @@ In a few sentences: the idea, the theme and the dials, how to open it, what you 
 
 ## Always
 
-1. **Invent nothing.** No made-up customers, quotes, ratings, logos, awards, figures or prices. Leave a marked gap with `data-todo` and name it.
+1. **Copy nobody, invent nothing.** A reference gives a principle, never its text, pictures, logo or code. No made-up customers, quotes, ratings, logos, awards, figures or prices. Leave a marked gap with `data-todo` and name it.
 2. **The subject decides** on colour, type, object and movement. If a choice fits anybody, choose again.
 3. **One big idea per page**, and the rest calm around it.
 4. **None of the generated look**: no purple gradients, gradient text, label above every heading, one italic word in a headline, rows of icon cards, glowing blobs, floating demo shapes, invented statistics. The list with the alternatives: `references/slop.md`.

@@ -64,6 +64,12 @@ Ask for a page and you get one idea that belongs to your subject, instead of the
 | **A second pair of eyes** | Opens your page in Chrome at three widths, photographs it, and tests contrast, overflow, tap targets, empty 3D, missing script and more. |
 | **Shops** | Product pages, carts and checkouts, with notes for Shopify, WooCommerce and PrestaShop. |
 
+**References are optional.** Add a link or a screenshot of something you like, and the skill takes the idea from it, not the pictures, text or code. It contains no real websites itself.
+
+```
+/design:design a site for my bakery, calm like https://example.com
+```
+
 Two dials decide how far it goes. **Motion** and **Depth** both run from 0 to 3. Say "calmer" or "more 3D" at any time.
 
 ### The themes
@@ -126,7 +132,7 @@ Raise `version` in `plugin.json` with each release. People who already have the 
 
 ## Thanks
 
-The design skill learned from [Hallmark](https://github.com/Nutlope/hallmark) by Hassan El Mghari, which showed that a design skill can be strict, and from the studios whose sites keep raising the bar. Everything here is written and drawn from scratch. 3D runs on [three.js](https://threejs.org).
+The design skill learned from [Hallmark](https://github.com/Nutlope/hallmark) by Hassan El Mghari, which showed that a design skill can be strict. Everything here is written and drawn from scratch. 3D runs on [three.js](https://threejs.org).
 
 ## License
 
