@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Even Bite dental practice: point at the one that hurts</title>
+<meta name="description" content="A dental practice. A smile runs across the page, and you point at the tooth that hurts to get the right appointment. A design from the skill; the practice is invented.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&amp;family=Atkinson+Hyperlegible:wght@400;700&amp;display=swap">
+<link rel="stylesheet" href="../../kit/base.css">
+<style>
+:root {
+  --paper: #ffffff; --surface: #f3f5f7; --ink: #14202b; --muted: #4b5866; --accent: #1747a6; --on-accent: #fff; --focus: #1747a6;
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif; --font-body: "Atkinson Hyperlegible", system-ui, sans-serif; --display-weight: 800; --display-tracking: -.035em; --display-leading: .95; --text-body: 1.0625rem; --edge: clamp(18px, 4vw, 64px);
+}
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 6px 22px; border: 0; background: var(--accent); color: #fff; font-weight: 700; font-family: var(--font-body); font-size: 1rem; text-decoration: none; cursor: pointer; } .btn:hover { background: #0f3683; } .btn:active { translate: 0 2px; } .btn:disabled { background: #d5dbe1; color: #3e4954; cursor: default; }
+.top { display: flex; gap: 24px; align-items: center; min-height: 68px; padding: 0 var(--edge); }
+.top a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); font-weight: 700; text-decoration: none; } .top a:hover { text-decoration: underline; text-underline-offset: .25em; }
+.top a:first-child { margin-right: auto; font: 800 1.5rem/1 var(--font-display); letter-spacing: -.03em; }
+/* the opening: the smile at five to one across the page; the teeth in it are buttons */
+.band { position: relative; aspect-ratio: 1300 / 260; overflow: hidden; }
+.band .in { position: absolute; inset: 0; }
+.band img { display: block; width: 100%; height: 100%; max-width: none; }
+.tooth { position: absolute; padding: 0; border: 0; background: transparent; cursor: pointer; border-radius: 30% 30% 42% 42%; }
+.tooth::after { content: ""; position: absolute; inset: -3px; border-radius: inherit; border: 3px solid transparent; transition: border-color .15s; }
+.tooth:hover::after { border-color: rgb(255 255 255 / .9); } .tooth:focus-visible { outline: none; } .tooth:focus-visible::after { border-color: #fff; box-shadow: 0 0 0 3px var(--accent); }
+.tooth[aria-pressed="true"]::after { border-color: var(--accent); box-shadow: 0 0 0 3px #fff; }
+.desk { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 72px); padding: clamp(28px, 4vw, 56px) var(--edge) clamp(56px, 7vw, 96px); align-items: start; }
+.desk h1 { font-size: clamp(2.75rem, 1rem + 5vw, 6rem); max-width: 9ch; }
+.desk .lede { margin-top: 18px; color: var(--muted); max-width: 40ch; }
+.pick { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.pick button { min-height: 44px; padding: 0 16px; border: 2px solid #c6ced6; background: #fff; font: 700 .9375rem var(--font-body); color: var(--ink); cursor: pointer; } .pick button:hover { border-color: var(--ink); } .pick button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent); color: #fff; }
+.chart { padding: 24px; background: var(--surface); }
+.chart .what { font: 800 clamp(1.5rem, 1rem + 1.4vw, 2.125rem)/1.05 var(--font-display); letter-spacing: -.03em; } .chart .what small { display: block; margin-top: 6px; font: 400 1rem/1.4 var(--font-body); letter-spacing: 0; color: var(--muted); }
+.pain { margin-top: 22px; } .pain label { display: flex; justify-content: space-between; font-weight: 700; } .pain input { width: 100%; min-height: 44px; accent-color: var(--accent); } .pain output { font-variant-numeric: tabular-nums; }
+.when { margin-top: 10px; font-weight: 700; font-size: 1.1875rem; min-height: 2.8em; }
+.chart .btn { margin-top: 14px; } .ok { margin-top: 10px; min-height: 1.5em; color: var(--accent); font-weight: 700; }
+/* nervous: the words on white, the photo beside them */
+.calm { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); align-items: stretch; background: var(--surface); }
+.calm .t { padding: clamp(48px, 7vw, 104px) var(--edge); align-self: center; }
+.calm h2, .fees h2 { font-size: clamp(2rem, 1rem + 2.6vw, 3.5rem); max-width: 13ch; }
+.calm ol { margin: 26px 0 0; padding: 0; list-style: none; counter-reset: c; } .calm li { counter-increment: c; display: grid; grid-template-columns: 2.4em 1fr; padding: 12px 0; border-top: 1px solid #ccd4db; } .calm li::before { content: counter(c); font: 800 1.375rem/1.1 var(--font-display); color: var(--accent); }
+.calm img { width: 100%; height: 100%; min-height: 440px; max-width: none; object-fit: cover; object-position: 56% 40%; }
+/* fees: a plain table */
+.fees { padding: clamp(56px, 8vw, 112px) var(--edge); }
+.fees table { width: 100%; margin-top: 28px; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.fees th, .fees td { padding: 14px 12px 14px 0; text-align: left; border-bottom: 1px solid #d5dbe1; vertical-align: top; } .fees th { font-size: .875rem; color: var(--muted); font-weight: 700; } .fees td:last-child, .fees th:last-child { text-align: right; padding-right: 0; white-space: nowrap; } .fees td small { display: block; color: var(--muted); font-size: .9375rem; }
+.fees .note { margin-top: 18px; color: var(--muted); max-width: 60ch; }
+/* closing: the words on the pale wall, left of the man */
+footer { position: relative; background: #e3e6b4; min-height: min(640px, 48vw); overflow: hidden; }
+footer img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 22%; }
+footer .t { position: relative; width: min(38%, 480px); padding: clamp(48px, 6vw, 88px) 0 48px var(--edge); }
+footer .big { font: 800 clamp(2rem, 1rem + 2.4vw, 3.25rem)/1 var(--font-display); letter-spacing: -.03em; }
+footer dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 18px; margin: 22px 0 0; } footer dt { font-weight: 700; } footer dd { margin: 0; }
+footer .end { margin-top: 26px; font-size: .9375rem; color: #36402a; }
+@media (max-width: 900px) {
+  .band { aspect-ratio: 450 / 260; } .band .in { width: 288.9%; left: -100%; right: auto; }
+  .desk { grid-template-columns: 1fr; }
+  .calm { grid-template-columns: 1fr; } .calm img { height: 70vw; min-height: 0; }
+  .fees th:nth-child(2), .fees td:nth-child(2) { display: none; }
+  footer { min-height: 0; } footer img { position: static; height: 90vw; object-position: 50% 30%; } footer .t { width: auto; padding: 44px var(--edge) 36px; }
+}
+@media (max-width: 480px) { .top a:not(:first-child):not(:last-child) { display: none; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the practice</a>
+<nav class="top" aria-label="Main"><a href="#top">Even Bite</a><a href="#calm">Nervous?</a><a href="#fees">Fees</a><a href="#hours">Hours</a></nav>
+<header id="top">
+  <div class="band" id="band">
+    <div class="in">
+      <img src="photo/band.webp" width="1300" height="260" alt="A wide smile with bright red lipstick and freckles around it.">
+      <!-- each tooth measured in the photo's own pixels, 1300 by 260 -->
+      <button class="tooth" type="button" aria-pressed="false" data-n="14" style="left:37.7%;top:37.3%;width:3.1%;height:16.5%" aria-label="Tooth 14, upper right first premolar"></button>
+      <button class="tooth" type="button" aria-pressed="false" data-n="13" style="left:40.8%;top:38.5%;width:2.5%;height:22%" aria-label="Tooth 13, upper right canine"></button>
+      <button class="tooth" type="button" aria-pressed="false" data-n="12" style="left:43.2%;top:41.5%;width:3.9%;height:21.5%" aria-label="Tooth 12, upper right side tooth"></button>
+      <button class="tooth" type="button" aria-pressed="false" data-n="11" style="left:47.1%;top:42.3%;width:4.6%;height:23.8%" aria-label="Tooth 11, upper right front tooth"></button>
+      <button class="tooth" type="button" aria-pressed="false" data-n="21" style="left:51.7%;top:41.2%;width:4.6%;height:23.5%" aria-label="Tooth 21, upper left front tooth"></button>
+      <button class="tooth" type="button" aria-pressed="false" data-n="22" style="left:56.3%;top:39.6%;width:3.5%;height:19.2%" aria-label="Tooth 22, upper left side tooth"></button>
+      <button class="tooth" type="button" aria-pressed="false" data-n="23" style="left:59.8%;top:34.6%;width:2.8%;height:18.1%" aria-label="Tooth 23, upper left canine"></button>
+    </div>
+  </div>
+  <div class="desk">
+    <div>
+      <h1>Point at the one that hurts</h1>
+      <p class="lede">Tap the tooth in the photo, or pick a place below. We give you the first time that suits how much it hurts.</p>
+      <div class="pick" id="pick" role="group" aria-label="Somewhere else"><button type="button" aria-pressed="false" data-n="lower">Lower teeth</button><button type="button" aria-pressed="false" data-n="back">Further back</button><button type="button" aria-pressed="false" data-n="gum">The gum</button></div>
+    </div>
+    <form class="chart" id="chart" onsubmit="return false">
+      <p class="what" id="what">No tooth chosen yet<small>Tap one in the photo above.</small></p>
+      <div class="pain"><label for="pain">How much it hurts <output id="painOut" for="pain">5 of 10</output></label><input id="pain" type="range" min="0" max="10" step="1" value="5"></div>
+      <p class="when" id="when" aria-live="polite">Tomorrow morning: 08:15 or 09:00.</p>
+      <button class="btn" id="book" type="submit" disabled>Book this time</button>
+      <p class="ok" id="ok" aria-live="polite"></p>
+    </form>
+  </div>
+</header>
+<main id="main">
+  <section class="calm" id="calm" aria-labelledby="calm-h">
+    <div class="t">
+      <h2 id="calm-h">If you hate the dentist, tell us</h2>
+      <ol>
+        <li>You raise a hand, we stop. Always, at once.</li>
+        <li>We say each step before we do it, and how long it takes.</li>
+        <li>Headphones, your own music, and the first visit is only a talk.</li>
+      </ol>
+    </div>
+    <img src="photo/window.webp" srcset="photo/window-s.webp 900w, photo/window.webp 1600w" sizes="(max-width: 900px) 100vw, 58vw" width="1600" height="1067" alt="A woman laughs while she sits by a sunny window." loading="lazy">
+  </section>
+  <section class="fees" id="fees" aria-labelledby="fees-h">
+    <h2 id="fees-h">What it costs</h2>
+    <table>
+      <thead><tr><th scope="col">Treatment</th><th scope="col">How long</th><th scope="col">Price</th></tr></thead>
+      <tbody>
+        <tr><td>Check-up<small>with two small X-rays once a year</small></td><td>15 min</td><td>€28.50</td></tr>
+        <tr><td>Cleaning<small>by the hygienist</small></td><td>30 min</td><td>€52.00</td></tr>
+        <tr><td>Filling, one surface<small>white, never amalgam</small></td><td>30 min</td><td>€45.00</td></tr>
+        <tr><td>Pain visit<small>same day, the 16:40 slot</small></td><td>20 min</td><td>€24.00</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Prices for adults. Most insurers pay part; we send the bill straight to them when you ask.</p>
+  </section>
+</main>
+<footer id="hours">
+  <img src="photo/smile.webp" srcset="photo/smile-s.webp 900w, photo/smile.webp 1800w" sizes="100vw" width="1800" height="1800" alt="A man in a pale sweater laughs against a pale yellow wall." loading="lazy">
+  <div class="t">
+    <p class="big">Open early, on Saturday too</p>
+    <dl><dt>Mon to Fri</dt><dd>07:45 to 17:30</dd><dt>Saturday</dt><dd>09:00 to 13:00</dd><dt>Pain</dt><dd>030 555 0140, before 10:00</dd></dl>
+    <p class="end">Even Bite does not exist. Made as a design for the skill, with photos that are free to use.</p>
+  </div>
+</footer>
+<noscript><p style="padding: 16px var(--edge)">Without JavaScript the teeth cannot be chosen. Call 030 555 0140 for a pain visit.</p></noscript>
+<script type="module">
+const $ = (s) => document.querySelector(s);
+const names = { 14: 'upper right first premolar', 13: 'upper right canine', 12: 'upper right side tooth', 11: 'upper right front tooth', 21: 'upper left front tooth', 22: 'upper left side tooth', 23: 'upper left canine', lower: 'a lower tooth', back: 'a tooth further back', gum: 'the gum' };
+const all = [...document.querySelectorAll('.tooth, #pick button')];
+let chosen = null;
+function show() {
+  const p = +$('#pain').value;
+  $('#painOut').textContent = `${p} of 10`;
+  $('#when').textContent = p >= 7 ? 'Today: we keep 16:40 free for pain.' : p >= 4 ? 'Tomorrow morning: 08:15 or 09:00.' : p >= 1 ? 'This week: Thursday 11:30 is the first check.' : 'No pain: book a check-up when it suits you.';
+  if (!chosen) return;
+  const n = chosen.dataset.n, num = /^\d+$/.test(n);
+  $('#what').innerHTML = num ? `Tooth ${n}<small>Your ${names[n]}. We will look at its neighbours too.</small>` : `${names[n][0].toUpperCase() + names[n].slice(1)}<small>Show us where when you come in.</small>`;
+  $('#book').disabled = false; $('#book').textContent = p >= 7 ? 'Book today at 16:40' : 'Book this time';
+}
+all.forEach((b) => b.addEventListener('click', () => {
+  chosen = b; all.forEach((o) => o.setAttribute('aria-pressed', o === b ? 'true' : 'false')); $('#ok').textContent = ''; show();
+}));
+$('#pain').addEventListener('input', () => { $('#ok').textContent = ''; show(); });
+$('#chart').addEventListener('submit', () => {
+  if (!chosen) return;
+  const n = chosen.dataset.n, what = /^\d+$/.test(n) ? `tooth ${n}` : names[n];
+  const p = +$('#pain').value, slot = p >= 7 ? 'today at 16:40' : p >= 4 ? 'tomorrow morning' : p >= 1 ? 'Thursday at 11:30' : 'a check-up in the next weeks';
+  $('#ok').textContent = `Booked for ${what}, ${slot}. We confirm by text within the hour.`;
+});
+show();
+</script>
+</body>
+</html>

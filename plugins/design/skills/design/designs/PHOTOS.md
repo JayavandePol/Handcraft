@@ -118,5 +118,8 @@ Every photo in these designs is in the public domain under CC0 and comes from Wi
 | cleaver | board.webp | Armando Ascorve Morales | [Madison Grill Butcher (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Madison_Grill_Butcher_(Unsplash).jpg) |
 | cleaver | counter.webp | Lukas Budimaier | [Butcher's Shop (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Butcher's_Shop_(Unsplash).jpg) |
 | cleaver | steak.webp | Sebastián LP | [Lima Region, Peru (Unsplash IXW0ICdqSf4).jpg](https://commons.wikimedia.org/wiki/File:Lima_Region,_Peru_(Unsplash_IXW0ICdqSf4).jpg) |
+| bite | band.webp | Gabriel Silvério | [Smile with Freckles (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Smile_with_Freckles_(Unsplash).jpg) |
+| bite | window.webp | Brooke Cagle | [Smiling woman by a window (Unsplash NoRsyXmHGpI).jpg](https://commons.wikimedia.org/wiki/File:Smiling_woman_by_a_window_(Unsplash_NoRsyXmHGpI).jpg) |
+| bite | smile.webp | michael (m_minimal) | [Always smile (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Always_smile_(Unsplash).jpg) |
 
 `lido/photo/caustic.webp` was made from the board photo above. All other pictures in the designs are drawn or rendered with code in this repository.
