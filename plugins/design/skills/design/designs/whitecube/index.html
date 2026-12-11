@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hall Nine: five paintings in one room</title>
+<meta name="description" content="Walk through a gallery by scrolling. Five paintings, daylight from above, no shop. A design from the skill; the gallery and the paintings do not exist elsewhere.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Darker+Grotesque:wght@500;800&amp;display=swap">
+<link rel="stylesheet" href="../../kit/base.css">
+<style>
+:root {
+  --paper: #eceae6; --surface: #f8f7f4; --ink: #171614; --muted: #55524c; --accent: #171614; --on-accent: #f8f7f4; --focus: #171614;
+  --font-display: "Darker Grotesque", system-ui, sans-serif; --font-body: "Darker Grotesque", system-ui, sans-serif; --body-weight: 500; --display-weight: 800; --display-tracking: -.05em; --display-leading: .76; --text-body: 1.375rem; --edge: clamp(16px, 2.2vw, 36px);
+}
+body { line-height: 1.2; }
+.corner { position: absolute; z-index: 5; display: inline-flex; min-height: 44px; align-items: center; text-decoration: none; } .corner:hover { text-decoration: underline; } .c1 { left: var(--edge); top: 10px; font-weight: 800; } .c2 { right: var(--edge); top: 10px; } 
+.walk { position: relative; height: 760vh; } .holder { position: sticky; top: 0; height: 100svh; overflow: clip; } .holder .stage { height: 100%; } .holder .stage__still { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.title { position: absolute; z-index: 2; left: var(--edge); bottom: 2.2vw; right: var(--edge); pointer-events: none; transition: opacity 400ms; } .title h1 { font-size: clamp(5rem, 20.5vw, 24rem); padding-bottom: .1em; } .title p { font-size: clamp(1.25rem, 1rem + .8vw, 1.75rem); max-width: 25ch; line-height: 1.1; } .title .t { display: flex; justify-content: space-between; align-items: end; gap: 24px; }
+.label { position: absolute; z-index: 2; left: var(--edge); bottom: 26px; width: 250px; background: var(--surface); padding: 14px 16px 18px; opacity: 0; transition: opacity 260ms; box-shadow: 0 1px 2px rgb(0 0 0 / .25); } .label b { font-size: 1.75rem; font-weight: 800; letter-spacing: -.03em; line-height: 1; display: block; margin-bottom: 4px; } .walk[data-at]:not([data-at="-1"]) .label { opacity: 1; } .walk.gone .title { opacity: 0; } .walk:not(.gone) .dots { opacity: 0; } .dots { transition: opacity 300ms; }
+.dots { position: absolute; right: var(--edge); bottom: 20px; z-index: 3; display: flex; } .dots button:focus-visible { opacity: 1; } .dots button { width: 44px; height: 44px; border: 0; background: none; padding: 0; font-weight: 500; } .dots [aria-current="true"] { font-weight: 800; text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 3px; }
+.list { background: var(--surface); padding: 12vw var(--edge) 9vw; position: relative; } .list h2, .come h2 { font-size: clamp(3.6rem, 11vw, 13rem); margin-left: -.04em; } .works { margin-top: 6vw; } .works li { display: grid; grid-template-columns: 1fr; border-top: 2px solid var(--ink); } .works li:last-child { border-bottom: 2px solid var(--ink); } .works button { display: grid; grid-template-columns: 4fr 3fr 3fr 1fr; gap: 4px 24px; align-items: baseline; text-align: left; background: none; border: 0; padding: 10px 0 16px; min-height: 64px; } .works button b { font-size: clamp(2rem, 4.4vw, 4.6rem); font-weight: 800; letter-spacing: -.045em; line-height: .9; } .works button:hover b { text-decoration: underline; text-decoration-thickness: 4px; text-underline-offset: .12em; }
+.peek { position: fixed; z-index: 6; left: 0; top: 0; width: 300px; pointer-events: none; opacity: 0; transition: opacity 120ms; } .peek canvas { width: 100%; height: auto; box-shadow: 0 18px 40px rgb(0 0 0 / .3); } .peek.on { opacity: 1; }
+.come { background: var(--ink); color: var(--surface); padding: 9vw var(--edge) 28px; --focus: #f8f7f4; position: relative; } .come .g { display: grid; gap: 28px 48px; margin: 5vw 0 9vw; } .come .g p { max-width: 24ch; font-size: clamp(1.5rem, 1rem + 1.6vw, 2.5rem); line-height: 1.05; } .come .end { display: flex; flex-wrap: wrap; gap: 8px 40px; justify-content: space-between; color: #c9c5bb; }
+@media (min-width: 800px) { .come .g { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 799px) { .works button { grid-template-columns: 1fr auto; } .works button b { grid-column: 1/-1; } .works button span:nth-child(4) { display: none; } .peek { display: none; } .title { bottom: 22px; } .title .t { display: flex; flex-direction: column-reverse; align-items: start; gap: 14px; } .title h1 { font-size: 25vw; padding-bottom: .16em; } .label { bottom: 74px; } .dots { left: var(--edge); right: auto; } }
+@media (prefers-reduced-motion: reduce) { .walk { height: 100svh; } .dots { display: none; } }
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
+</head>
+<body>
+<a class="skip" href="#works">Skip to the list of works</a>
+<a class="corner c1" href="#top">Hall Nine</a><a class="corner c2" href="#come">Open till six</a>
+<main id="top">
+  <section class="walk" id="walk" data-at="-1" aria-label="Walk through the room"><div class="holder"><div class="stage" id="room"><img class="stage__still" src="room.webp" width="1440" height="900" alt="A long white room with daylight from above and a large painting of a red ferry on the left wall"></div>
+    <div class="title"><div class="t"><h1>Five paintings</h1><p>One room, daylight from above. Scroll to walk.</p></div></div>
+    <div class="label" aria-live="polite"><b id="lt"></b><span id="ls"></span></div><div class="dots" id="dots" role="group" aria-label="Walk to a painting"></div></div></section>
+  <section class="list" id="works"><h2>On the walls</h2><ul class="works" id="list">
+    <li><button data-i="0"><b>Ferry</b><span>Oil on linen</span><span>180 × 240 cm</span><span>2025</span></button></li><li><button data-i="1"><b>Eleven windows</b><span>Oil on panel</span><span>120 × 120 cm</span><span>2024</span></button></li><li><button data-i="2"><b>After the swim</b><span>Oil on linen</span><span>200 × 150 cm</span><span>2025</span></button></li><li><button data-i="3"><b>Night shift</b><span>Oil and wax</span><span>160 × 160 cm</span><span>2023</span></button></li><li><button data-i="4"><b>What the dog saw</b><span>Oil on linen</span><span>140 × 210 cm</span><span>2025</span></button></li></ul></section>
+  <section class="come" id="come"><h2>Come and stand close</h2><div class="g"><p>Wednesday to Sunday, ten till six. Free.</p><p>The old tram hall, dock nine. The bell is on the left.</p><p>There is one bench. It faces the ferry.</p></div><div class="end"><span>Hall Nine does not exist. Made as a design for the skill. The paintings were made by code.</span><a href="#top" style="display:inline-flex;min-height:44px;align-items:center">Walk again</a></div></section>
+</main>
+<div class="peek" id="peek" aria-hidden="true"></div>
+<script type="module">
+import { works } from './paint.js';
+const $ = (s) => document.querySelector(s), walk = $('#walk'), art = works.map((w) => w.paint());
+$('#dots').innerHTML = works.map((w, i) => `<button data-i="${i}" aria-label="Walk to ${w.title}">${i + 1}</button>`).join('');
+const stop = [.2, .38, .55, .72, .9], go = (i) => scrollTo({ top: walk.offsetTop + stop[i] * (walk.offsetHeight - innerHeight), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+for (const id of ['#dots', '#list']) $(id).onclick = (e) => { const b = e.target.closest('button'); if (b) go(+b.dataset.i); };
+const peek = $('#peek'); $('#list').onpointerover = (e) => { const b = e.target.closest('button'); peek.classList.toggle('on', !!b && e.pointerType === 'mouse'); if (b) peek.replaceChildren(art[b.dataset.i]); }; $('#list').onpointerleave = () => peek.classList.remove('on'); $('#list').onpointermove = (e) => { peek.style.transform = `translate(${Math.min(e.clientX + 24, innerWidth - 330)}px, ${Math.max(10, Math.min(e.clientY - 160, innerHeight - 330))}px)`; };
+const begun = () => walk.classList.toggle('gone', scrollY > innerHeight * .45); addEventListener('scroll', begun, { passive: true }); begun();
+let at = -1; const tell = (i) => { if (i === at) return; at = i; walk.dataset.at = i; if (i >= 0) { $('#lt').textContent = works[i].title; $('#ls').textContent = `${works[i].how}, ${works[i].size}, ${works[i].year}`; } [...$('#dots').children].forEach((b, k) => b.setAttribute('aria-current', String(k === i))); };
+
+const [THREE, { createStage, beat }] = await Promise.all([import('three'), import('../../kit/stage.js')]);
+createStage($('#room'), { light: { name: 'overcast', fill: .1 }, fov: 50, track: '#walk', build({ scene, camera, rig, quality }) {
+  const W = 9, H = 5.2, L = 46, wall = new THREE.MeshStandardMaterial({ color: '#f4f2ed', roughness: .95, emissive: '#f4f2ed', emissiveIntensity: .42 }), white = new THREE.MeshBasicMaterial({ color: '#ffffff' });
+  scene.background = new THREE.Color('#eceae6'); scene.fog = new THREE.Fog('#eceae6', 16, 48); scene.environmentIntensity = .62;
+  const plane = (w, h, m, x, y, z, rx = 0, ry = 0) => { const o = new THREE.Mesh(new THREE.PlaneGeometry(w, h), m); o.position.set(x, y, z); o.rotation.set(rx, ry, 0); o.receiveShadow = true; scene.add(o); return o; };
+  plane(L, H, wall, -W / 2, H / 2, -L / 2, 0, Math.PI / 2); plane(L, H, wall, W / 2, H / 2, -L / 2, 0, -Math.PI / 2); plane(W, H, wall, 0, H / 2, -L);
+  // poured concrete
+  const c = document.createElement('canvas'); c.width = c.height = 1024; const g = c.getContext('2d'); g.fillStyle = '#a9a6a0'; g.fillRect(0, 0, 1024, 1024); for (let i = 0; i < 2600; i++) { const r = 8 + Math.random() * 70, v = Math.random() > .5 ? 255 : 60; g.fillStyle = `rgba(${v},${v},${v},${Math.random() * .022})`; g.beginPath(); g.arc(Math.random() * 1024, Math.random() * 1024, r, 0, 7); g.fill(); } g.strokeStyle = 'rgba(60,58,54,.5)'; g.lineWidth = 2; g.strokeRect(0, 0, 1024, 1024);
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(3, 15); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; const floor = new THREE.MeshStandardMaterial({ map: t, roughness: .42, metalness: .05, transparent: true, opacity: .86 }); plane(W, L, floor, 0, 0, -L / 2, -Math.PI / 2);
+  // roof: beams with daylight between them
+  const beam = new THREE.MeshStandardMaterial({ color: '#dcd9d2', roughness: 1 }); plane(W, L, white, 0, H + .5, -L / 2, Math.PI / 2); for (let i = 0; i < 24; i++) { const b = new THREE.Mesh(new THREE.BoxGeometry(W, .55, .34), beam); b.position.set(0, H + .1, -i * 2); scene.add(b); } for (const x of [-2.2, 2.2]) { const b = new THREE.Mesh(new THREE.BoxGeometry(.2, .6, L), beam); b.position.set(x, H + .12, -L / 2); scene.add(b); }
+  const sun = rig.key; sun.position.set(2.5, 14, -6); sun.intensity = 1.5; Object.assign(sun.shadow.camera, { left: -26, right: 26, top: 26, bottom: -26, near: 1, far: 40 }); sun.shadow.mapSize.set(2048, 2048); sun.target.position.set(0, 0, -20); scene.add(sun.target);
+  // paintings, mirrored once under the floor so the concrete shines
+  const spots = [[-1, -7, 3.7], [1, -13.5, 2.5], [-1, -20, 3], [1, -27, 2.7], [0, -L, 4.9]];
+  art.forEach((a, i) => { const map = new THREE.CanvasTexture(a); map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 8; const [side, z, w] = spots[i], h = w / works[i].ratio; for (const m of [1, -1]) { const k = new THREE.Group(), mat = new THREE.MeshStandardMaterial({ map, roughness: .7, emissive: '#ffffff', emissiveMap: map, emissiveIntensity: .38 }), edge = new THREE.MeshStandardMaterial({ color: '#d8d2c4' }); const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, .09), [edge, edge, edge, edge, mat, edge]); o.castShadow = m > 0; k.add(o); k.position.set(side * (W / 2 - .07), m * 2.15, side ? z : -L + .07); k.rotation.y = -side * Math.PI / 2; k.scale.y = m; mat.side = THREE.DoubleSide; scene.add(k); } });
+  // the bench, and somebody's coat on it
+  const oak = new THREE.MeshStandardMaterial({ color: '#b98a55', roughness: .6 }), put = (geo, m, x, y, z) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); o.castShadow = o.receiveShadow = true; scene.add(o); return o; }; put(new THREE.BoxGeometry(.55, .09, 2.3), oak, .7, .46, -7); for (const z of [-7.9, -6.1]) put(new THREE.BoxGeometry(.5, .42, .08), oak, .7, .21, z);
+  const eye = new THREE.Vector3(), to = new THREE.Vector3(), a = new THREE.Vector3(), b = new THREE.Vector3(), track = [[0, 1.75, 1.5], ...spots.map(([s, z, w]) => s ? [s * -1.9, 1.75, z + .01] : [0, 1.75, -L + 8.2])], look = [[-1.1, 1.9, -12], ...spots.map(([s, z]) => s ? [s * W / 2, 2.1, z] : [0, 2.1, -L])], keys = [0, ...stop];
+  return { update({ scroll: p, pointer, aspect }) {
+    let i = 0; while (i < keys.length - 2 && p > keys[i + 1]) i++; const u = beat(p, keys[i] + (i ? .035 : .03), keys[i + 1] - .035), far = aspect < 1 ? 1.35 : 1;
+    const mid = Math.sin(u * Math.PI); a.fromArray(track[i]); b.fromArray(track[i + 1]); eye.lerpVectors(a, b, u); eye.x *= far; eye.x = THREE.MathUtils.clamp(eye.x, -3.9, 3.9); if (i === 4 && aspect < 1) eye.z += 2 * u;
+    a.fromArray(look[i]); b.fromArray(look[i + 1]); to.lerpVectors(a, b, u); to.x *= 1 - mid * .75; to.z -= mid * 4; to.x += pointer.x * .5; to.y += pointer.y * .25 - (aspect < 1 ? .0 : 0);
+    camera.position.copy(eye); camera.lookAt(to); let n = -1; stop.forEach((s, k) => { if (Math.abs(p - s) < .062) n = k; }); tell(n);
+  } };
+} });
+</script>
+</body>
+</html>
