@@ -15,7 +15,7 @@ At most **one** scroll scene holds the page still per three screens of ordinary 
 
 ## Moving like the theme
 
-`feel` in the theme is the weight of its material. It sets `--dur-enter`, `--dur-state` and `--ease` in `tokens.css`.
+`feel` in a palette (or the theme's own tokens) is the weight of its material. It sets `--dur-enter`, `--dur-state` and `--ease` in `tokens.css`.
 
 | feel | Behaves like | Enter |
 |---|---|---|
@@ -39,7 +39,7 @@ Leaving is quicker than arriving: about 60% of the time. Small things move faste
 </script>
 ```
 
-`rise` type out of a mask · `wipe` pictures and colour blocks · `develop` photographs coming up in the tray · `settle` objects dropping into place · `unfold` panels and tickets on a hinge · `stamp` prices and labels · `draw` lines (`pathLength="1"` on each path). The theme names one. Use it on 3 to 6 elements of the page, not on every section; text further down is simply there.
+`rise` type out of a mask · `wipe` pictures and colour blocks · `develop` photographs coming up in the tray · `settle` objects dropping into place · `unfold` panels and tickets on a hinge · `stamp` prices and labels · `draw` lines (`pathLength="1"` on each path). A palette names one. Use it on 3 to 6 elements of the page, not on every section; text further down is simply there.
 
 The hero headline must be readable within 600ms of the page appearing. Never wait for a loader of your own.
 

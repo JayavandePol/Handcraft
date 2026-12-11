@@ -8,6 +8,8 @@
 - Check every large line at 390, 820 and 1440px. Break it by hand with `<br class="wide">` when the meaning asks for it. No single word on the last line.
 - Scripts and languages: check that the face has the letters (é, ß, ł, ñ, Ğ). Dutch and German words are long, so test with the real text and set `hyphens: auto` on body text with the right `lang`.
 - Text columns 45 to 75 characters. Never justify on the web. Figures in tables: `font-variant-numeric: tabular-nums`.
+- Pixel faces: `font-variant-ligatures: none`, or "Finger" becomes "Anger".
+- A title over a photo with `mix-blend-mode: difference` turns muddy. Give it its own ground or a quiet part of the photo.
 - Details people feel without naming them: real quotes and apostrophes, a narrow space in 1 200, × and not x, the hanging bullet, captions that align with the picture.
 - Load at most two families and four files. Preload the display face when it is the LCP. `font-display: swap` with a fallback tuned by `size-adjust`.
 
@@ -20,6 +22,10 @@
 - Dark themes: surfaces get lighter as they come closer, text is never pure white on pure black, pictures are toned down a little.
 
 ## Space
+
+- A grid with a sideways-scrolling row needs `minmax(0, 1fr)`, or the whole page shifts on a phone.
+- Notes outside an element that has a `mask` are cut off. Put the mask on a `::before`.
+- Calculate what fits (dots in a rack, a coat on a cloth) at the extreme values; do not estimate it.
 
 - Space shows what belongs together. The gap inside a group is at most half of the gap around it.
 - Use the steps in the tokens. Large jumps look intended: 12 and 72, not 24 and 32.

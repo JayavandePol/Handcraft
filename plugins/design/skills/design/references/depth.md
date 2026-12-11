@@ -40,7 +40,7 @@ Real things have a thickness, an edge that catches light, and small differences.
 
 Scale sells it: put a fold, a seam, a rivet or a printed line of small type on it. Print real text on labels with `artwork()` in the page's own font.
 
-## The recipes behind `depth` in the themes
+## The recipes behind `depth` in the palettes
 
 | depth | Build |
 |---|---|
@@ -56,7 +56,7 @@ Scale sells it: put a fold, a seam, a rivet or a printed line of small type on i
 | `css:cuboid / fan / stack / room / depth` | `motion.css`, no canvas |
 | `model` | `product('/thing.glb')`: ask for the model, or use a photo until it is there |
 
-The recipe is a suggestion. A shop for candles with the theme `apothecary` gets a candle, made with `turned()`.
+The recipe is a suggestion. A shop for candles with the palette `apothecary` gets a candle, made with `turned()`.
 
 ## Objects that are not in the kit
 

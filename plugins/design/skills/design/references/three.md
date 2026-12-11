@@ -127,6 +127,9 @@ The canvas is `aria-hidden`; the still's `alt` and the text say what it shows. W
 - Under 100 draw calls, 150,000 triangles, 4 textures of 2048. Many equal things: `swarm`.
 - Real glass (`transmission`) once per scene and not at `quality: 'low'`.
 - The text is readable before three.js (about 180 kB compressed) has arrived. Load the module at the end of the body; start stages below the fold when they come near, with `IntersectionObserver` and a dynamic `import()`.
+- Walls and floors in 3D turn grey quickly. A little `emissive` helps; the `window` light colours them warm.
+- Objects look like plastic until you push them out of round and give them a drawn skin (see `designs/orchard/apples.js`).
+- Text the scene shows must also be in the HTML without script; render a still for the poster.
 - Post-processing only when the theme's light asks for it. Good light is cheaper than bloom.
 
 ## 11. Looks wrong?
