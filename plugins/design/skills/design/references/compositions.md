@@ -1,6 +1,6 @@
 # Compositions: openings, sections, menus, endings
 
-Layout is where generated pages look most alike: headline left, picture right, three cards, logo row, call to action. Choose from here by what has to be shown. Names match the `open` values of the themes.
+Layout is where generated pages look most alike: headline left, picture right, three cards, logo row, call to action. Choose from here by what has to be shown. The names are also used by the palettes. Every theme in `designs/` opens in its own way; its `design.md` says how in one line.
 
 ## Openings
 
@@ -19,6 +19,15 @@ Sizes are a start, not a law. `D` is the least Depth that makes it work.
 - **letterform** (D2) The letters are the objects: solid, stacked, pushed over, filled with the product. Real text stays in the HTML.
 - **ticker** (D0) One moving line right across the screen carrying real, current information (tonight's programme, stock, departures), above a still and quiet block. With a pause button.
 - **scale** (D1) Something at true or exaggerated size with a measure beside it: a tower, a wave, a distance, a price over time. The scroll distance is the measure.
+
+### Photo and person
+- **full-bleed** (D0) The whole first screen is one photo, the name across its quiet part, the facts and the button on a small solid panel in a corner. On a phone, re-crop and let the name move to the sky or onto its own ground (`lido`).
+- **person-as-letter** (D1) A cut-out person replaces one letter of the name, or stands in front of it. Everything is sized from one unit so that it stays in register at every width (`petal`).
+- **body-and-type** (D1) Letters as tall as the screen, a person on black in front of them, made transparent so the type shows around the body (`blackbox`).
+- **face** (D0) One face fills the screen, the headline in the dark beside it, never over the eyes or mouth. Add one action on the photo itself, such as a magnifier (`lens`).
+- **crop-to-shape** (D0) The photo cut to the round or the outline it already has, running off the screen (`wheel`).
+- **on-the-surface** (D0) A product in hard light, and the name lying on the same table or plank, at its angle, multiplied into the grain (`shade`).
+- **above** (D0) Seen from straight above: a track, a field, a table. The lines of the photo continue as the lines of the page (`heat`).
 
 ### Picture and place
 - **window** (D0) One picture fills a tall column or the whole screen minus a band. The text has its own flat ground beside or below it, never a dark gradient on top of the photo.

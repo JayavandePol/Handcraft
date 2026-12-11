@@ -1,12 +1,19 @@
 ---
 name: design
-description: Designs and builds websites, landing pages, shops, product pages, portfolios and app screens that look made by a studio, with 100 themes, scroll and motion scenes, real-time 3D and a check against generated-looking design. Use when the user asks to design, build, restyle, redesign or review the look of a page, component, web app or online shop (also Shopify, WooCommerce and PrestaShop), or asks for animation, 3D, a theme, or something that does not look like AI made it. Not for backend work or for visual changes of one line.
+description: Designs and builds websites, landing pages, shops, product pages, portfolios and app screens that look made by a studio. Starts from 21 complete designs (photo-led, type-led, drawn, working tools and real-time 3D) plus 86 palettes, and checks the result against generated-looking design. Use when the user asks to design, build, restyle, redesign or review the look of a page, component, web app or online shop (also Shopify, WooCommerce and PrestaShop), or asks for photos used well, animation, 3D, a theme, or something that does not look like AI made it. Not for backend work or for visual changes of one line.
 argument-hint: "[what to design, optionally with links or screenshots | review <path> | redesign <path> | themes <words>]"
 ---
 
 # Design
 
-Make one page that could only belong to this subject, and build it so well that nothing distracts from it. The tools and guides are in `${CLAUDE_SKILL_DIR}`; paths such as `references/…`, `scripts/…` and `kit/…` start there.
+Make one page that could only belong to this subject, and build it so well that nothing distracts from it. The tools and guides are in `${CLAUDE_SKILL_DIR}`; paths such as `references/…`, `designs/…`, `scripts/…` and `kit/…` start there.
+
+## What is in here
+
+- **21 themes** in `designs/`. Each is a complete, working page for an invented business, with `design.md` (what it is for, what to take, what never to do) and `preview.webp`. Eight are led by photos, four of them with a person as the picture. Others are led by type, by drawing, by a working tool, or by 3D. They set the quality bar and give parts worth taking. They are not templates: never hand back a theme with the names changed.
+- **86 palettes** in `palettes/`: colour and type only, for a theme of your own.
+- **Checks**: `check.mjs` reads the code, `look.mjs` opens the page in Chrome and photographs it.
+- **Kit**: tokens and `base.css`, motion, a print press for pictures, and a three.js stage. Take only what the page uses.
 
 ## Which job
 
@@ -16,41 +23,54 @@ Make one page that could only belong to this subject, and build it so well that 
 | `review`, "what do you think" | `references/redesign.md`, Review. Change nothing |
 | "nicer", "more modern", "fix the design" | `references/redesign.md`, Improve |
 | `redesign`, "start over" | `references/redesign.md`, Redesign, then the steps |
-| `themes`, "show me some styles" | `theme.mjs pick`, then `sheet`, and show the picture |
+| `themes`, "show me some styles" | `theme.mjs pick`, then show the three pictures |
 | Something like a link or screenshot they give | `references/redesign.md`, With references, then the steps |
 | One component | Read the project's tokens, then steps 4, 5 and 6 for that part |
 | A small change in a page made with this | Change it, run both checks, done |
 
 ## The dials
 
-**Motion** 0 to 3 and **Depth** 0 to 3. "Calm", "more wow", "no animation" or "in 3D" from the user sets them directly. Otherwise `references/direction.md` gives starting points. Say in your closing message where they stand, so that the user can turn them.
+**Motion** 0 to 3 and **Depth** 0 to 3. "Calm", "more wow", "no animation" or "in 3D" from the user sets them directly. Otherwise `references/direction.md` gives starting points. **Depth 0 is a normal choice, not a lesser one**: most good pages are photos and type. 3D comes in only when it shows what a photo cannot. Say in your closing message where the dials stand.
 
 ## The seven steps
 
-### 1. Understand
-Read the project first: framework, tokens, components, content, pictures, `CLAUDE.md`. Then `references/direction.md`. Ask at most two questions, and only when the answer changes the whole page. Otherwise decide and say what you assumed.
+### 1. Ask for the material
+Read the project first: framework, tokens, components, content, pictures, `CLAUDE.md`. Then find out what there is to show, because that decides the page more than any style:
 
-### 2. Choose
+- **Photos?** Of the place, the people, the product, the work. How many, how good, which way round.
+- **People** who want to be seen? A portrait can carry a whole page.
+- **A product** that can be used right on the page: a tool, a calculator, a booking.
+- **Facts**: prices, hours, numbers, names, dates.
+
+Ask at most two questions, and only when the answer changes the whole page. Otherwise decide and say what you assumed. `references/direction.md` has the rest.
+
+### 2. Choose what leads, then a theme
+One thing leads the first screen: **a photo, a person, type, a drawing, the working product, or a 3D object**. Pick it from the material, not from what is impressive. Good photos of the subject? They lead. No pictures at all? Type, a drawing or the product leads, and 3D only when the subject is a thing with a shape worth turning.
+
 ```bash
-node "${CLAUDE_SKILL_DIR}/scripts/theme.mjs" pick "<what, for whom, where>" --n 5
+node "${CLAUDE_SKILL_DIR}/scripts/theme.mjs" pick "<what, for whom, where>"       # three themes, two palettes
+node "${CLAUDE_SKILL_DIR}/scripts/theme.mjs" pick "<…>" --lead photo,person     # only themes led by these
+node "${CLAUDE_SKILL_DIR}/scripts/theme.mjs" show <name>                         # the design book
 ```
-Choose on material and light, not on the first hit. An existing brand wins from any theme. Nothing fits? `direction.md` shows how to make a theme in eight lines.
+
+**Open the three `preview.webp` files and look at them** before choosing. Then read the chosen theme's `index.html`: the parts worth taking are in the code. An existing brand wins from any theme. Nothing fits? Make your own: `direction.md` shows how in eight lines, and a palette is a good start.
 
 ### 3. Plan
-Find the one thing people will describe ("it's the site where…"). Pick the opening and a different form for each section from `references/compositions.md`. Write the plan of at most 12 lines from `direction.md`.
+Find the one thing people will describe ("it's the site where…"). Pick the opening from `references/compositions.md`, and a different form for each section: never two neighbours with the same skeleton. Write the plan of at most 12 lines from `direction.md`.
 
 ### 4. Write and collect
-Write the real text before the layout: `references/craft.md`, Words. Decide per element whether it is an image or built: `references/imagery.md`. List the facts you do not have.
+Write the real text before the layout: `references/craft.md`, Words. One idea per screen, about 80 words at most. Decide per element whether it is a photo, built or drawn: `references/imagery.md`. List the facts and pictures you do not have.
 
 ### 5. Build
 ```bash
-node "${CLAUDE_SKILL_DIR}/scripts/theme.mjs" add <slug> <dir> --kit motion,3d   # or --kit motion, or --kit none
+node "${CLAUDE_SKILL_DIR}/scripts/theme.mjs" add <name> <dir> --kit motion       # or --kit none, or --kit motion,3d
 ```
-This writes `tokens.css` and copies `base.css`, `motion.*` and the 3D files. In an existing project you take over the values and only the parts you need.
+This writes `tokens.css` and copies `base.css` and what you name in `--kit`. In an existing project you take over the values and only the parts you need.
 
-Order: content in plain HTML → the opening, finished at 390 and 1440px → the rest → motion → 3D. The page is complete before anything moves.
+Order: content in plain HTML → **the first screen, finished at 390 and 1440px, and looked at** → the rest → motion → 3D. The page is complete before anything moves. The real product works at full fidelity: a booking that books, a picker that picks.
 
 Read what you need, when you need it:
+- Photos or people: `references/imagery.md`
 - Motion 1 or more: `references/motion.md`
 - Depth 1 or more: `references/depth.md`; Depth 2 or more: also `references/three.md`
 - A shop: `references/commerce.md`
@@ -60,13 +80,13 @@ Read what you need, when you need it:
 node "${CLAUDE_SKILL_DIR}/scripts/check.mjs" <dir>            # reads the code
 node "${CLAUDE_SKILL_DIR}/scripts/look.mjs" <page or url>     # opens it in Chrome, takes pictures, tests
 ```
-Every FIX goes. Every LOOK gets an answer. Then **open the sheets** in `.look/` with your own eyes; the scripts cannot see whether it is beautiful. Ask yourself:
+Every FIX goes. Every LOOK gets an answer. Then **open the sheets** in `.look/` with your own eyes; the scripts cannot see whether it is beautiful. Click every control, also to its extremes. Ask yourself:
 
 1. What do I see first, and is that the idea?
 2. Swap test: could this be another company's page?
 3. Which section is the weakest? Make it better or take it out.
-4. Do the 3D, the light and the type belong to one world?
-5. Is it just as good at 390px, or only smaller?
+4. Do the pictures, the light and the type belong to one world?
+5. Is it just as good at 390px, or only smaller? Is any face covered by text?
 6. What can go?
 
 Improve and look again. Two rounds is normal. If it stays mediocre, the idea is the problem and not the spacing: go back to step 3.
@@ -77,14 +97,15 @@ In a few sentences: the idea, the theme and the dials, how to open it, what you 
 ## Always
 
 1. **Copy nobody, invent nothing.** A reference gives a principle, never its text, pictures, logo or code. No made-up customers, quotes, ratings, logos, awards, figures or prices. Leave a marked gap with `data-todo` and name it.
-2. **The subject decides** on colour, type, object and movement. If a choice fits anybody, choose again.
+2. **The subject decides** on colour, type, picture and movement. If a choice fits anybody, choose again.
 3. **One big idea per page**, and the rest calm around it.
 4. **None of the generated look**: no purple gradients, gradient text, label above every heading, one italic word in a headline, rows of icon cards, glowing blobs, floating demo shapes, invented statistics. The list with the alternatives: `references/slop.md`.
-5. **3D is something the subject owns**, lit, standing on its own shadow, with a still underneath.
-6. **Motion explains, directs or answers.** Nothing important waits for it. Reduced motion shows the finished page, and whatever moves for more than five seconds can be paused.
-7. **It works for everybody**: keyboard, screen reader, 320px wide, 200% zoom, contrast 4.5:1, 44px to tap, readable without script.
-8. **It is fast**: text first, 3D later, no library for what CSS can do.
-9. **Not twice the same.** `theme.mjs` remembers recent themes; you vary the opening, the sections and the menu.
+5. **Photos are used, not decorated**: large or boldly cropped, text on a quiet part or on its own ground, never a dark veil, never over a face. Real people never get invented names or words.
+6. **3D is something the subject owns**, lit, standing on its own shadow, with a still underneath. Without such a thing, no 3D.
+7. **Motion explains, directs or answers.** Nothing important waits for it. Reduced motion shows the finished page, and whatever moves for more than five seconds can be paused.
+8. **It works for everybody**: keyboard, screen reader, 320px wide, 200% zoom, contrast 4.5:1, 44px to tap, readable without script.
+9. **It is fast**: text first, pictures sized, 3D later, no library for what CSS can do.
+10. **Not twice the same.** `theme.mjs` remembers recent themes; you vary the opening, the sections and the menu.
 
 ## Order of authority
 
