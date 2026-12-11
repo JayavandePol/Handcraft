@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Westerdock Sailing School: sail by Sunday</title>
+<meta name="description" content="A weekend sailing course on a lake. Set the wind and see which boats go out and how much sail they carry. A design from the skill; the school is invented.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&amp;family=Atkinson+Hyperlegible:wght@400;700&amp;display=swap">
+<link rel="stylesheet" href="../../kit/base.css">
+<style>
+:root {
+  --paper: #f4f7f8; --surface: #fff; --ink: #0d1b26; --muted: #44535e; --accent: #c4291c; --on-accent: #fff; --focus: #0d1b26;
+  --font-display: "Big Shoulders Display", Impact, sans-serif; --font-body: "Atkinson Hyperlegible", system-ui, sans-serif; --display-weight: 800; --display-tracking: 0; --display-leading: .88; --text-body: 1.0625rem; --edge: clamp(18px, 4vw, 64px);
+  --sky: #bcd6e6;
+}
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 6px 26px; border: 0; background: var(--ink); color: #fff; font-weight: 700; text-decoration: none; } .btn:hover { background: #24394a; } .btn:active { translate: 0 2px; } .btn:disabled { background: #c7d0d5; color: #3d4a53; cursor: default; }
+/* the sail: the page is the sky, the photo stands on the right, the headline is set on the sail like its number */
+.open { position: relative; min-height: 100svh; overflow: clip; background: linear-gradient(170deg, #a9cbe0, var(--sky) 60%, #cfe2ec); }
+.boat { position: absolute; right: 0; top: -30svh; height: 140svh; aspect-ratio: 2 / 3; -webkit-mask-image: linear-gradient(90deg, transparent, #000 22%); mask-image: linear-gradient(90deg, transparent, #000 22%); }
+.boat > img { width: 100%; height: 100%; }
+.number { position: absolute; left: 56%; top: 47%; width: 42%; color: var(--ink); } /* on the sail, below the real 63 */
+.number h1 { font-size: clamp(3.5rem, 6svh + 3vw, 10rem); text-transform: uppercase; line-height: .86; }
+.say { position: relative; z-index: 1; display: grid; align-content: space-between; min-height: 100svh; width: min(44%, 560px); padding: 0 var(--edge) 6svh; }
+.say nav { display: flex; gap: 24px; align-items: center; min-height: 72px; } .say nav a { display: inline-flex; align-items: center; min-height: 48px; font-weight: 700; text-decoration: none; } .say nav a:first-child { margin-right: auto; font: 900 1.625rem/1 var(--font-display); text-transform: uppercase; letter-spacing: .02em; } .say nav a:hover { text-decoration: underline; text-underline-offset: .25em; }
+.say .t p { font-size: 1.25rem; line-height: 1.45; max-width: 30ch; } .say .t .btn { margin-top: 24px; } .say small { display: block; margin-top: 14px; font-size: 1rem; }
+/* wind: one picture that heels as the wind rises, and the fleet beside it */
+.wind { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 72px); padding: clamp(56px, 7vw, 120px) var(--edge); background: var(--paper); }
+.pics { position: relative; aspect-ratio: 3 / 2; overflow: clip; background: #9aa7ae; align-self: start; } .pics img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; } .pics .calm { object-position: 50% 70%; } .pics .heel { opacity: var(--o, 0); transition: opacity 300ms; }
+.pics p { position: absolute; left: 0; bottom: 0; padding: 10px 16px; background: var(--ink); color: #fff; font: 800 1.5rem/1 var(--font-display); text-transform: uppercase; }
+.wind h2 { font-size: clamp(2.75rem, 1rem + 4vw, 5.5rem); text-transform: uppercase; } .wind .lede { margin-top: 12px; max-width: 40ch; line-height: 1.5; color: var(--muted); }
+.knob { margin-top: 24px; } .knob label { display: flex; justify-content: space-between; font-weight: 700; } .knob output { font: 900 2.5rem/1 var(--font-display); } .knob input { width: 100%; height: 44px; accent-color: var(--accent); } .knob .ticks { display: flex; justify-content: space-between; font-size: .875rem; color: var(--muted); }
+.fleet { margin-top: 20px; border-top: 2px solid var(--ink); } .fleet li { display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; padding: 14px 0; border-bottom: 1px solid #c9d3d8; } .fleet b { font-size: 1.125rem; } .fleet span { color: var(--muted); grid-column: 1; } .fleet i { grid-row: 1 / 3; grid-column: 2; align-self: center; font-style: normal; font-weight: 700; padding: 4px 12px; border: 2px solid currentColor; } .fleet li.out i { color: #1c6b3a; } .fleet li.in i { color: var(--accent); }
+.verdict { margin-top: 18px; font-size: 1.125rem; line-height: 1.45; min-height: 3em; }
+/* the dock: the boats in a row, the courses in a row under them */
+.dock { background: #0b1218; color: #eef3f5; } .dock img { width: 100%; height: clamp(320px, 46vw, 760px); object-fit: cover; object-position: 50% 60%; }
+.dock .t { padding: clamp(40px, 5vw, 80px) var(--edge) clamp(64px, 8vw, 120px); } .dock h2 { font-size: clamp(2.5rem, 1rem + 3.6vw, 5rem); text-transform: uppercase; max-width: 16ch; }
+.courses { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 36px; } .courses div { padding-top: 16px; border-top: 2px solid #eef3f5; } .courses b { display: block; font: 800 2rem/1 var(--font-display); text-transform: uppercase; } .courses strong { display: block; margin: 8px 0; font: 900 2.75rem/1 var(--font-display); color: #ff8a7a; } .courses p { color: #b9c7ce; line-height: 1.5; }
+footer { padding: clamp(56px, 7vw, 110px) var(--edge) 36px; background: var(--sky); } footer .big { font: 900 clamp(3rem, 1rem + 6vw, 8.5rem)/.86 var(--font-display); text-transform: uppercase; } footer .row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px; margin-top: 44px; padding-top: 18px; border-top: 2px solid var(--ink); font-size: .9375rem; }
+@media (max-width: 860px) {
+  .open { min-height: 0; } .boat { position: relative; right: auto; top: auto; height: auto; width: 130vw; margin-left: -30vw; -webkit-mask-image: none; mask-image: none; }
+  .say { width: auto; min-height: 0; display: block; padding-bottom: 40px; } .say nav a:not(:first-child):not(:last-child) { display: none; } .say .t { margin-top: 8px; }
+  .number { left: 56%; top: 47%; width: 42%; } .number h1 { font-size: clamp(2.75rem, 1rem + 6vw, 4rem); }
+  .open { display: flex; flex-direction: column; } .say { display: contents; } .say nav { order: -1; padding: 0 var(--edge); } .say .t { order: 1; padding: 0 var(--edge) 40px; }
+  .wind { grid-template-columns: 1fr; } .courses { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { .pics .heel { transition: none; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the wind</a>
+<header class="open">
+  <div class="boat">
+    <img src="photo/sail.webp" srcset="photo/sail-s.webp 900w, photo/sail.webp 1200w" sizes="(max-width: 860px) 130vw, 94svh" width="1200" height="1800" alt="A white mainsail with the number 63 against a pale blue sky, seen from below the mast.">
+    <div class="number"><h1>Sail by Sunday</h1></div>
+  </div>
+  <div class="say">
+    <nav aria-label="Main"><a href="#main">Westerdock</a><a href="#wind">Wind</a><a href="#dock">Courses</a><a href="#hours">Season</a></nav>
+    <div class="t">
+      <p>Saturday morning you learn to rig a dinghy. Sunday afternoon you take it across the lake and back on your own. Two days, six boats, one teacher for every two of you.</p>
+      <a class="btn" href="#dock">See the courses</a>
+      <small>Westerdock, east shore of the lake · April to October</small>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="wind" id="wind" aria-labelledby="w-h">
+  <div class="pics" id="pics">
+    <img class="calm" src="photo/calm.webp" width="1600" height="2400" alt="A small sailboat lies still on a misty lake without wind." loading="lazy">
+    <img class="heel" src="photo/heel.webp" width="1600" height="1067" alt="A sailboat heels hard in a fresh breeze, its sail full, a rocky shore behind." loading="lazy">
+    <p id="bftTag" aria-hidden="true">Force 3</p>
+  </div>
+  <div>
+    <h2 id="w-h">The wind decides</h2>
+    <p class="lede">We read the forecast at eight and tell you by nine. Slide it up and see what goes out, and with how much sail.</p>
+    <div class="knob">
+      <label for="bft">Wind, Beaufort <output id="bftOut" for="bft">3</output></label>
+      <input type="range" id="bft" min="0" max="8" step="1" value="3" aria-valuetext="Force 3, gentle breeze">
+      <div class="ticks" aria-hidden="true"><span>0</span><span>2</span><span>4</span><span>6</span><span>8</span></div>
+    </div>
+    <ul class="fleet" id="fleet" role="list">
+      <li data-max="4" data-min="2"><b>Six dinghies</b><span>Numbers 9 to 14, two learners each</span><i></i></li>
+      <li data-max="6" data-min="1"><b>The keelboat</b><span>Eight metres, five people and a teacher</span><i></i></li>
+      <li data-max="7" data-min="0"><b>The rescue boat</b><span>Out whenever anyone else is</span><i></i></li>
+    </ul>
+    <p class="verdict" id="verdict" aria-live="polite">A gentle breeze, three on the scale: the best day to learn. Everything goes out, full sail.</p>
+  </div>
+</section>
+<section class="dock" id="dock" aria-labelledby="d-h">
+  <img src="photo/dock.webp" srcset="photo/dock-s.webp 900w, photo/dock.webp 1600w" sizes="100vw" width="1600" height="1060" alt="A row of white dinghies with numbered bows tied along a wooden jetty at dusk." loading="lazy">
+  <div class="t">
+    <h2 id="d-h">Your boat has a number, and you will know it by lunch</h2>
+    <div class="courses">
+      <div><b>Weekend dinghy</b><strong>€295</strong><p>Saturday and Sunday, 9:30 to 17:00. Lunch, wetsuit and a certificate you can rent boats with.</p></div>
+      <div><b>Keelboat, three days</b><strong>€445</strong><p>Friday to Sunday on the eight-metre boat. Reefing, man overboard, mooring without a bump.</p></div>
+      <div><b>One evening</b><strong>€65</strong><p>Two hours with a teacher in your own boat or ours. Tuesday and Thursday from 18:30.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer id="hours"><p class="big">April to October,<br>wind permitting</p><div class="row"><span>Westerdock Sailing School does not exist. Made as a design for the skill, with photos that are free to use.</span><span>Life jackets on from the jetty. Every time.</span></div></footer>
+<script type="module">
+const $ = (s) => document.querySelector(s);
+const bft = $('#bft'), out = $('#bftOut'), tag = $('#bftTag'), pics = $('#pics'), verdict = $('#verdict');
+const names = ['calm', 'light air', 'light breeze', 'gentle breeze', 'moderate breeze', 'fresh breeze', 'strong breeze', 'near gale', 'gale'];
+const say = [
+  'No wind at all. Nobody sails; we row the dinghies out and practise knots and capsizing in the shallows.',
+  'Light air, the sails hang. The keelboat drifts out for theory on the water; dinghies stay in.',
+  'A light breeze. Dinghies go out with the teacher close by; slow, but every tack works.',
+  'A gentle breeze, three on the scale: the best day to learn. Everything goes out, full sail.',
+  'A moderate breeze. Dinghies go out with a reef in the main, close to the shore; expect to get wet.',
+  'A fresh breeze. Dinghies stay on the jetty. The keelboat goes out with one reef, and you learn why it is called that.',
+  'A strong breeze. Only the keelboat, two reefs, for people on their second course.',
+  'A near gale. Nobody goes out. We do the theory in the boathouse and watch the lake.',
+  'A gale. The boats are double-tied and so is the boathouse door. Your day moves, free.',
+];
+function show() {
+  const f = +bft.value;
+  out.textContent = f; tag.textContent = `Force ${f}`; bft.setAttribute('aria-valuetext', `Force ${f}, ${names[f]}`);
+  pics.style.setProperty('--o', f >= 3 ? 1 : 0); // still lake up to a light breeze, heeling from a gentle one
+  document.querySelectorAll('#fleet li').forEach((li) => {
+    const go = li.dataset.max === '7' ? f <= 6 : f <= +li.dataset.max && f >= +li.dataset.min; // the rescue boat goes whenever anyone is on the water
+    li.className = go ? 'out' : 'in';
+    const reef = go && li.dataset.max !== '7' ? (li.dataset.max === '4' ? (f === 4 ? ', one reef' : '') : f === 5 ? ', one reef' : f === 6 ? ', two reefs' : '') : '';
+    li.querySelector('i').textContent = go ? `Out${reef}` : 'Stays in';
+  });
+  verdict.textContent = say[f];
+}
+bft.addEventListener('input', show); show();
+</script>
+</body>
+</html>
