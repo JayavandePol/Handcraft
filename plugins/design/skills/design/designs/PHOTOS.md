@@ -39,5 +39,9 @@ Every photo in these designs is in the public domain under CC0 and comes from Wi
 | shade | lemon | Thomas Hafeneth | [Lemon shadow (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Lemon_shadow_(Unsplash).jpg) |
 | shade | heirloom | Anda Ambrosini | [Anda Ambrosini 2015 (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Anda_Ambrosini_2015_(Unsplash).jpg) |
 | shade | plates | Fabrizio Magoni | [Gourmet Chef (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Gourmet_Chef_(Unsplash).jpg) |
+| crust | crust | Artur Rutkowski | [Fresh Rustic Bread (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Fresh_Rustic_Bread_(Unsplash).jpg) |
+| crust | shelves | Clark Young | [Loaves of Bread (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Loaves_of_Bread_(Unsplash).jpg) |
+| crust | hands | Kate Remmer | [Man holding bread (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Man_holding_bread_(Unsplash).jpg) |
+| crust | flour | Gaelle Marcel | [Making Bread (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Making_Bread_(Unsplash).jpg) |
 
 `lido/photo/caustic.webp` was made from the board photo above. All other pictures in the designs are drawn or rendered with code in this repository.
