@@ -100,5 +100,9 @@ Every photo in these designs is in the public domain under CC0 and comes from Wi
 | spoke | bike.webp | Natasza Remesz | [White bicycle (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:White_bicycle_(Unsplash).jpg) |
 | spoke | cassette.webp | Wayne Bishop | [Wheel and gears of bicycle (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Wheel_and_gears_of_bicycle_(Unsplash).jpg) |
 | spoke | saddle.webp | Alex Read | [Eastbourne bicycle (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Eastbourne_bicycle_(Unsplash).jpg) |
+| bulb | yellow.webp | Aaron Burden | [Yellow tulips 2016-04-14 (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Yellow_tulips_2016-04-14_(Unsplash).jpg) |
+| bulb | red.webp | Andrian Valeanu | [Tulips in Bloom (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Tulips_in_Bloom_(Unsplash).jpg) |
+| bulb | purple.webp | Sylwia Forysińska | [Tulip season (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Tulip_season_(Unsplash).jpg) |
+| bulb | sky.webp | Aaron Burden | [Red tulips under blue sky (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Red_tulips_under_blue_sky_(Unsplash).jpg) |
 
 `lido/photo/caustic.webp` was made from the board photo above. All other pictures in the designs are drawn or rendered with code in this repository.
