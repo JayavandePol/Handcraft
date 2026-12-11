@@ -96,9 +96,15 @@ const stop = new Set('a an and the for of to in on at with my our your is are we
 const words = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').split(/[^a-z0-9]+/).filter((w) => w.length > 1 && !stop.has(w));
 const stem = (w) => w.replace(/(ing|ers|er|ies|es|s|y)$/, '');
 const same = (a, b) => a === b || (stem(a).length > 2 && stem(a) === stem(b));
+const hash = (s) => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0; return h; };
+const general = new Set('studio shop store club company agency service services tool tools bar house school small local online brand'.split(' ')); // say little about the subject
 const score = (t, brief) => {
   let s = 0; const hits = [];
-  for (const k of t.for) { const kw = words(k); if (kw.length && kw.every((w) => brief.some((b) => same(b, w)))) { s += 4 + kw.length * 2; hits.push(k); } else if (kw.length > 1 && kw.some((w) => brief.some((b) => same(b, w)))) s += 1.5; }
+  t.for.forEach((k, i) => {
+    const kw = words(k), found = kw.filter((w) => brief.some((b) => same(b, w))), own = found.filter((w) => !general.has(w));
+    if (found.length && found.length === kw.length) { s += (own.length ? 4 + Math.max(0, 1.5 - i * 0.25) : 0) + own.length * 2 + (found.length - own.length); hits.push(k); } // named first counts most
+    else if (found.length) s += own.length ? 1.5 : 0.5;
+  });
   const mood = words(`${t.material} ${t.light} ${t.motion.feel} ${t.family} ${t.mode}`);
   for (const b of brief) if (mood.some((m) => same(m, b))) s += 1;
   return { s, hits };
@@ -121,15 +127,16 @@ const commands = {
     const brief = words(args.join(' ')); if (!brief.length) die('Give the brief: node theme.mjs pick "what it is, for whom"');
     const recent = readLog().slice(-12).map((l) => l.slug), not = new Set([...(opt.not || '').split(',')]);
     const famRecent = recent.slice(-3).map((s) => themes.find((t) => t.slug === s)?.family);
-    const list = themes.filter((t) => !not.has(t.slug) && (!opt.mode || t.mode === opt.mode)).map((t, i) => {
+    const list = themes.filter((t) => !not.has(t.slug) && (!opt.mode || t.mode === opt.mode)).map((t) => {
       const r = score(t, brief); let s = r.s;
       if (recent.includes(t.slug)) s -= 20; if (famRecent.includes(t.family)) s -= 1;
-      return { t, s: s - i * 1e-4, hits: r.hits };
+      return { t, s: s + (hash(brief.join('') + t.slug) % 997) * 1e-4, // equal scores: another order for every brief
+        hits: r.hits };
     }).sort((a, b) => b.s - a.s);
     const n = Number(opt.n || 5), out = [], fam = {};
     for (const x of list) { if (out.length >= n - 1) break; if ((fam[x.t.family] || 0) >= 2) continue; fam[x.t.family] = (fam[x.t.family] || 0) + 1; out.push(x); }
     // one from a family nobody expects, so the obvious answer has competition; same brief gives the same one
-    let h = 0; for (const c of brief.join('')) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+    const h = hash(brief.join(''));
     const far = list.filter((x) => !fam[x.t.family] && !recent.includes(x.t.slug)); if (far.length) out.push({ ...far[h % far.length], wild: true });
     for (const x of out) console.log(`${x.wild ? 'WILD CARD  ' : ''}${card(x.t)}${x.hits.length ? `\n  matched    ${x.hits.join(', ')}` : ''}\n`);
     if (!out.some((x) => x.hits.length)) console.log('Nothing matched by name. Choose on material and light, or make a theme: references/direction.md.');
