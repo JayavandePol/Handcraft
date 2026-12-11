@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Number Two: short, back and sides</title>
+<meta name="description" content="A barber for short hair. Set the guard and the height of the fade and see the line on a real head, with the time, the price and when to come back. A design from the skill; the barber is invented.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800;900&amp;family=Red+Hat+Text:wght@400;500;700&amp;display=swap">
+<link rel="stylesheet" href="../../kit/base.css">
+<style>
+:root {
+  --paper: #c3cad2; --surface: #eef0f2; --ink: #111315; --muted: #3c434a; --accent: #b51f2c; --on-accent: #fff; --focus: #111315;
+  --font-display: "Unbounded", system-ui, sans-serif; --font-body: "Red Hat Text", system-ui, sans-serif; --display-weight: 900; --display-tracking: -.03em; --display-leading: .9; --text-body: 1.0625rem; --edge: clamp(18px, 3vw, 48px);
+  --blue: #23408e;
+}
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 6px 26px; border: 0; background: var(--ink); color: #fff; font-weight: 700; text-decoration: none; } .btn:hover { background: var(--accent); } .btn:active { translate: 0 2px; } .btn:disabled { background: #9aa2aa; color: #1f2327; cursor: default; }
+/* the head in the gap: three words at three edges, the photo on the same grey */
+.open { position: relative; height: max(100svh, 640px); overflow: clip; background: var(--paper); }
+.open nav { position: absolute; z-index: 2; top: 0; left: 0; right: 0; display: flex; gap: 24px; align-items: center; min-height: 68px; padding: 0 var(--edge); } .open nav a { display: inline-flex; align-items: center; min-height: 48px; font-weight: 700; text-decoration: none; } .open nav a:first-child { margin-right: auto; font: 800 1.125rem/1 var(--font-display); letter-spacing: -.02em; } .open nav a:hover { text-decoration: underline; text-underline-offset: .25em; }
+.head { position: absolute; left: 50%; bottom: 0; height: 86%; aspect-ratio: 1100 / 1661; translate: -50% 0; -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent), linear-gradient(transparent, #000 10%); -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent), linear-gradient(transparent, #000 10%); mask-composite: intersect; } .head img { width: 100%; height: 100%; }
+.open h1 { font-size: clamp(3rem, 9.5vw, 11rem); text-transform: uppercase; }
+.open h1 span { position: absolute; z-index: 1; display: block; white-space: nowrap; }
+.w1 { left: 50%; top: 8svh; translate: -50% 0; } /* over the head, on the plain grey */
+.w2 { left: var(--edge); top: 50%; writing-mode: vertical-rl; rotate: 180deg; translate: 0 -50%; } /* up the left edge */
+.w3 { right: var(--edge); top: 50%; writing-mode: vertical-rl; translate: 0 -50%; } .w3 small { font-size: .38em; letter-spacing: 0; vertical-align: middle; }
+.open .t { position: absolute; z-index: 1; right: calc(var(--edge) + 1.4em + 7vw); bottom: 6svh; width: min(26ch, 24vw); font-size: 1.0625rem; line-height: 1.45; } .open .t .btn { margin-top: 16px; }
+/* the builder: the side of the same head, enlarged, with the fade line drawn on it */
+.build { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 72px); padding: clamp(56px, 7vw, 120px) var(--edge); background: var(--surface); }
+.side { position: relative; aspect-ratio: 960 / 1353; align-self: start; overflow: clip; background: var(--paper); } .side img { width: 100%; height: 100%; }
+.line { position: absolute; left: 0; right: 0; top: var(--y); border-top: 3px dashed var(--accent); } .line span { position: absolute; right: 8px; top: 6px; padding: 3px 8px; background: var(--accent); color: #fff; font-size: .875rem; font-weight: 700; }
+.blend { position: absolute; left: 0; right: 0; top: calc(var(--y) - 12%); height: 12%; background: repeating-linear-gradient(-45deg, rgb(35 64 142 / .28) 0 6px, transparent 6px 12px); } .blend span { position: absolute; right: 8px; top: 6px; padding: 3px 8px; background: var(--blue); color: #fff; font-size: .875rem; font-weight: 700; }
+.build h2 { font-size: clamp(2.25rem, 1rem + 3vw, 4.25rem); text-transform: uppercase; } .build .lede { margin-top: 12px; max-width: 42ch; line-height: 1.5; color: var(--muted); }
+.ctl { display: grid; gap: 22px; margin-top: 26px; } .ctl fieldset { border: 0; margin: 0; padding: 0; } .ctl legend, .ctl label.l { display: flex; justify-content: space-between; width: 100%; margin-bottom: 8px; font-weight: 700; } .ctl output { font: 800 1.25rem/1 var(--font-display); }
+.ctl input[type=range] { width: 100%; height: 44px; accent-color: var(--ink); } .ticks { display: flex; justify-content: space-between; font-size: .875rem; color: var(--muted); }
+.seg { display: grid; grid-template-columns: repeat(3, 1fr); border: 2px solid var(--ink); } .seg label { position: relative; display: grid; place-items: center; min-height: 50px; font-weight: 700; cursor: pointer; } .seg label + label { border-left: 2px solid var(--ink); } .seg input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; } .seg label:has(:checked) { background: var(--ink); color: #fff; } .seg label:has(:focus-visible) { outline: 3px solid var(--accent); outline-offset: 2px; }
+.ticket { margin-top: 6px; padding: 20px 22px; background: #fff; border: 2px solid var(--ink); } .ticket b { display: block; font: 800 1.5rem/1.1 var(--font-display); text-transform: uppercase; letter-spacing: -.02em; } .ticket p { margin-top: 8px; line-height: 1.5; } .ticket .btn { margin-top: 14px; }
+/* the neck: the photo wide, three facts under it */
+.neck { background: #101112; color: #eceeef; } .neck img { width: 100%; height: clamp(300px, 42vw, 680px); object-fit: cover; object-position: 50% 40%; } .neck .t { display: grid; grid-template-columns: minmax(0, 1.2fr) repeat(3, minmax(0, 1fr)); gap: 24px 40px; padding: clamp(40px, 5vw, 80px) var(--edge) clamp(64px, 8vw, 110px); } .neck h2 { font-size: clamp(2rem, 1rem + 2.2vw, 3.5rem); text-transform: uppercase; } .neck p { line-height: 1.5; color: #b9bfc4; } .neck p b { display: block; margin-bottom: 4px; color: #fff; font: 800 1.125rem/1.2 var(--font-display); text-transform: uppercase; }
+footer { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); background: #0c2a2e; color: #e9eeee; } footer img { width: 100%; height: 100%; min-height: 360px; object-fit: cover; object-position: 80% 50%; } footer .t { padding: clamp(48px, 6vw, 100px) var(--edge) 36px; display: grid; align-content: space-between; gap: 40px; } footer .big { font: 900 clamp(2.25rem, 1rem + 3.6vw, 5.5rem)/.92 var(--font-display); text-transform: uppercase; letter-spacing: -.03em; } footer .row { display: grid; gap: 8px; font-size: .9375rem; color: #b8c8c9; }
+@media (max-width: 860px) {
+  .open { height: auto; padding: 76px 0 0; display: flex; flex-direction: column; } .open nav a:not(:first-child):not(:last-child) { display: none; }
+  .open h1 { font-size: clamp(2.5rem, 13vw, 4rem); } .open h1 span { position: static; writing-mode: horizontal-tb; rotate: none; translate: none; padding: 0 var(--edge); }
+  .head { position: relative; left: auto; translate: none; width: 100%; height: auto; margin-top: -2svh; -webkit-mask-image: none; mask-image: none; }
+  .open h1 { display: contents; } .w1 { order: 0; } .head { order: 1; } .w2, .w3 { order: 2; } .w2 { margin-top: -30vw; } .open .t { order: 3; position: static; width: auto; padding: 18px var(--edge) 40px; }
+  .build { grid-template-columns: 1fr; } .side { max-width: 420px; }
+  .neck .t { grid-template-columns: 1fr; } footer { grid-template-columns: 1fr; } footer img { min-height: 0; height: 48svh; }
+}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the cut</a>
+<header class="open">
+  <nav aria-label="Main"><a href="#main">Number Two</a><a href="#main">Your cut</a><a href="#neck">The neck</a><a href="#hours">Walk in</a></nav>
+  <h1><span class="w1">Short,</span> <span class="w2">back</span> <span class="w3"><small>and</small> sides</span></h1>
+  <div class="head"><img src="photo/back.webp" width="1100" height="1661" alt="The back of a man's head in black and white: dark hair on top, the sides cut to the skin in a sharp high fade."></div>
+  <div class="t"><p>Nothing longer than a hand on top. Clippers, scissors, a hot towel and a razor for the neck. Twenty-eight euros, thirty minutes.</p><a class="btn" href="#main">Build your cut</a></div>
+</header>
+<main id="main">
+<section class="build" aria-labelledby="b-h">
+  <div class="side" id="side">
+    <img src="photo/side.webp" width="960" height="1353" alt="The same head closer: the ear, the skin fade above it and where the dark hair begins." loading="lazy">
+    <div class="blend" aria-hidden="true"><span id="blendTag">Guard 2, the blend</span></div>
+    <div class="line" aria-hidden="true"><span id="lineTag">Guard 0 below</span></div>
+  </div>
+  <div>
+    <h2 id="b-h">Where the line goes</h2>
+    <p class="lede">The red line is where the shortest guard stops; the blue band is where it blends into the top. Move it and read the ticket you would hand the barber.</p>
+    <div class="ctl">
+      <fieldset><legend>Fade height</legend><div class="seg"><label><input type="radio" name="h" value="low">Low</label><label><input type="radio" name="h" value="mid">Mid</label><label><input type="radio" name="h" value="high" checked>High</label></div></fieldset>
+      <div><label class="l" for="g">Sides, guard <output id="gOut" for="g">0, skin</output></label><input type="range" id="g" min="0" max="5" step="1" value="0" aria-valuetext="no guard, to the skin"><div class="ticks" aria-hidden="true"><span>Skin</span><span>½</span><span>1</span><span>2</span><span>3</span><span>4</span></div></div>
+      <div><label class="l" for="top">Top, with scissors <output id="topOut" for="top">5 cm</output></label><input type="range" id="top" min="1" max="10" step="1" value="5" aria-valuetext="5 centimetres"></div>
+    </div>
+    <div class="ticket" aria-live="polite"><b id="name">High skin fade</b><p id="spec">Skin to the temple, blended with a 2 into 5 cm on top. 45 minutes, €34. Back in two weeks, when it stops being sharp.</p><button class="btn" id="take" type="button">Take the 14:30 chair</button></div>
+  </div>
+</section>
+<section class="neck" id="neck" aria-labelledby="n-h">
+  <img src="photo/clip.webp" srcset="photo/clip-s.webp 900w, photo/clip.webp 1600w" sizes="100vw" width="1600" height="1067" alt="A barber with tattooed forearms runs clippers up the back of a customer's neck." loading="lazy">
+  <div class="t">
+    <h2 id="n-h">The neck is the whole cut</h2>
+    <p><b>Clipper first</b>No guard, against the grain, up to the line you chose.</p>
+    <p><b>Then the razor</b>A fresh blade for every neck, hot towel before, cold after.</p>
+    <p><b>Free in between</b>Come back within ten days and we clean the neck for nothing.</p>
+  </div>
+</section>
+</main>
+<footer id="hours">
+  <img src="photo/pole.webp" srcset="photo/pole-s.webp 900w, photo/pole.webp 1600w" sizes="(max-width: 860px) 100vw, 50vw" width="1600" height="900" alt="A red, white and blue barber's pole on a teal wall." loading="lazy">
+  <div class="t"><p class="big">Walk in,<br>Tuesday to Saturday, 9 to 18</p><div class="row"><span>Number Two does not exist. Made as a design for the skill, with photos that are free to use.</span><span>Cash or card. No appointments before 11; after that, the chair is yours if you are on time.</span></div></div>
+</footer>
+<script type="module">
+const $ = (s) => document.querySelector(s);
+const side = $('#side'), g = $('#g'), top = $('#top'), gOut = $('#gOut'), topOut = $('#topOut'), name = $('#name'), spec = $('#spec'), take = $('#take'), lineTag = $('#lineTag'), blendTag = $('#blendTag');
+// measured on the photo: dark hair starts at 43% of this crop, the ear runs from 57% to 77%
+const Y = { high: 43, mid: 60, low: 80 }, mm = ['0.5', '1.5', '3', '6', '9', '12'], label = ['0, skin', '½', '1', '2', '3', '4'];
+const where = { high: 'to the temple', mid: 'to the middle of the ear', low: 'just above the neckline' };
+function show() {
+  const h = document.querySelector('[name=h]:checked').value, gi = +g.value, t = +top.value;
+  side.style.setProperty('--y', Y[h] + '%');
+  const blendGuard = Math.min(gi + 2, 5);
+  gOut.textContent = label[gi]; g.setAttribute('aria-valuetext', gi ? `guard ${label[gi]}, ${mm[gi]} millimetres` : 'no guard, to the skin');
+  topOut.textContent = `${t} cm`; top.setAttribute('aria-valuetext', `${t} centimetres`);
+  lineTag.textContent = `Guard ${label[gi].split(',')[0]} below`; blendTag.textContent = blendGuard === gi ? 'No blend needed' : `Guard ${label[blendGuard]}, the blend`;
+  const skin = gi === 0, classic = gi >= 3 && h === 'low';
+  name.textContent = classic ? 'Short back and sides' : `${h[0].toUpperCase() + h.slice(1)} ${skin ? 'skin fade' : `fade on a ${label[gi]}`}`;
+  const minutes = skin ? 45 : 30, price = skin ? 34 : 28, weeks = skin ? 'two weeks, when it stops being sharp' : gi <= 2 ? 'three weeks' : 'four to five weeks';
+  const topText = t <= 1 ? 'a buzz cut on top, clippers only' : t >= 9 ? `${t} cm on top, which is as long as we go; longer hair needs a hairdresser` : `${t} cm on top`;
+  spec.textContent = `${skin ? 'Skin' : `A ${label[gi]} (${mm[gi]} mm)`} ${where[h]}, ${blendGuard === gi ? `kept at a ${label[gi]} all the way` : `blended with a ${label[blendGuard]}`} into ${topText}. ${minutes} minutes, €${price}. Back in ${weeks}.`;
+  take.disabled = false; take.textContent = 'Take the 14:30 chair';
+}
+document.querySelectorAll('.ctl input').forEach((i) => i.addEventListener('input', show));
+take.addEventListener('click', () => { spec.textContent = `Chair two at 14:30 is yours: ${name.textContent.toLowerCase()}. Show this ticket or say the name; we hold the chair five minutes.`; take.disabled = true; take.textContent = 'Taken'; });
+show();
+</script>
+</body>
+</html>
