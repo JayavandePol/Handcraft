@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stillwater Library: a desk, a lamp and nobody talking</title>
+<meta name="description" content="The silent reading room of a town library. Scroll and you walk up to desk 14, then put your name on it for a morning, an afternoon or an evening. A design from the skill; the library is invented.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400&amp;family=Public+Sans:wght@400;600;700&amp;display=swap">
+<link rel="stylesheet" href="../../kit/base.css">
+<style>
+:root {
+  --paper: #efe9df; --surface: #fbf8f3; --ink: #1f1813; --muted: #5a4d43; --accent: #2f5d46; --on-accent: #fff; --focus: #1f1813;
+  --font-display: "Literata", Georgia, serif; --font-body: "Public Sans", system-ui, sans-serif; --display-weight: 500; --display-tracking: -.02em; --display-leading: 1; --text-body: 1.0625rem; --edge: clamp(18px, 4vw, 64px);
+  --wood: #1d130d; --lamp: #f0c06a;
+}
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 6px 26px; border: 0; background: var(--accent); color: #fff; font-weight: 700; text-decoration: none; } .btn:hover { background: #224634; } .btn:active { translate: 0 2px; } .btn:disabled { background: #cfc8bd; color: #4d443c; cursor: default; }
+/* the walk: the room photo, the words on its dark wall; scrolling walks up to desk 14 */
+.walk { position: relative; background: var(--wood); color: #f3eadc; --focus: var(--lamp); }
+.scene { position: relative; overflow: clip; }
+.photo { position: relative; aspect-ratio: 3 / 2; width: 100%; transform-origin: 0 0; }
+.photo > img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.photo .near { inset: auto; left: 56%; top: 50%; width: 44%; height: 50%; opacity: 0; }
+.card { position: absolute; left: 84%; top: 85.4%; width: 8%; aspect-ratio: 3 / 2; translate: -50% -100%; rotate: -4deg; padding: .3%; background: #fbf8f3; color: var(--ink); box-shadow: 0 .2vw .5vw rgb(0 0 0 / .45); container-type: inline-size; opacity: var(--card, 0); }
+.card b { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; } .card span { display: block; } .card b { font: 600 15cqi/1.1 var(--font-display); } .card span { margin-top: 3cqi; font-size: 9cqi; line-height: 1.2; } .card i { display: block; margin-top: 5cqi; height: 2cqi; background: var(--accent); width: 40%; }
+.card.held::after { content: "Held"; position: absolute; right: 6cqi; bottom: 6cqi; padding: 1cqi 4cqi; border: 1.5cqi solid #9a2b1f; color: #9a2b1f; font: 700 10cqi/1.2 var(--font-body); rotate: -12deg; }
+.bill { position: absolute; top: 0; left: 0; right: 0; padding: 0 var(--edge); opacity: calc(1 - var(--e, 0) * 3); }
+.bill nav { display: flex; gap: 28px; align-items: center; min-height: 72px; } .bill nav a { display: inline-flex; align-items: center; min-height: 48px; font-weight: 600; text-decoration: none; } .bill nav a:first-child { margin-right: auto; font: 600 1.25rem/1 var(--font-display); } .bill nav a:hover { text-decoration: underline; text-underline-offset: .25em; }
+.bill .t { display: grid; grid-template-columns: auto minmax(0, 30ch); gap: 10px 48px; align-items: end; margin-top: clamp(8px, 2vw, 28px); } .bill h1 { font-size: clamp(2.5rem, 1rem + 3.4vw, 5rem); max-width: 14ch; } .bill p { line-height: 1.5; color: #e2d3bf; }
+/* the desk: a panel on its own ground beside the photo */
+.panel { background: var(--paper); color: var(--ink); padding: clamp(36px, 5vw, 72px) var(--edge); display: grid; gap: 22px; align-content: center; --focus: var(--ink); }
+.panel h2 { font-size: clamp(2rem, 1rem + 2vw, 3.25rem); } .panel > p { line-height: 1.5; max-width: 36ch; color: var(--muted); }
+.panel fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 10px; } .panel legend { margin-bottom: 10px; font-weight: 700; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; } .chips label { position: relative; display: inline-flex; align-items: center; min-height: 46px; padding: 0 16px; border: 2px solid #b9ad9f; background: var(--surface); font-weight: 600; cursor: pointer; } .chips input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; } .chips label:has(:checked) { border-color: var(--ink); background: var(--ink); color: #fff; } .chips label:has(:focus-visible) { outline: 3px solid var(--ink); outline-offset: 2px; } .chips label:has(:disabled) { opacity: .45; text-decoration: line-through; cursor: default; } .chips input:disabled { cursor: default; }
+.name { display: grid; gap: 8px; font-weight: 700; } .name input { min-height: 50px; padding: 0 14px; border: 2px solid #b9ad9f; background: var(--surface); font: inherit; font-weight: 400; } .name input:focus-visible { outline: 3px solid var(--ink); outline-offset: 1px; }
+.told { min-height: 3em; line-height: 1.45; }
+.go .walk { height: 420svh; } .go .scene { position: sticky; top: 0; height: 100svh; }
+.go .photo { position: absolute; left: 0; top: 0; width: auto; will-change: transform; -webkit-mask-image: linear-gradient(transparent, #000 14%); mask-image: linear-gradient(transparent, #000 14%); }
+.go .panel { position: absolute; top: 0; bottom: 0; left: 0; width: 38%; z-index: 3; translate: calc((1 - var(--f, 0)) * -101%) 0; overflow-y: auto; }
+/* rules: four lines on paper */
+.rules { padding: clamp(64px, 8vw, 130px) var(--edge); background: var(--surface); } .rules h2 { font-size: clamp(2.25rem, 1rem + 3vw, 4.25rem); max-width: 16ch; } .rules ol { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; margin-top: 44px; counter-reset: r; } .rules li { counter-increment: r; padding-top: 18px; border-top: 2px solid var(--ink); line-height: 1.5; } .rules li::before { content: counter(r); display: block; margin-bottom: 10px; font: 500 3rem/1 var(--font-display); color: var(--accent); } .rules li b { display: block; margin-bottom: 6px; font-size: 1.125rem; }
+/* downstairs: a bright wide photo, words under it in two columns */
+.down { background: #f6f6f3; } .down img { width: 100%; height: clamp(240px, 37vw, 600px); object-fit: cover; object-position: 50% 40%; } .down .t { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px 64px; padding: clamp(40px, 5vw, 80px) var(--edge) clamp(64px, 8vw, 120px); } .down h2 { font-size: clamp(2.25rem, 1rem + 3vw, 4.25rem); } .down p { line-height: 1.55; max-width: 44ch; }
+footer { padding: clamp(56px, 7vw, 110px) var(--edge) 36px; background: var(--wood); color: #f3eadc; } footer .big { font: 500 clamp(2.5rem, 1rem + 4.6vw, 6.75rem)/1 var(--font-display); } footer .big em { color: var(--lamp); } footer .row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px; margin-top: 48px; padding-top: 18px; border-top: 1px solid #5a4d43; font-size: .9375rem; color: #cdbfae; }
+@media (max-width: 900px) {
+  .bill nav a:not(:first-child):not(:last-child) { display: none; } .bill .t { grid-template-columns: 1fr; } .bill h1 { font-size: clamp(2.125rem, 1rem + 5vw, 3rem); }
+  .go .panel { position: static; width: auto; translate: none; }
+  .go .walk { height: auto; } .go .scene { height: auto; position: static; } .go .stage { position: relative; height: 330svh; } .go .stage .pin { position: sticky; top: 0; height: 100svh; overflow: clip; }
+  .rules ol { grid-template-columns: 1fr 1fr; } .down .t { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) { .rules ol { grid-template-columns: 1fr; } }
+/* without script, or with reduced motion: the room, then the desk and the form */
+html:not(.go) .pin { display: grid; } html:not(.go) .bill { position: static; background: var(--wood); padding-bottom: 32px; order: -1; } html:not(.go) .photo .near { opacity: 1; } html:not(.go) .card { --card: 1; }
+</style>
+</head>
+<body>
+<a class="skip" href="#desk">Skip to the desk</a>
+<main id="main">
+<section class="walk" id="walk" aria-labelledby="h">
+  <div class="scene" id="scene">
+    <div class="stage"><div class="pin">
+    <div class="photo" id="photo">
+      <img src="photo/room.webp" srcset="photo/room-s.webp 900w, photo/room.webp 1920w" sizes="(max-width: 900px) 240vw, 100vw" width="1920" height="1280" alt="A dark wooden reading room with a lit bookshelf, two long desks and a stained-glass lamp.">
+      <img class="near" src="photo/desk.webp" width="845" height="640" alt="">
+      <div class="card" id="card" aria-hidden="true"><b id="cardName">Your name</b><span id="cardTime">Desk 14 · today 13 to 17</span><i></i></div>
+    </div>
+    <div class="bill">
+      <nav aria-label="Main"><a href="#walk">Stillwater Library</a><a href="#desk">Desk</a><a href="#rules">Rules</a><a href="#hours">Hours</a></nav>
+      <div class="t">
+        <h1 id="h">A desk, a lamp and nobody talking</h1>
+        <p>The reading room on the second floor is silent from nine to nine. Forty desks, a socket at every one. Scroll and walk up to desk 14.</p>
+      </div>
+    </div>
+    </div></div>
+    <form class="panel" id="desk" aria-labelledby="d-h">
+      <h2 id="d-h">Desk 14 is free</h2>
+      <p>The one by the lamp. Put your name on it and we leave the card on the desk; nobody sits there while it lies there.</p>
+      <fieldset><legend>Day</legend><div class="chips" id="days"></div></fieldset>
+      <fieldset><legend>Part of the day</legend><div class="chips" id="parts"><label><input type="radio" name="part" value="9 to 13">Morning, 9 to 13</label><label><input type="radio" name="part" value="13 to 17" checked>Afternoon, 13 to 17</label><label><input type="radio" name="part" value="17 to 21">Evening, 17 to 21</label></div></fieldset>
+      <label class="name">Name on the card<input id="who" name="who" maxlength="18" autocomplete="given-name" placeholder="A first name is enough"></label>
+      <p class="told" id="told" aria-live="polite">Pick a day and a part of it. The card waits thirty minutes after the start.</p>
+      <div><button class="btn" id="hold" type="submit">Leave my card on it</button></div>
+    </form>
+  </div>
+</section>
+<section class="rules" id="rules" aria-labelledby="r-h">
+  <h2 id="r-h">Four rules, and the room keeps them itself</h2>
+  <ol role="list">
+    <li><b>No talking</b>Not even whispering. Go out to the landing; the door closes slowly on purpose.</li>
+    <li><b>No calls</b>Phones on silent. Messages are fine, ringtones are not.</li>
+    <li><b>Typing is fine</b>Keyboards are quieter than you think. Mechanical ones go to the long table downstairs.</li>
+    <li><b>Water only</b>In a bottle with a cap. The books on the lit shelf are older than all of us.</li>
+  </ol>
+</section>
+<section class="down" aria-labelledby="w-h">
+  <img src="photo/floor.webp" srcset="photo/floor-s.webp 900w, photo/floor.webp 1600w" sizes="100vw" width="1600" height="596" alt="A bright white library hall with tall arched windows and a hanging lamp made of white bars." loading="lazy">
+  <div class="t">
+    <h2 id="w-h">Downstairs you may talk</h2>
+    <div><p>The ground floor is the loud one: newspapers, the return counter, a long table for groups and a corner for reading aloud. Borrowing is free, three weeks per book, and you can renew twice from home.</p></div>
+  </div>
+</section>
+</main>
+<footer id="hours"><p class="big">Silent from 9 to 21,<br><em>Saturday until 17</em></p><div class="row"><span>Stillwater Library does not exist. Made as a design for the skill, with photos that are free to use.</span><span>Closed on Sunday. The lamp is switched off by hand.</span></div></footer>
+<script type="module">
+const $ = (s) => document.querySelector(s), root = document.documentElement;
+const card = $('#card'), cardName = $('#cardName'), cardTime = $('#cardTime'), told = $('#told'), who = $('#who'), hold = $('#hold');
+// the next six opening days; Sunday is closed, Saturday closes at 17
+const names = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], now = new Date();
+$('#days').innerHTML = Array.from({ length: 7 }, (_, i) => { const d = new Date(now); d.setDate(d.getDate() + i); const n = i === 0 ? 'Today' : i === 1 ? 'Tomorrow' : names[d.getDay()]; return `<label><input type="radio" name="day" value="${i}" data-dow="${d.getDay()}" data-n="${n.toLowerCase().replace(/^(?!today|tomorrow)./, (c) => c.toUpperCase())}" ${d.getDay() === 0 ? 'disabled' : ''}>${n}</label>`; }).join('');
+const first = document.querySelector('[name=day]:not(:disabled)'); first.checked = true;
+function show(note) {
+  const day = document.querySelector('[name=day]:checked'), sat = day.dataset.dow === '6';
+  const eve = document.querySelector('[name=part][value="17 to 21"]'); eve.disabled = sat;
+  if (sat && eve.checked) { document.querySelector('[name=part][value="13 to 17"]').checked = true; note = 'On Saturday the room closes at 17, so it is the afternoon.'; }
+  const part = document.querySelector('[name=part]:checked').value, name = who.value.trim();
+  cardName.textContent = name || 'Your name'; cardTime.textContent = `Desk 14 · ${day.dataset.n} ${part}`;
+  card.classList.remove('held'); hold.disabled = false;
+  told.textContent = note || (name ? `Card for ${name}, ${day.dataset.n} from ${part.replace(' to ', ' to ')}. It waits until half an hour after the start.` : 'Pick a day and a part of it. The card waits thirty minutes after the start.');
+}
+document.querySelectorAll('#desk input').forEach((i) => i.addEventListener('input', () => show()));
+$('#desk').addEventListener('submit', (e) => {
+  e.preventDefault(); const name = who.value.trim();
+  if (!name) { told.textContent = 'The card needs a name, or nobody knows it is yours.'; who.focus(); return; }
+  const day = document.querySelector('[name=day]:checked').dataset.n, part = document.querySelector('[name=part]:checked').value;
+  card.classList.add('held'); hold.disabled = true;
+  told.textContent = `Held: desk 14, ${day} ${part}, for ${name}. Show your library card at the door upstairs.`;
+});
+show();
+// the walk: only with motion allowed
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  root.classList.add('go');
+  const bill = $('.bill'), walk = $('#walk'), photo = $('#photo'), near = photo.querySelector('.near'), stage = $('.stage');
+  let R = { x: .56, y: .5, w: .44, h: .5 }; const clamp = (v) => Math.min(1, Math.max(0, v)), ease = (t) => t * t * (3 - 2 * t);
+  let geo;
+  const measure = () => {
+    const wide = innerWidth > 900, vw = innerWidth, vh = innerHeight, bh = $('.bill').offsetHeight + 8;
+    // the room starts under the words: its dark top edge fades into the wood
+    const W = Math.max(vw, 1.5 * (vh - bh) / .82), H = W / 1.5, left = (vw - W) / 2, top = bh - .18 * H;
+    R = wide ? { x: .56, y: .5, w: .44, h: .5 } : { x: .74, y: .5, w: .26, h: .5 };
+    const T = wide ? { x: vw * .38, y: 0, w: vw * .62, h: vh } : { x: 0, y: 0, w: vw, h: vh };
+    const S = Math.max(T.w / (R.w * W), T.h / (R.h * H)), cx = (R.x + R.w / 2) * W, cy = (R.y + R.h / 2) * H;
+    geo = { wide, W, H, left, top, T, S, cx, cy };
+    Object.assign(photo.style, { width: W + 'px', height: H + 'px' });
+  };
+  const tick = () => {
+    const host = geo.wide ? walk : stage, r = host.getBoundingClientRect(), p = clamp(-r.top / (r.height - innerHeight));
+    const e = ease(clamp(p / (geo.wide ? .62 : .85))), s = Math.pow(geo.S, e);
+    const sx = geo.left + geo.cx, sy = geo.top + geo.cy, ex = geo.T.x + geo.T.w / 2, ey = geo.T.y + geo.T.h / 2;
+    const tx = sx + (ex - sx) * e - geo.cx * s, ty = sy + (ey - sy) * e - geo.cy * s;
+    photo.style.transform = `translate(${tx}px, ${ty}px) scale(${s})`;
+    near.style.opacity = clamp((e - .25) / .35); root.style.setProperty('--e', e.toFixed(3)); bill.style.visibility = e > .34 ? 'hidden' : ''; card.style.setProperty('--card', clamp((e - .8) / .2));
+    $('#scene').style.setProperty('--f', geo.wide ? ease(clamp((p - .62) / .14)).toFixed(3) : 1);
+  };
+  let raf = 0; addEventListener('scroll', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(tick); }, { passive: true });
+  addEventListener('resize', () => { measure(); tick(); }); measure(); tick();
+  // moving into the form with the keyboard brings the walk to its end
+  $('#desk').addEventListener('focusin', () => { if (geo.wide) { const end = walk.offsetTop + (walk.offsetHeight - innerHeight) * .8; if (scrollY < end) scrollTo({ top: end }); } });
+}
+</script>
+</body>
+</html>
