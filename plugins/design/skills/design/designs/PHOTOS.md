@@ -109,5 +109,11 @@ Every photo in these designs is in the public domain under CC0 and comes from Wi
 | scale | room.webp | Lauren Mancke | [Lauren Mancke 2016 (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Lauren_Mancke_2016_(Unsplash).jpg) |
 | paw | corgi.webp | Aaron Barnaby | [Monochrome vegas dog (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Monochrome_vegas_dog_(Unsplash).jpg) |
 | paw | under.webp | Mike Burke | [Bel Air, Maryland dog (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Bel_Air,_Maryland_dog_(Unsplash).jpg) |
+| fetch | rain.webp | Overture Creations | [Farm Dog in the Rain (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Farm_Dog_in_the_Rain_(Unsplash).jpg) |
+| fetch | beach.webp | Samantha Scholl | [Happy dog at Anjuna Beach (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Happy_dog_at_Anjuna_Beach_(Unsplash).jpg) |
+| fetch | boxer.webp | Anita Peeples | [Ottawa dog (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Ottawa_dog_(Unsplash).jpg) |
+| fetch | earnest.webp | Rodion Kutsaev | [Earnest dog in the grass (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Earnest_dog_in_the_grass_(Unsplash).jpg) |
+| fetch | fluff.webp | Mpho Mojapelo | [Walkhaven Dog Park, Johannesburg, South Africa (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Walkhaven_Dog_Park,_Johannesburg,_South_Africa_(Unsplash).jpg) |
+| fetch | top.webp | Gabriel Jimenez | [Top Dog (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Top_Dog_(Unsplash).jpg) |
 
 `lido/photo/caustic.webp` was made from the board photo above. All other pictures in the designs are drawn or rendered with code in this repository.
