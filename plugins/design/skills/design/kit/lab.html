@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kit lab: every 3D scene on one page</title>
+<meta name="description" content="Test page for the kit. Serve the kit folder over http and open this file.">
+<style>
+  :root { color-scheme: light; font: 16px/1.4 system-ui, sans-serif; }
+  body { margin: 0; padding: 24px; background: #e7e8ea; color: #17181a; }
+  .lab { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: 16px; }
+  figure { margin: 0; background: #f6f6f7; }
+  .stage { position: relative; height: 340px; }
+  .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  figcaption { padding: 10px 14px; }
+  label { position: sticky; top: 0; z-index: 2; display: flex; gap: 12px; padding: 12px 0; background: inherit; }
+  input { flex: 1; }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<label>Scroll value <input id="p" type="range" min="0" max="1" step="0.001" value="0.35"></label>
+<div class="lab" id="lab"></div>
+<script type="module">
+import * as THREE from 'three';
+import { createStage, beat } from './stage.js';
+import { can, bottle, box, book, slab, turned, record, artwork, finishes } from './objects.js';
+import { letters } from './scenes/letters.js';
+import { swarm, arrange } from './scenes/swarm.js';
+import { field } from './scenes/field.js';
+import { planes } from './scenes/planes.js';
+import { sheet } from './scenes/sheet.js';
+import { terrain } from './scenes/terrain.js';
+import { points } from './scenes/points.js';
+
+const art = (bg, ink, word, w = 2048, h = 1024) => artwork({ width: w, height: h, draw(c) {
+  c.fillStyle = bg; c.fillRect(0, 0, w, h); c.fillStyle = ink; c.textAlign = 'center'; c.textBaseline = 'middle';
+  c.font = `900 ${h * 0.3}px Arial Black, Arial`; c.fillText(word, w / 2, h / 2, w * 0.9);
+  c.fillRect(w * 0.3, h * 0.72, w * 0.4, h * 0.02);
+} });
+const ttf = (id, w = 400) => `https://cdn.jsdelivr.net/fontsource/fonts/${id}@latest/latin-${w}-normal.ttf`;
+
+const lab = {
+  'can, softbox': { light: 'softbox', async build({ scene, rig }) {
+    const o = can({ label: await art('#e5402a', '#ffe9c9', 'PLUM') }); scene.add(o); rig.floor(-1.97);
+    return { update: ({ time, scroll, drag, pointer }) => { o.rotation.y = drag.x + scroll * 6.28 + Math.sin(time * 0.4) * 0.12; o.rotation.z = 0.12 - pointer.x * 0.06; } }; }, drag: true },
+  'bottles, rim': { light: 'rim', background: '#0e0c0d', async build({ scene }) {
+    const l = await art('#e9dfc8', '#211a16', 'Nº 4', 1400, 900), a = bottle({ label: l, glass: '#1c0f10', cap: '#6d1c22' }), b = bottle({ label: l, shape: 'sauce', glass: '#3a1206' }), c = bottle({ label: l, shape: 'apothecary', glass: '#4a2409', clear: true, cap: '#0d0d0d' });
+    a.position.x = -1.7; b.position.set(0.1, -0.3, 0.4); c.position.set(1.9, -0.6, 0.2); scene.add(a, b, c); return {}; } },
+  'box and book, window': { light: 'window', distance: 10, async build({ scene, rig }) {
+    const a = box({ color: '#2f6b57', faces: { front: await art('#2f6b57', '#f3e9d0', 'RYE', 1000, 1400) } }), b = book({ cover: await art('#f0b429', '#1c1a17', 'Salt', 1100, 1550), color: '#b9770e' });
+    a.position.set(-1.4, 0, 0); a.rotation.y = 0.5; b.position.set(1.4, 0.15, 0.4); b.rotation.y = -0.6; scene.add(a, b); rig.floor(-1.41, 0.4); return {}; } },
+  'turned clay, overcast': { light: 'overcast', async build({ scene, rig }) {
+    const a = turned({ finish: 'clay' }), b = turned({ color: '#e9e2d3', profile: [[0, -1.6], [0.5, -1.6], [1, -0.7], [0.95, 0.2], [0.4, 0.9], [0.36, 1.4], [0.5, 1.55], [0.44, 1.55], [0.3, 1.4], [0.3, 0.9], [0, 0.6]] });
+    a.position.set(-1.2, -0.6, 0.6); b.position.x = 1; scene.add(a, b); rig.floor(-1.6, 0.35); return {}; } },
+  'record and card, gels': { light: { name: 'gels', a: '#ff3d2e', b: '#2a6bff' }, background: '#0b0a12', async build({ scene }) {
+    const r = record({ label: await art('#f4d03f', '#111111', 'A', 512, 512) }), s = slab({ front: await art('#f2eee4', '#15131a', 'ADMIT', 900, 1300), size: [1.5, 2.2, 0.05] });
+    r.rotation.x = 1.1; r.position.x = -0.8; s.position.set(1.8, 0, 1); s.rotation.set(0.1, -0.5, 0.15); scene.add(r, s); return { update: ({ time }) => { r.children[1].rotation.z = -time; } }; } },
+  'letters': { light: 'softbox', background: '#f5c400', async build({ scene, rig }) {
+    const w = await letters({ text: 'KILO', font: ttf('anton'), size: 1.6, depth: 0.6, finish: 'gloss', color: '#e6332a', side: '#8f1a14' }); scene.add(w); rig.floor(-1.1, 0.3);
+    return { update: ({ scroll, pointer }) => { w.children.forEach((m, i) => { const u = beat(scroll, i * 0.06, 0.4 + i * 0.06); m.position.y = m.userData.home.y + (1 - u) * 3; m.rotation.x = (1 - u) * 2; m.rotation.y = -0.35 + pointer.x * 0.3; }); } }; } },
+  'swarm': { light: 'overcast', background: '#d8e4dc', distance: 11, build({ scene, rig }) {
+    const s = swarm({ geometry: new THREE.CapsuleGeometry(0.07, 0.13, 6, 14), material: finishes.gloss('#ffffff'), count: 700, colors: ['#3a2216', '#4a2c1c', '#2c1810', '#5d3a26'],
+      arrangements: [arrange.heap({ spread: 2.6 }), arrange.shape({ width: 6.4, draw: (c, w, h) => { c.font = `900 ${h}px Arial Black, Arial`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('BEAN', w / 2, h / 2, w); } }), arrange.ball()] });
+    scene.add(s.mesh); rig.floor(-1.6, 0.2); return { update: ({ scroll }) => s.set(scroll * 2) }; } },
+  'field caustics': { build: ({ scene }) => field({ scene, kind: 'caustics', paper: '#8fd3d6', shade: '#4fa9b5', light: '#f2fffb' }) },
+  'field leaves': { build: ({ scene }) => field({ scene, kind: 'leaves', paper: '#d9c9ae', shade: '#a9977b', light: '#fff3d6' }) },
+  'field silk': { build: ({ scene }) => field({ scene, kind: 'silk', paper: '#8c1f3f', shade: '#3d0a1c', light: '#e58aa0' }) },
+  'field contours': { build: ({ scene }) => field({ scene, kind: 'contours', paper: '#e6ecd9', shade: '#b9cba4', light: '#2f5135' }) },
+  'planes arc': { distance: 5, background: '#efefee', fov: 40, async build({ scene }) {
+    const t = await Promise.all(['#e4572e', '#17bebb', '#ffc914', '#2e282a', '#76b041', '#5b5ea6'].map((c, i) => art(c, '#ffffff', String(i + 1), i % 2 ? 900 : 1300, 1100)));
+    return planes({ scene, images: t, layout: 'arc' }); } },
+  'sheet curl': { light: 'window', background: '#c9d6df', async build({ scene }) {
+    const s = sheet({ map: await art('#f7f3ea', '#d7263d', 'JAZZ', 1100, 1500) }); s.mesh.rotation.y = -0.35; scene.add(s.mesh); return { update: ({ time, scroll }) => s.set(time, beat(scroll, 0, 1) * 0.7) }; } },
+  'terrain dunes': { light: { name: 'window', keyColor: '#ffd9a8' }, background: '#f3dcc2', fov: 40, distance: 1, build({ scene, camera }) {
+    terrain({ scene, kind: 'dunes' }); return { update: ({ scroll }) => { camera.position.set(0, 4.2, 14 - scroll * 16); camera.lookAt(0, 1.6, -8 - scroll * 16); } }; } },
+  'terrain peaks': { light: 'window', background: '#b7c9dc', fov: 40, build({ scene, camera }) {
+    terrain({ scene, kind: 'peaks', low: '#2e3b45', high: '#ffffff', fog: '#b7c9dc' }); return { update: ({ scroll }) => { camera.position.set(0, 5, 16 - scroll * 10); camera.lookAt(0, 2.4, -6); } }; } },
+  'points': { background: '#10151c', build: ({ scene }) => { const p = points({ forms: [turned(), can()], colors: ['#e8b27d', '#9fd0ff'] }); scene.add(p.mesh); return { update: ({ scroll, time }) => { p.set(scroll, time); p.mesh.rotation.y = time * 0.2; }, resize: p.resize }; } },
+};
+
+const only = new URLSearchParams(location.search).get('only');
+const live = [];
+for (const [name, spec] of Object.entries(lab).filter(([n]) => !only || only.split(',').some((o) => n.includes(o)))) {
+  const f = document.createElement('figure');
+  f.innerHTML = `<div class="stage"></div><figcaption>${name}</figcaption>`;
+  document.querySelector('#lab').append(f);
+  live.push(createStage(f.firstElementChild, spec));
+}
+const stages = (await Promise.all(live)).filter(Boolean);
+const seek = () => stages.forEach((s) => s.seek(Number(document.querySelector('#p').value)));
+document.querySelector('#p').addEventListener('input', seek); seek();
+document.documentElement.dataset.ready = stages.length;
+</script>
+</body>
+</html>
