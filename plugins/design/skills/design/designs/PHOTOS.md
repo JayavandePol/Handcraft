@@ -49,5 +49,18 @@ Every photo in these designs is in the public domain under CC0 and comes from Wi
 | roast | pair | nousnou iwasaki | [Nousnou iwasaki 2015 (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Nousnou_iwasaki_2015_(Unsplash).jpg) |
 | roast | drum | bo smith | [Coffee beans 2015 (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Coffee_beans_2015_(Unsplash).jpg) |
 | roast | grind | Nathan Dumlao | [Just Grind it Out (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Just_Grind_it_Out_(Unsplash).jpg) |
+| contact | dress | Mike&Noemi Gonzalez | [Wedding dress hangs from chandelier (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Wedding_dress_hangs_from_chandelier_(Unsplash).jpg) |
+| contact | shoes | Nathan Walker | [Wedding shoes (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Wedding_shoes_(Unsplash).jpg) |
+| contact | aisle | Shardayyy Photography | [Aisle for a Wedding (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Aisle_for_a_Wedding_(Unsplash).jpg) |
+| contact | rings | Petr Ovralov | [Bride holds wedding bands (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Bride_holds_wedding_bands_(Unsplash).jpg) |
+| contact | band | Sweet Ice Cream Photography | [Groom touching wedding band (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Groom_touching_wedding_band_(Unsplash).jpg) |
+| contact | bouquet | Luis Tosta | [Wedding Day (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Wedding_Day_(Unsplash).jpg) |
+| contact | columns | Ben White | [Post office wedding (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Post_office_wedding_(Unsplash).jpg) |
+| contact | brick | One Wedding | [One Wedding 2017 (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:One_Wedding_2017_(Unsplash).jpg) |
+| contact | path | nic chiro | [Wedding walk dark forest path (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Wedding_walk_dark_forest_path_(Unsplash).jpg) |
+| contact | veil | Hisu lee | [Windy wedding on a beach (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Windy_wedding_on_a_beach_(Unsplash).jpg) |
+| contact | cliff | Brian Hartley | [Wedding couple hug on cliff (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Wedding_couple_hug_on_cliff_(Unsplash).jpg) |
+| contact | boards | Josh Felise | [Wedding day shoes (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Wedding_day_shoes_(Unsplash).jpg) |
+| contact | sparks | Shifaaz shamoon | [Maldives wedding (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Maldives_wedding_(Unsplash).jpg) |
 
 `lido/photo/caustic.webp` was made from the board photo above. All other pictures in the designs are drawn or rendered with code in this repository.
