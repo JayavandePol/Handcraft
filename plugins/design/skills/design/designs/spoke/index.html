@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>True Wheel Bike Repair: tell us where it squeaks</title>
+<meta name="description" content="A bike repair shop. Tap the part of the bike that squeaks, rattles or slips, and the repair slip writes itself with the price and the time. A design from the skill; the shop is invented.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chivo:wght@400;700;900&amp;family=Chivo+Mono:wght@400;600&amp;display=swap">
+<link rel="stylesheet" href="../../kit/base.css">
+<style>
+:root {
+  --paper: #e8ecf0; --surface: #fff; --ink: #14191e; --muted: #4c5660; --accent: #d9531c; --on-accent: #fff; --focus: #14191e;
+  --font-display: "Chivo", system-ui, sans-serif; --font-body: "Chivo", system-ui, sans-serif; --mono: "Chivo Mono", ui-monospace, monospace; --display-weight: 900; --display-tracking: -.02em; --display-leading: .92; --text-body: 1.0625rem; --edge: clamp(18px, 4vw, 64px);
+}
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 6px 22px; border: 0; background: var(--ink); color: #fff; font-weight: 700; text-decoration: none; cursor: pointer; } .btn:hover { background: #2c353e; } .btn:active { translate: 0 2px; } .btn:disabled { background: #c5ccd3; color: #3b444c; cursor: default; }
+/* the bike: one photo in a box of its own shape, so every dot stays on its part; the words sit on the bare wall */
+.open { position: relative; background: var(--paper); }
+.top { position: absolute; z-index: 3; left: 0; right: 0; top: 0; display: flex; gap: 22px; align-items: center; min-height: 64px; padding: 0 var(--edge); }
+.top a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; text-decoration: none; } .top a:first-child { margin-right: auto; font-weight: 900; font-size: 1.25rem; } .top a:hover { text-decoration: underline; text-underline-offset: .25em; }
+.bike { position: relative; width: 100%; aspect-ratio: 1800 / 1182; }
+.bike > img { width: 100%; height: 100%; }
+.say { position: absolute; z-index: 2; left: var(--edge); top: 9%; width: 50%; }
+.say h1 { font-size: clamp(3rem, 1rem + 4.6vw, 6.5rem); }
+.say p { margin-top: 14px; max-width: 34ch; font-size: 1.125rem; line-height: 1.45; }
+.dot { position: absolute; z-index: 2; width: 44px; height: 44px; translate: -50% -50%; border: 0; border-radius: 50%; padding: 0; background: transparent; cursor: pointer; }
+.dot::before { content: ""; position: absolute; inset: 12px; border-radius: 50%; background: var(--surface); border: 3px solid var(--accent); box-shadow: 0 0 0 4px rgb(217 83 28 / .22); }
+.dot[aria-pressed="true"]::before { background: var(--accent); border-color: var(--surface); }
+.dot:hover::before { inset: 9px; }
+.dot:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.dot::after { position: absolute; left: 50%; bottom: calc(100% + 4px); translate: -50% 0; padding: 4px 9px; background: var(--ink); color: #fff; content: attr(data-tip); font: 600 .8125rem/1.2 var(--mono); white-space: nowrap; pointer-events: none; display: none; }
+.dot.r::after { left: auto; right: 0; translate: 0 0; }
+.dot:hover::after, .dot:focus-visible::after { display: block; }
+.slip { position: absolute; z-index: 2; right: var(--edge); top: 8%; width: min(330px, 23%); max-height: 46%; display: flex; flex-direction: column; padding: 16px 18px; background: var(--surface); font-family: var(--mono); box-shadow: 0 1px 0 #c9d0d7; }
+.slip h2 { font: 900 1.25rem/1 var(--font-display); letter-spacing: 0; }
+.slip ol { flex: 1; overflow: auto; margin: 10px 0 0; padding: 0; list-style: none; font-size: .9375rem; }
+.slip li { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; padding: 7px 0; border-bottom: 1px dashed #b9c2ca; } .slip li small { grid-column: 1 / -1; color: var(--muted); font-size: .8125rem; line-height: 1.35; }
+.slip .empty { padding: 10px 0; color: var(--muted); font-size: .9375rem; line-height: 1.4; }
+.slip .sum { display: flex; justify-content: space-between; margin-top: 10px; font-weight: 600; } .slip .when { margin-top: 4px; font-size: .875rem; color: var(--muted); min-height: 1.3em; }
+.slip .btn { margin-top: 12px; min-height: 46px; font-family: var(--font-body); }
+/* the free check: three steps beside a close look at a rear wheel */
+.check { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(28px, 5vw, 88px); align-items: center; padding: clamp(64px, 8vw, 128px) var(--edge); background: var(--surface); }
+.check h2 { font-size: clamp(2.5rem, 1rem + 3.4vw, 4.75rem); max-width: 12ch; }
+.check ol { margin: 30px 0 0; padding: 0; list-style: none; counter-reset: s; }
+.check li { display: grid; grid-template-columns: 56px 1fr; gap: 4px 16px; padding: 16px 0; border-top: 2px solid var(--ink); counter-increment: s; }
+.check li::before { content: counter(s); grid-row: 1 / 3; font: 900 2.5rem/1 var(--font-display); color: var(--accent); }
+.check li b { font-size: 1.1875rem; } .check li span { color: var(--muted); line-height: 1.5; }
+.check img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+/* the bench: hours on paper with a saddle under them */
+footer { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); background: var(--paper); }
+footer img { width: 100%; height: 100%; min-height: 380px; object-fit: cover; object-position: 50% 50%; }
+footer .t { padding: clamp(48px, 6vw, 96px) var(--edge); display: grid; align-content: space-between; gap: 32px; }
+footer .big { font: 900 clamp(2.25rem, 1rem + 2.8vw, 4rem)/.95 var(--font-display); letter-spacing: -.02em; }
+footer dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 20px; margin: 0; font-family: var(--mono); } footer dt { font-weight: 600; } footer dd { margin: 0; }
+footer .end { font-size: .9375rem; color: var(--muted); }
+@media (max-width: 1000px) {
+  .top a:not(:first-child):not(:last-child) { display: none; }
+  .top { position: relative; }
+  .say { position: static; width: auto; padding: 8px var(--edge) 24px; } .say h1 { font-size: clamp(2.5rem, 1rem + 6vw, 4rem); }
+  .bike { display: flex; flex-direction: column; aspect-ratio: auto; } .bike .pic { position: relative; aspect-ratio: 1800 / 1182; order: 1; }
+  .say { order: 0; }
+  .slip { position: static; order: 2; width: auto; max-height: none; margin: 0 var(--edge) 48px; }
+  .dot { width: 34px; height: 34px; } .dot::before { inset: 7px; } .dot:hover::before { inset: 5px; } .dot:hover::after, .dot:focus-visible::after { display: none; }
+  .check { grid-template-columns: 1fr; }
+  footer { grid-template-columns: 1fr; } footer img { min-height: 0; height: 64vw; }
+}
+@media (min-width: 1001px) { .bike .pic { position: absolute; inset: 0; } .say p { display: none; } .say { top: 7%; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the bike</a>
+<main id="main">
+  <header class="open">
+    <nav class="top" aria-label="Main"><a href="#main">True Wheel</a><a href="#check">Free check</a><a href="#hours">Hours</a></nav>
+    <div class="bike">
+      <div class="say">
+        <h1>Tell us where it squeaks</h1>
+        <p>Tap each part that squeaks, rattles or slips. The slip fills in with what we usually find there, what it costs and when you get the bike back.</p>
+      </div>
+      <div class="pic" id="pic">
+        <img src="photo/bike.webp" srcset="photo/bike-s.webp 900w, photo/bike.webp 1800w" sizes="100vw" width="1800" height="1182" alt="A white city bike from the side against a white wall, with a rear rack, chain guard, mudguards and a black saddle.">
+      </div>
+      <aside class="slip" aria-labelledby="slip-h">
+        <h2 id="slip-h">Repair slip</h2>
+        <p class="empty" id="empty">Tap each orange ring where it squeaks, rattles or slips. We write down what we usually find there, the price, and when you ride it home.</p>
+        <ol id="lines" aria-live="polite"></ol>
+        <p class="sum"><span id="count">0 jobs</span><span id="total">€0</span></p>
+        <p class="when" id="when"></p>
+        <button class="btn" id="book" type="button" disabled>Bring it Tuesday</button>
+      </aside>
+    </div>
+  </header>
+  <section class="check" id="check" aria-labelledby="check-h">
+    <div>
+      <h2 id="check-h">Not sure where? Ten minutes, free</h2>
+      <ol>
+        <li><b>We lift it on the stand</b><span>and spin both wheels. A wobble or a rub shows at once.</span></li>
+        <li><b>We pedal it backwards</b><span>A stiff link in the chain clicks over the cog every turn.</span></li>
+        <li><b>We pull both brakes</b><span>and look at the blocks. Past the line, they squeal and slip in rain.</span></li>
+      </ol>
+    </div>
+    <img src="photo/cassette.webp" srcset="photo/cassette-s.webp 900w, photo/cassette.webp 1400w" sizes="(max-width: 1000px) 100vw, 50vw" width="1400" height="933" alt="Close up of a rear wheel: the cogs of the gears, the chain and the spokes." loading="lazy">
+  </section>
+</main>
+<footer id="hours">
+  <img src="photo/saddle.webp" srcset="photo/saddle-s.webp 900w, photo/saddle.webp 1400w" sizes="(max-width: 1000px) 100vw, 55vw" width="1400" height="933" alt="A brown leather saddle with copper rivets above a weathered wooden floor." loading="lazy">
+  <div class="t">
+    <p class="big">Drop it off before ten, ride home after five</p>
+    <dl><dt>Mon to Fri</dt><dd>08:30 to 18:00</dd><dt>Saturday</dt><dd>09:00 to 16:00</dd><dt>Flat tyre</dt><dd>while you wait, €14</dd></dl>
+    <p class="end">True Wheel does not exist. Made as a design for the skill, with photos that are free to use.</p>
+  </div>
+</footer>
+<noscript><p style="padding: 16px var(--edge); background: var(--paper)">Without JavaScript the rings on the bike do nothing. Bring it in: the ten-minute check is free.</p></noscript>
+<script type="module">
+const $ = (s) => document.querySelector(s);
+// each part: where it is on the photo in percent, what you hear, what we usually find, minutes and euros
+const parts = [
+  { x: 72, y: 47, name: 'Front brake', hear: 'squeals when you brake', find: 'Blocks worn past the line. New blocks, set toe-in.', min: 20, eur: 18 },
+  { x: 66, y: 9, name: 'Handlebar', hear: 'lever stiff, bell loose', find: 'Rusty brake cable. New cable and housing.', min: 20, eur: 16 },
+  { x: 31, y: 26, name: 'Saddle', hear: 'creaks when you sit', find: 'Loose clamp on the rails. Grease and tighten.', min: 10, eur: 8 },
+  { x: 27, y: 71, name: 'Chain', hear: 'clicks every turn', find: 'Dry chain, two stiff links. Clean, free, oil.', min: 15, eur: 12 },
+  { x: 43, y: 61, name: 'Pedal', hear: 'knocks at the top', find: 'Worn pedal bearing. Pair of new pedals.', min: 10, eur: 22 },
+  { x: 43, y: 75, name: 'Crank', hear: 'creaks uphill', find: 'Dry bottom bracket. Out, clean, grease, back in.', min: 45, eur: 45 },
+  { x: 19, y: 67, name: 'Rear hub', hear: 'slips in second gear', find: 'Gear cable stretched. Adjust at the hub.', min: 20, eur: 15 },
+  { x: 79, y: 67, name: 'Front wheel', hear: 'wobbles and rubs', find: 'Loose spokes. True the wheel on the stand.', min: 30, eur: 25 },
+  { x: 92, y: 80, name: 'Front tyre', hear: 'goes flat in a week', find: 'Cracked sidewall. New tyre and tube.', min: 25, eur: 38 },
+];
+const pic = $('#pic'), lines = $('#lines'), picked = new Set();
+parts.forEach((p, i) => {
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = p.x > 70 ? 'dot r' : 'dot'; b.style.left = p.x + '%'; b.style.top = p.y + '%';
+  b.setAttribute('aria-pressed', 'false'); b.setAttribute('aria-label', `${p.name}: ${p.hear}`); b.dataset.i = i;
+  b.dataset.tip = `${p.name}: ${p.hear}`;
+  b.addEventListener('click', () => { picked.has(i) ? picked.delete(i) : picked.add(i); b.setAttribute('aria-pressed', String(picked.has(i))); write(); });
+  pic.append(b);
+});
+function write() {
+  const list = [...picked].sort((a, b) => a - b).map((i) => parts[i]);
+  lines.innerHTML = list.map((p) => `<li><span>${p.name}</span><span>€${p.eur}</span><small>${p.find}</small></li>`).join('');
+  $('#empty').hidden = list.length > 0;
+  const eur = list.reduce((s, p) => s + p.eur, 0), min = list.reduce((s, p) => s + p.min, 0);
+  // more than three jobs earns the full service price instead
+  const full = list.length > 3 && eur > 95;
+  $('#count').textContent = `${list.length} ${list.length === 1 ? 'job' : 'jobs'}${full ? ', as a full service' : ''}`;
+  $('#total').textContent = '€' + (full ? 95 : eur);
+  // bikes go on the stand in the afternoon; four hours of work is the most one afternoon holds
+  const t = min < 60 ? `${min} min` : `${Math.floor(min / 60)} h${min % 60 ? ' ' + (min % 60) + ' min' : ''}`;
+  $('#when').textContent = !list.length ? '' : min <= 240 ? `${t} on the stand. Ready Tuesday after 17:00.` : `${t} on the stand. Ready Wednesday after 17:00.`;
+  const book = $('#book'); book.disabled = !list.length; book.textContent = 'Bring it Tuesday';
+}
+$('#book').addEventListener('click', () => {
+  $('#when').textContent = `Booked for Tuesday. Bring it before 10:00 and say "slip ${String(picked.size * 37 + 101).padStart(4, '0')}".`;
+  $('#book').disabled = true; $('#book').textContent = 'Booked';
+});
+write();
+</script>
+</body>
+</html>
