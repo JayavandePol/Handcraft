@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hollow Lane Bees: honey tastes of the month it was made</title>
+<meta name="description" content="A beekeeper with six hives. A honeycomb grows around the keeper in the photo as you move through the summer, each band in the colour of that month's honey. A design from the skill; the beekeeper is invented.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Corben:wght@400;700&amp;family=Lexend:wght@400;500;600&amp;display=swap">
+<link rel="stylesheet" href="../../kit/base.css">
+<style>
+:root {
+  --paper: #fbf7ee; --surface: #fff; --ink: #2a1a04; --muted: #5d4a2c; --accent: #4a2a03; --on-accent: #fde7a6; --focus: #4a2a03;
+  --font-display: "Corben", Georgia, serif; --font-body: "Lexend", system-ui, sans-serif;
+  --display-weight: 700; --display-tracking: -.01em; --display-leading: 1.02; --text-body: 1.0625rem; --edge: clamp(18px, 4vw, 64px);
+  --honey: #f1b52f; --hedge: #1e2b17;
+}
+body { font-weight: 400; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 6px 20px; border: 0; border-radius: 999px; background: var(--accent); color: var(--on-accent); font: 600 1rem var(--font-body); text-decoration: none; cursor: pointer; } .btn:hover { background: #2e1a02; } .btn:disabled { background: #d8cdb8; color: #4d3f2a; cursor: default; }
+.hex { display: inline-block; width: 1.1em; aspect-ratio: .866; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); background: var(--c); flex: none; }
+/* the opening: the comb grows around the keeper, on a ground the colour of honey */
+.open { background: var(--honey); color: var(--ink); padding: 0 var(--edge) clamp(36px, 5vw, 72px); }
+.open nav { display: flex; gap: 22px; align-items: center; min-height: 68px; }
+.open nav a { display: inline-flex; align-items: center; min-height: 44px; color: inherit; font-weight: 500; text-decoration: none; } .open nav a:hover { text-decoration: underline; text-underline-offset: .25em; }
+.open nav a:first-child { margin-right: auto; font: 700 1.25rem/1 var(--font-display); }
+.open .g { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 64px); align-items: center; }
+.frame { position: relative; aspect-ratio: 1920 / 1278; border: 8px solid #fdeab4; border-radius: 6px; overflow: hidden; background: #33402a; }
+.frame img, .frame svg { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
+.frame .cell { fill: none; stroke: #fdeab4; stroke-opacity: .7; stroke-width: 4; transition: fill .4s, fill-opacity .4s; }
+.frame .cell.f { fill: var(--c); fill-opacity: .88; stroke-opacity: .95; }
+.frame .cell.new { stroke: #fff; stroke-width: 7; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 14px 0 0; padding: 0; list-style: none; font-size: .9375rem; }
+.legend li { display: flex; align-items: center; gap: 7px; opacity: .62; } .legend li.on { opacity: 1; } .legend li.now { font-weight: 600; }
+.panel h1 { font-size: clamp(2.375rem, 1rem + 3.3vw, 4.5rem); max-width: 11ch; }
+.panel > p { margin-top: 18px; max-width: 36ch; font-size: 1.125rem; }
+.when { margin-top: 26px; } .when label { display: flex; justify-content: space-between; align-items: baseline; font-weight: 600; } .when output { font: 700 1.375rem var(--font-display); }
+.when input { width: 100%; margin: 10px 0 0; height: 44px; accent-color: var(--accent); cursor: pointer; }
+.when .ends { display: flex; justify-content: space-between; font-size: .875rem; color: var(--muted); }
+.read { margin-top: 16px; padding: 16px 18px; background: #fdeab4; border-radius: 6px; min-height: 9.5em; }
+.read b { display: flex; align-items: center; gap: 10px; font: 700 1.25rem/1.2 var(--font-display); } .read p { margin-top: 6px; } .read .h { color: var(--muted); }
+.panel .go { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; margin-top: 16px; } .panel .go a { display: inline-flex; align-items: center; min-height: 44px; color: inherit; font-weight: 600; text-underline-offset: .2em; }
+/* the shelf: what is left, set aside for Saturday */
+.shelf { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(28px, 5vw, 88px); padding: clamp(56px, 8vw, 112px) var(--edge); }
+.shelf h2, .visit h2 { font-size: clamp(2rem, 1rem + 2.5vw, 3.375rem); max-width: 12ch; }
+.shelf .t p { margin-top: 16px; max-width: 34ch; color: var(--muted); }
+.jars { margin: 0; padding: 0; list-style: none; border-top: 2px solid var(--ink); }
+.jars li { display: grid; grid-template-columns: 1.6em minmax(0, 1fr) auto auto; gap: 8px 16px; align-items: center; padding: 14px 0; border-bottom: 1px solid #e1d6c0; }
+.jars .hex { width: 1.5em; } .jars b { font-weight: 600; } .jars small { display: block; color: var(--muted); font-size: .875rem; }
+.jars .p { font-variant-numeric: tabular-nums; text-align: right; }
+.step { display: flex; align-items: center; border: 2px solid var(--ink); border-radius: 999px; }
+.step button { width: 44px; height: 44px; border: 0; background: none; font: 600 1.25rem var(--font-body); color: var(--ink); cursor: pointer; border-radius: 999px; } .step button:hover:not(:disabled) { background: #f6e8c6; } .step button:disabled { color: #b7aa92; cursor: default; }
+.step output { min-width: 1.6em; text-align: center; font-weight: 600; font-variant-numeric: tabular-nums; }
+.bag { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px; align-items: end; margin-top: 22px; }
+.bag .sum { font: 700 1.5rem var(--font-display); grid-column: 1 / -1; display: flex; justify-content: space-between; }
+.bag label { display: grid; gap: 6px; font-weight: 600; } .bag input { min-height: 48px; padding: 0 14px; border: 2px solid var(--ink); border-radius: 6px; font: inherit; background: var(--surface); }
+.bag .said { grid-column: 1 / -1; min-height: 1.6em; }
+/* why it tastes of where they flew: the bee on the lavender, then three short facts */
+.why { background: var(--hedge); color: #eef0dc; }
+.why img { display: block; width: 100%; height: clamp(320px, 40vw, 600px); max-width: none; object-fit: cover; object-position: 40% 42%; }
+.why .t { display: grid; grid-template-columns: minmax(0, 1.1fr) repeat(3, minmax(0, 1fr)); gap: clamp(20px, 3vw, 44px); padding: clamp(40px, 5vw, 72px) var(--edge) clamp(48px, 6vw, 88px); }
+.why h2 { font-size: clamp(1.75rem, 1rem + 1.8vw, 2.75rem); max-width: 12ch; }
+.why h3 { font: 700 1.125rem var(--font-body); color: #f1c95a; } .why p { margin-top: 6px; }
+/* stand at the hives: the wax bench beside the visit */
+.visit { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; }
+.visit img { width: 100%; height: 100%; min-height: 460px; max-width: none; object-fit: cover; object-position: 55% 60%; }
+.visit .t { padding: clamp(48px, 7vw, 104px) var(--edge); }
+.visit .t p { margin-top: 16px; max-width: 38ch; }
+.visit dl { display: grid; grid-template-columns: auto 1fr; gap: 8px 20px; margin: 22px 0 26px; } .visit dt { font-weight: 600; } .visit dd { margin: 0; }
+footer { background: var(--honey); color: var(--ink); padding: clamp(44px, 6vw, 80px) var(--edge); display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 28px; align-items: end; }
+footer .big { font: 700 clamp(1.875rem, 1rem + 2.4vw, 3.125rem)/1.05 var(--font-display); max-width: 15ch; }
+footer dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 22px; margin: 0; } footer dt { font-weight: 600; } footer dd { margin: 0; }
+footer .end { grid-column: 1 / -1; color: #5a4316; font-size: .9375rem; }
+@media (max-width: 960px) {
+  .open .g { grid-template-columns: 1fr; } .frame { border-width: 5px; }
+  .shelf { grid-template-columns: 1fr; }
+  .why .t { grid-template-columns: 1fr; }
+  .visit { grid-template-columns: 1fr; } .visit img { height: 64vw; min-height: 0; }
+  footer { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  .open nav a:not(:first-child):not(:last-child) { display: none; }
+  .jars li { grid-template-columns: 1.6em minmax(0, 1fr) auto; } .jars .p { grid-column: 2; grid-row: 2; text-align: left; } .jars .step { grid-column: 3; grid-row: 1 / span 2; }
+  .bag { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the honey</a>
+<header class="open" id="top">
+  <nav aria-label="Main"><a href="#top">Hollow Lane Bees</a><a href="#shelf">The shelf</a><a href="#visit">Visit the hives</a><a href="#gate">Saturday</a></nav>
+  <div class="g">
+    <div>
+      <div class="frame">
+        <img src="photo/keeper.webp" srcset="photo/keeper-s.webp 900w, photo/keeper.webp 1920w" sizes="(max-width: 960px) 100vw, 56vw" width="1920" height="1278" alt="A beekeeper in a white suit, veil and yellow gloves lifts a frame from an open hive box, with a row of white hives along a green lane behind.">
+        <svg id="comb" viewBox="0 0 1920 1278" preserveAspectRatio="none" aria-hidden="true"></svg>
+      </div>
+      <ul class="legend" id="legend" aria-label="What the bees found, in order">
+        <li class="on" data-k="willow"><span class="hex" style="--c: #f2da5e"></span>Willow</li>
+        <li class="on" data-k="fruit"><span class="hex" style="--c: #efe08a"></span>Fruit blossom</li>
+        <li class="on" data-k="rape"><span class="hex" style="--c: #f7ecc0"></span>Oilseed rape</li>
+        <li class="on now" data-k="lime"><span class="hex" style="--c: #d6b53e"></span>Lime</li>
+        <li data-k="bramble"><span class="hex" style="--c: #cf8d1f"></span>Bramble and clover</li>
+        <li data-k="heather"><span class="hex" style="--c: #7d3f0e"></span>Heather</li>
+        <li data-k="ivy"><span class="hex" style="--c: #e6d07a"></span>Ivy</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h1>Honey tastes of the month it was made</h1>
+      <p>Six hives at the end of Hollow Lane. Move through the summer and watch the comb fill: every band is a different flower.</p>
+      <div class="when">
+        <label for="month"><span>The fortnight</span><output id="out" for="month">Late June</output></label>
+        <input type="range" id="month" min="0" max="11" step="1" value="5" aria-valuetext="Late June">
+        <div class="ends" aria-hidden="true"><span>April</span><span>September</span></div>
+      </div>
+      <div class="read" id="read" aria-live="polite">
+        <b><span class="hex" style="--c: #d6b53e"></span>Lime blossom</b>
+        <p>The limes along the canal. Thin and green-gold with a cool, minty finish.</p>
+        <p class="h">Spun in early July: the Lime jar. The comb is 50% full.</p>
+      </div>
+      <div class="go"><button class="btn" type="button" id="play">Play the summer</button><a href="#shelf">What is left on the shelf</a></div>
+    </div>
+  </div>
+</header>
+<main id="main">
+  <section class="shelf" id="shelf" aria-labelledby="shelf-h">
+    <div class="t">
+      <h2 id="shelf-h">On the shelf now</h2>
+      <p>This year's jars, 340 grams each, until they run out. Put some aside and pick them up at the gate on Saturday.</p>
+    </div>
+    <div>
+      <ul class="jars" id="jars">
+        <li data-n="Spring" data-p="7" data-left="22"><span class="hex" style="--c: #f7ecc0"></span><span><b>Spring</b><small>oilseed rape, set and creamy, 22 left</small></span><span class="p">€7</span><span class="step"><button type="button" aria-label="One less Spring">−</button><output aria-live="polite">0</output><button type="button" aria-label="One more Spring">+</button></span></li>
+        <li data-n="Lime" data-p="9" data-left="9"><span class="hex" style="--c: #d6b53e"></span><span><b>Lime</b><small>runny, green-gold, 9 left</small></span><span class="p">€9</span><span class="step"><button type="button" aria-label="One less Lime">−</button><output aria-live="polite">0</output><button type="button" aria-label="One more Lime">+</button></span></li>
+        <li data-n="Summer" data-p="8" data-left="31"><span class="hex" style="--c: #cf8d1f"></span><span><b>Summer</b><small>bramble and clover, amber, 31 left</small></span><span class="p">€8</span><span class="step"><button type="button" aria-label="One less Summer">−</button><output aria-live="polite">0</output><button type="button" aria-label="One more Summer">+</button></span></li>
+        <li data-n="Heather" data-p="12" data-left="4"><span class="hex" style="--c: #7d3f0e"></span><span><b>Heather</b><small>pressed, thick as jelly, 4 left</small></span><span class="p">€12</span><span class="step"><button type="button" aria-label="One less Heather">−</button><output aria-live="polite">0</output><button type="button" aria-label="One more Heather">+</button></span></li>
+        <li data-n="Cut comb" data-p="14" data-left="3"><span class="hex" style="--c: #e9c45a"></span><span><b>Cut comb</b><small>heather, wax and all, 250 g, 3 left</small></span><span class="p">€14</span><span class="step"><button type="button" aria-label="One less Cut comb">−</button><output aria-live="polite">0</output><button type="button" aria-label="One more Cut comb">+</button></span></li>
+      </ul>
+      <form class="bag" id="bag">
+        <p class="sum"><span>To pay at the gate</span><span id="sum">€0</span></p>
+        <label>Name for the bag<input id="who" name="who" autocomplete="given-name"></label>
+        <button class="btn" type="submit" id="keep" disabled>Put them aside</button>
+        <p class="said" id="said" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+  <section class="why" id="why" aria-labelledby="why-h">
+    <img src="photo/lavender.webp" srcset="photo/lavender-s.webp 900w, photo/lavender.webp 1600w" sizes="100vw" width="1600" height="1053" alt="A bumblebee hangs on a purple lavender flower against a soft green background." loading="lazy">
+    <div class="t">
+      <h2 id="why-h">Why it tastes of where they flew</h2>
+      <div><h3>Three kilometres</h3><p>A bee flies up to three kilometres for nectar. The jar holds whatever flowered in that circle.</p></div>
+      <div><h3>Dried, then sealed</h3><p>Nectar is mostly water. The bees fan it in the comb until it keeps, then cap each cell with wax.</p></div>
+      <div><h3>Colour tells the flower</h3><p>Rape is almost white, heather nearly black. Nothing is blended between the fortnights.</p></div>
+    </div>
+  </section>
+  <section class="visit" id="visit" aria-labelledby="visit-h">
+    <img src="photo/workshop.webp" srcset="photo/workshop-s.webp 900w, photo/workshop.webp 1600w" sizes="(max-width: 960px) 100vw, 50vw" width="1600" height="1081" alt="Two hands in a white beekeeping sleeve cut a sheet of wax foundation on a worn wooden bench." loading="lazy">
+    <div class="t">
+      <h2 id="visit-h">Stand at the hives with us</h2>
+      <p>On Saturday mornings from May to August, six people put on a suit and open a hive with us. You hold a frame and see the bands for yourself.</p>
+      <dl><dt>Takes</dt><dd>an hour and a half</dd><dt>Costs</dt><dd>€25, with a Spring jar to take home</dd><dt>Who</dt><dd>anyone from 12, under 16 with an adult</dd></dl>
+      <a class="btn" href="#gate">Ask at the gate</a>
+    </div>
+  </section>
+</main>
+<footer id="gate">
+  <p class="big">The gate opens on Saturday morning</p>
+  <dl><dt>Saturday</dt><dd>09:00 to 12:00</dd><dt>Where</dt><dd>the end of Hollow Lane, past the last house</dd><dt>Pay</dt><dd>cash or card</dd></dl>
+  <p class="end">Hollow Lane Bees does not exist. Made as a design for the skill, with photos that are free to use.</p>
+</footer>
+<noscript><p style="padding: 16px var(--edge)">Without JavaScript the comb stays at late June and the shelf cannot count. The jars are at the gate on Saturday.</p></noscript>
+<script type="module">
+const $ = (s) => document.querySelector(s);
+const W = 1920, H = 1278, R = 58, DX = Math.sqrt(3) * R, DY = 1.5 * R;
+const names = ['Early April', 'Late April', 'Early May', 'Late May', 'Early June', 'Late June', 'Early July', 'Late July', 'Early August', 'Late August', 'Early September', 'Late September'];
+const F = {
+  willow: { n: 'Willow and blackthorn', c: '#f2da5e', d: 'The first pollen of the year. The colonies grow fast and eat what they bring in.', h: 'Nothing to take yet.' },
+  fruit: { n: 'Apple and cherry blossom', c: '#efe08a', d: 'The orchard next door is in flower. Most of it still feeds the young bees.', h: 'Nothing to take yet.' },
+  rape: { n: 'Oilseed rape', c: '#f7ecc0', d: 'Yellow fields to the north. Pale and mild; it sets hard and smooth within two weeks.', h: 'Spun at the end of May: the Spring jar.' },
+  lime: { n: 'Lime blossom', c: '#d6b53e', d: 'The limes along the canal. Thin and green-gold with a cool, minty finish.', h: 'Spun in early July: the Lime jar.' },
+  bramble: { n: 'Bramble and white clover', c: '#cf8d1f', d: 'Hedges and verges everywhere. Runny, light amber, the honey most people know.', h: 'Spun in early August: the Summer jar.' },
+  heather: { n: 'Heather', c: '#7d3f0e', d: 'Two hives go to the heath. Dark and thick like jelly; it will not spin, so we press it from the comb.', h: 'Pressed in September: the Heather jar and cut comb.' },
+  ivy: { n: 'Ivy', c: '#e6d07a', d: 'The last flower of the year. What the bees make now is their food for winter.', h: 'We take nothing.' },
+};
+const order = ['willow', 'fruit', 'rape', 'rape', 'lime', 'lime', 'bramble', 'bramble', 'heather', 'heather', 'ivy', 'ivy'];
+const share = [.03, .05, .1, .12, .1, .1, .09, .08, .1, .09, .06, .04];
+// the comb: hexagons in photo pixels, only where the keeper and the open box are not
+const cells = []; let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+for (let row = 0; row * DY < H + R; row++) for (let x = row % 2 ? DX / 2 : 0; x < W + DX; x += DX) {
+  const y = row * DY; if (x > 1085 || (x < 250 && y < 900)) cells.push({ x, y, k: Math.hypot(W - x, y) + rnd() * 110 });
+}
+cells.sort((a, b) => a.k - b.k);
+let end = 0; const ends = share.map((s) => (end += s, Math.round(end * cells.length)));
+const hex = (x, y) => 'M' + [0, 1, 2, 3, 4, 5].map((i) => { const a = Math.PI / 180 * (60 * i - 90); return `${(x + (R - 5) * Math.cos(a)).toFixed(1)},${(y + (R - 5) * Math.sin(a)).toFixed(1)}`; }).join('L') + 'Z';
+const comb = $('#comb');
+comb.innerHTML = cells.map((c, j) => `<path class="cell" d="${hex(c.x, c.y)}" data-s="${ends.findIndex((e) => j < e)}"/>`).join('');
+const paths = [...comb.querySelectorAll('path')], month = $('#month');
+function show(i) {
+  paths.forEach((p) => { const s = +p.dataset.s, on = s >= 0 && s <= i; p.classList.toggle('f', on); p.classList.toggle('new', s === i); p.style.setProperty('--c', on ? F[order[s]].c : 'none'); });
+  const k = order[i], f = F[k], seen = new Set(order.slice(0, i + 1));
+  document.querySelectorAll('#legend li').forEach((li) => { li.classList.toggle('on', seen.has(li.dataset.k)); li.classList.toggle('now', li.dataset.k === k); });
+  $('#out').textContent = names[i]; month.setAttribute('aria-valuetext', `${names[i]}, ${f.n}`);
+  const full = Math.round((ends[i] / cells.length) * 100);
+  $('#read').innerHTML = `<b><span class="hex" style="--c: ${f.c}"></span>${f.n}</b><p>${f.d}</p><p class="h">${f.h} The comb is ${full}% full.</p>`;
+}
+let timer = null;
+const stop = () => { clearInterval(timer); timer = null; $('#play').textContent = 'Play the summer'; };
+month.addEventListener('input', () => { stop(); show(+month.value); });
+$('#play').addEventListener('click', () => {
+  if (timer) return stop();
+  if (+month.value === 11 || matchMedia('(prefers-reduced-motion: reduce)').matches) month.value = matchMedia('(prefers-reduced-motion: reduce)').matches ? 11 : 0;
+  show(+month.value); if (+month.value === 11) return;
+  $('#play').textContent = 'Stop';
+  timer = setInterval(() => { month.value = +month.value + 1; show(+month.value); if (+month.value >= 11) stop(); }, 700);
+});
+show(+month.value);
+// the shelf
+const rows = [...document.querySelectorAll('#jars li')], keep = $('#keep'), said = $('#said');
+function bill() {
+  let sum = 0, n = 0;
+  rows.forEach((r) => { const c = +r.dataset.c || 0, [less, more] = r.querySelectorAll('button'); r.querySelector('output').textContent = c; less.disabled = c === 0; more.disabled = c >= Math.min(6, +r.dataset.left); sum += c * r.dataset.p; n += c; });
+  $('#sum').textContent = `€${sum}`; keep.disabled = n === 0; return { sum, n };
+}
+rows.forEach((r) => { const [less, more] = r.querySelectorAll('button'); less.addEventListener('click', () => { r.dataset.c = Math.max(0, (+r.dataset.c || 0) - 1); bill(); said.textContent = ''; }); more.addEventListener('click', () => { r.dataset.c = Math.min(6, +r.dataset.left, (+r.dataset.c || 0) + 1); bill(); said.textContent = ''; }); });
+$('#bag').addEventListener('submit', (e) => {
+  e.preventDefault(); const who = $('#who').value.trim(), { sum } = bill();
+  if (!who) { said.textContent = 'Write a name for the bag, so we know whose it is.'; $('#who').focus(); return; }
+  const list = rows.filter((r) => +r.dataset.c).map((r) => `${r.dataset.c} ${r.dataset.n}`).join(', ');
+  said.textContent = `Set aside for ${who}: ${list}. €${sum}, paid at the gate on Saturday.`;
+});
+bill();
+</script>
+</body>
+</html>

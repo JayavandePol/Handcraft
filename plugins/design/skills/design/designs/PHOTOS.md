@@ -134,5 +134,8 @@ Every photo in these designs is in the public domain under CC0 and comes from Wi
 | last | loupe.webp | Melanie Mauer | [Cowboy shoes in a cabin (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Cowboy_shoes_in_a_cabin_(Unsplash).jpg) |
 | last | boots.webp | Dương Trần Quốc | [Leather shoes and boots (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Leather_shoes_and_boots_(Unsplash).jpg) |
 | last | above.webp | Bruno Nascimento | [Man looking down at shoes (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Man_looking_down_at_shoes_(Unsplash).jpg) |
+| comb | keeper.webp | Annie Spratt | [Deans Court beekeeper (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Deans_Court_beekeeper_(Unsplash).jpg) |
+| comb | lavender.webp | Jenna Lee | [Bee on lavender (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Bee_on_lavender_(Unsplash).jpg) |
+| comb | workshop.webp | Roman Kraft | [Beekeeper's workshop (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Beekeeper's_workshop_(Unsplash).jpg) |
 
 `lido/photo/caustic.webp` was made from the board photo above. All other pictures in the designs are drawn or rendered with code in this repository.
