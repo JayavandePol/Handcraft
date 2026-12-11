@@ -50,6 +50,7 @@ if (!exe) { console.error('No Chrome, Edge or Chromium found. Set CHROME_PATH.')
 const profile = mkdtempSync(join(tmpdir(), 'look-'));
 const proc = spawn(exe, ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${profile}`, '--no-first-run', '--no-default-browser-check', '--hide-scrollbars', '--mute-audio', '--enable-unsafe-swiftshader', '--disable-extensions', 'about:blank'], { stdio: 'ignore' });
 const finish = async (code) => { try { proc.kill(); } catch { /* gone already */ } server?.close(); await wait(300); try { rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }); } catch { /* the system cleans its temp folder */ } process.exit(code); };
+for (const e of ['uncaughtException', 'unhandledRejection']) process.on(e, (x) => { console.error(x?.message || x); finish(2); }); // never leave a browser or its profile behind
 let port; for (let i = 0; i < 100 && !port; i++) { await wait(100); try { port = readFileSync(join(profile, 'DevToolsActivePort'), 'utf8').split('\n')[0]; } catch { /* not ready */ } }
 if (!port) { console.error('The browser did not start.'); await finish(2); }
 const page = (await (await fetch(`http://127.0.0.1:${port}/json/list`)).json()).find((t) => t.type === 'page');
