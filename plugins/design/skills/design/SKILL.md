@@ -1,6 +1,6 @@
 ---
 name: design
-description: Designs and builds websites, landing pages, shops, product pages, portfolios and app screens that look made by a studio. Starts from 21 complete designs (photo-led, type-led, drawn, working tools and real-time 3D) plus 86 palettes, and checks the result against generated-looking design. Use when the user asks to design, build, restyle, redesign or review the look of a page, component, web app or online shop (also Shopify, WooCommerce and PrestaShop), or asks for photos used well, animation, 3D, a theme, or something that does not look like AI made it. Not for backend work or for visual changes of one line.
+description: Designs and builds websites, landing pages, shops, product pages, portfolios and app screens that look made by a studio. Starts from 46 complete designs (photo-led, type-led, drawn, working tools and real-time 3D) plus 86 palettes, and checks the result against generated-looking design. Use when the user asks to design, build, restyle, redesign or review the look of a page, component, web app or online shop (also Shopify, WooCommerce and PrestaShop), or asks for photos used well, animation, 3D, a theme, or something that does not look like AI made it. Not for backend work or for visual changes of one line.
 argument-hint: "[what to design, optionally with links or screenshots | review <path> | redesign <path> | themes <words>]"
 ---
 
@@ -10,7 +10,7 @@ Make one page that could only belong to this subject, and build it so well that 
 
 ## What is in here
 
-- **21 themes** in `designs/`. Each is a complete, working page for an invented business, with `design.md` (what it is for, what to take, what never to do) and `preview.webp`. Eight are led by photos, four of them with a person as the picture. Others are led by type, by drawing, by a working tool, or by 3D. They set the quality bar and give parts worth taking. They are not templates: never hand back a theme with the names changed.
+- **46 themes** in `designs/`. Each is a complete, working page for an invented business, with `design.md` (what it is for, what to take, what never to do) and `preview.webp`. 33 are led by photos, five of them with a person as the picture. Others are led by type, by drawing, by a working tool, or by 3D. They set the quality bar and give parts worth taking. They are not templates: never hand back a theme with the names changed.
 - **86 palettes** in `palettes/`: colour and type only, for a theme of your own.
 - **Checks**: `check.mjs` reads the code, `look.mjs` opens the page in Chrome and photographs it.
 - **Kit**: tokens and `base.css`, motion, a print press for pictures, and a three.js stage. Take only what the page uses.
