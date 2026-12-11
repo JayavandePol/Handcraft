@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Awl &amp; Last, shoemakers: a last carved for one pair of feet</title>
+<meta name="description" content="A shoemaker who makes and mends. The headline sits on a shoebox label, and a loupe over a photo of worn boots shows what needs mending and what it costs. A design from the skill; the workshop is invented.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,700&amp;family=Work+Sans:wght@400;500;600&amp;family=Courier+Prime&amp;display=swap">
+<link rel="stylesheet" href="../../kit/base.css">
+<style>
+:root {
+  --paper: #eeedea; --surface: #fff; --ink: #221a15; --muted: #574b42; --accent: #6b3a1e; --on-accent: #fff; --focus: #6b3a1e;
+  --font-display: "Bodoni Moda", Didot, serif; --font-body: "Work Sans", system-ui, sans-serif; --type: "Courier Prime", ui-monospace, monospace;
+  --display-weight: 700; --display-tracking: -.01em; --display-leading: 1; --text-body: 1.0625rem; --edge: clamp(18px, 4vw, 64px);
+  --shop: #2a1d15; --label: #f4efe4;
+}
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 6px 20px; border: 0; background: var(--accent); color: #fff; font: 600 1rem var(--font-body); text-decoration: none; cursor: pointer; } .btn:hover { background: #532c16; } .btn:disabled { background: #d3cdc6; color: #4a4038; cursor: default; }
+/* the opening: a shoebox label on the workshop's dark, the last being carved beside it */
+.open { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); min-height: 100svh; background: var(--shop); color: #efe6da; }
+.open .l { display: grid; grid-template-rows: auto 1fr; padding: 0 var(--edge) clamp(28px, 5svh, 56px); }
+.open nav { display: flex; gap: 22px; align-items: center; min-height: 64px; }
+.open nav a { display: inline-flex; align-items: center; min-height: 44px; color: inherit; font-weight: 500; text-decoration: none; } .open nav a:hover { text-decoration: underline; text-underline-offset: .25em; }
+.open nav a:first-child { margin-right: auto; font: 700 1.375rem/1 var(--font-display); }
+.open .l > div { align-self: center; }
+.box { max-width: 640px; background: var(--label); color: var(--ink); border: 2px solid var(--ink); outline: 6px solid var(--label); box-shadow: 0 16px 40px rgb(0 0 0 / .4); }
+.box h1 { padding: clamp(20px, 3vw, 36px) clamp(20px, 3vw, 36px) clamp(16px, 2vw, 24px); font-size: clamp(2.25rem, 1rem + 3.4vw, 4.25rem); border-bottom: 2px solid var(--ink); }
+.box dl { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; font-family: var(--type); }
+.box dl div { padding: 12px 14px; border-right: 1px solid var(--ink); } .box dl div:last-child { border-right: 0; }
+.box dt { font-size: .8125rem; color: var(--muted); } .box dd { margin: 2px 0 0; font-size: 1.0625rem; }
+.box p { padding: 14px clamp(20px, 3vw, 36px) 20px; border-top: 2px solid var(--ink); }
+.open .l .go { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 12px 22px; align-items: center; } .open .go .btn { background: var(--label); color: var(--ink); } .open .go .btn:hover { background: #fff; }
+.open > img { width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 42%; }
+/* look closer: a loupe over the worn boots, and the repair ticket it fills */
+.mend { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 64px); align-items: start; padding: clamp(56px, 8vw, 112px) var(--edge); }
+.mend h2, .weeks h2 { font-size: clamp(2rem, 1rem + 2.6vw, 3.5rem); max-width: 13ch; }
+.glass { position: relative; aspect-ratio: 1600 / 1067; overflow: hidden; touch-action: none; cursor: none; background: #3b2e25; }
+.glass > img { width: 100%; height: 100%; max-width: none; }
+.loupe { position: absolute; width: var(--d, 220px); aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; border: 5px solid #f4efe4; box-shadow: 0 10px 30px rgb(0 0 0 / .55); background: #3b2e25 url(photo/loupe.webp) no-repeat; pointer-events: none; }
+.loupe::after { content: ""; position: absolute; left: 50%; top: 50%; width: 14px; height: 14px; translate: -50% -50%; border: 2px solid rgb(255 255 255 / .8); border-radius: 50%; }
+.spots { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.spots button { min-height: 44px; padding: 0 14px; border: 2px solid #c9c1b8; background: var(--surface); font: 600 .9375rem var(--font-body); color: var(--ink); cursor: pointer; } .spots button:hover { border-color: var(--ink); } .spots button[aria-current="true"] { border-color: var(--accent); background: var(--accent); color: #fff; }
+.seen { margin-top: 18px; padding: 18px 20px; background: var(--surface); min-height: 8.5em; } .seen b { display: block; font: 700 1.5rem/1.15 var(--font-display); } .seen p { margin-top: 6px; color: var(--muted); }
+.seen .btn { margin-top: 12px; }
+.ticket { margin-top: 22px; padding: 18px 20px 20px; background: var(--label); border: 2px dashed #b9ad9f; font-family: var(--type); }
+.ticket h3 { font: 700 1.125rem var(--font-body); } .ticket ul { margin: 10px 0 0; padding: 0; list-style: none; } .ticket li { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-bottom: 1px dotted #b9ad9f; }
+.ticket .sum { display: flex; justify-content: space-between; margin-top: 10px; font-weight: 700; font-size: 1.125rem; } .ticket .when { margin-top: 6px; color: var(--muted); }
+/* ten weeks: the words in the dark blur of the shelf photo */
+.weeks { position: relative; min-height: min(720px, 60vw); background: #1d1a1c url(photo/boots.webp) 30% 50% / cover no-repeat; color: #efe6da; }
+.weeks .t { margin-left: auto; width: min(44%, 560px); padding: clamp(48px, 6vw, 88px) var(--edge) 48px 0; }
+.weeks ol { margin: 24px 0 0; padding: 0; list-style: none; } .weeks li { display: grid; grid-template-columns: 8.5em 1fr; gap: 12px; padding: 12px 0; border-top: 1px solid rgb(239 230 218 / .25); } .weeks li span { font-family: var(--type); color: #e3c9a4; }
+footer { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); background: var(--shop); color: #efe6da; }
+footer .t { padding: clamp(48px, 7vw, 96px) var(--edge); align-self: center; }
+footer .big { font: 700 clamp(2rem, 1rem + 2.8vw, 3.5rem)/1.05 var(--font-display); max-width: 15ch; }
+footer dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 22px; margin: 24px 0 0; } footer dt { font-weight: 600; } footer dd { margin: 0; }
+footer .end { margin-top: 30px; color: #b3a596; font-size: .9375rem; }
+footer img { width: 100%; height: 100%; min-height: 420px; max-width: none; object-fit: cover; }
+@media (max-width: 900px) {
+  .open { grid-template-columns: 1fr; } .open > img { order: -1; height: 58svh; object-position: 50% 45%; }
+  .open .l { padding-top: 0; } .open nav { order: -1; } .box { margin-top: -64px; position: relative; } .box dl { grid-template-columns: 1fr 1fr; } .box dl div:nth-child(2) { border-right: 0; } .box dl div:nth-child(-n+2) { border-bottom: 1px solid var(--ink); }
+  .mend { grid-template-columns: 1fr; } .loupe { --d: 150px; }
+  .weeks { min-height: 0; background-size: 180% auto; background-position: 20% 100%; padding-bottom: 62vw; background-color: #1d1a1c; } .weeks .t { width: auto; margin: 0; padding: 44px var(--edge) 20px; }
+  footer { grid-template-columns: 1fr; } footer img { height: 70vw; min-height: 0; }
+}
+@media (max-width: 480px) { .open nav a:not(:first-child):not(:last-child) { display: none; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the mending</a>
+<header class="open" id="top">
+  <div class="l">
+    <nav aria-label="Main"><a href="#top">Awl &amp; Last</a><a href="#mend">Mending</a><a href="#weeks">New shoes</a><a href="#hours">Hours</a></nav>
+    <div>
+      <div class="box">
+        <h1>A last carved for one pair of feet</h1>
+        <dl><div><dt>Last no.</dt><dd>0412</dd></div><div><dt>Size</dt><dd>yours</dd></div><div><dt>Leather</dt><dd>you choose</dd></div><div><dt>Weeks</dt><dd>10</dd></div></dl>
+        <p>We make shoes on a wooden last shaped to your feet, and we mend the ones you already love.</p>
+      </div>
+      <div class="go"><a class="btn" href="#mend">Show us what is worn</a></div>
+    </div>
+  </div>
+  <img src="photo/carve.webp" srcset="photo/carve-s.webp 900w, photo/carve.webp 1400w" sizes="(max-width: 900px) 100vw, 45vw" width="1400" height="2099" alt="A shoemaker in an apron pares a wooden shoe last with a knife over a worn workbench.">
+</header>
+<main id="main">
+  <section class="mend" id="mend" aria-labelledby="mend-h">
+    <div>
+      <div class="glass" id="glass"><img draggable="false" src="photo/cabin.webp" srcset="photo/cabin-s.webp 900w, photo/cabin.webp 1600w" sizes="(max-width: 900px) 100vw, 58vw" width="1600" height="1067" alt="Two pairs of worn leather boots on a wooden porch: tall riding boots and shorter cowboy boots with stitched patterns." loading="lazy"><div class="loupe" id="loupe" aria-hidden="true"></div></div>
+      <div class="spots" id="spots" role="group" aria-label="Move the loupe to">
+        <button type="button" data-x="810" data-y="560" data-t="Cracked shaft" data-p="18" data-d="The leather is dry and cracking in the folds. Clean, feed and wax.">Shaft</button>
+        <button type="button" data-x="1030" data-y="420" data-t="Worn lining" data-p="25" data-d="The lining at the top has rubbed through. A new strip of calf leather.">Top</button>
+        <button type="button" data-x="850" data-y="900" data-t="Scuffed toe" data-p="22" data-d="The colour is gone at the toe. Clean, recolour and polish.">Toe, tall</button>
+        <button type="button" data-x="1010" data-y="945" data-t="Thin sole" data-p="45" data-d="The front of the sole is nearly through. A half sole, stitched, not glued.">Sole</button>
+        <button type="button" data-x="1200" data-y="620" data-t="Loose stitching" data-p="30" data-d="Two rows of the pattern have come loose. Restitched by hand in the same thread.">Stitching</button>
+        <button type="button" data-x="1290" data-y="515" data-t="Pull straps" data-p="0" data-d="Both straps hold well. Nothing to do here.">Straps</button>
+      </div>
+    </div>
+    <div>
+      <h2 id="mend-h">Look closer, like we do</h2>
+      <div class="seen" id="seen" aria-live="polite"><b>Move the loupe over the boots</b><p>Hover, drag, or pick a place below the photo. We say what we see and what it costs to mend.</p></div>
+      <div class="ticket"><h3>Your repair ticket</h3><ul id="ticket"><li><span>Nothing yet</span><span></span></li></ul><p class="sum"><span>Total</span><span id="sum">€0</span></p><p class="when" id="when">Most repairs are ready within a week.</p></div>
+    </div>
+  </section>
+  <section class="weeks" id="weeks" aria-labelledby="weeks-h">
+    <div class="t">
+      <h2 id="weeks-h">New shoes take ten weeks</h2>
+      <ol>
+        <li><span>week 1</span><p>We measure both feet, standing and sitting, and draw round them.</p></li>
+        <li><span>weeks 2 to 4</span><p>Your last is carved from beech, then a trial shoe is made in cheap leather.</p></li>
+        <li><span>weeks 5 to 10</span><p>The real pair, sewn by hand. Two fittings. From €1,150.</p></li>
+      </ol>
+    </div>
+  </section>
+</main>
+<footer id="hours">
+  <div class="t">
+    <p class="big">Bring them in as they are, mud and all</p>
+    <dl><dt>Tue to Fri</dt><dd>09:00 to 17:30</dd><dt>Saturday</dt><dd>10:00 to 15:00</dd><dt>Phone</dt><dd>030 555 0118</dd></dl>
+    <p class="end">Awl &amp; Last does not exist. Made as a design for the skill, with photos that are free to use.</p>
+  </div>
+  <img src="photo/above.webp" srcset="photo/above-s.webp 900w, photo/above.webp 1600w" sizes="(max-width: 900px) 100vw, 40vw" width="1600" height="1067" alt="Looking down at a pair of brown leather shoes on mossy ground." loading="lazy">
+</footer>
+<noscript><p style="padding: 16px var(--edge)">Without JavaScript the loupe does not move. Bring the shoes in and we look at them with you.</p></noscript>
+<script type="module">
+const $ = (s) => document.querySelector(s);
+const glass = $('#glass'), loupe = $('#loupe'), seen = $('#seen');
+const W = 1600, H = 1067, Z = 2.6;
+const spots = [...document.querySelectorAll('#spots button')];
+const ticket = new Map();
+let at = { x: 810, y: 560 }, near = null;
+// place the loupe at a point in photo pixels; the big photo inside it is moved the other way
+function place(x, y) {
+  at = { x: Math.max(0, Math.min(W, x)), y: Math.max(0, Math.min(H, y)) };
+  const r = glass.getBoundingClientRect(), k = r.width / W, d = loupe.offsetWidth;
+  loupe.style.left = at.x * k + 'px'; loupe.style.top = at.y * k + 'px';
+  loupe.style.backgroundSize = `${r.width * Z}px auto`;
+  loupe.style.backgroundPosition = `${-(at.x * k * Z - d / 2)}px ${-(at.y * k * Z - d / 2)}px`;
+  const hit = spots.find((s) => Math.hypot(s.dataset.x - at.x, s.dataset.y - at.y) < 90) || null;
+  if (hit !== near) { near = hit; say(); }
+}
+function say() {
+  spots.forEach((s) => s.setAttribute('aria-current', s === near ? 'true' : 'false'));
+  if (!near) { seen.innerHTML = '<b>Leather, looking fine</b><p>Keep moving: the worn places are on the shafts, the toes, the soles and the stitching.</p>'; return; }
+  const { t, p, d } = near.dataset, inT = ticket.has(t);
+  seen.innerHTML = `<b>${t}${+p ? `, €${p}` : ''}</b><p>${d}</p>` + (+p ? `<button class="btn" type="button" id="add">${inT ? 'Take off the ticket' : 'Add to the ticket'}</button>` : '');
+  $('#add')?.addEventListener('click', () => { inT ? ticket.delete(t) : ticket.set(t, +p); bill(); say(); });
+}
+function bill() {
+  const items = [...ticket], sum = items.reduce((a, [, p]) => a + p, 0);
+  $('#ticket').innerHTML = items.length ? items.map(([t, p]) => `<li><span>${t}</span><span>€${p}</span></li>`).join('') : '<li><span>Nothing yet</span><span></span></li>';
+  $('#sum').textContent = `€${sum}`;
+  $('#when').textContent = !items.length ? 'Most repairs are ready within a week.' : ticket.has('Thin sole') ? 'Ready in 8 working days: a stitched sole needs time to settle.' : items.length > 2 ? 'Ready in 5 working days.' : 'Ready in 3 working days.';
+}
+const fromEvent = (e) => { const r = glass.getBoundingClientRect(); return [((e.clientX - r.left) / r.width) * W, ((e.clientY - r.top) / r.height) * H]; };
+let dragging = false;
+glass.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse' || dragging) place(...fromEvent(e)); });
+glass.addEventListener('pointerdown', (e) => { e.preventDefault(); dragging = true; glass.setPointerCapture(e.pointerId); place(...fromEvent(e)); });
+glass.addEventListener('pointerup', () => { dragging = false; }); glass.addEventListener('pointercancel', () => { dragging = false; });
+spots.forEach((s) => s.addEventListener('click', () => { place(+s.dataset.x, +s.dataset.y); }));
+addEventListener('resize', () => place(at.x, at.y));
+place(at.x, at.y);
+</script>
+</body>
+</html>

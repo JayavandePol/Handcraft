@@ -129,5 +129,10 @@ Every photo in these designs is in the public domain under CC0 and comes from Wi
 | nave | door.webp | Kelly Sikkema | [Church of our Saviour, Brookline (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Church_of_our_Saviour,_Brookline_(Unsplash).jpg) |
 | stall | produce.webp | Julian Hanslmaier | [Farmer's Market Produce (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Farmer's_Market_Produce_(Unsplash).jpg) |
 | stall | bunch.webp | Alisa Anton | [Flower market buckets (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Flower_market_buckets_(Unsplash).jpg) |
+| last | carve.webp | Raoul Ortega | [Carving wooden shoes (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Carving_wooden_shoes_(Unsplash).jpg) |
+| last | cabin.webp | Melanie Mauer | [Cowboy shoes in a cabin (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Cowboy_shoes_in_a_cabin_(Unsplash).jpg) |
+| last | loupe.webp | Melanie Mauer | [Cowboy shoes in a cabin (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Cowboy_shoes_in_a_cabin_(Unsplash).jpg) |
+| last | boots.webp | Dương Trần Quốc | [Leather shoes and boots (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Leather_shoes_and_boots_(Unsplash).jpg) |
+| last | above.webp | Bruno Nascimento | [Man looking down at shoes (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Man_looking_down_at_shoes_(Unsplash).jpg) |
 
 `lido/photo/caustic.webp` was made from the board photo above. All other pictures in the designs are drawn or rendered with code in this repository.
