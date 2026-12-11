@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maud: flowers that say it for you</title>
+<meta name="description" content="Tell the florist what you want to say and she picks the bunch. A design from the skill; the shop does not exist.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;600;800&amp;family=Bagel+Fat+One&amp;family=Gochi+Hand&amp;display=swap">
+<link rel="stylesheet" href="../../kit/base.css">
+<style>
+:root {
+  --paper: #f8d27f; --surface: #fff6e2; --ink: #3b0f1d; --muted: #6d3440; --accent: #c8143f; --on-accent: #fff; --leaf: #1f5a34; --focus: #3b0f1d;
+  --font-display: "Bagel Fat One", sans-serif; --font-body: "Albert Sans", system-ui, sans-serif; --display-weight: 400; --display-tracking: -.02em; --display-leading: .9; --text-body: 1.1875rem; --edge: clamp(16px, 3vw, 52px);
+}
+.wrap { max-width: 1520px; margin-inline: auto; padding-inline: var(--edge); }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 58px; padding: 8px 30px; border: 0; border-radius: 29px; background: var(--accent); color: #fff; font-weight: 800; text-decoration: none; } .btn:hover { background: #a00d30; } .btn:active { scale: .97; }
+/* her head is the O */
+.open { position: relative; height: 100svh; min-height: 640px; overflow: clip; isolation: isolate; container-type: size; }
+.top { position: absolute; inset: 0 0 auto; z-index: 4; display: flex; justify-content: space-between; align-items: center; min-height: 76px; padding-inline: var(--edge); } .top a { display: inline-flex; min-height: 44px; align-items: center; font-weight: 800; text-decoration: none; } .top a:first-child { font: 400 1.75rem var(--font-display); } .top a:hover { text-decoration: underline; text-underline-offset: .25em; }
+.open h1 { --u: min(100cqw, 178cqh); --cx: 36cqw; position: absolute; inset: auto 0 39cqh; margin: 0; font-size: calc(var(--u) * .224); line-height: .74; color: var(--accent); white-space: nowrap; } .open h1 span { position: absolute; bottom: 0; } .open h1 .l { right: calc(100cqw - var(--cx) + var(--u) * .104); } .open h1 .r { left: calc(var(--cx) + var(--u) * .118); }
+.open img { --u: min(100cqw, 178cqh); position: absolute; bottom: 0; left: 36cqw; width: calc(var(--u) * .545); max-width: none; translate: -49% 0; z-index: 2; }
+.say { position: absolute; z-index: 3; right: var(--edge); bottom: clamp(24px, 5cqh, 52px); width: min(28cqw, 380px); display: grid; gap: 18px; justify-items: start; } .say p { font-size: 1.375rem; line-height: 1.3; font-weight: 600; }
+/* what do you want to say */
+.pick { background: var(--c, #a82a55); color: #fff; transition: background-color 600ms; --focus: #fff; display: grid; } .shot { position: relative; min-height: 340px; overflow: clip; background: #0002; } .shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; scale: 1.05; transition: opacity 500ms, scale 1200ms cubic-bezier(.2,.8,.2,1); } .shot img.on { opacity: 1; scale: 1; }
+.ways { padding: clamp(48px, 6vw, 104px) var(--edge); display: grid; gap: 26px; align-content: center; } .ways h2 { font: 600 1.375rem var(--font-body); letter-spacing: 0; line-height: 1.3; } .ways [role=radiogroup] { display: grid; justify-items: start; } .ways label { position: relative; cursor: pointer; font: 400 clamp(2.5rem, 1.1rem + 4.5vw, 5.75rem)/1.04 var(--font-display); letter-spacing: -.02em; min-height: 52px; } .ways input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; } .ways label span { display: inline-block; opacity: .62; transition: translate 350ms cubic-bezier(.2,.8,.2,1); } .ways label:hover span { opacity: .85; } .ways label:has(:checked) span { opacity: 1; translate: .28em 0; } .ways label:has(:checked)::before { content: ""; position: absolute; left: 0; top: .56em; width: .16em; height: .16em; border-radius: 50%; background: currentColor; } .ways label:has(:focus-visible) { outline: 3px solid #fff; outline-offset: 2px; border-radius: 8px; }
+.bunch { min-height: 5.4em; max-width: 46ch; font-size: 1.25rem; } .bunch b { font-weight: 800; }
+/* too many to count */
+.many { position: relative; height: clamp(420px, 92svh, 900px); overflow: clip; display: grid; place-items: end start; } .many img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; } .many p { position: relative; background: var(--surface); color: var(--ink); font: 400 clamp(2rem, 1rem + 3.6vw, 4.5rem)/.98 var(--font-display); letter-spacing: -.02em; padding: clamp(22px, 3vw, 44px) clamp(22px, 3.4vw, 56px) clamp(22px, 3vw, 44px) var(--edge); max-width: 15ch; border-radius: 0 44px 0 0; }
+/* the card */
+.card { background: var(--surface); padding-block: clamp(72px, 8vw, 136px); } .card .g { display: grid; gap: 48px clamp(40px, 7vw, 120px); align-items: center; } .card h2 { font-size: clamp(2.75rem, 1rem + 6vw, 7rem); color: var(--accent); } form { display: grid; gap: 20px; margin-top: 34px; } form label { display: grid; gap: 6px; font-weight: 600; } form input, form textarea { border: 0; border-bottom: 3px solid var(--ink); background: none; min-height: 52px; padding: 8px 0; border-radius: 0; font-size: 1.25rem; width: 100%; } form textarea { min-height: 84px; resize: vertical; } .two { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; } .err { color: var(--accent); font-weight: 600; min-height: 1.5em; }
+.paper { position: relative; aspect-ratio: 10/11; max-height: 780px; width: 100%; overflow: clip; border-radius: 28px; } .paper img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; } .tag { position: absolute; left: 7%; bottom: 7%; width: min(74%, 400px); min-height: 190px; background: #fffdf6; color: #24324f; padding: 24px 26px; rotate: -3.5deg; box-shadow: 0 1px 0 #d8cdb4, 0 18px 30px -12px rgb(30 10 15 / .55); font: 400 1.75rem/1.12 "Gochi Hand", cursive; display: grid; align-content: space-between; gap: 14px; overflow-wrap: anywhere; } .tag p { white-space: pre-wrap; }
+footer { background: var(--ink); color: #f9e3cf; padding-block: 30px; } footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 48px; justify-content: space-between; }
+@media (min-width: 900px) { .pick { grid-template-columns: 1fr 1fr; min-height: 100svh; } .card .g { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 899px), (max-aspect-ratio: 1/1) {
+.open { display: grid; align-content: end; }
+  .open h1 { --u: 100cqw; inset: 78px auto auto var(--edge); font-size: min(37cqw, 20cqh); line-height: .8; white-space: normal; } .open h1 span { position: static; display: block; } .open h1 .l::after { content: "o"; }
+  .open img { left: 50%; width: min(104cqw, 45cqh); bottom: 168px; translate: -50% 0; } .say { position: relative; right: 0; bottom: 0; width: 100%; min-height: 170px; padding: 18px var(--edge) 20px; background: var(--surface); align-content: center; gap: 12px; } .say p { font-size: 1.125rem; } .say .btn { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { .shot img, .pick, .ways label span { transition: none; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#pick">Skip to the bunches</a>
+<main>
+  <section class="open">
+    <nav class="top" aria-label="Main"><a href="#main">Maud</a><a href="#card">Write the card</a></nav>
+    <h1 id="main"><span class="sr-only">Flowers</span><span class="l" aria-hidden="true">Fl</span><span class="r" aria-hidden="true">wers</span></h1>
+    <img src="photo/crown.webp" srcset="photo/crown-s.webp 700w, photo/crown.webp 1161w" sizes="(max-width: 899px) 120vw, 55vw" width="1161" height="1146" alt="A laughing woman with a crown of roses, peonies and leaves" fetchpriority="high">
+    <div class="say"><p>You know what you want to say. Maud knows which flowers say it.</p><a class="btn" href="#pick">Start with the words</a></div>
+  </section>
+  <section class="pick" id="pick" style="--c:#a82a55">
+    <div class="shot"><img class="on" src="photo/magenta.webp" width="1280" height="853" alt="Pink peonies, roses and green hellebores against a magenta wall"><img src="photo/arms.webp" width="1280" height="1189" alt="Two arms around a loose bunch of white and lilac tulips" loading="lazy"><img src="photo/ranunculus.webp" width="1280" height="853" alt="Orange and red ranunculus, packed close together" loading="lazy"><img src="photo/tulips.webp" width="1280" height="960" alt="Tulips in white, pink, red and yellow, seen from above" loading="lazy"></div>
+    <div class="ways"><h2 id="q">What do you want to say?</h2><div role="radiogroup" aria-labelledby="q"><label><input type="radio" name="w" value="0" checked><span>I love you</span></label><label><input type="radio" name="w" value="1"><span>I am sorry</span></label><label><input type="radio" name="w" value="2"><span>You did it</span></label><label><input type="radio" name="w" value="3"><span>Just because</span></label></div>
+      <p class="bunch" id="bunch" role="status"><b>The long one, €48.</b> Peonies that open slowly, so it takes a week before you have said it all.</p><a class="btn" href="#card" style="background:#fff;color:#3b0f1d;justify-self:start">Write the card</a></div>
+  </section>
+  <section class="many"><img src="photo/peonies.webp" width="1280" height="853" alt="Hundreds of pink peonies, filling the whole picture" loading="lazy"><p>Cut at six, on your table by eleven</p></section>
+  <section class="card" id="card"><div class="wrap g">
+    <div><h2>Now you</h2><form id="form" novalidate><label>What it says<textarea id="text" maxlength="120">Sorry about the piano.</textarea></label><label>From<input id="from" maxlength="24" value="No. 14, upstairs" autocomplete="off"></label><div class="two"><label>Day<select id="day" style="border:0;border-bottom:3px solid;background:none;min-height:52px;font-size:1.25rem"><option>Tomorrow</option><option>Friday</option><option>Saturday</option></select></label><label>Postcode<input id="code" maxlength="10" autocomplete="postal-code"></label></div><p class="err" id="err" role="alert"></p><button class="btn">Send it to Maud</button></form></div>
+    <div class="paper"><img src="photo/arms.webp" width="1280" height="1189" alt="" loading="lazy"><div class="tag" aria-hidden="true"><p id="ttext">Sorry about the piano.</p><p id="tfrom">No. 14, upstairs</p></div></div>
+  </div></section>
+</main>
+<footer><div class="wrap"><span>Maud does not exist. Made as a design for the skill, with photos that are free to use.</span><span>Closed on Mondays, flowers sleep too.</span></div></footer>
+<script type="module">
+const $ = (s) => document.querySelector(s);
+const ways = [['#a82a55', '<b>The long one, €48.</b> Peonies that open slowly, so it takes a week before you have said it all.', 'I should say this more often.'], ['#31496f', '<b>The quiet one, €36.</b> White tulips with one orange. They keep growing in the vase, which is the point.', 'Sorry about the piano.'], ['#a6380d', '<b>The loud one, €42.</b> Ranunculus, as many as fit in two hands. Nobody overlooks orange.', 'Told you so. Well done!'], ['#7a1f5c', '<b>The mixed one, €29.</b> Whatever looked best on the market this morning. No reason needed.', 'It is Tuesday, that is why.']];
+let touched = false;
+document.querySelectorAll('[name=w]').forEach((r) => r.addEventListener('change', () => { const w = ways[r.value]; $('#pick').style.setProperty('--c', w[0]); $('#bunch').innerHTML = w[1]; document.querySelectorAll('.shot img').forEach((im, i) => { im.loading = 'eager'; im.classList.toggle('on', i === +r.value); }); if (!touched) { $('#text').value = w[2]; write(); } }));
+const write = () => { $('#ttext').textContent = $('#text').value || ' '; $('#tfrom').textContent = $('#from').value; };
+$('#text').addEventListener('input', () => { touched = true; write(); }); $('#from').addEventListener('input', write);
+$('#form').addEventListener('submit', (e) => { e.preventDefault(); const c = $('#code').value.trim(), t = $('#text').value.trim(); $('#err').textContent = !t ? 'The card is still empty.' : c.length < 4 ? 'Where do the flowers go? Fill in a postcode.' : 'This is a design, so nothing was sent. The card looks good, though.'; if (!t) $('#text').focus(); else if (c.length < 4) $('#code').focus(); });
+</script>
+</body>
+</html>
