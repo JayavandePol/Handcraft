@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sanne Blok: wedding photographs, circled on a contact sheet</title>
+<meta name="description" content="Circle the frames that look like your day, and read what the photographer would bring. A design from the skill; the photographer is invented.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&amp;family=Work+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap">
+<link rel="stylesheet" href="../../kit/base.css">
+<style>
+:root {
+  --paper: #f1efea; --surface: #fff; --ink: #1b1a18; --muted: #5c5852; --film: #121110; --edge-code: #e9a23b; --pencil: #d42a1e; --accent: #1b1a18; --on-accent: #f1efea; --focus: #1b1a18;
+  --font-display: "Newsreader", Georgia, serif; --font-body: "Work Sans", system-ui, sans-serif; --font-mono: "IBM Plex Mono", ui-monospace, monospace; --display-weight: 400; --display-tracking: -.03em; --display-leading: .95; --text-body: 1.125rem; --edge: clamp(16px, 3vw, 52px);
+}
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 54px; padding: 6px 26px; border: 0; background: var(--ink); color: var(--paper); font-weight: 600; text-decoration: none; } .btn:hover { background: #3a3733; } .btn:active { translate: 0 2px; }
+/* the first screen is the contact sheet; the frames are the controls */
+.open { min-height: 100svh; display: grid; grid-template-columns: minmax(300px, 3.3fr) 10fr; gap: 0 clamp(24px, 3vw, 56px); padding: 0 var(--edge) clamp(24px, 4svh, 48px); align-items: center; }
+.say { display: grid; gap: 22px; align-content: center; justify-items: start; padding-block: 90px 20px; } .open nav { position: absolute; inset: 0 0 auto; display: flex; justify-content: space-between; padding: 10px var(--edge); } .open nav a { display: inline-flex; align-items: center; min-height: 48px; font-weight: 600; text-decoration: none; } .open nav a:hover { text-decoration: underline; text-underline-offset: .25em; }
+.open h1 { font-size: clamp(3.5rem, 1rem + 5vw, 6.75rem); } .say p { font-size: 1.25rem; line-height: 1.4; max-width: 28ch; } .say small { font: 500 .9375rem var(--font-mono); color: var(--muted); }
+.sheet { --n: 4; display: grid; grid-template-columns: repeat(var(--n), 1fr); gap: clamp(16px, 2.4svh, 30px) 0; padding-top: 72px; } /* each row of frames is a strip of film */
+.frame { position: relative; padding: 16px 4px 24px; border: 0; background: var(--film); box-shadow: 0 1px 1px rgb(0 0 0 / .25); color: var(--edge-code); text-align: left; cursor: pointer; } .frame img { width: 100%; aspect-ratio: 3/2; object-fit: cover; } .frame::before, .frame::after { content: ""; position: absolute; left: 0; right: 0; height: 6px; background: repeating-linear-gradient(90deg, #0000 0 4px, #f1efea66 4px 11px, #0000 11px 15px); } .frame::before { top: 5px; } .frame::after { bottom: 3px; }
+.frame span { position: absolute; left: 6px; bottom: 9px; font: 500 .75rem/1 var(--font-mono); letter-spacing: .04em; } .frame span i { font-style: normal; } .frame:hover img { filter: brightness(1.12); }
+.frame svg { position: absolute; inset: -14% -10% 2%; width: 120%; height: 112%; overflow: visible; pointer-events: none; opacity: 0; rotate: var(--c, -3deg); } .frame svg path { fill: none; stroke: var(--pencil); stroke-width: 3.2; stroke-linecap: round; stroke-dasharray: 520; stroke-dashoffset: 520; } .frame[aria-pressed=true] svg { opacity: 1; } .frame[aria-pressed=true] svg path { stroke-dashoffset: 0; transition: stroke-dashoffset 450ms cubic-bezier(.4,.1,.2,1); } .frame:focus-visible { outline: 3px solid var(--edge-code); outline-offset: 2px; }
+/* what you circled, printed */
+.read { display: grid; gap: clamp(32px, 5vw, 90px); align-items: center; padding: clamp(64px, 8vw, 140px) var(--edge); background: #dcd8d0; } .print { background: #fff; padding: clamp(14px, 2vw, 30px) clamp(14px, 2vw, 30px) clamp(40px, 5vw, 80px); box-shadow: 0 2px 2px rgb(0 0 0 / .08), 0 30px 60px -30px rgb(30 25 20 / .5); rotate: -1.2deg; } .print img { width: 100%; aspect-ratio: 3/2; object-fit: cover; } .print figcaption { margin-top: 14px; font: 500 .9375rem var(--font-mono); color: var(--muted); }
+.read h2 { font-size: clamp(2.5rem, 1rem + 3.6vw, 4.75rem); } .read .bag { margin-top: 26px; display: grid; } .read .bag li { display: grid; grid-template-columns: 6ch 1fr; gap: 16px; padding: 14px 0; border-top: 1px solid #b8b2a7; line-height: 1.4; } .read .bag b { font: 500 1rem var(--font-mono); } .read .none { margin-top: 26px; font-size: 1.25rem; }
+/* until the last dance: text in the dark above the sparks */
+.late { background: #0b0604; color: #f6e9da; } .late img { width: 100%; height: min(78svh, 56vw); object-fit: cover; object-position: 50% 78%; } .late div { display: flex; flex-wrap: wrap; gap: 16px 60px; align-items: end; justify-content: space-between; padding: clamp(56px, 7vw, 110px) var(--edge) clamp(28px, 3vw, 48px); } .late h2 { font-size: clamp(2.75rem, 1rem + 5vw, 6.5rem); } .late p { margin-top: 18px; font-size: 1.25rem; line-height: 1.4; max-width: 34ch; }
+/* the price is a ledger, the date is a question */
+.cost { padding: clamp(72px, 8vw, 130px) var(--edge); display: grid; gap: 40px clamp(40px, 6vw, 100px); } .cost h2 { font-size: clamp(2.5rem, 1rem + 3.6vw, 4.75rem); } .cost table { width: 100%; } .cost td, .cost th { text-align: left; padding: 18px 12px 18px 0; border-top: 1px solid #c9c3b8; vertical-align: baseline; font-weight: 400; } .cost th { white-space: nowrap; font: 400 1.75rem/1.1 var(--font-display); letter-spacing: -.02em; } .cost td:last-child { text-align: right; font: 500 1.0625rem var(--font-mono); white-space: nowrap; }
+.date { display: flex; flex-wrap: wrap; gap: 14px; align-items: end; margin-top: 30px; } .date label { display: grid; gap: 4px; font-weight: 600; } .date input { min-height: 54px; border: 0; border-bottom: 2px solid var(--ink); background: none; padding: 6px 0; border-radius: 0; } .date output { flex-basis: 100%; min-height: 3em; font-size: 1.1875rem; line-height: 1.4; }
+footer { border-top: 1px solid #c9c3b8; padding: 26px var(--edge); display: flex; flex-wrap: wrap; gap: 8px 48px; justify-content: space-between; color: var(--muted); }
+@media (min-width: 900px) { .read { grid-template-columns: 7fr 5fr; } .cost { grid-template-columns: 5fr 7fr; } }
+@media (max-width: 899px) {
+  .open { grid-template-columns: 1fr; align-items: start; } .say { padding-block: 72px 18px; gap: 14px; } .open h1 { font-size: 13vw; } .say p { font-size: 1.125rem; }
+  .sheet { --n: 3; padding-top: 6px; row-gap: 12px; } .frame { padding: 12px 3px 22px; } .frame span { font-size: .75rem; } .frame span i { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .frame svg path { transition: none !important; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#read">Skip past the sheet</a>
+<main>
+  <section class="open">
+    <nav aria-label="Main"><a href="#main" id="main">Sanne Blok</a><a href="#cost">Ask for your date</a></nav>
+    <div class="say"><h1>Circle what you love</h1><p>Every wedding ends up on sheets like this. Mark the frames that feel like your day, and I know what to bring.</p><small>Weddings since 2011 · film and digital · whole day from €1,850</small><a class="btn" href="#read">See what you circled</a></div>
+    <div class="sheet" id="sheet" role="group" aria-label="Contact sheet: press a frame to circle it">
+      <button class="frame" data-i="0" aria-pressed="false"><img src="photo/dress-s.webp" width="600" height="468" alt="A lace dress hangs from a chandelier in a hallway"><span><i>09:40 · </i>1</span></button><button class="frame" data-i="1" aria-pressed="false"><img src="photo/shoes-s.webp" width="600" height="400" alt="His brown brogues and her cream heels on a wooden floor"><span><i>11:05 · </i>2</span></button><button class="frame" data-i="2" aria-pressed="false"><img src="photo/aisle-s.webp" width="600" height="400" alt="An aisle between gold chairs, roses on stands, an arch at the end"><span><i>12:50 · </i>3</span></button><button class="frame" data-i="3" aria-pressed="false"><img src="photo/rings-s.webp" width="600" height="400" alt="Two gold rings in the open hands of the bride"><span><i>13:20 · </i>4</span></button>
+      <button class="frame" data-i="4" aria-pressed="false"><img src="photo/band-s.webp" width="600" height="400" alt="Black and white: a ring is slid onto a finger"><span><i>13:24 · </i>5</span></button><button class="frame" data-i="5" aria-pressed="false"><img src="photo/bouquet-s.webp" width="600" height="400" alt="A pink bouquet held low, his hands folded beside it"><span><i>14:10 · </i>6</span></button><button class="frame" data-i="6" aria-pressed="false"><img src="photo/columns-s.webp" width="600" height="397" alt="A couple kisses, small, in front of tall stone columns"><span><i>15:30 · </i>7</span></button><button class="frame" data-i="7" aria-pressed="false"><img src="photo/brick-s.webp" width="600" height="400" alt="A couple in a doorway of an old brick building with a clock"><span><i>16:15 · </i>8</span></button>
+      <button class="frame" data-i="8" aria-pressed="false"><img src="photo/path-s.webp" width="600" height="400" alt="Seen from behind, a couple walks into a dark green forest path"><span><i>17:45 · </i>9</span></button><button class="frame" data-i="9" aria-pressed="true" style="--c:4deg"><img src="photo/veil-s.webp" width="600" height="350" alt="Black and white: the veil blows around a kissing couple on a beach"><span><i>18:30 · </i>10</span><svg viewBox="0 0 120 80" aria-hidden="true"><path d="M58 6C22 5 4 22 6 42s28 34 58 33 52-15 50-37S88 3 52 9"/></svg></button><button class="frame" data-i="10" aria-pressed="false"><img src="photo/cliff-s.webp" width="600" height="338" alt="A couple holds each other in front of steep cliffs and blue water"><span><i>19:10 · </i>11</span></button><button class="frame" data-i="11" aria-pressed="false"><img src="photo/boards-s.webp" width="600" height="300" alt="Two pairs of feet on weathered boards, toes almost touching"><span><i>21:55 · </i>12</span></button>
+    </div>
+  </section>
+  <section class="read" id="read"><figure class="print"><img id="big" src="photo/veil.webp" width="1400" height="817" loading="lazy" alt="Black and white: the veil blows around a kissing couple on a beach"><figcaption id="cap">Frame 10, 18:30. Printed 30 × 40 on fibre paper.</figcaption></figure>
+    <div><h2 id="rh">You circled one frame</h2><ul class="bag" id="bag"><li><b>B/W</b><span>A second camera with black and white film, all day.</span></li><li><b>Wind</b><span>We step outside when the weather turns, not inside.</span></li></ul></div></section>
+  <section class="late"><div><h2>Until the last dance</h2><p>Eleven hours, two cameras, no drone. I leave when the band packs up, not when the light goes.</p></div><img src="photo/sparks.webp" srcset="photo/sparks-s.webp 900w, photo/sparks.webp 1920w" sizes="100vw" width="1920" height="1280" loading="lazy" alt="A couple stands small under an arc of sparks between palm trees at night"></section>
+  <section class="cost" id="cost"><div><h2>Ask for your date</h2><form class="date" id="form"><label>Wedding day<input type="date" id="day"></label><button class="btn">Is it free?</button><output id="free" role="status">I take twenty weddings a year, never two on one weekend.</output></form></div>
+    <table><tbody><tr><th scope="row">Half day</th><td>Ceremony to dinner, 5 hours</td><td>€1,150</td></tr><tr><th scope="row">Whole day</th><td>Dress to dance, up to 11 hours</td><td>€1,850</td></tr><tr><th scope="row">The sheets</th><td>Every frame on contact sheets, in a box</td><td>€140</td></tr><tr><th scope="row">Prints</th><td>The ones you circle, 30 × 40 fibre</td><td>€38 each</td></tr></tbody></table></section>
+</main>
+<footer><span>Sanne Blok does not exist. Made as a design for the skill, with photos that are free to use; the couples are strangers to it.</span><span>Contact sheets arrive six weeks after the day.</span></footer>
+<script type="module">
+const $ = (s) => document.querySelector(s);
+const files = ['dress', 'shoes', 'aisle', 'rings', 'band', 'bouquet', 'columns', 'brick', 'path', 'veil', 'cliff', 'boards'], times = ['09:40', '11:05', '12:50', '13:20', '13:24', '14:10', '15:30', '16:15', '17:45', '18:30', '19:10', '21:55'];
+// what each frame says about the pictures you want
+const tags = [['close', 'in'], ['close', 'still'], ['far', 'colour'], ['close', 'light'], ['close', 'bw'], ['close', 'still'], ['far', 'posed'], ['far', 'posed'], ['still', 'far'], ['bw', 'wind'], ['far', 'wind'], ['close', 'still']];
+const say = { close: ['Close', 'A 50 mm and a macro lens, for lace, rings and hands.'], far: ['Far', 'A wide lens, and I walk the place a week before.'], bw: ['B/W', 'A second camera with black and white film, all day.'], still: ['Unposed', 'No "look here". I stay out of the way and wait.'], posed: ['Posed', 'Twenty minutes for portraits, at a time you choose.'], wind: ['Wind', 'We step outside when the weather turns, not inside.'], light: ['Light', 'Bright rooms. I ask where the windows face.'], colour: ['Colour', 'Colour film for the flowers. It forgives a grey sky.'], in: ['Inside', 'I come early, before the room is full of people.'] };
+const picked = [9], words = ['', 'one frame', 'two frames', 'three frames', 'four frames', 'five frames', 'six frames', 'seven frames', 'eight frames', 'nine frames', 'ten frames', 'eleven frames', 'all twelve'] ;
+function read() {
+  const n = picked.length; $('#rh').textContent = n ? `You circled ${words[n] || n + ' frames'}` : 'Nothing circled yet';
+  if (!n) { $('#bag').innerHTML = '<li><b>0</b><span>Press any frame on the sheet above. Two or three is enough.</span></li>'; return; }
+  const last = picked[n - 1]; $('#big').src = `photo/${files[last]}.webp`; $('#big').alt = document.querySelector(`.frame[data-i="${last}"] img`).alt; $('#cap').textContent = `Frame ${last + 1}, ${times[last]}. Printed 30 × 40 on fibre paper.`;
+  const count = {}; picked.forEach((i) => tags[i].forEach((t, k) => { count[t] = (count[t] || 0) + (k ? 1 : 2); }));
+  $('#bag').innerHTML = Object.entries(count).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([t]) => `<li><b>${say[t][0]}</b><span>${say[t][1]}</span></li>`).join('');
+}
+$('#sheet').addEventListener('click', (e) => { const f = e.target.closest('.frame'); if (!f) return; const i = +f.dataset.i, k = picked.indexOf(i); if (k < 0) { picked.push(i); f.style.setProperty('--c', `${(i * 37 % 9) - 4}deg`); if (!f.querySelector('svg')) f.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 120 80" aria-hidden="true"><path d="M58 6C22 5 4 22 6 42s28 34 58 33 52-15 50-37S88 3 52 9"/></svg>'); } else picked.splice(k, 1); f.setAttribute('aria-pressed', k < 0); read(); });
+const busy = (d) => { const day = d.getDay(), m = d.getMonth(); return day === 6 && m >= 4 && m <= 8 ? 'taken' : day === 0 || day === 6 ? 'one left' : 'free'; };
+$('#form').addEventListener('submit', (e) => { e.preventDefault(); const v = $('#day').value; if (!v) { $('#free').textContent = 'Which day? Pick one first.'; $('#day').focus(); return; } const d = new Date(v + 'T12:00'), s = busy(d), name = d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }); $('#free').textContent = s === 'taken' ? `${name} is taken. Summer Saturdays go a year ahead; a Friday is often free.` : s === 'one left' ? `${name} is still open. This is a design, so nobody will write back.` : `${name} is free, and weekdays cost €200 less. This is a design, so nobody will write back.`; });
+const t = new Date(Date.now() + 30 * 864e5); $('#day').min = t.toISOString().slice(0, 10);
+read();
+</script>
+</body>
+</html>
