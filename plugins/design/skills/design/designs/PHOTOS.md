@@ -71,5 +71,8 @@ Every photo in these designs is in the public domain under CC0 and comes from Wi
 | curtain | curtain.webp | Jad Limcaco | [New Amsterdam Theatre, New York, United States (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:New_Amsterdam_Theatre,_New_York,_United_States_(Unsplash).jpg) |
 | curtain | hall.webp | chuttersnap | [Rehearsing for the violin concert (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Rehearsing_for_the_violin_concert_(Unsplash).jpg) |
 | curtain | aisle.webp | Charlie Foster | [Auditorium aisle (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Auditorium_aisle_(Unsplash).jpg) |
+| quiet | room.webp | Samuel Zeller | [Reading room (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Reading_room_(Unsplash).jpg) |
+| quiet | desk.webp (crop of the same photo) | Samuel Zeller | [Reading room (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Reading_room_(Unsplash).jpg) |
+| quiet | floor.webp | Tu Tram Pham | [White library tall windows (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:White_library_tall_windows_(Unsplash).jpg) |
 
 `lido/photo/caustic.webp` was made from the board photo above. All other pictures in the designs are drawn or rendered with code in this repository.
