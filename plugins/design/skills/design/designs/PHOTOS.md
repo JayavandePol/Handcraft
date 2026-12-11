@@ -65,5 +65,8 @@ Every photo in these designs is in the public domain under CC0 and comes from Wi
 | crimp | wall | John Kane | [Man climbing in bouldering gym.jpg](https://commons.wikimedia.org/wiki/File:Man_climbing_in_bouldering_gym.jpg) |
 | crimp | hall | Vatealyo | [Gorliz sports center climbing gym.jpg](https://commons.wikimedia.org/wiki/File:Gorliz_sports_center_climbing_gym.jpg) |
 | crimp | rope | Igor Ovsyannykov | [Expert Rock Climber (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Expert_Rock_Climber_(Unsplash).jpg) |
+| scoop | cone-cut.webp (cut out) | Rachael Gorjestani | [Rachael Gorjestani 2016-10-26 (Unsplash HLt6jQLf J0).jpg](https://commons.wikimedia.org/wiki/File:Rachael_Gorjestani_2016-10-26_(Unsplash_HLt6jQLf_J0).jpg) |
+| scoop | bowls.webp | Andris Romanovskis | [Andris Romanovskis 2017 (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Andris_Romanovskis_2017_(Unsplash).jpg) |
+| scoop | dropped.webp | Evan Kirby | [Melting Ice Cream (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Melting_Ice_Cream_(Unsplash).jpg) |
 
 `lido/photo/caustic.webp` was made from the board photo above. All other pictures in the designs are drawn or rendered with code in this repository.
