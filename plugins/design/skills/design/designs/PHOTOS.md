@@ -62,5 +62,8 @@ Every photo in these designs is in the public domain under CC0 and comes from Wi
 | contact | cliff | Brian Hartley | [Wedding couple hug on cliff (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Wedding_couple_hug_on_cliff_(Unsplash).jpg) |
 | contact | boards | Josh Felise | [Wedding day shoes (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Wedding_day_shoes_(Unsplash).jpg) |
 | contact | sparks | Shifaaz shamoon | [Maldives wedding (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Maldives_wedding_(Unsplash).jpg) |
+| crimp | wall | John Kane | [Man climbing in bouldering gym.jpg](https://commons.wikimedia.org/wiki/File:Man_climbing_in_bouldering_gym.jpg) |
+| crimp | hall | Vatealyo | [Gorliz sports center climbing gym.jpg](https://commons.wikimedia.org/wiki/File:Gorliz_sports_center_climbing_gym.jpg) |
+| crimp | rope | Igor Ovsyannykov | [Expert Rock Climber (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Expert_Rock_Climber_(Unsplash).jpg) |
 
 `lido/photo/caustic.webp` was made from the board photo above. All other pictures in the designs are drawn or rendered with code in this repository.
