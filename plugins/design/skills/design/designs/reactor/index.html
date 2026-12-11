@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Volt Noord: a battery the size of a garage</title>
+<meta name="description" content="A grid battery in a steel box, taken apart while you scroll. Work out how many your village needs. A design from the skill; the company does not exist.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Goldman:wght@700&amp;family=Sometype+Mono:wght@500;700&amp;family=Instrument+Sans:wght@400..700&amp;display=swap">
+<link rel="stylesheet" href="../../kit/base.css">
+<style>
+:root {
+  --paper: #ffd400; --ink: #14130f; --surface: #14130f; --on-surface: #f3efe2; --muted: #3d3820; --accent: #14130f; --on-accent: #ffd400; --focus: #14130f; --cell: #ff5a1f;
+  --font-display: "Goldman", Impact, sans-serif; --font-body: "Instrument Sans", system-ui, sans-serif; --font-plate: "Sometype Mono", ui-monospace, monospace;
+  --display-weight: 700; --display-tracking: -.045em; --display-leading: .88; --text-body: 1.125rem; --edge: clamp(16px, 2.6vw, 44px);
+  --tape: repeating-linear-gradient(-45deg, var(--ink) 0 26px, var(--paper) 26px 52px);
+}
+.wrap { max-width: 1520px; margin-inline: auto; padding-inline: var(--edge); } .tape { height: 34px; background: var(--tape); }
+.btn { display: inline-flex; align-items: center; min-height: 56px; padding: 8px 26px; background: var(--accent); color: var(--on-accent); border: 0; font-weight: 700; text-decoration: none; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%); } .btn:hover { background: #3a3620; } .btn:active { transform: translateY(2px); }
+header { position: absolute; inset: 0 0 auto; z-index: 5; } header .wrap { display: flex; justify-content: space-between; min-height: 64px; align-items: center; font-weight: 700; } header a { display: inline-flex; min-height: 44px; align-items: center; text-decoration: none; } header a:hover { text-decoration: underline; }
+/* taking it apart */
+.journey { position: relative; } .route { position: absolute; inset: 0; } .holder { position: sticky; top: 0; height: 100svh; overflow: clip; } .holder .stage { height: 100%; } .holder .stage__still { position: absolute; inset: 0; object-fit: cover; }
+.open { position: relative; z-index: 2; min-height: 100svh; pointer-events: none; } .open > .wrap { min-height: 100svh; display: grid; grid-template-rows: auto 1fr; padding-block: 72px 34px; } .open h1 { font-size: clamp(3.4rem, 12.6vw, 14.6rem); margin-left: -.03em; } .open .foot { align-self: end; display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 20px; } .open .foot p { font-size: 1.375rem; line-height: 1.3; max-width: 25ch; } .open a { pointer-events: auto; }
+.step { position: relative; z-index: 2; min-height: 130svh; pointer-events: none; } .step .wrap { position: sticky; top: 20svh; } .step h2 { font-size: clamp(2.6rem, 1rem + 5.2vw, 6.6rem); max-width: 8ch; } .step p { font-size: 1.25rem; max-width: 27ch; margin-top: 18px; }
+.tag { position: absolute; left: 0; top: 0; z-index: 2; background: var(--ink); color: var(--paper); font: 700 .9375rem/1.2 var(--font-plate); padding: 7px 10px; white-space: nowrap; opacity: 0; transition: opacity 220ms; pointer-events: none; } .tag::after { content: ""; position: absolute; left: 14px; top: 100%; height: 34px; border-left: 2px solid var(--ink); } .tag.on { opacity: 1; }
+/* one night */
+.night { background: var(--surface); color: var(--on-surface); padding-block: clamp(72px, 7vw, 120px); --focus: #ffd400; } .night h2 { font-size: clamp(2.6rem, 1rem + 6.4vw, 8rem); max-width: 13ch; } .night .ask { position: relative; z-index: 1; display: grid; gap: 12px 48px; margin: 44px 0 10px; align-items: end; } .night output { font: 700 clamp(3rem, 1rem + 7vw, 8.4rem)/.8 var(--font-display); color: var(--paper); letter-spacing: -.05em; display: block; } .night label { font-size: 1.25rem; display: grid; gap: 4px; }
+input[type=range] { appearance: none; background: none; width: 100%; height: 56px; margin: 0; cursor: ew-resize; } input[type=range]::-webkit-slider-runnable-track { height: 20px; background: repeating-linear-gradient(-45deg, #ffd400 0 12px, #45412c 12px 24px); } input[type=range]::-webkit-slider-thumb { appearance: none; width: 30px; height: 52px; margin-top: -16px; background: var(--on-surface); border: 0; clip-path: polygon(0 0, 100% 0, 100% 72%, 50% 100%, 0 72%); } input[type=range]::-moz-range-track { height: 20px; background: repeating-linear-gradient(-45deg, #ffd400 0 12px, #45412c 12px 24px); } input[type=range]::-moz-range-thumb { width: 30px; height: 52px; border: 0; border-radius: 0; background: var(--on-surface); }
+.field { width: 100%; height: auto; max-height: 74vh; margin: -2vw 0; } .field g { transition: transform 320ms cubic-bezier(.2,.9,.3,1.1), opacity 160ms; }
+.curve { width: 100%; height: auto; margin-top: 30px; overflow: visible; } .curve text { font: 500 17px var(--font-plate); fill: var(--on-surface); }
+/* the plate on the door */
+.plate { padding-block: clamp(72px, 7vw, 120px); } .plate .wrap { display: grid; gap: 40px 72px; } .plate h2 { font-size: clamp(2.6rem, 1rem + 5vw, 6.4rem); } .plate dl { border: 4px solid var(--ink); border-radius: 14px; padding: 12px 26px; position: relative; } .plate dl > div { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; border-bottom: 2px solid var(--ink); padding: 14px 0; } .plate dl > div:last-child { border: 0; } .plate dd { font: 700 clamp(1.5rem, 1rem + 1.7vw, 2.7rem)/1 var(--font-display); letter-spacing: -.03em; text-align: right; } .plate dt { font-size: 1.125rem; } 
+.plate i { position: absolute; width: 12px; height: 12px; border-radius: 50%; background: var(--ink); } 
+.close { background: var(--cell); padding-block: clamp(64px, 7vw, 120px) 34px; } .close h2 { font-size: clamp(3rem, 1rem + 9.4vw, 11.6rem); } .close .row { display: flex; flex-wrap: wrap; gap: 24px 60px; align-items: center; margin: 34px 0 72px; } .close .row p { font-size: 1.375rem; max-width: 34ch; } .close .end { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 40px; border-top: 3px solid var(--ink); padding-top: 18px; } .close .btn { --on-accent: #fff3ec; }
+@media (min-width: 900px) { .plate .wrap { grid-template-columns: 5fr 7fr; } .plate h2 { position: sticky; top: 40px; align-self: start; } .night .ask { grid-template-columns: auto 1fr; } }
+@media (max-width: 899px) { .open h1 { font-size: 15.4vw; } .step .wrap { top: 8svh; } .curve text { font-size: 44px; } .curve text:nth-child(2), .curve text:nth-child(4), .curve text:nth-child(n+5) { display: none; } .field { height: auto; } .tag { font-size: .875rem; padding: 5px 7px; } .open .foot p { font-size: 1.125rem; } .step p { font-size: 1.125rem; } }
+@media (prefers-reduced-motion: reduce) { .step { min-height: auto; background: var(--paper); padding-block: 0 48px; } .step .wrap { position: static; padding-top: 48px; } .route { bottom: auto; height: 100svh; } .field g { transition: none; } }
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
+</head>
+<body>
+<a class="skip" href="#night">Skip to how many you need</a>
+<header><div class="wrap"><a href="#main">Volt Noord</a><a href="#quote">Ask for a price</a></div></header>
+<main id="main">
+  <div class="journey" id="journey">
+    <div class="route"><div class="holder"><div class="stage" id="box"><img class="stage__still" src="box.webp" width="1440" height="900" alt="A black steel container with ribbed sides, big enough to stand in"></div></div></div>
+    <section class="open"><div class="wrap"><h1>Keeps the lights on</h1><div class="foot"><p>A battery in a steel box. It fills up when the wind blows and runs the village at night.</p><a class="btn" href="#night">How many do we need?</a></div></div></section>
+    <section class="step"><div class="wrap"><h2>Lift the lid</h2><p>The roof carries the cooling. Four fans, and one of them is spare.</p></div></section>
+    <section class="step"><div class="wrap"><h2>Eight racks, no glue</h2><p>One person with a pallet truck swaps a rack in forty minutes. The other seven keep working.</p></div></section>
+    <section class="step"><div class="wrap"><h2>Shut the door</h2><p>From outside it hums like a fridge. Schools have them next to the bicycle shed.</p></div></section>
+  </div>
+  <div class="tape"></div>
+  <section class="night" id="night"><div class="wrap"><h2>How many homes stay warm tonight?</h2>
+    <div class="ask"><output id="homes" for="h">1,200</output><label>Homes in your village<input type="range" id="h" min="100" max="4000" step="100" value="1200"></label></div>
+    <svg class="field" id="field" viewBox="0 0 1400 660" role="img" aria-label="Containers standing in a field"></svg>
+    <p id="answer" role="status" style="font-size:1.5rem;max-width:44ch"></p>
+    <svg class="curve" viewBox="0 0 1400 300" role="img" aria-label="Over one day the box charges around noon and empties between six in the evening and six in the morning"><path d="M0 240H1400" stroke="#f3efe2" stroke-width="2"/><path d="M0 170 C120 190 220 200 350 196 C450 190 520 60 700 34 C860 30 930 60 1010 96 C1120 150 1280 168 1400 170 V240 H0Z" fill="#ffd400"/><path d="M0 110 C120 170 260 190 360 150 C440 120 520 150 700 160 C850 160 930 110 1030 44 C1130 10 1260 50 1400 110" fill="none" stroke="#ff5a1f" stroke-width="6"/><g><text x="0" y="274">midnight</text><text x="350" y="274">06:00</text><text x="690" y="274">noon</text><text x="1030" y="274">18:00</text><text x="560" y="222" style="fill:#14130f">what is in the box</text><text x="1080" y="30">what the village uses</text></g></svg></div></section>
+  <section class="plate"><div class="wrap"><h2>As it says on the door</h2><dl><i style="left:10px;top:10px"></i><i style="right:10px;top:10px"></i><i style="left:10px;bottom:10px"></i><i style="right:10px;bottom:10px"></i><div><dt>Holds</dt><dd>2.4 MWh</dd></div><div><dt>Gives</dt><dd>600 kW</dd></div><div><dt>Weighs</dt><dd>24 t</dd></div><div><dt>Measures</dt><dd>6.1 × 2.4 × 2.6 m</dd></div><div><dt>Works from</dt><dd>−25 to 45 °C</dd></div><div><dt>Sounds like</dt><dd>a fridge, 48 dB</dd></div><div><dt>Comes on</dt><dd>one lorry</dd></div></dl></div></section>
+  <section class="close" id="quote"><div class="wrap"><h2>Put one behind the gym</h2><div class="row"><p>Send us your postcode and what the village uses in a year. You get a drawing and a price.</p><a class="btn" href="mailto:hello@example.com">Write to us</a></div><div class="end"><span>Volt Noord does not exist. Made as a design for the skill.</span><span>Do not open during a thunderstorm.</span></div></div></section>
+</main>
+<script type="module">
+const $ = (s) => document.querySelector(s);
+/* boxes in a field, drawn in isometric */
+const field = $('#field'), MAX = 40, iso = (x, y, z = 0) => [(x - y) * 27 + 400, (x + y) * 13.5 - z * 27 + 60], poly = (pts, fill) => `<polygon points="${pts.map((p) => iso(...p).join(',')).join(' ')}" fill="${fill}"/>`;
+const plots = Array.from({ length: MAX }, (_, i) => { const x = (i % 8) * 4.4 + 1, y = (i / 8 | 0) * 3.1, p = [[x - .5, y - .4, 0], [x + 3.1, y - .4, 0], [x + 3.1, y + 2.3, 0], [x - .5, y + 2.3, 0]]; return `<polygon points="${p.map((q) => iso(...q).join(',')).join(' ')}" fill="none" stroke="#6d6745" stroke-width="2"/>`; }).join('');
+field.innerHTML = plots + Array.from({ length: MAX }, (_, i) => { const c = i % 8, r = i / 8 | 0, x = c * 4.4 + 1, y = r * 3.1 - c * .0, w = 2.6, d = 1.1 * 1.7, h = 1.5; const X = x + r * .0; return { z: X + y, s: `<g data-i="${i}">${poly([[X, y, 0], [X + w, y, 0], [X + w + .5, y + d + .5, 0], [X + .5, y + d + .5, 0]], '#000')}${poly([[X, y + d, 0], [X + w, y + d, 0], [X + w, y + d, h], [X, y + d, h]], '#c9a600')}${poly([[X + w, y, 0], [X + w, y + d, 0], [X + w, y + d, h], [X + w, y, h]], '#8d7400')}${poly([[X, y, h], [X + w, y, h], [X + w, y + d, h], [X, y + d, h]], '#ffd400')}${Array.from({ length: 6 }, (_, k) => { const a = X + .25 + k * .42; return `<path d="M${iso(a, y + d, .15).join(' ')}L${iso(a, y + d, h - .15).join(' ')}" stroke="#8d7400" stroke-width="3"/>`; }).join('')}</g>` }; }).sort((a, b) => a.z - b.z).map((o) => o.s).join('');
+const boxes = [...field.querySelectorAll('g')];
+const per = 2400 * .96; $('#h').oninput = () => { const homes = +$('#h').value; n(homes); }; const n = (homes) => { const k = Math.max(1, Math.ceil(homes * 10 / per)); $('#homes').textContent = homes.toLocaleString('en-GB'); boxes.forEach((g) => { const on = +g.dataset.i < k; g.style.opacity = on ? 1 : 0; g.style.transform = on ? 'none' : 'translateY(-70px)'; }); $('#answer').textContent = `${k === 1 ? 'One box' : `${k} boxes`}. We count 10 kWh per home between six in the evening and six in the morning.`; }; n(1200);
+
+/* the box itself */
+const [THREE, { createStage, beat }, { RoundedBoxGeometry }] = await Promise.all([import('three'), import('../../kit/stage.js'), import('three/addons/geometries/RoundedBoxGeometry.js')]);
+const tags = [['Cooling, 4 fans', 'lid', [-1.6, .3, 0]], ['Rack 3 of 8', 'rack', [0, 1.16, .9]], ['Inverter, 600 kW', 'inv', [.2, 1.16, .9]]].map(([t, part, at]) => { const e = document.createElement('span'); e.className = 'tag'; e.textContent = t; e.setAttribute('aria-hidden', 'true'); $('#box').append(e); return { e, part, at: new THREE.Vector3(...at) }; });
+createStage($('#box'), { light: { name: 'softbox', fill: 1.4 }, fov: 26, distance: 18, track: '#journey', build({ scene, camera, rig, host }) {
+  const std = (color, roughness = .55, metalness = 0, more = {}) => new THREE.MeshStandardMaterial({ color, roughness, metalness, ...more }), steel = std('#2b2924', .38, .35), dark = std('#0c0c0b', .7), cell = std('#ff4a0a', .5, 0, { envMapIntensity: .45 }), pale = std('#e9e4d4', .5), metal = std('#b9b7ae', .3, .9);
+  const g = new THREE.Group(), L = 6.1, H = 2.6, W = 2.44; scene.add(g);
+  const add = (p, geo, m, x = 0, y = 0, z = 0) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); o.castShadow = o.receiveShadow = true; p.add(o); return o; };
+  const bar = (p, w, h, d, x, y, z, m = steel) => add(p, new RoundedBoxGeometry(w, h, d, 3, .025), m, x, y, z);
+  const ribs = (len, h) => { const s = new THREE.Shape(), n = Math.round(len / .34), step = len / n, d = .06; s.moveTo(0, 0); for (let i = 0; i < n; i++) { const x = i * step; s.lineTo(x + step * .3, 0); s.lineTo(x + step * .42, d); s.lineTo(x + step * .84, d); s.lineTo(x + step, 0); } s.lineTo(len, -.03); s.lineTo(0, -.03); const q = new THREE.ExtrudeGeometry(s, { depth: h, bevelEnabled: false }); q.rotateX(-Math.PI / 2); q.translate(-len / 2, -h / 2, 0); return q; };
+  const frame = new THREE.Group(); g.add(frame); for (const y of [-H / 2, H / 2 - .16]) for (const z of [-W / 2, W / 2]) bar(frame, L, .16, .14, 0, y + .08, z); for (const x of [-L / 2, L / 2]) for (const z of [-W / 2, W / 2]) bar(frame, .16, H, .16, x, 0, z); for (const x of [-L / 2, L / 2]) for (const y of [-H / 2 + .08, H / 2 - .08]) bar(frame, .14, .16, W, x, y, 0); bar(frame, L - .1, .08, W - .1, 0, -H / 2 + .1, 0, dark);
+  add(frame, ribs(L - .16, H - .3), steel, 0, 0, -W / 2).rotation.y = Math.PI;
+  for (const x of [-L / 2, L / 2]) for (const y of [-H / 2, H / 2]) for (const z of [-W / 2, W / 2]) bar(frame, .24, .2, .24, x, y * .97, z, metal);
+  // the long side, with lettering
+  const side = new THREE.Group(); g.add(side); side.position.set(0, -H / 2 + .12, W / 2); add(side, ribs(L - .16, H - .3), steel, 0, H / 2 - .12); const c = document.createElement('canvas'); c.width = 2048; c.height = 700; const x = c.getContext('2d'); x.fillStyle = '#ffd400'; x.font = '700 400px Goldman'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('2.4 MWh', 1024, 360, 1960); const map = new THREE.CanvasTexture(c); map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 8; const word = add(side, new THREE.PlaneGeometry(5, 1.71), new THREE.MeshStandardMaterial({ map, transparent: true, roughness: .5 }), 0, H / 2 - .1, .075); word.castShadow = false;
+  // the end: two doors
+  const doors = [-1, 1].map((s) => { const p = new THREE.Group(); p.position.set(L / 2 + .06, 0, s * W / 2); g.add(p); const d = add(p, ribs(W / 2 - .06, H - .3), steel, 0, 0, -s * W / 4); d.rotation.y = Math.PI / 2; for (const k of [.3, .62]) bar(p, .05, H - .3, .05, .1, 0, -s * W / 2 * k, metal); return p; });
+  // lid with fans
+  const lid = new THREE.Group(); g.add(lid); bar(lid, L, .1, W, 0, 0, 0); const fans = [-2.2, -.75, .75, 2.2].map((fx) => { const f = new THREE.Group(); f.position.set(fx, .12, 0); lid.add(f); const ring = add(f, new THREE.TorusGeometry(.56, .07, 12, 48), metal); ring.rotation.x = Math.PI / 2; add(f, new THREE.CylinderGeometry(.55, .55, .04, 40), dark, 0, -.04, 0); const r = new THREE.Group(); f.add(r); for (let i = 0; i < 7; i++) { const b = add(r, new THREE.BoxGeometry(.4, .015, .16), pale, .27, .02, 0), h = new THREE.Group(); h.rotation.y = i / 7 * Math.PI * 2; b.rotation.x = .5; r.add(h); h.add(b); } add(r, new THREE.CylinderGeometry(.09, .09, .08, 20), metal, 0, .02, 0); return r; });
+  // racks and inverter
+  const racks = Array.from({ length: 8 }, (_, i) => { const p = new THREE.Group(); g.add(p); p.position.set(-2.62 + i * .6, -.02, 0); bar(p, .52, 2.1, 1.9, 0, 0, 0, dark); for (let k = 0; k < 8; k++) { bar(p, .46, .2, .06, 0, -.9 + k * .255, .97, cell); bar(p, .1, .05, .04, .14, -.9 + k * .255, 1.01, pale); } return p; });
+  const inv = new THREE.Group(); g.add(inv); inv.position.set(2.45, -.02, 0); bar(inv, .84, 2.1, 1.9, 0, 0, 0, pale); for (let k = 0; k < 7; k++) bar(inv, .6, .05, .03, 0, .75 - k * .11, .96, dark); bar(inv, .3, .22, .03, 0, -.25, .96, std('#14130f', .2));
+  const floor = rig.floor(-H / 2 - .06, .34); Object.assign(rig.key.shadow.camera, { left: -9, right: 9, top: 9, bottom: -9, far: 40 }); rig.key.shadow.mapSize.set(1024, 1024); rig.key.position.set(-6, 10, 8); scene.environmentIntensity = 1.1;
+  const parts = { lid, rack: racks[2], inv }, v = new THREE.Vector3();
+  return { update({ scroll: p, time, aspect, pointer, still }) {
+    const wide = aspect > 1, off = beat(p, .16, .34), out = beat(p, .42, .6), back = beat(p, .74, .93), a = off * (1 - back), b = out * (1 - back);
+    lid.position.y = H / 2 + .04 + a * 1.55; lid.rotation.z = a * .035; side.rotation.x = b * 1.6; side.position.z = W / 2 + b * .1; racks.forEach((r, i) => { const u = beat(p, .46 + i * .012, .6 + i * .012) * (1 - back); r.position.z = u * (i === 2 ? 2.3 : i % 2 ? .25 : .7); }); inv.position.z = b * .45;
+    doors.forEach((d, i) => { d.rotation.y = (i ? -1 : 1) * a * -1.9; }); if (!still) fans.forEach((f, i) => { f.rotation.y = time * (i === 3 ? 0 : 5 * (a + .15)); });
+    g.rotation.y = -.5 + p * .42 + pointer.x * .05; g.rotation.x = 0; const k = wide ? .98 : .8; g.scale.setScalar(k); floor.position.y = (-H / 2 - .06) * k; const shift = wide ? beat(p, .14, .3) * 2 * (1 - back * .3) : 0; g.position.x = shift; camera.position.set(0, 3.4 + a * 1.2, 18); camera.lookAt(0, wide ? .9 + a * .1 : 1.9 - a * .0, 0);
+    tags.forEach(({ e, part, at }, i) => { const on = !still && (i === 0 ? a > .8 && b < .2 : b > .85); e.classList.toggle('on', on); if (!on) return; v.copy(at); parts[part].localToWorld(v).project(camera); e.style.transform = `translate(${((v.x + 1) / 2 * host.clientWidth - 14).toFixed(1)}px, ${((1 - v.y) / 2 * host.clientHeight - 66).toFixed(1)}px)`; });
+  } };
+} });
+</script>
+</body>
+</html>
