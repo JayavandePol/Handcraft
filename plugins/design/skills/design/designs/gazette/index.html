@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Weir: news from one town, every Thursday</title>
+<meta name="description" content="A weekly paper for a town with one bridge. Read the front page, do the crossword, place an ad. A design from the skill; the town does not exist.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&amp;family=UnifrakturCook:wght@700&amp;family=Oswald:wght@500;700&amp;display=swap">
+<link rel="stylesheet" href="../../kit/base.css">
+<style>
+:root {
+  --paper: #e6e4dc; --surface: #f2f0ea; --ink: #16130f; --muted: #4f4b43; --accent: #16130f; --on-accent: #f2f0ea; --focus: #0b3d91;
+  --font-display: "Old Standard TT", "Times New Roman", serif; --font-body: "Old Standard TT", "Times New Roman", serif; --font-mast: "UnifrakturCook", serif; --font-loud: "Oswald", "Arial Narrow", sans-serif;
+  --display-weight: 700; --display-tracking: -.022em; --display-leading: .95; --text-body: 1.0625rem;
+  --hair: 1px solid var(--ink); --edge: clamp(16px, 3vw, 44px);
+}
+.sheet { max-width: 1400px; margin: auto; padding: 0 var(--edge); }
+/* masthead */
+.ears { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0 0; font-size: .9375rem; }
+.mast { text-align: center; font: 700 clamp(4.6rem, 1rem + 12vw, 11.5rem)/.82 var(--font-mast); letter-spacing: -.02em; padding: 4px 0 .12em; }
+.strip { display: flex; justify-content: space-between; align-items: center; gap: 4px 28px; flex-wrap: wrap; border-block: 3px double var(--ink); }
+.strip a { display: inline-flex; min-height: 44px; align-items: center; text-decoration: none; } .strip a:hover { text-decoration: underline; }
+/* front page */
+.front { display: grid; gap: 0 28px; padding-top: 20px; }
+.front > * { min-width: 0; }
+.lead h1 { font-size: clamp(3.4rem, .2rem + 6.55vw, 6.9rem); line-height: .9; text-wrap: wrap; letter-spacing: -.045em; margin-left: -.04em; }
+.deck { font-size: clamp(1.25rem, 1rem + .9vw, 1.75rem); line-height: 1.25; margin: 10px 0 16px; max-width: 78ch; font-style: italic; }
+.plate { border-top: var(--hair); padding-top: 10px; } .plate img { width: 100%; aspect-ratio: 18/9; object-fit: cover; object-position: 50% 85%; mix-blend-mode: multiply; }
+.plate figcaption { font-size: .9375rem; padding: 6px 0 16px; border-bottom: var(--hair); }
+.cols { columns: 19rem; column-gap: 28px; column-rule: var(--hair); padding-top: 16px; text-align: justify; hyphens: auto; line-height: 1.42; }
+.cols p + p { text-indent: 1.4em; } .cols p:first-child::first-letter { float: left; font-size: 4.9em; line-height: .74; padding: .07em .08em 0 0; font-weight: 700; }
+.side > * { border-top: var(--hair); padding: 14px 0 20px; } .side h2 { font-size: 1.9rem; line-height: 1; margin-bottom: 8px; } .side p { line-height: 1.42; }
+.river { display: grid; grid-template-columns: auto 1fr; gap: 0 16px; align-items: end; } .river b { font-size: 5.4rem; line-height: .8; letter-spacing: -.05em; } .river svg { grid-column: 1/-1; width: 100%; height: 88px; margin-top: 12px; overflow: visible; }
+/* crossword */
+.puzzle { display: grid; grid-template-columns: repeat(5, 1fr); width: min(100%, 260px); border: 2px solid var(--ink); background: var(--ink); gap: 1px; margin: 12px 0; }
+.puzzle input { width: 100%; aspect-ratio: 1; min-width: 0; border: 0; border-radius: 0; padding: 0; text-align: center; background: var(--surface); font: 700 1.6rem/1 var(--font-body); text-transform: uppercase; } .puzzle input:focus-visible { background: var(--ink); color: var(--surface); outline: 3px solid var(--focus); outline-offset: -3px; position: relative; }
+.puzzle.done input { background: var(--ink); color: var(--surface); transition: background 300ms calc(var(--i) * 40ms); }
+.clues { font-size: 1rem; line-height: 1.4; } .clues li { display: grid; grid-template-columns: 1.4em 1fr; }
+/* small ads */
+.ads { border-top: 6px solid var(--ink); margin-top: 56px; padding-top: 10px; } .ads > h2 { font-size: clamp(2.6rem, 1rem + 6vw, 6.4rem); padding-bottom: .1em; border-bottom: var(--hair); }
+.wall { columns: 14.5rem; column-gap: 24px; column-rule: var(--hair); padding-top: 16px; font-size: 1.125rem; line-height: 1.3; }
+.wall li { break-inside: avoid; padding: 0 0 12px; margin-bottom: 12px; border-bottom: var(--hair); } .wall b { font-size: 1.12em; } .wall .box { border: 3px solid var(--ink); padding: 14px 10px; text-align: center; } .wall .black { background: var(--ink); color: var(--surface); padding: 16px 12px; border: 0; }
+.wall .loud { font: 700 2.5rem/.95 var(--font-loud); text-transform: uppercase; display: block; margin-bottom: 8px; } .wall .huge { font-size: 4.4rem; line-height: .8; display: block; letter-spacing: -.04em; } .wall .c { text-align: center; }
+.place { display: grid; gap: 28px 44px; padding: 34px 0 0; } .place h2 { font-size: clamp(2rem, 1.2rem + 2.6vw, 3.4rem); } .place label { display: block; font-weight: 700; margin: 18px 0 6px; }
+.place textarea { width: 100%; min-height: 132px; padding: 12px; border: var(--hair); border-radius: 0; background: var(--surface); font-size: 1.125rem; line-height: 1.4; resize: vertical; }
+.ways { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; } .ways button { min-height: 44px; padding: 4px 16px; border: var(--hair); background: none; } .ways [aria-pressed="true"] { background: var(--ink); color: var(--surface); }
+.proof { align-self: start; background: var(--surface); padding: 22px; border: var(--hair); } .proof > div { width: 100%; max-width: 240px; margin: 0 auto 20px; min-height: 130px; line-height: 1.32; overflow-wrap: anywhere; } .proof dl { display: flex; justify-content: space-between; align-items: end; border-top: var(--hair); padding-top: 12px; } .proof dd { font: 700 3rem/.8 var(--font-display); font-variant-numeric: lining-nums; }
+/* coupon */
+.coupon { margin: 72px 0 0; border: 2px dashed var(--ink); padding: clamp(20px, 3vw, 44px); display: grid; gap: 24px 48px; position: relative; } .coupon svg { position: absolute; top: -17px; left: 34px; width: 44px; background: var(--paper); padding-inline: 5px; }
+.coupon h2 { font-size: clamp(2.6rem, 1rem + 5.4vw, 6rem); } .coupon form { display: grid; gap: 14px; align-content: start; } .line { display: grid; grid-template-columns: 8.5em 1fr; align-items: end; } .line input { border: 0; border-bottom: var(--hair); background: none; min-height: 44px; padding: 4px 2px; font-size: 1.25rem; min-width: 0; width: 100%; }
+.btn { min-height: 52px; border: 0; background: var(--ink); color: var(--surface); padding: 8px 26px; font: 700 1.2rem/1.2 var(--font-body); justify-self: start; } .btn:hover { background: #000; text-decoration: underline; } .btn:active { transform: translateY(1px); }
+footer { border-top: 3px double var(--ink); margin-top: 72px; padding: 16px 0 36px; display: flex; flex-wrap: wrap; gap: 6px 40px; justify-content: space-between; }
+@media (min-width: 960px) { .front { grid-template-columns: repeat(12, 1fr); } .lead { grid-column: span 9; } .side { grid-column: span 3; border-left: var(--hair); padding-left: 28px; } .side > :first-child { border-top: 0; padding-top: 0; } .place, .coupon { grid-template-columns: 7fr 5fr; } }
+@media (max-width: 520px) { .ears span:nth-child(2) { display: none; } .cols { text-align: left; hyphens: manual; } .line { grid-template-columns: 1fr; } .wall { columns: 2 8.5rem; column-gap: 16px; font-size: .9375rem; } .wall .loud { font-size: 1.9rem; } }
+@media (prefers-reduced-motion: no-preference) { .plate img { animation: run 1100ms cubic-bezier(.6,0,.2,1) both; } @keyframes run { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } } }
+</style>
+</head>
+<body>
+<a class="skip" href="#lead">Skip to the news</a>
+<div class="sheet">
+  <header>
+    <div class="ears"><span>Thursday 12 November</span><span>News from one town and the fields around it</span><span>£1.40</span></div>
+    <p class="mast" style="max-width:none">The Weir</p>
+    <nav class="strip" aria-label="In this paper"><a href="#lead">Front page</a><a href="#river">River</a><a href="#crossword">Crossword</a><a href="#ads">Small ads</a><a href="#place">Place an ad</a><a href="#post">Get it by post</a></nav>
+  </header>
+  <main>
+    <div class="front">
+      <article class="lead" id="lead">
+        <h1>The bridge stays shut</h1>
+        <p class="deck">Divers found a hole the size of a van under the middle arch. The council says spring. The ferryman says he told them in June.</p>
+        <figure class="plate"><picture><source media="(max-width: 600px)" srcset="bridge-small.webp"><img src="bridge.webp" width="1800" height="1000" alt="Engraving of a stone bridge with three arches, a church spire behind it and a rowing boat below"></picture><figcaption>The town bridge on Monday, seen from the boathouse steps.</figcaption></figure>
+        <div class="cols">
+          <p>The town bridge will not open again before the spring. Divers who went down on Monday found that the river has washed out the bed under the middle pier, and left a hole that one of them described as “big enough to park in”.</p>
+          <p>Until it is filled, nothing heavier than a bicycle may cross. The school bus now goes round by the mill, which adds twenty-five minutes and, according to the driver, two arguments a day.</p>
+          <p>The council has asked three firms for a price. The first wants to pump in concrete. The second wants to drive steel around the pier and fill it with stone, the way the pier was made in the first place. The third has not called back.</p>
+          <p>Meanwhile the rowing club carries people over for a pound, dogs free, between seven and seven. On Tuesday that came to three hundred and six people and a double bass.</p>
+          <p>“It was cracked in June,” says the man who runs the ferry. “I said so in June. You printed it on page nine.” We did. We are sorry about page nine.</p>
+        </div>
+      </article>
+      <aside class="side" aria-label="Also today">
+        <section id="river"><h2>The river</h2><div class="river"><b>2.31</b><p>metres at the weir on Wednesday night, and falling.</p>
+          <svg viewBox="0 0 300 88" role="img" aria-label="River level over seven days: it rises to 2.9 metres on Sunday and falls to 2.31 on Wednesday"><path d="M0 70 C30 66 40 60 60 58 S95 50 110 34 S140 4 160 6 S205 24 225 34 S270 46 300 48" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M0 22H300" stroke="currentColor" stroke-dasharray="2 4"/><g font-size="13" fill="currentColor"><text x="0" y="17">Flood warning</text><text x="0" y="87">Thu</text><text x="146" y="87">Sun</text><text x="274" y="87">Wed</text></g></svg></div></section>
+        <section><h2>Baker found</h2><p>The oven at number 12 is lit again. The new baker starts at three in the morning and asks us to say that she is not the one who hums.</p></section>
+        <section id="crossword"><h2>Five by five</h2><p>Across and down are the same. We ran out of week.</p>
+          <div class="puzzle" id="puzzle" role="group" aria-label="Crossword, five by five"></div>
+          <ol class="clues"><li><b>1</b>Part of an artichoke worth the wait</li><li><b>2</b>What is left to cook on</li><li><b>3</b>Use badly</li><li><b>4</b>Sticky thing from a pine</li><li><b>5</b>A line through the dots</li></ol><p id="solved" role="status"></p></section>
+      </aside>
+    </div>
+
+    <section class="ads" id="ads"><h2>Wanted, lost and for sale</h2>
+      <ul class="wall">
+        <li><b>Piano,</b> upright. Free to anyone who can get it down the stairs. Two have tried. Ask at the chemist.</li>
+        <li class="box"><span class="loud">Logs</span>Ash and oak, split and dry. We stack. £85 a load.</li>
+        <li><b>Lost</b> on the mill path, one grey glove, left. Owner has the right one and is prepared to use it.</li>
+        <li class="black c"><span class="huge">&amp;</span><b>Signs, menus, boats</b><br>Lettered by hand on Mill Lane.</li>
+        <li><b>Tuba lessons.</b> Adults. House with thick walls.</li>
+        <li><b>Room</b> over the bakery. Warm floor, early mornings. £410.</li>
+        <li class="c"><span class="loud">Ferry</span>Seven till seven.<br>One pound. Dogs free.</li>
+        <li><b>Hens,</b> four, good layers, one bully. Sold together so she has someone.</li>
+        <li><b>Wanted:</b> the second half of a canoe.</li>
+        <li class="box"><i>Choir needs two basses. You do not have to be good, you have to be low.</i></li>
+        <li><b>Bicycle,</b> lady’s, black, three gears of which two. £40.</li>
+        <li><b>To the person</b> who returned my ladder: thank you. It was not mine.</li>
+        <li class="black"><span class="loud">Quiz</span>Friday at the boathouse. Teams of four. No phones, no teachers.</li>
+        <li><b>Apples.</b> Table by the gate, honesty box. Take the bruised ones, they are sweeter.</li>
+      </ul>
+      <div class="place" id="place">
+        <div><h2>Say it in the paper</h2><p>Forty pence a word. Closes on Tuesday at noon.</p>
+          <label for="ad">Your ad</label><textarea id="ad" maxlength="260">Accordion, red, hardly played. Neighbours will confirm.</textarea>
+          <div class="ways" role="group" aria-label="How it looks"><button data-way="" aria-pressed="true">Plain</button><button data-way="box" aria-pressed="false">In a box, £3</button><button data-way="black" aria-pressed="false">White on black, £5</button></div></div>
+        <div class="proof"><div class="wall" style="columns:1;padding:0"><p id="proof"></p></div><dl><dt id="count"></dt><dd id="price"></dd></dl><button class="btn" id="send" style="margin-top:18px">Print it on Thursday</button><p id="sent" role="status"></p></div>
+      </div>
+    </section>
+
+    <section class="coupon" id="post"><svg viewBox="0 0 44 30" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="8" cy="7" r="5"/><circle cx="8" cy="23" r="5"/><path d="M12 10 42 24M12 20 42 6"/></g></svg>
+      <div><h2>On your mat by Friday</h2><p style="margin-top:16px;font-size:1.25rem">Fifty-one Thursdays a year. We stay home at Christmas. £68, post included.</p></div>
+      <form id="form"><div class="line"><label for="n">Name</label><input id="n" autocomplete="name" required></div><div class="line"><label for="a">Address</label><input id="a" autocomplete="street-address" required></div><div class="line"><label for="m">Email</label><input id="m" type="email" autocomplete="email" required></div><button class="btn">Send me The Weir</button><p id="thanks" role="status"></p></form>
+    </section>
+  </main>
+  <footer><span>This town does not exist. Set as a design for the skill.</span><span>Printed on the ground floor, Mill Lane.</span></footer>
+</div>
+<script type="module">
+const $ = (s) => document.querySelector(s), word = 'HEARTEMBERABUSERESINTREND', grid = $('#puzzle');
+grid.innerHTML = [...word].map((_, i) => `<input maxlength="1" autocomplete="off" autocapitalize="characters" spellcheck="false" style="--i:${i}" aria-label="Row ${(i / 5 | 0) + 1}, column ${i % 5 + 1}">`).join('');
+const cells = [...grid.children];
+grid.addEventListener('input', (e) => { const i = cells.indexOf(e.target); e.target.value = e.target.value.replace(/[^a-z]/i, '').toUpperCase(); if (e.target.value) cells[i + 1]?.focus();
+  const said = cells.map((c) => c.value || ' ').join(''), done = said === word; grid.classList.toggle('done', done); $('#solved').textContent = done ? 'That is all of it. See you next Thursday.' : said.includes(' ') ? '' : 'Full, but not right yet.'; });
+grid.addEventListener('keydown', (e) => { const i = cells.indexOf(e.target), to = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: 5, ArrowUp: -5 }[e.key]; if (to) { cells[i + to]?.focus(); e.preventDefault(); } if (e.key === 'Backspace' && !e.target.value) cells[i - 1]?.focus(); });
+let way = ''; const ad = $('#ad');
+const set = () => { const text = ad.value.trim(), n = text ? text.split(/\s+/).length : 0, cost = n * .4 + { '': 0, box: 3, black: 5 }[way], cut = text.search(/[,.!?:]/) + 1 || text.length, p = $('#proof'), b = document.createElement('b');
+  b.textContent = text.slice(0, cut); p.replaceChildren(b, text.slice(cut)); p.className = way; $('#count').textContent = n === 1 ? '1 word' : `${n} words`; $('#price').textContent = `£${cost.toFixed(2)}`; };
+ad.oninput = set; document.querySelectorAll('[data-way]').forEach((b) => b.onclick = () => { way = b.dataset.way; document.querySelectorAll('[data-way]').forEach((o) => o.setAttribute('aria-pressed', String(o === b))); set(); }); set();
+$('#send').onclick = () => { $('#sent').textContent = ad.value.trim() ? 'Set in type. This is a sample, so nothing was sent.' : 'Write something first.'; };
+$('#form').onsubmit = (e) => { e.preventDefault(); $('#thanks').textContent = 'Thank you. This is a sample, so nothing was sent.'; };
+</script>
+</body>
+</html>
