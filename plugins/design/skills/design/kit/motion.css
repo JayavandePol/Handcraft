@@ -1,0 +1,162 @@
+/*
+ * motion.css: entrances, scroll scenes and CSS depth.
+ * Everything here is an addition: without support, without script or with
+ * reduced motion, every element sits in its finished place.
+ *
+ * Entrances   .enter + one of: rise  wipe  develop  settle  unfold  stamp  draw
+ * Scroll      .stack  .rail-pin  .grow  .curtain  .depth  .chapters  .spin
+ * Depth       .tilt  .cuboid  .flip  .fan  .room
+ * Loops       .marquee
+ * Set --i on siblings for a stagger. Take only the blocks the page uses.
+ */
+:root {
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+  --ease-in: cubic-bezier(.7, 0, .84, 0);
+  --ease-in-out: cubic-bezier(.76, 0, .24, 1);
+  --ease-snap: cubic-bezier(.2, 0, 0, 1);
+  --ease-spring: linear(0, .009, .035 2.1%, .141, .281 6.7%, .723 12.9%, .938 16.7%, 1.017, 1.077, 1.121, 1.149 24.3%, 1.159, 1.163, 1.161, 1.154 29.9%, 1.129 32.8%, 1.051 39.6%, 1.017 43.1%, .991, .977 51%, .974 53.8%, .975 57.1%, .997 69.8%, 1.003 76.9%, 1.004 83.8%, 1);
+  --dur-press: 110ms;
+  --dur-state: 200ms;
+  --dur-enter: 700ms;
+  --dur-scene: 1100ms;
+  --step: 70ms;
+}
+
+/* ---------- 1. Entrances: pick one per page, two at most ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  /* .js is set by motion.js; .seen is added when the element comes into view */
+  .js .enter { animation-duration: var(--dur-enter); animation-timing-function: var(--ease-out); animation-fill-mode: both; animation-delay: calc(var(--i, 0) * var(--step)); animation-play-state: paused; }
+  .js .enter.seen { animation-play-state: running; }
+  .js .enter.rise { animation-name: enter-rise; }        /* type out of a mask: headings */
+  .js .enter.wipe { animation-name: enter-wipe; }        /* pictures, coloured blocks */
+  .js .enter.develop { animation-name: enter-develop; animation-duration: var(--dur-scene); } /* photographs */
+  .js .enter.settle { animation-name: enter-settle; animation-timing-function: var(--ease-spring); animation-duration: 900ms; } /* playful objects */
+  .js .enter.unfold { animation-name: enter-unfold; transform-origin: 50% 0; } /* panels, menus, tickets */
+  .js .enter.stamp { animation-name: enter-stamp; animation-duration: 260ms; animation-timing-function: var(--ease-snap); } /* labels, prices */
+  .js .enter.draw path, .js .enter.draw line { stroke-dasharray: 1; animation: enter-draw var(--dur-scene) var(--ease-in-out) both paused; animation-delay: calc(var(--i, 0) * var(--step)); } /* needs pathLength="1" */
+  .js .enter.draw.seen path, .js .enter.draw.seen line { animation-play-state: running; }
+}
+@keyframes enter-rise { from { transform: translateY(105%); } }
+@keyframes enter-wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@keyframes enter-develop { from { opacity: .001; filter: contrast(.4) brightness(1.7) saturate(0); } }
+@keyframes enter-settle { from { opacity: .001; transform: translateY(60px) rotate(var(--lean, -8deg)) scale(.8); } }
+@keyframes enter-unfold { from { opacity: .001; transform: perspective(900px) rotateX(-82deg); } }
+@keyframes enter-stamp { from { opacity: .001; transform: scale(1.5); } }
+@keyframes enter-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+/* split() wraps each line or word in .mask > .enter.rise; the padding keeps descenders */
+.mask { display: inline-block; overflow: clip; overflow-clip-margin: .02em; padding-block: .12em; margin-block: -.12em; vertical-align: bottom; }
+.mask > * { display: inline-block; }
+.mask.line, .mask.line > * { display: block; }
+
+/* ---------- 2. Scroll scenes: one strong one per page ---------- */
+
+/* Cards that pin and pile up. Put --i (0, 1, 2) on each child and --n on the list. */
+.stack { display: grid; gap: 24px; }
+@media (prefers-reduced-motion: no-preference) and (min-height: 560px) {
+  .stack > * { position: sticky; top: calc(var(--stack-top, 96px) + var(--i, 0) * var(--stack-lip, 14px)); }
+  @supports (animation-timeline: view()) {
+    .stack > * { transform-origin: 50% 0; animation: stack-back linear both; animation-timeline: view(); animation-range: exit-crossing 0% exit-crossing 100%; }
+  }
+}
+@keyframes stack-back { to { transform: scale(.94); } }
+
+/* A row that travels sideways while the page is held. Without support it is a swipe row. */
+.rail-pin__row { display: flex; gap: var(--rail-gap, 24px); overflow-x: auto; scroll-snap-type: x proximity; padding-inline: var(--rail-edge, 24px); }
+.rail-pin__row > * { flex: none; scroll-snap-align: start; scroll-margin-inline: var(--rail-edge, 24px); }
+@media (prefers-reduced-motion: no-preference) and (min-width: 900px) and (min-height: 560px) {
+  @supports (animation-timeline: view()) {
+    .rail-pin { height: var(--rail-length, 320vh); view-timeline: --rail block; }
+    .rail-pin__hold { position: sticky; top: 0; height: 100svh; display: grid; align-content: center; overflow: clip; }
+    .rail-pin__row { width: max-content; overflow: visible; animation: rail linear both; animation-timeline: --rail; animation-range: contain 0% contain 100%; }
+  }
+}
+@keyframes rail { to { transform: translateX(calc(-100% + 100cqw)); } }
+.rail-pin__hold { container-type: inline-size; }
+
+/* A picture that grows from a window to the full screen. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .grow { height: 220vh; view-timeline: --grow block; }
+    .grow > * { position: sticky; top: 0; height: 100svh; width: 100%; object-fit: cover; animation: grow linear both; animation-timeline: --grow; animation-range: entry 60% contain 70%; }
+  }
+}
+@keyframes grow { from { clip-path: inset(var(--grow-from, 22% 30%) round var(--grow-radius, 0px)); } to { clip-path: inset(0 round 0px); } }
+
+/* The next section slides over this one, which sinks back and darkens. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .curtain { position: sticky; bottom: 0; animation: curtain linear both; animation-timeline: view(); animation-range: exit 0% exit 100%; }
+  }
+}
+@keyframes curtain { to { transform: scale(.93) translateY(6%); filter: brightness(.55); } }
+
+/* Layers at different distances. --z: -1 is far (slow), 1 is near (fast). */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .depth { view-timeline: --depth block; }
+    .depth > [style*="--z"] { animation: depth linear both; animation-timeline: --depth; }
+  }
+}
+@keyframes depth { from { transform: translateY(calc(var(--z) * var(--depth-run, 22vh))); } to { transform: translateY(calc(var(--z) * var(--depth-run, 22vh) * -1)); } }
+
+/* A held scene whose steps take turns. motion.js track() writes --p (0 to 1). */
+.chapters { --p: 0; }
+@media (prefers-reduced-motion: no-preference) and (min-height: 560px) {
+  .js .chapters { height: var(--chapters-length, 400vh); }
+  .js .chapters__hold { position: sticky; top: 0; height: 100svh; overflow: clip; }
+}
+
+/* Type or a mark that turns with the page. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) { .spin { animation: spin linear both; animation-timeline: view(); } }
+}
+@keyframes spin { from { rotate: calc(var(--spin, 40deg) * -1); } to { rotate: var(--spin, 40deg); } }
+
+/* ---------- 3. Depth without a canvas ---------- */
+
+/* Leans towards the pointer; motion.js tilt() writes --rx and --ry. Children with --lift float above. */
+.tilt { transform: perspective(var(--lens, 900px)) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transform-style: preserve-3d; transition: transform 300ms var(--ease-out); }
+.tilt > [style*="--lift"] { transform: translateZ(calc(var(--lift) * 1px)); }
+
+/* A real box: six faces from three sizes. */
+.cuboid { --w: 220px; --h: 300px; --d: 80px; position: relative; width: var(--w); height: var(--h); transform-style: preserve-3d; transform: perspective(1200px) rotateX(var(--rx, -8deg)) rotateY(var(--ry, -28deg)); }
+.cuboid > * { position: absolute; inset: 0; margin: auto; backface-visibility: hidden; }
+.cuboid > .front { transform: translateZ(calc(var(--d) / 2)); }
+.cuboid > .back { transform: rotateY(180deg) translateZ(calc(var(--d) / 2)); }
+.cuboid > .right { width: var(--d); transform: rotateY(90deg) translateZ(calc(var(--w) / 2)); }
+.cuboid > .left { width: var(--d); transform: rotateY(-90deg) translateZ(calc(var(--w) / 2)); }
+.cuboid > .top { height: var(--d); transform: rotateX(90deg) translateZ(calc(var(--h) / 2)); }
+.cuboid > .bottom { height: var(--d); transform: rotateX(-90deg) translateZ(calc(var(--h) / 2)); }
+
+/* Two sides. Toggle aria-pressed on the button that holds it. */
+.flip { display: grid; transform-style: preserve-3d; transition: transform 700ms var(--ease-in-out); }
+.flip > * { grid-area: 1 / 1; backface-visibility: hidden; }
+.flip > :nth-child(2) { transform: rotateY(180deg); }
+[aria-pressed="true"] > .flip { transform: rotateY(180deg); }
+
+/* A hand of cards, opening on hover, focus or .open */
+.fan { display: grid; justify-items: center; }
+.fan > * { grid-area: 1 / 1; transform-origin: 50% 120%; transition: transform 500ms var(--ease-out); --k: calc(var(--i, 0) - (var(--n, 5) - 1) / 2); transform: rotate(calc(var(--k) * 3deg)) translateX(calc(var(--k) * 10%)); }
+.fan:is(:hover, :focus-within, .open) > * { transform: rotate(calc(var(--k) * 9deg)) translateX(calc(var(--k) * 34%)); }
+
+/* A floor, a back wall and things standing in between. */
+.room { perspective: var(--lens, 1100px); perspective-origin: 50% 35%; transform-style: preserve-3d; overflow: clip; }
+.room > .floor { position: absolute; inset: auto -40% 0; height: 70%; transform-origin: 50% 100%; transform: rotateX(78deg); }
+
+/* ---------- 4. The one loop ---------- */
+.marquee { overflow: clip; }
+.marquee__row { display: flex; width: max-content; animation: marquee var(--marquee-time, 30s) linear infinite; }
+.marquee__row > * { flex: none; padding-inline-end: var(--marquee-gap, 2rem); }
+.marquee:is(:hover, :focus-within) .marquee__row, .marquee.paused .marquee__row { animation-play-state: paused; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+/* ---------- 5. Page to page ---------- */
+@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 320ms; animation-timing-function: var(--ease-in-out); }
+
+/* ---------- 6. Off switch ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .marquee__row { animation: none; }
+  .tilt, .flip, .fan > * { transition: none; }
+  *, *::before, *::after { scroll-behavior: auto !important; }
+}

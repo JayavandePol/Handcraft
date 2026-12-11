@@ -49,7 +49,7 @@ const lab = {
   'can, softbox': { light: 'softbox', async build({ scene, rig }) {
     const o = can({ label: await art('#e5402a', '#ffe9c9', 'PLUM') }); scene.add(o); rig.floor(-1.97);
     return { update: ({ time, scroll, drag, pointer }) => { o.rotation.y = drag.x + scroll * 6.28 + Math.sin(time * 0.4) * 0.12; o.rotation.z = 0.12 - pointer.x * 0.06; } }; }, drag: true },
-  'bottles, rim': { light: 'rim', background: '#0e0c0d', async build({ scene }) {
+  'bottles, rim': { light: 'rim', distance: 12, background: '#0e0c0d', async build({ scene }) {
     const l = await art('#e9dfc8', '#211a16', 'Nº 4', 1400, 900), a = bottle({ label: l, glass: '#1c0f10', cap: '#6d1c22' }), b = bottle({ label: l, shape: 'sauce', glass: '#3a1206' }), c = bottle({ label: l, shape: 'apothecary', glass: '#4a2409', clear: true, cap: '#0d0d0d' });
     a.position.x = -1.7; b.position.set(0.1, -0.3, 0.4); c.position.set(1.9, -0.6, 0.2); scene.add(a, b, c); return {}; } },
   'box and book, window': { light: 'window', distance: 10, async build({ scene, rig }) {

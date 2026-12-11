@@ -18,7 +18,7 @@ export const finishes = {
     : physical({ color, roughness: 0.06, transparent: true, opacity: 0.45, clearcoat: 1 }),
   chrome: () => physical({ color: '#f4f5f6', metalness: 1, roughness: 0.05 }),
   brass: () => physical({ color: '#c9a05a', metalness: 1, roughness: 0.3 }),
-  clay: (color = '#b9826a') => physical({ color, roughness: 1 }),
+  clay: (color = '#b9674a') => physical({ color, roughness: 1 }),
   velvet: (color) => physical({ color, roughness: 1, sheen: 1, sheenRoughness: 0.35, sheenColor: new THREE.Color(color).lerp(new THREE.Color('#ffffff'), 0.45) }),
 };
 
@@ -152,7 +152,7 @@ export function slab({ front, back, size = [2.2, 3.2, 0.06], radius = 0.12, edge
 }
 
 /** Cup, bowl, vase or any turned form, from a profile of [radius, y] pairs. */
-export function turned({ profile, finish: f = 'matte', color = '#d8d2c6', soft = 0.08 } = {}) {
+export function turned({ profile, finish: f = 'matte', color = f === 'clay' ? '#b9674a' : '#d8d2c6', soft = 0.08 } = {}) {
   const pts = profile || [[0, -1], [0.62, -1], [0.7, -0.9], [0.95, 0.9], [0.97, 1], [0.91, 1], [0.64, -0.82], [0, -0.84]];
   const m = finishes[f](color); m.side = THREE.DoubleSide;
   const g = new THREE.Group();
@@ -165,7 +165,7 @@ export function record({ label, color = '#0d0d0e' } = {}) {
   const g = new THREE.Group(), pts = [[0.06, 0]];
   for (let r = 0.62; r < 1.9; r += 0.016) pts.push([r, 0], [r + 0.008, 0.006]);
   pts.push([1.95, 0], [1.95, -0.03], [0.06, -0.03]);
-  const disc = new THREE.Mesh(lathe(pts, 160), physical({ color, roughness: 0.32, clearcoat: 0.6, side: THREE.DoubleSide }));
+  const disc = new THREE.Mesh(lathe(pts, 160), physical({ color, roughness: 0.26, anisotropy: 0.9, anisotropyRotation: Math.PI / 2, clearcoat: 0.5, side: THREE.DoubleSide }));
   const mid = new THREE.Mesh(new THREE.CircleGeometry(0.6, 64), finishes.matte('#ffffff'));
   if (label) mid.material.map = label;
   mid.rotation.x = -Math.PI / 2; mid.position.y = 0.012;
