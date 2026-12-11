@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern Playhouse: curtain at eight</title>
+<meta name="description" content="A playhouse of 120 seats. Scroll and the curtain opens onto the hall seen from the stage; pick a seat and see the stage from there. A design from the skill; the theatre is invented.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500..800;1,6..96,500&amp;family=Onest:wght@400;600;800&amp;display=swap">
+<link rel="stylesheet" href="../../kit/base.css">
+<style>
+:root {
+  --paper: #f3efe9; --surface: #fff; --ink: #1b1512; --muted: #5d524b; --accent: #8c1c13; --on-accent: #fff; --focus: #1b1512;
+  --font-display: "Bodoni Moda", Didot, serif; --font-body: "Onest", system-ui, sans-serif; --display-weight: 700; --display-tracking: -.015em; --display-leading: .95; --text-body: 1.0625rem; --edge: clamp(18px, 4vw, 64px);
+  --gold: #e9a25a;
+}
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 54px; padding: 6px 28px; border: 0; background: var(--accent); color: #fff; font-weight: 800; text-decoration: none; } .btn:hover { background: #6d140d; } .btn:active { translate: 0 2px; } .btn:disabled { background: #cfc6bf; color: #4c423c; cursor: default; }
+/* the stage: a proscenium on black. With script and motion, scrolling parts the curtain */
+.stage { position: relative; background: #000; color: #f3e6d8; --focus: var(--gold); }
+.scene { position: relative; overflow-x: clip; display: flex; flex-direction: column; min-height: 100svh; padding: 0 var(--edge) 4svh; }
+.scene nav { display: flex; gap: 28px; align-items: center; min-height: 72px; } .scene nav a { display: inline-flex; align-items: center; min-height: 48px; font-weight: 600; text-decoration: none; } .scene nav a:first-child { margin-right: auto; font: italic 500 1.375rem/1 var(--font-display); } .scene nav a:hover { text-decoration: underline; text-underline-offset: .25em; }
+.bill { display: grid; grid-template-columns: auto minmax(0, 34ch); gap: 12px 56px; align-items: end; justify-content: center; margin: 2svh 0 3svh; text-align: left; } .bill h1 { font-size: clamp(3rem, 1rem + 5.4vw, 8rem); } .bill p { line-height: 1.5; color: #d9c9b8; } .bill .btn { grid-column: 2; justify-self: start; } .bill p b { color: #fff; }
+.box { position: relative; z-index: 2; align-self: center; width: min(100%, calc(62svh * 1.457)); aspect-ratio: 1600 / 1098; margin-top: auto; }
+.box > img { width: 100%; height: 100%; }
+.half { display: none; }
+.reveal { margin: 0; } .reveal img { width: 100%; height: clamp(360px, 66vw, 960px); object-fit: cover; object-position: 50% 60%; } .reveal figcaption { padding: 28px var(--edge) 72px; max-width: 46ch; line-height: 1.5; } .reveal figcaption b { display: block; margin-bottom: 8px; font: 700 clamp(1.75rem, 1rem + 1.6vw, 2.75rem)/1.05 var(--font-display); color: #fff; }
+.go .stage { height: 330svh; } .go .scene { position: sticky; top: 0; height: 100svh; }
+.go .box > img { visibility: hidden; } .go .half { display: block; position: absolute; top: 0; bottom: 0; background: url(photo/curtain.webp) no-repeat; will-change: transform; }
+.go .half.l { left: 0; width: 53%; background-size: calc(100% / .53) 100%; background-position: left; translate: calc(var(--open) * -101%) 0; } .go .half.r { right: 0; width: 47%; background-size: calc(100% / .47) 100%; background-position: right; translate: calc(var(--open) * 101%) 0; }
+.go .reveal { position: absolute; inset: 0; z-index: 1; clip-path: inset(calc(var(--t) * (1 - var(--q))) calc(var(--r) * (1 - var(--q))) calc(var(--b) * (1 - var(--q))) calc(var(--l) * (1 - var(--q)))); }
+.go .reveal img { height: 100%; } .go .reveal figcaption { position: absolute; top: 0; left: 0; padding: 92px var(--edge) 0; opacity: calc((var(--q) - .7) * 3.4); }
+.go .box { z-index: 2; overflow: clip; } .go .box::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 17%; background: url(photo/curtain.webp) no-repeat bottom / 100% auto; opacity: calc(1 - var(--q) * 1.6); } /* the heads stay in front of the opening curtain */
+/* the seat map and the view from the chosen seat */
+.seats { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px clamp(32px, 5vw, 88px); padding: clamp(56px, 7vw, 120px) var(--edge); }
+.seats h2 { font-size: clamp(2.5rem, 1rem + 3.6vw, 5rem); } .seats .lede { margin-top: 16px; max-width: 40ch; line-height: 1.5; }
+.view { position: relative; overflow: clip; aspect-ratio: 1600 / 1098; background: #000; margin-top: 28px; } .view img { width: 100%; height: 100%; transform-origin: 52% 46%; transform: translate(var(--vx, 0%), var(--vy, 0%)) scale(var(--vs, 1)); transition: transform 500ms cubic-bezier(.3,.7,.2,1); } .view p { position: absolute; left: 0; bottom: 0; padding: 10px 14px; background: #000; color: #f3e6d8; font-size: .9375rem; }
+.map { align-self: start; } .stagefront { display: grid; place-items: center; height: 40px; margin-bottom: 18px; border-radius: 0 0 50% 50% / 0 0 100% 100%; background: #1b1512; color: #f3e6d8; font-size: 1rem; font-weight: 800; }
+.rows { display: grid; gap: 6px; } .row { display: grid; grid-template-columns: 22px repeat(6, 1fr) 14px repeat(6, 1fr) 22px; gap: 5px; align-items: center; } .row > span { font-size: .875rem; font-weight: 800; text-align: center; color: var(--muted); } .row > i { grid-column: 8; }
+.seat { aspect-ratio: 1; min-width: 24px; min-height: 24px; padding: 0; border: 2px solid #a8988c; border-radius: 6px 6px 3px 3px; background: #fff; } .seat:hover:not(:disabled) { border-color: var(--ink); } .seat[aria-pressed=true] { background: var(--accent); border-color: var(--accent); } .seat:disabled { background: #d9d0c8; border-color: #d9d0c8; cursor: default; }
+.key { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 18px; font-size: .9375rem; } .key span::before { content: ""; display: inline-block; width: 14px; height: 14px; margin-right: 8px; vertical-align: -2px; border-radius: 3px; border: 2px solid #a8988c; background: var(--k, #fff); }
+.tally { display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: center; margin-top: 24px; padding-top: 20px; border-top: 2px solid var(--ink); } .tally p { flex: 1 1 26ch; font-size: 1.125rem; line-height: 1.4; }
+/* the season: a plain bill, no photos */
+.season { padding: clamp(56px, 7vw, 120px) var(--edge); background: #e7dfd5; } .season h2 { font-size: clamp(2.25rem, 1rem + 2.8vw, 4rem); } .season ol { margin-top: 32px; border-top: 2px solid var(--ink); } .season li { display: grid; grid-template-columns: 12ch minmax(0, 1fr) minmax(0, 1.2fr); gap: 8px 32px; padding: 22px 0; border-bottom: 1px solid #b9aca0; align-items: baseline; } .season li b { font: 700 clamp(1.5rem, 1rem + 1.2vw, 2.25rem)/1.05 var(--font-display); } .season li .d { font-weight: 800; } .season li p { line-height: 1.5; color: var(--muted); } .season li.now { background: #f3efe9; margin: 0 calc(var(--edge) * -1); padding-inline: var(--edge); }
+/* late: the aisle photo, the words in its own band */
+.late { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); background: #120d0a; color: #f3e6d8; } .late img { width: 100%; height: 100%; min-height: 520px; object-fit: cover; object-position: 20% 50%; } .late .t { align-self: center; padding: clamp(48px, 6vw, 110px) var(--edge); display: grid; gap: 18px; } .late h2 { font-size: clamp(2.25rem, 1rem + 3vw, 4.25rem); } .late p { line-height: 1.55; color: #d9c9b8; max-width: 38ch; }
+footer { padding: clamp(56px, 7vw, 110px) var(--edge) 36px; background: #000; color: #f3e6d8; } footer .big { font: 700 clamp(2.75rem, 1rem + 5vw, 7.5rem)/.95 var(--font-display); } footer .big em { font-weight: 500; color: var(--gold); } footer .row2 { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px; margin-top: 48px; padding-top: 18px; border-top: 1px solid #5d524b; font-size: .9375rem; color: #c9b8a8; }
+@media (max-width: 860px) {
+  .scene nav a:not(:first-child):not(:last-child) { display: none; } .bill { grid-template-columns: 1fr; margin: 1svh 0 2svh; } .box { width: 100%; }
+  .seats { grid-template-columns: 1fr; } .row { gap: 2px; grid-template-columns: 16px repeat(6, 1fr) 6px repeat(6, 1fr); } .row > span:last-child { display: none; } .bill .btn { grid-column: 1; } .box { width: auto; height: min(56svh, 150vw); max-width: none; }
+  .season li { grid-template-columns: 1fr; } .late { grid-template-columns: 1fr; } .late img { min-height: 0; height: 52svh; }
+  .go .reveal figcaption { padding-top: 76px; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#seats">Skip to the seats</a>
+<main id="main">
+<section class="stage" id="stage" aria-labelledby="h">
+  <div class="scene">
+    <nav aria-label="Main"><a href="#stage">Lantern Playhouse</a><a href="#seats">Seats</a><a href="#season">Season</a><a href="#late">Late?</a></nav>
+    <div class="bill">
+      <h1 id="h">Curtain at eight</h1>
+      <p><b>The Weather Indoors</b>, a new play in two acts. Tuesday to Sunday until 29 March, 2 hours 10 with one interval. Scroll, and the curtain goes up.</p>
+      <button class="btn" id="raise" type="button">Raise the curtain</button>
+    </div>
+    <div class="box" id="box"><img src="photo/curtain.webp" srcset="photo/curtain-s.webp 900w, photo/curtain.webp 1600w" sizes="(max-width: 860px) 100vw, 90vw" width="1600" height="1098" alt="A lit stage curtain with woven stripes, seen from the dark stalls."><div class="half l" aria-hidden="true"></div><div class="half r" aria-hidden="true"></div></div>
+    <figure class="reveal">
+      <img src="photo/hall.webp" srcset="photo/hall-s.webp 900w, photo/hall.webp 1920w" sizes="100vw" width="1920" height="1282" alt="From the stage: a violinist in a dark suit plays to rows of empty red seats.">
+      <figcaption><b>This is what the actors see.</b>A hall of 120 seats, and at four this afternoon 23 of them were still empty for tonight.</figcaption>
+    </figure>
+  </div>
+</section>
+<section class="seats" id="seats" aria-labelledby="s-h">
+  <div>
+    <h2 id="s-h">Sit where you can see</h2>
+    <p class="lede">Ten rows, steep enough that the head in front ends at the stage floor. Pick seats on the map and the picture shows the stage from there.</p>
+    <div class="view" id="view"><img src="photo/curtain.webp" width="1600" height="1098" alt="" loading="lazy"><p id="from">The view from row F, the middle of the hall</p></div>
+  </div>
+  <div class="map">
+    <div class="stagefront" aria-hidden="true">Stage</div>
+    <div class="rows" id="rows" role="group" aria-label="Seats for tonight, row A at the stage"></div>
+    <div class="key" aria-hidden="true"><span>Free</span><span style="--k: #d9d0c8">Sold</span><span style="--k: #8c1c13">Yours</span></div>
+    <div class="tally"><p id="sum" aria-live="polite">Rows A to C €34, D to G €28, H to J €19. Up to six seats.</p><button class="btn" id="buy" type="button" disabled>Book seats</button></div>
+  </div>
+</section>
+<section class="season" id="season" aria-labelledby="se-h">
+  <h2 id="se-h">The rest of the season</h2>
+  <ol role="list">
+    <li class="now"><span class="d">Until 29 March</span><b>The Weather Indoors</b><p>A family waits out a storm in one kitchen. Two acts, eight actors, real rain on stage in the second half.</p></li>
+    <li><span class="d">8 to 26 April</span><b>Small Hours</b><p>Four night-shift workers, one long table. Played straight through, 95 minutes, no interval.</p></li>
+    <li><span class="d">13 May to 7 June</span><b>The Lighthouse Keeper's Lunch</b><p>For anyone over six. Matinees at 14:00 on Saturday and Sunday; booster cushions at the door.</p></li>
+    <li><span class="d">June, Mondays</span><b>Cold Reading</b><p>Writers bring a first draft; actors read it once, unrehearsed. €8, the bar stays open.</p></li>
+  </ol>
+</section>
+<section class="late" id="late" aria-labelledby="l-h">
+  <img src="photo/aisle.webp" srcset="photo/aisle-s.webp 900w, photo/aisle.webp 1920w" sizes="(max-width: 860px) 100vw, 56vw" width="1920" height="1272" alt="A row of folded theatre seats along an empty aisle in the afternoon light." loading="lazy">
+  <div class="t">
+    <h2 id="l-h">Running late?</h2>
+    <p>The back door of the stalls stays open until the first scene ends, at about 20:12. After that an usher takes you to the bar, where the play runs on a screen until the interval.</p>
+    <p>Your ticket stays valid. Your seat stays yours.</p>
+  </div>
+</section>
+</main>
+<footer><p class="big">Doors at 19:15,<br><em>curtain at eight</em></p><div class="row2"><span>Lantern Playhouse does not exist. Made as a design for the skill, with photos that are free to use.</span><span>Phones off when the lights go down. All of them.</span></div></footer>
+<script type="module">
+const $ = (s) => document.querySelector(s), root = document.documentElement;
+// the curtain: only with motion allowed
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  root.classList.add('go');
+  const stage = $('#stage'), scene = $('.scene'), box = $('#box');
+  const edges = () => { const s = scene.getBoundingClientRect(), b = box.getBoundingClientRect(); [['--t', b.top - s.top], ['--l', b.left - s.left], ['--r', s.right - b.right], ['--b', s.bottom - b.bottom]].forEach(([k, v]) => scene.style.setProperty(k, Math.max(0, v) + 'px')); };
+  const clamp = (v) => Math.min(1, Math.max(0, v));
+  const tick = () => { const r = stage.getBoundingClientRect(), p = clamp(-r.top / (r.height - innerHeight)); scene.style.setProperty('--open', clamp(p / .45).toFixed(3)); scene.style.setProperty('--q', clamp((p - .45) / .35).toFixed(3)); };
+  let raf = 0; addEventListener('scroll', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(tick); }, { passive: true });
+  addEventListener('resize', () => { scene.style.setProperty('--q', 0); edges(); tick(); });
+  scene.style.setProperty('--q', 0); edges(); tick();
+}
+$('#raise').addEventListener('click', () => { const st = $('#stage'), end = root.classList.contains('go') ? st.offsetTop + st.offsetHeight - innerHeight : $('.reveal').offsetTop + st.offsetTop; scrollTo({ top: end, behavior: root.classList.contains('go') ? 'smooth' : 'auto' }); });
+// seats: 10 rows of 12, a few sold
+const rows = 'ABCDEFGHIJ', price = (r) => r < 3 ? 34 : r < 7 ? 28 : 19, sold = new Set();
+let s = 7; while (sold.size < 97) { s = (s * 61 + 11) % 120; sold.add(s); }
+const host = $('#rows');
+host.innerHTML = [...rows].map((R, r) => `<div class="row"><span>${R}</span>` + Array.from({ length: 12 }, (_, c) => (c === 6 ? '<i></i>' : '') + `<button class="seat" type="button" data-r="${r}" data-c="${c}" aria-label="Row ${R}, seat ${c + 1}, €${price(r)}${sold.has(r * 12 + c) ? ', sold' : ''}" ${sold.has(r * 12 + c) ? 'disabled' : 'aria-pressed="false"'}></button>`).join('') + `<span>${R}</span></div>`).join('');
+const free = host.querySelectorAll('.seat:not(:disabled)').length;
+const view = $('#view'), from = $('#from'), sum = $('#sum'), buy = $('#buy');
+let mine = [];
+function look(r, c) {
+  // closer rows enlarge the stage; side seats shift it the other way
+  const scale = 1 + (9 - r) * .1, x = (c - 5.5) * -3 * (scale - 1), y = (9 - r) * 1.1;
+  view.style.setProperty('--vs', scale.toFixed(2)); view.style.setProperty('--vx', x.toFixed(1) + '%'); view.style.setProperty('--vy', y.toFixed(1) + '%');
+  from.textContent = `The view from row ${rows[r]}, seat ${c + 1}`;
+}
+function tell(note) {
+  host.querySelectorAll('.seat:not(:disabled)').forEach((b) => b.setAttribute('aria-pressed', mine.some((m) => m.r == b.dataset.r && m.c == b.dataset.c)));
+  if (!mine.length) { sum.textContent = `Rows A to C €34, D to G €28, H to J €19. Up to six seats; ${free} free tonight.`; buy.disabled = true; return; }
+  const total = mine.reduce((t, m) => t + price(m.r), 0), byRow = {};
+  mine.forEach((m) => (byRow[rows[m.r]] ||= []).push(m.c + 1));
+  const words = Object.entries(byRow).map(([R, cs]) => `row ${R} seat${cs.length > 1 ? 's' : ''} ${cs.sort((a, b) => a - b).join(', ').replace(/, (\d+)$/, ' and $1')}`).join('; ');
+  sum.textContent = `${mine.length} seat${mine.length > 1 ? 's' : ''}: ${words}. €${total}.` + (note ? ' ' + note : '');
+  buy.disabled = false; buy.textContent = `Book for €${total}`;
+}
+host.addEventListener('click', (e) => {
+  const b = e.target.closest('.seat'); if (!b || b.disabled) return;
+  const r = +b.dataset.r, c = +b.dataset.c, i = mine.findIndex((m) => m.r === r && m.c === c);
+  if (i >= 0) { mine.splice(i, 1); tell(); if (mine.length) look(mine.at(-1).r, mine.at(-1).c); return; }
+  if (mine.length === 6) return tell('Six is the most per booking; take one off first.');
+  mine.push({ r, c }); look(r, c); tell();
+});
+buy.addEventListener('click', () => { sum.textContent = `Held for ten minutes: ${sum.textContent.split('.')[0].replace(/^\d+ seats?: /, '')}. Pay at the next step; nobody else can take them meanwhile.`; buy.disabled = true; });
+look(5, 5.5); from.textContent = 'The view from row F, the middle of the hall'; tell();
+</script>
+</body>
+</html>
