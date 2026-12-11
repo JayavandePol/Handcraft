@@ -97,5 +97,8 @@ Every photo in these designs is in the public domain under CC0 and comes from Wi
 | margin | shop.webp | James Barker | [Riverby Books, Fredericksburg, United States (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Riverby_Books,_Fredericksburg,_United_States_(Unsplash).jpg) |
 | margin | heaps.webp | Cristina Gottardi | [Heaps of books (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Heaps_of_books_(Unsplash).jpg) |
 | margin | spines.webp | Clem Onojeghuo | [Collection of old books (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Collection_of_old_books_(Unsplash).jpg) |
+| spoke | bike.webp | Natasza Remesz | [White bicycle (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:White_bicycle_(Unsplash).jpg) |
+| spoke | cassette.webp | Wayne Bishop | [Wheel and gears of bicycle (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Wheel_and_gears_of_bicycle_(Unsplash).jpg) |
+| spoke | saddle.webp | Alex Read | [Eastbourne bicycle (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Eastbourne_bicycle_(Unsplash).jpg) |
 
 `lido/photo/caustic.webp` was made from the board photo above. All other pictures in the designs are drawn or rendered with code in this repository.

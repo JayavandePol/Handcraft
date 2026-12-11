@@ -9,7 +9,7 @@ import io
 from PIL import Image
 from browser import *
 
-DOWN = {'gazette': .66, 'flightdeck': .3, 'passbook': .4, 'reactor': .4, 'whitecube': .175, 'orchard': 1, 'bluenote': .5, 'cabinet': .42, 'selvedge': .47, 'assay': .33, 'tin': .3, 'switchboard': .45, 'mesa': .4, 'petal': .28, 'lido': .42, 'blackbox': .2, 'foghorn': .34, 'wheel': .62, 'heat': .24, 'lens': .5, 'shade': .42, 'crust': .2, 'roast': .2, 'contact': .28, 'crimp': .52, 'scoop': .12, 'curtain': .17, 'quiet': .2, 'swell': .1, 'linework': .08, 'reef': .3, 'fade': .25, 'vintage': .3, 'margin': .25}
+DOWN = {'gazette': .66, 'flightdeck': .3, 'passbook': .4, 'reactor': .4, 'whitecube': .175, 'orchard': 1, 'bluenote': .5, 'cabinet': .42, 'selvedge': .47, 'assay': .33, 'tin': .3, 'switchboard': .45, 'mesa': .4, 'petal': .28, 'lido': .42, 'blackbox': .2, 'foghorn': .34, 'wheel': .62, 'heat': .24, 'lens': .5, 'shade': .42, 'crust': .2, 'roast': .2, 'contact': .28, 'crimp': .52, 'scoop': .12, 'curtain': .17, 'quiet': .2, 'swell': .1, 'linework': .08, 'reef': .3, 'fade': .25, 'vintage': .3, 'margin': .25, 'spoke': .35}
 base, *only = sys.argv[1:] or ['http://127.0.0.1:3000']
 
 with sync_playwright() as p:
