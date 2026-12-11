@@ -124,5 +124,8 @@ Every photo in these designs is in the public domain under CC0 and comes from Wi
 | plan | slab.webp | Samuel Zeller | [Concrete slab architecture (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Concrete_slab_architecture_(Unsplash).jpg) |
 | plan | bauhaus.webp | Samuel Zeller | [White Bauhaus architecture (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:White_Bauhaus_architecture_(Unsplash).jpg) |
 | plan | concrete.webp | Lance Anderson | [Concrete architecture (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Concrete_architecture_(Unsplash).jpg) |
+| nave | nave.webp | Michael D Beckwith | [Kendal Parish Church, Kendal, United Kingdom (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Kendal_Parish_Church,_Kendal,_United_Kingdom_(Unsplash).jpg) |
+| nave | reading.webp | Ben White | [Church Reading (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Church_Reading_(Unsplash).jpg) |
+| nave | door.webp | Kelly Sikkema | [Church of our Saviour, Brookline (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Church_of_our_Saviour,_Brookline_(Unsplash).jpg) |
 
 `lido/photo/caustic.webp` was made from the board photo above. All other pictures in the designs are drawn or rendered with code in this repository.

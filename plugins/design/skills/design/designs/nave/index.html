@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thursday Voices: there is a part for your voice</title>
+<meta name="description" content="A community choir that sings in an old church. The nave stands in a pointed arch, and the lowest note you can sing tells you which pews you will stand in. A design from the skill; the choir is invented.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&amp;family=Figtree:wght@400;500;700&amp;display=swap">
+<link rel="stylesheet" href="../../kit/base.css">
+<style>
+:root {
+  --paper: #efedea; --surface: #fff; --ink: #1d1915; --muted: #544c44; --accent: #7a4f0e; --on-accent: #fff; --focus: #7a4f0e;
+  --font-display: "Libre Caslon Display", Georgia, serif; --font-body: "Figtree", system-ui, sans-serif; --display-weight: 400; --display-tracking: -.01em; --display-leading: 1.02; --text-body: 1.0625rem; --edge: clamp(18px, 4vw, 64px);
+  --night: #15110e; --on-night: #efe6d8; --gold: #e8bd6a;
+}
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 6px 22px; border: 0; background: var(--gold); color: #15110e; font: 700 1rem var(--font-body); text-decoration: none; cursor: pointer; } .btn:hover { background: #f4d08a; } .btn:active { translate: 0 2px; }
+/* the opening: the nave seen through one pointed arch, words on the dark either side */
+.open { min-height: 100svh; background: var(--night); color: var(--on-night); display: grid; grid-template-rows: auto 1fr; }
+.open nav { display: flex; gap: 22px; align-items: center; min-height: 64px; padding: 0 var(--edge); }
+.open nav a { display: inline-flex; align-items: center; min-height: 44px; color: inherit; font-weight: 500; text-decoration: none; } .open nav a:hover { text-decoration: underline; text-underline-offset: .25em; }
+.open nav a:first-child { margin-right: auto; font: 1.375rem/1 var(--font-display); }
+.trip { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: clamp(24px, 4vw, 64px); align-items: end; padding: 8px var(--edge) clamp(24px, 4svh, 48px); }
+.arch { width: calc((100svh - 120px) * .62); max-width: 42vw; aspect-ratio: .62; clip-path: url(#archclip); }
+.arch img { width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 50%; }
+.trip h1 { font-size: clamp(2.5rem, 1rem + 3.6vw, 5rem); text-align: right; max-width: 9ch; justify-self: end; padding-bottom: 4px; }
+.trip .r p { max-width: 28ch; margin-bottom: 18px; color: #d8ccba; }
+/* find your part: the nave with its pews, the two notes beside it */
+.part { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 64px); align-items: center; padding: clamp(56px, 8vw, 112px) var(--edge); }
+.pews { position: relative; aspect-ratio: 1920 / 1280; }
+.pews img, .pews svg { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
+.pews polygon { fill: transparent; stroke: transparent; stroke-width: 5; transition: fill .25s, stroke .25s; } .pews polygon.on { fill: rgb(240 196 110 / .45); stroke: var(--gold); stroke-width: 7; }
+.pews .tag { position: absolute; translate: -50% -50%; padding: 2px 10px; background: var(--night); color: var(--gold); font-weight: 700; font-size: .9375rem; white-space: nowrap; }
+.part h2, .practice h2 { font-size: clamp(2rem, 1rem + 2.6vw, 3.5rem); max-width: 13ch; }
+.part .ctl > p { margin-top: 12px; color: var(--muted); }
+.note { margin-top: 22px; } .note label { display: flex; justify-content: space-between; gap: 12px; font-weight: 700; } .note output { font-variant-numeric: tabular-nums; }
+.note .row { display: flex; gap: 12px; align-items: center; } .note input { flex: 1; min-height: 44px; accent-color: var(--accent); }
+.play { min-width: 92px; min-height: 44px; border: 2px solid var(--ink); background: transparent; font: 700 .9375rem var(--font-body); color: var(--ink); cursor: pointer; } .play:hover { background: #fff; }
+.verdict { margin-top: 24px; padding: 18px 20px; background: var(--surface); } .verdict b { display: block; font: 2rem/1.05 var(--font-display); } .verdict p { margin-top: 6px; color: var(--muted); }
+/* practice: the words in the soft dark of the photo itself */
+.practice { position: relative; min-height: min(760px, 66vw); background: #3a2420 url(photo/reading.webp) 50% 60% / cover no-repeat; color: #f3e9dc; }
+.practice .t { position: relative; width: min(42%, 520px); padding: clamp(48px, 7vw, 96px) 0 48px var(--edge); }
+.practice dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 20px; margin: 22px 0 0; } .practice dt { font-weight: 700; } .practice dd { margin: 0; }
+footer { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); background: var(--night); color: var(--on-night); }
+footer .t { padding: clamp(48px, 7vw, 96px) var(--edge); align-self: center; }
+footer .big { font: clamp(2rem, 1rem + 2.6vw, 3.25rem)/1.05 var(--font-display); max-width: 14ch; }
+footer ul { margin: 22px 0 0; padding: 0; list-style: none; } footer li { padding: 10px 0; border-top: 1px solid #3d342c; } footer li b { color: var(--gold); margin-right: .5em; }
+footer .end { margin-top: 28px; color: #a99c8c; font-size: .9375rem; }
+footer img { width: 100%; height: 100%; min-height: 420px; max-width: none; object-fit: cover; object-position: 50% 55%; }
+@media (max-width: 900px) {
+  .trip { grid-template-columns: 1fr; align-items: start; gap: 18px; }
+  .arch { order: 0; width: 100%; max-width: none; aspect-ratio: .86; }
+  .trip h1 { order: 1; text-align: left; justify-self: start; max-width: 12ch; font-size: clamp(2.25rem, 1rem + 6vw, 3.25rem); }
+  .trip .r { order: 2; }
+  .part { grid-template-columns: 1fr; }
+  .practice { min-height: 0; background-size: 200% auto; background-position: 30% 100%; padding-bottom: 62vw; background-color: #3b2521; }
+  .practice .t { width: auto; padding: 44px var(--edge) 24px; }
+  footer { grid-template-columns: 1fr; } footer img { height: 70vw; min-height: 0; }
+}
+@media (max-width: 480px) { .open nav a:not(:first-child):not(:last-child) { display: none; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to your part</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><clipPath id="archclip" clipPathUnits="objectBoundingBox"><path d="M0 1 L0 .36 C0 .17 .26 .05 .5 0 C.74 .05 1 .17 1 .36 L1 1 Z"/></clipPath></svg>
+<header class="open">
+  <nav aria-label="Main"><a href="#top">Thursday Voices</a><a href="#part">Your part</a><a href="#practice">Practice</a><a href="#dates">Concerts</a></nav>
+  <div class="trip" id="top">
+    <h1>There is a part for your voice</h1>
+    <div class="arch"><img src="photo/nave.webp" srcset="photo/nave-s.webp 900w, photo/nave.webp 1920w" sizes="(max-width: 900px) 150vw, 70vw" width="1920" height="1280" alt="The nave of an old church: stone pillars, rows of wooden pews and a stained glass window above the altar."></div>
+    <div class="r"><p>Sixty people, no auditions, one old church. Tell us the lowest note you can sing and we tell you where you stand.</p><a class="btn" href="#part">Find your part</a></div>
+  </div>
+</header>
+<main id="main">
+  <section class="part" id="part" aria-labelledby="part-h">
+    <div class="pews" id="pews">
+      <img src="photo/nave.webp" srcset="photo/nave-s.webp 900w, photo/nave.webp 1920w" sizes="(max-width: 900px) 100vw, 58vw" width="1920" height="1280" alt="The same nave, with the pews where your part sits marked in gold." loading="lazy">
+      <svg viewBox="0 0 1920 1280" aria-hidden="true">
+        <polygon data-p="soprano" points="0,885 878,880 770,993 0,1000"/>
+        <polygon data-p="alto" points="1010,880 1920,885 1920,1000 1160,997"/>
+        <polygon data-p="tenor" points="0,1000 770,993 545,1280 0,1280"/>
+        <polygon data-p="bass" points="1160,997 1920,1000 1920,1280 1380,1280"/>
+      </svg>
+      <span class="tag" id="tag" style="left:78%;top:73%">Altos</span>
+    </div>
+    <form class="ctl" id="ctl" onsubmit="return false">
+      <h2 id="part-h">Find your part by the lowest note</h2>
+      <p>Press play, sing along, and move the note down until it stops being comfortable. Then do the same upwards.</p>
+      <div class="note"><label for="low">Lowest note you can sing <output id="lowOut" for="low">G3</output></label><div class="row"><input id="low" type="range" min="40" max="67" step="1" value="55"><button class="play" type="button" data-for="low">Play</button></div></div>
+      <div class="note"><label for="high">Highest note you can sing <output id="highOut" for="high">E5</output></label><div class="row"><input id="high" type="range" min="60" max="84" step="1" value="76"><button class="play" type="button" data-for="high">Play</button></div></div>
+      <div class="verdict" id="verdict" aria-live="polite"><b>Alto</b><p>You sing with the altos, in the front pews on the right. Your range: G3 to E5, an octave and 9 semitones.</p></div>
+    </form>
+  </section>
+  <section class="practice" id="practice" aria-labelledby="practice-h">
+    <div class="t">
+      <h2 id="practice-h">Thursday, from half past seven</h2>
+      <dl><dt>Practice</dt><dd>19:30 to 21:30, tea at the break</dd><dt>Music</dt><dd>On loan; you do not need to read it</dd><dt>Cost</dt><dd>€12 a month, the first month free</dd></dl>
+    </div>
+  </section>
+</main>
+<footer id="dates">
+  <div class="t">
+    <p class="big">The door is open at quarter past seven</p>
+    <ul><li><b>19 Dec</b>Carols by candlelight, 19:30, free</li><li><b>3 Apr</b>Spring evensong, 18:00</li><li><b>26 Jun</b>Summer concert on the green, 15:00</li></ul>
+    <p class="end">Thursday Voices does not exist. Made as a design for the skill, with photos that are free to use.</p>
+  </div>
+  <img src="photo/door.webp" srcset="photo/door-s.webp 900w, photo/door.webp 1600w" sizes="(max-width: 900px) 100vw, 50vw" width="1600" height="1060" alt="A red wooden door with black iron hinges at the end of a stone porch." loading="lazy">
+</footer>
+<noscript><p style="padding: 16px var(--edge)">Without JavaScript the notes cannot be played. Come on a Thursday and we find your part together.</p></noscript>
+<script type="module">
+const $ = (s) => document.querySelector(s);
+const NAMES = ['C', 'C♯', 'D', 'E♭', 'E', 'F', 'F♯', 'G', 'A♭', 'A', 'B♭', 'B'];
+const nm = (m) => NAMES[m % 12] + (Math.floor(m / 12) - 1);
+const PART = { bass: ['Bass', 'with the basses, in the back pews on the right', 'Basses', '78%', '88%'], tenor: ['Tenor', 'with the tenors, in the back pews on the left', 'Tenors', '20%', '88%'], alto: ['Alto', 'with the altos, in the front pews on the right', 'Altos', '78%', '73%'], soprano: ['Soprano', 'with the sopranos, in the front pews on the left', 'Sopranos', '20%', '73%'] };
+const low = $('#low'), high = $('#high');
+const span = (s) => s >= 24 ? 'two octaves or more' : s > 12 ? `an octave and ${s - 12} semitones` : s === 12 ? 'an octave' : `${s} semitones`;
+function show() {
+  const l = +low.value, h = +high.value;
+  $('#lowOut').textContent = nm(l); $('#highOut').textContent = nm(h);
+  const p = l <= 45 ? 'bass' : l <= 50 ? 'tenor' : l <= 55 ? 'alto' : 'soprano', [name, where, tag, x, y] = PART[p];
+  document.querySelectorAll('.pews polygon').forEach((g) => g.classList.toggle('on', g.dataset.p === p));
+  const t = $('#tag'); t.textContent = tag; t.style.left = x; t.style.top = y;
+  const range = h <= l ? 'Your highest note is not above your lowest: play both again and listen.'
+    : `Your range: ${nm(l)} to ${nm(h)}, ${span(h - l)}.` + (h - l < 12 ? ' Most people find three or four more notes within a month.' : '');
+  $('#verdict').innerHTML = `<b>${name}</b><p>You sing ${where}. ${range}</p>`;
+}
+// a soft organ note: two oscillators an octave apart, fading in and out
+let ctx;
+function play(m) {
+  ctx ||= new (window.AudioContext || window.webkitAudioContext)();
+  const f = 440 * 2 ** ((m - 69) / 12), t = ctx.currentTime, g = ctx.createGain();
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.16, t + .08); g.gain.setValueAtTime(.16, t + 1.1); g.gain.linearRampToValueAtTime(0, t + 1.6); g.connect(ctx.destination);
+  [[f, 'sine', 1], [f * 2, 'triangle', .25]].forEach(([fr, type, v]) => { const o = ctx.createOscillator(), og = ctx.createGain(); o.type = type; o.frequency.value = fr; og.gain.value = v; o.connect(og).connect(g); o.start(t); o.stop(t + 1.7); });
+}
+document.querySelectorAll('.play').forEach((b) => b.addEventListener('click', () => { const m = +$('#' + b.dataset.for).value; play(m); b.textContent = 'Play ' + nm(m); }));
+[low, high].forEach((i) => { i.addEventListener('input', show); i.addEventListener('change', () => play(+i.value)); });
+show();
+</script>
+</body>
+</html>
