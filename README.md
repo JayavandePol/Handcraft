@@ -34,22 +34,23 @@ Then install a skill by name:
 
 | Skill | What it does | Run it with | Status |
 | :-- | :-- | :-- | :-- |
-| [**design**](#design) | Designs and builds pages that look made by a studio, with themes, motion and 3D. | `/design:design` | New |
+| [**design**](#design) | Designs and builds pages that look made by a studio, led by photos, people, type, working tools or 3D. | `/design:design` | New |
 
 You can type the command, or just ask for what you need. Claude picks the skill up by itself when your request fits.
 
 ## design
 
 <p align="center">
-  <img src="assets/design/lata.webp" width="100%" alt="A fish tin turns and rolls open while the page scrolls, showing five sardines">
+  <img src="assets/design/wall.webp" width="100%" alt="Twelve of the designs side by side: a sea pool photo under a giant name, a battery in front of a headline, a woman whose flower crown is the O in Flowers, a newspaper front page, a tomato on a plank, a departure board, a dancer in front of giant letters, apples in a row, a bell tower above the fog, a jazz poster of cut paper, an old man behind a magnifier, and a fish tin">
 </p>
 
-Ask for a page and you get one idea that belongs to your subject, instead of the layout every generator makes. Above is a recording of one. On the page itself the tin is live 3D, built and lit in the browser, and your scrolling opens it.
+Ask for a page and you get one idea that belongs to your subject, instead of the layout every generator makes. Not every page needs 3D: most of the designs are led by a photo, a person, type or the product itself, and 3D only comes in when it shows something a photo cannot.
 
 ```
 /design:design a landing page for our tinned fish shop in Lisbon
 /design:design themes for a quiet hotel
 /design:design review src/pages/index.astro
+/design:design a page for my hair salon, I have photos of the team
 /design:design redesign the product page, calmer, with the chair in 3D
 ```
 
@@ -57,7 +58,9 @@ Ask for a page and you get one idea that belongs to your subject, instead of the
 
 | | |
 | :-- | :-- |
-| **100 themes** | Each with its own typeface, colours, material, light, way of moving and 3D object. The picker matches them to your brief and skips the ones it used last. |
+| **21 complete designs** | Working pages, each with its own composition, type, copy and interaction, a design book that says what to take and what never to do, and a picture. The picker deals three that fit your brief, always led by different things, and skips the ones it used last. |
+| **Photos used well** | The whole first screen as a photo, a person cut out to stand in front of the name, a photo cropped to its own shape, text in the quiet part instead of under a dark veil, and never over a face. |
+| **86 palettes** | Colour and type for when you make a design of your own. |
 | **3D that belongs** | Cans, bottles, boxes, books, letters, cloth, landscapes and more, with studio light and real shadows. Your own models work too. Every 3D scene has a still picture behind it for slow phones. |
 | **Motion** | Seven ways to enter, seven scroll scenes and two dials, from completely still to cinematic. It respects reduced motion. |
 | **No generated look** | A list of what gives generated pages away, each with something better to do, and a script that finds it in your code. |
@@ -72,25 +75,38 @@ Ask for a page and you get one idea that belongs to your subject, instead of the
 
 Two dials decide how far it goes. **Motion** and **Depth** both run from 0 to 3. Say "calmer" or "more 3D" at any time.
 
-### The themes
+### The designs
+
+Every design is a whole page for a business that does not exist. Open the folder for its picture, its design book and its code.
+
+| Led by | Designs |
+| :-- | :-- |
+| **a photo** | [lido](plugins/design/skills/design/designs/lido) a sea pool, the whole screen is the photo · [foghorn](plugins/design/skills/design/designs/foghorn) a bell tower hotel above the fog · [wheel](plugins/design/skills/design/designs/wheel) a pottery class, cropped to the wheel · [shade](plugins/design/skills/design/designs/shade) a restaurant, the name lies on the plank |
+| **a person** | [petal](plugins/design/skills/design/designs/petal) a florist, her crown is a letter · [blackbox](plugins/design/skills/design/designs/blackbox) a dance company, a body in front of type · [heat](plugins/design/skills/design/designs/heat) a running club with a start test · [lens](plugins/design/skills/design/designs/lens) an optician with a magnifier you move |
+| **type** | [gazette](plugins/design/skills/design/designs/gazette) a town paper as a front page |
+| **drawing** | [bluenote](plugins/design/skills/design/designs/bluenote) a jazz club in cut paper, with sound · [assay](plugins/design/skills/design/designs/assay) test results you can read |
+| **a working tool** | [flightdeck](plugins/design/skills/design/designs/flightdeck) a yard planner on a departure board · [passbook](plugins/design/skills/design/designs/passbook) a savings account as a paper book · [cabinet](plugins/design/skills/design/designs/cabinet) an arcade game that fills the screen · [switchboard](plugins/design/skills/design/designs/switchboard) automation with cables you pull |
+| **3D** | [tin](plugins/design/skills/design/designs/tin) a fish tin that opens as you scroll · [reactor](plugins/design/skills/design/designs/reactor) a battery in a steel box · [orchard](plugins/design/skills/design/designs/orchard) apple trees to adopt · [whitecube](plugins/design/skills/design/designs/whitecube) a gallery room you stand in · [selvedge](plugins/design/skills/design/designs/selvedge) cloth that moves in the wind · [mesa](plugins/design/skills/design/designs/mesa) a house in the dunes at sunset |
+
+The photos are free of rights (CC0) and listed with their makers in [PHOTOS.md](plugins/design/skills/design/designs/PHOTOS.md). The people in them have nothing to do with the invented businesses.
+
+### In motion
 
 <p align="center">
-  <img src="assets/design/themes.webp" width="100%" alt="All one hundred themes side by side, each with its own colours and lettering">
+  <img src="assets/design/lata.webp" width="100%" alt="A fish tin turns and rolls open while the page scrolls, showing five sardines">
 </p>
-
-### Made with it
 
 | [Kabel](plugins/design/skills/design/designs/switchboard) | [The red house](plugins/design/skills/design/designs/mesa) |
 | :-- | :-- |
 | <img src="assets/design/patchbay.webp" alt="Cables are dragged from one hole to another on a patch board"> | <img src="assets/design/red-house.webp" alt="The sun sets over the dunes while the camera moves to a red house"> |
 | A software tool whose front page is the product. The cables hang, swing and work with the keyboard. No canvas, only SVG. | Scrolling is the evening. The sun sets, the clock runs, and each window on the list lights up. |
 
-The tin shop is in [designs/tin](plugins/design/skills/design/designs/tin). To open them yourself, clone the repository, run `npx serve .` in it and go to `/plugins/design/skills/design/designs/tin/`.
+To open the designs yourself, clone the repository, run `npx serve .` in it and go to `/plugins/design/skills/design/designs/tin/`.
 
 ### Good to know
 
 - The scripts need Node 22. The browser check also needs Chrome, Edge or Chromium. Nothing else has to be installed.
-- The names of the themes you used are kept in `~/.handcraft/design-log.json`, so that the next page looks different. Nothing is sent anywhere. Set `HANDCRAFT_LOG=off` to switch it off.
+- The names of the designs you used are kept in `~/.handcraft/design-log.json`, so that the next page looks different. Nothing is sent anywhere. Set `HANDCRAFT_LOG=off` to switch it off.
 - Fonts come from Google Fonts and three.js from jsDelivr, until you host them yourself.
 - If you have another design skill installed, Claude may choose that one. Use the command to be sure.
 
@@ -102,7 +118,7 @@ Every skill is its own plugin, so installing one never brings in the others.
 handcraft
 ├── .claude-plugin
 │   └── marketplace.json         the list of everything you can install
-├── examples                     pages made with the skills
+├── studio                       scripts that photograph and test the designs
 └── plugins
     └── design
         ├── .claude-plugin
@@ -111,7 +127,8 @@ handcraft
             └── design
                 ├── SKILL.md     the instructions Claude follows
                 ├── references   guides it opens when needed
-                ├── themes       the hundred themes
+                ├── designs      21 complete pages, each with a design book
+                ├── palettes     colour and type for a design of your own
                 ├── kit          styles, motion and 3D to build with
                 └── scripts      theme picker and checks
 ```
