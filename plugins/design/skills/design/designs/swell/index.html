@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Low Water Surf School: lessons on the rising tide</title>
+<meta name="description" content="A surf school that plans its lessons by the tide. Drag through the day and watch the water come up the beach. A design from the skill; the school is invented.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;600;700&amp;family=Gloock&amp;display=swap">
+<link rel="stylesheet" href="../../kit/base.css">
+<style>
+:root {
+  --paper: #eef1f2; --surface: #fff; --ink: #10222e; --muted: #44535c; --accent: #0f5a73; --on-accent: #fff; --focus: #10222e;
+  --font-display: "Gloock", Georgia, serif; --font-body: "Familjen Grotesk", system-ui, sans-serif; --display-weight: 400; --display-tracking: -.01em; --display-leading: .98; --text-body: 1.125rem; --edge: clamp(18px, 4vw, 64px);
+  --sky: #a9b7bd; --sand: #4a403d; --foam: #f6f3ec;
+}
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 54px; padding: 6px 28px; border: 0; background: var(--accent); color: #fff; font-weight: 700; text-decoration: none; } .btn:hover { background: #0a4152; } .btn:active { translate: 0 2px; } .btn:disabled { background: #c3ccd0; color: #3b474e; cursor: default; }
+/* the horizon: the page is the sky, the photo starts where the sea starts */
+.sky { background: linear-gradient(#5f87a6, #87a6bb 55%, var(--sky)); padding: 0 var(--edge) clamp(10px, 2svh, 24px); }
+.sky nav { display: flex; gap: 28px; align-items: center; min-height: 72px; } .sky nav a { display: inline-flex; align-items: center; min-height: 48px; font-weight: 600; text-decoration: none; } .sky nav a:first-child { margin-right: auto; font: 1.375rem/1 var(--font-display); } .sky nav a:hover { text-decoration: underline; text-underline-offset: .25em; }
+.sky .t { display: grid; grid-template-columns: auto minmax(0, 32ch); gap: 12px 56px; align-items: end; padding-top: clamp(4px, 2svh, 28px); } .sky h1 { font-size: clamp(3rem, 1rem + 5.4vw, 8rem); max-width: 10ch; } .sky p { line-height: 1.45; }
+.beach { position: relative; overflow: clip; background: var(--sand); color: var(--foam); --focus: var(--foam); }
+.beach .pic { position: relative; background: var(--sky); aspect-ratio: 1920 / 1278; max-height: 86svh; width: 100%; } .beach .pic > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; -webkit-mask-image: linear-gradient(transparent, #000 5%); mask-image: linear-gradient(transparent, #000 9%); }
+/* the drawn tide: a wash of sea over the sand, with a foam line at its edge */
+.tide { position: absolute; left: 0; right: 0; top: 0; height: var(--y, 60%); pointer-events: none; }
+.tide::before { content: ""; position: absolute; inset: 52% 0 0; background: linear-gradient(transparent, rgb(120 150 170 / .5) 60%, rgb(150 175 190 / .62)); mix-blend-mode: screen; }
+.tide svg { position: absolute; left: 0; bottom: -10px; width: 100%; height: 22px; }
+.mark { position: absolute; right: var(--edge); top: var(--y, 60%); translate: 0 -120%; padding: 4px 10px; background: var(--foam); color: var(--ink); font-weight: 700; font-size: .9375rem; }
+.clock { position: relative; padding: 18px var(--edge) 40px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px 56px; align-items: start; }
+.clock label { display: flex; justify-content: space-between; gap: 16px; font-weight: 700; } .clock output { font: 2.25rem/1 var(--font-display); }
+.clock input[type=range] { width: 100%; height: 44px; accent-color: var(--foam); margin-top: 6px; } .ticks { display: flex; justify-content: space-between; font-size: .875rem; color: #d7d0c6; }
+.clock .say { font-size: 1.1875rem; line-height: 1.45; } .clock .say b { display: block; margin-bottom: 6px; font: 1.75rem/1.1 var(--font-display); color: #fff; }
+.clock .btn { margin-top: 18px; background: var(--foam); color: var(--ink); } .clock .btn:hover { background: #fff; } .clock .btn:disabled { background: #6b615d; color: #d7d0c6; }
+/* lessons: the photo on one side, three plain cards on the other */
+.lessons { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 0; background: var(--paper); } .lessons img { width: 100%; height: 100%; min-height: 560px; object-fit: cover; object-position: 55% 50%; }
+.lessons .t { padding: clamp(48px, 6vw, 110px) var(--edge); display: grid; gap: 20px; align-content: center; } .lessons h2 { font-size: clamp(2.5rem, 1rem + 3.4vw, 4.75rem); max-width: 12ch; } .lessons .t > p { max-width: 40ch; line-height: 1.5; color: var(--muted); }
+.cards { display: grid; gap: 10px; } .card { display: grid; grid-template-columns: 1fr auto; gap: 4px 20px; padding: 18px 20px; background: var(--surface); } .card b { font: 1.5rem/1.1 var(--font-display); } .card span { color: var(--muted); line-height: 1.4; } .card strong { grid-row: 1 / 3; grid-column: 2; align-self: center; font: 1.75rem/1 var(--font-display); }
+/* paddle: the photo from above, one number on the water's own colour */
+.paddle { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); background: #154a4a; color: #e8f2f0; } .paddle img { width: 100%; height: clamp(360px, 42vw, 720px); object-fit: cover; object-position: 40% 40%; }
+.paddle .t { padding: clamp(40px, 5vw, 90px) var(--edge); align-self: center; } .paddle .big { font: clamp(4rem, 1.5rem + 5.6vw, 8.5rem)/.85 var(--font-display); white-space: nowrap; } .paddle h2 { margin-top: 18px; font-size: clamp(1.75rem, 1rem + 1.6vw, 2.75rem); } .paddle p { margin-top: 14px; max-width: 34ch; line-height: 1.5; color: #c4d9d6; }
+footer { position: relative; color: #fff; background: #0c3a47; } footer img { width: 100%; height: clamp(280px, 34vw, 560px); object-fit: cover; object-position: 50% 60%; } footer .t { padding: clamp(40px, 5vw, 80px) var(--edge) 36px; } footer .big { font: clamp(2.5rem, 1rem + 4.6vw, 7rem)/1 var(--font-display); } footer .row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px; margin-top: 40px; padding-top: 18px; border-top: 1px solid #4f7684; font-size: .9375rem; color: #c8d8de; }
+@media (max-width: 860px) {
+  .sky nav a:not(:first-child):not(:last-child) { display: none; } .sky .t { grid-template-columns: 1fr; } .sky h1 { font-size: clamp(2.75rem, 1rem + 8vw, 4rem); }
+  .beach .pic { aspect-ratio: 4 / 3.4; } .clock { grid-template-columns: 1fr; } .mark { right: 12px; }
+  .lessons, .paddle { grid-template-columns: 1fr; } .lessons img { min-height: 0; height: 56svh; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the tide</a>
+<header class="sky">
+  <nav aria-label="Main"><a href="#main">Low Water</a><a href="#lessons">Lessons</a><a href="#paddle">First day</a><a href="#hours">Hours</a></nav>
+  <div class="t">
+    <h1>We teach on the rising tide</h1>
+    <p>Three hours after low water the sandbar is covered, the waves break soft and slow, and the walk back is short. So that is when the lessons are.</p>
+  </div>
+</header>
+<main id="main">
+<section class="beach" aria-labelledby="b-h">
+  <div class="pic">
+    <img src="photo/sundown.webp" srcset="photo/sundown-s.webp 900w, photo/sundown.webp 1920w" sizes="100vw" width="1920" height="1278" alt="A surfer walks into the sea at sundown; a wide sheet of foam runs up the dark sand.">
+    <div class="tide" id="tide" aria-hidden="true"><svg viewBox="0 0 1200 22" preserveAspectRatio="none"><path d="M0 11 C 80 2 140 20 230 10 S 380 3 470 12 S 640 20 730 9 S 900 2 990 12 S 1130 18 1200 8" fill="none" stroke="#f6f3ec" stroke-width="5" stroke-linecap="round" opacity=".9"/></svg></div>
+    <span class="mark" id="mark" aria-hidden="true">2.1 m</span>
+  </div>
+  <div class="clock">
+    <div>
+      <h2 class="sr-only" id="b-h">Tomorrow's tide</h2>
+      <label for="hr">Tomorrow at <output id="at" for="hr">10:30</output></label>
+      <input type="range" id="hr" min="24" max="84" step="1" value="42" aria-valuetext="10:30">
+      <div class="ticks" aria-hidden="true"><span>06:00</span><span>09:00</span><span>12:00</span><span>15:00</span><span>18:00</span><span>21:00</span></div>
+    </div>
+    <div>
+      <p class="say" id="say" aria-live="polite"><b>Rising, 2.1 metres</b>The beginners' lesson. Water over the bar, waves to your waist, soft white water to stand up in.</p>
+      <button class="btn" id="book" type="button">Book the 10:30 lesson</button>
+    </div>
+  </div>
+</section>
+<section class="lessons" id="lessons" aria-labelledby="l-h">
+  <img src="photo/pair.webp" srcset="photo/pair-s.webp 900w, photo/pair.webp 1920w" sizes="(max-width: 860px) 100vw, 48vw" width="1920" height="1280" alt="Two surfers in wetsuits carry their boards out of the sea at blue dusk." loading="lazy">
+  <div class="t">
+    <h2 id="l-h">Two hours, then a hot shower</h2>
+    <p>Board, wetsuit and boots are in the price. Six people to one teacher, never more. If the sea is too big we move you to another day, free.</p>
+    <div class="cards">
+      <div class="card"><b>First wave</b><span>Never stood on a board. White water only.</span><strong>€45</strong></div>
+      <div class="card"><b>Green waves</b><span>You stand up most times. Now the turn and the line-up.</span><strong>€55</strong></div>
+      <div class="card"><b>Five mornings</b><span>Monday to Friday, same teacher, same group.</span><strong>€195</strong></div>
+    </div>
+  </div>
+</section>
+<section class="paddle" id="paddle" aria-labelledby="p-h">
+  <img src="photo/paddle.webp" srcset="photo/paddle-s.webp 900w, photo/paddle.webp 1920w" sizes="(max-width: 860px) 100vw, 60vw" width="1920" height="1080" alt="Seen from above, a surfer lies on a board and paddles through green water." loading="lazy">
+  <div class="t">
+    <p class="big" aria-hidden="true">30 min</p>
+    <h2 id="p-h">The first half hour is on the sand</h2>
+    <p>Lying on the board, arms long, chin up, then the pop-up twenty times. Out there you paddle far more than you ride; your shoulders will tell you about it on Wednesday.</p>
+  </div>
+</section>
+</main>
+<footer id="hours">
+  <img src="photo/above.webp" srcset="photo/above-s.webp 900w, photo/above.webp 1600w" sizes="100vw" width="1600" height="972" alt="A green wave seen from above, curling over with one small surfer on its face." loading="lazy">
+  <div class="t"><p class="big">April to October,<br>by the tide table</p><div class="row"><span>Low Water Surf School does not exist. Made as a design for the skill, with photos that are free to use.</span><span>Lifeguard on the beach from 10 to 18.</span></div></div>
+</footer>
+<script type="module">
+const $ = (s) => document.querySelector(s);
+const hr = $('#hr'), at = $('#at'), say = $('#say'), book = $('#book'), tide = $('#tide'), mark = $('#mark');
+// tomorrow: low water 07:40 (0.4 m), high 13:55 (4.6 m), low 20:10; steps of 15 minutes from 06:00
+const LOW = 7 + 40 / 60, HALF = 6.25, lo = .4, hi = 4.6;
+const height = (h) => lo + (hi - lo) * (1 - Math.cos(Math.PI * (h - LOW) / HALF)) / 2;
+const rising = (h) => Math.sin(Math.PI * (h - LOW) / HALF) > 0;
+const time = (h) => `${String(Math.floor(h)).padStart(2, '0')}:${String(Math.round((h % 1) * 60)).padStart(2, '0')}`;
+// lessons start on the hour or half hour, in the middle of the rise, and in daylight
+const lessons = { '10:30': 'The beginners\' lesson. Water over the bar, waves to your waist, soft white water to stand up in.', '12:00': 'Green waves. The bar is deep now, the waves stand up later and run longer.' };
+function show() {
+  const h = +hr.value / 4, m = height(h), t = time(h), up = rising(h);
+  at.textContent = t; hr.setAttribute('aria-valuetext', `${t}, ${m.toFixed(1)} metres, ${up ? 'rising' : 'falling'}`);
+  // 0.4 m puts the water at the foam edge, 70% down the photo; 4.6 m at 94%
+  const y = 70 + (m - lo) / (hi - lo) * 24; tide.style.setProperty('--y', y + '%'); mark.style.setProperty('--y', y + '%'); mark.textContent = m.toFixed(1) + ' m';
+  const head = `${Math.abs(m - lo) < .15 ? 'Low water' : Math.abs(m - hi) < .15 ? 'High water' : up ? 'Rising' : 'Falling'}, ${m.toFixed(1).replace('.0', '')} metre${m.toFixed(1) === '1.0' ? '' : 's'}`;
+  let text, slot = null;
+  if (lessons[t]) { text = lessons[t]; slot = t; }
+  else if (m < 1.2) text = 'The sandbar is dry and the waves dump on it. Good for a walk, not for a first lesson.';
+  else if (m > 4) text = 'Water up to the dunes and waves break on the shore. We stay out.';
+  else if (!up) text = 'Falling water pulls you out along the bar. Lessons only on the way up.';
+  else if (h < 10.5) text = 'Still early on the rise. The 10:30 lesson starts when it is right.';
+  else text = 'Rising, but both lessons are already in the water. Come and watch from the dune.';
+  say.innerHTML = `<b>${head}</b>${text}`;
+  book.disabled = !slot; book.textContent = slot ? `Book the ${slot} lesson` : 'No lesson at this time';
+}
+hr.addEventListener('input', show);
+book.addEventListener('click', () => { say.innerHTML = `<b>Held for you, ${at.textContent}</b>Meet at the blue hut by the beach entrance, fifteen minutes early. Bring a towel; we bring the rest.`; book.disabled = true; book.textContent = 'Booked'; });
+show();
+</script>
+</body>
+</html>
