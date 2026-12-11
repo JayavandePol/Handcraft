@@ -4,3 +4,5 @@ Thumbs.db
 
 # screenshots from the design checks
 .look/
+
+__pycache__/
