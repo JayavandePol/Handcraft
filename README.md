@@ -80,12 +80,12 @@ Two dials decide how far it goes. **Motion** and **Depth** both run from 0 to 3.
 
 ### Made with it
 
-| [Kabel](examples/patchbay) | [The red house](examples/red-house) |
+| [Kabel](plugins/design/skills/design/designs/switchboard) | [The red house](plugins/design/skills/design/designs/mesa) |
 | :-- | :-- |
 | <img src="assets/design/patchbay.webp" alt="Cables are dragged from one hole to another on a patch board"> | <img src="assets/design/red-house.webp" alt="The sun sets over the dunes while the camera moves to a red house"> |
 | A software tool whose front page is the product. The cables hang, swing and work with the keyboard. No canvas, only SVG. | Scrolling is the evening. The sun sets, the clock runs, and each window on the list lights up. |
 
-The tin shop is in [examples/lata](examples/lata). To open them yourself, clone the repository, run `npx serve .` in it and go to `/examples/lata/`.
+The tin shop is in [designs/tin](plugins/design/skills/design/designs/tin). To open them yourself, clone the repository, run `npx serve .` in it and go to `/plugins/design/skills/design/designs/tin/`.
 
 ### Good to know
 

@@ -81,7 +81,7 @@ createStage(el, { track: '.journey', build({ scene }) { …
     o.position.set(aspect > 1 ? mix('x') : 0, mix('y') + (aspect > 1 ? 0 : 1), 0); o.rotation.y = mix('r'); o.scale.setScalar(mix('s') * (aspect > 1 ? 1 : .7));
   } }; } });
 ```
-`examples/lata` (an object) and `examples/red-house` (a place, with the sky as the page's own colour) in the repository work this way. Leave the side empty where the object stands. Text never runs over it on a phone: there the object takes the top half.
+`designs/tin` (an object) and `designs/mesa` (a place, with the sky as the page's own colour) work this way. Leave the side empty where the object stands. Text never runs over it on a phone: there the object takes the top half.
 
 ## 5. Scenes
 
