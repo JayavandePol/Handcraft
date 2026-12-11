@@ -85,5 +85,8 @@ Every photo in these designs is in the public domain under CC0 and comes from Wi
 | reef | heel.webp | Alin Meceanu | [Alin Meceanu 2014 (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Alin_Meceanu_2014_(Unsplash).jpg) |
 | reef | dock.webp | Zachary Young | [Zachary Young 2015-11-06 (Unsplash dtAKbP9O9U4).jpg](https://commons.wikimedia.org/wiki/File:Zachary_Young_2015-11-06_(Unsplash_dtAKbP9O9U4).jpg) |
 | reef | calm.webp | Autumn Mott | [Peaceful Sailboat Ride (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Peaceful_Sailboat_Ride_(Unsplash).jpg) |
+| fade | back.webp, side.webp (crop) | Jake Davies | [White Paint (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:White_Paint_(Unsplash).jpg) |
+| fade | clip.webp | Phùng Hải | [Head shaved by barber (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Head_shaved_by_barber_(Unsplash).jpg) |
+| fade | pole.webp | Dan Gold | [Baber's pole up close (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Baber's_pole_up_close_(Unsplash).jpg) |
 
 `lido/photo/caustic.webp` was made from the board photo above. All other pictures in the designs are drawn or rendered with code in this repository.
