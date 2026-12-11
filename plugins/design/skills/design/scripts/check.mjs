@@ -56,7 +56,7 @@ for (const file of files) {
   each(style, /(?:linear|radial|conic)-gradient\(([^;{}]*)/gi, (m) => {
     const hs = hexes(m[1]).map(hue).filter(([, s, v]) => s > 0.35 && v > 0.35);
     if (hs.some(([h]) => h >= 238 && h <= 290) && hs.length > 1) say('FIX', 'purple-gradient', m.index, 'Indigo to purple gradient, the best-known generated look.');
-    else if (hs.length >= 3 && !/repeating/.test(m[0])) say('LOOK', 'rainbow-gradient', m.index, 'Gradient through three or more bright colours. Does light or ink do this in your theme?');
+    else if (hs.length >= 3 && !/repeating/.test(m[0]) && hs.some(([a]) => hs.some(([b]) => Math.min(Math.abs(a - b), 360 - Math.abs(a - b)) > 50))) say('LOOK', 'rainbow-gradient', m.index, 'Gradient through three or more bright colours. Does light or ink do this in your theme?');
   });
   each(body, /\b(?:from|via)-(?:indigo|purple|violet|fuchsia)-\d+/g, (m) => say('FIX', 'purple-gradient', m.index, 'Indigo to purple gradient, the best-known generated look.'));
   each(css, /([^{}]*)\{([^{}]*)\}/g, (m) => {
@@ -65,7 +65,7 @@ for (const file of files) {
     if (/filter\s*:[^;]*blur\((?:[4-9]\d|\d{3,})px/.test(d) && !/backdrop/.test(d)) say('FIX', 'glow-blob', i, 'A blurred colour blob behind content. Use light on something real instead.');
     const bs = d.match(/box-shadow\s*:\s*([^;]+)/)?.[1];
     if (bs && /\b0(?:px)?\s+0(?:px)?\s+(?:[2-9]\d|\d{3})px/.test(bs) && !/rgba?\(\s*0|#0{3,6}|black/.test(bs)) say('FIX', 'neon-glow', i, 'Coloured glow around a box.');
-    if (/border-(?:left|inline-start)\s*:\s*[3-9]px\s+solid/.test(d) && !/blockquote|quote|\bnav\b|current|active|tree/i.test(sel)) say('FIX', 'side-stripe', i, 'A thick coloured stripe down one side of a box.');
+    if (/border-(?:left|inline-start)\s*:\s*[3-9]px\s+solid/.test(d) && !/blockquote|quote|\bnav\b|line|steps?\b|current|active|tree/i.test(sel)) say('FIX', 'side-stripe', i, 'A thick coloured stripe down one side of a box.');
     if (/border-radius\s*:\s*(?:1[6-9]|[2-9]\d)px/.test(d) && /box-shadow/.test(d) && /border\s*:\s*1px/.test(d)) say('LOOK', 'default-card', i, 'Rounded corner, hairline border and soft shadow together: the default card. Two of the three can go.');
     if (/transition\s*:\s*all\b|transition-property\s*:\s*all\b/.test(d)) say('FIX', 'transition-all', i, 'Name the properties that change; "all" also animates layout.');
     if (/transition[^;]*\b(?:width|height|top|left|right|bottom|margin|padding)\b/.test(d)) say('LOOK', 'layout-motion', i, 'Animating layout is slow. Use transform, clip-path or a grid row.');

@@ -1,0 +1,40 @@
+/* Theme: switchboard (handcraft design). Change values here, nowhere else. */
+:root {
+  color-scheme: light;
+
+  --paper: #b9c7c2;
+  --surface: #cfdad6;
+  --ink: #14211e;
+  --muted: #424f4c;
+  --accent: #c93113;          /* fills and large type only: 3.1:1 on paper */
+  --on-accent: #ffffff;
+  --accent-2: #f4d35e;        /* 1.2:1 on paper, decoration only */
+  --rule: color-mix(in srgb, var(--ink) 22%, transparent);
+  --focus: var(--ink);
+
+  --font-display: "Tektur", sans-serif;
+  --font-body: "Rethink Sans", system-ui, sans-serif;
+  --display-weight: 700;
+  --display-case: none;
+  --display-tracking: -0.03em;
+  --display-leading: 1;
+
+  --text-hero: clamp(2.5rem, 1.3rem + 5vw, 5.5rem);
+  --text-section: clamp(1.85rem, 1.2rem + 2.6vw, 3.5rem);
+  --text-title: clamp(1.2rem, 1.05rem + .6vw, 1.6rem);
+  --text-body: clamp(1rem, .96rem + .2vw, 1.125rem);
+  --text-small: .875rem;
+
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 24px;
+  --space-6: 32px; --space-7: 48px; --space-8: 72px;
+  --space-section: clamp(72px, 4rem + 6vw, 176px);
+  --edge: clamp(18px, 4vw, 64px);
+  --measure: 1320px;
+
+  --radius: 5px;
+  --radius-control: 5px;
+
+  --dur-enter: 300ms;
+  --dur-state: 90ms;
+  --ease: var(--ease-snap);
+}

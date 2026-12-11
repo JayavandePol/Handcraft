@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kabel: connect two tools with one cable</title>
+<meta name="description" content="Pull a cable from what happens to what should happen next. An example page made with the handcraft design skill.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tektur:wght@700&amp;family=Rethink+Sans:wght@400..700&amp;display=swap">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="../../plugins/design/skills/design/kit/base.css">
+<style>
+.wrap { max-width: var(--measure); margin-inline: auto; padding-inline: var(--edge); }
+.btn { display: inline-flex; align-items: center; min-height: 48px; padding: 10px 22px; border: 0; border-radius: var(--radius-control); background: var(--accent); color: var(--on-accent); font-weight: 700; text-decoration: none; box-shadow: 0 4px 0 #7d1c08; transition: transform var(--dur-press, 90ms), box-shadow var(--dur-press, 90ms); }
+.btn:active { transform: translateY(4px); box-shadow: 0 0 0 #7d1c08; }
+header .wrap { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-block: 18px; }
+.name { font: 700 1.5rem/1 var(--font-display); text-decoration: none; letter-spacing: -.02em; display: inline-flex; min-height: 44px; align-items: center; }
+
+/* ---- the board ----
+   handcraft-allow: colour-drift the board is drawn in CSS, so metal, bakelite and shadow need their own tones */
+.intro { display: grid; gap: 14px 48px; align-items: end; padding-block: clamp(12px, 3vh, 36px) 24px; }
+.intro h1 { font-size: clamp(2.1rem, 1.1rem + 3.6vw, 4.4rem); max-width: 17ch; }
+.intro p { font-size: 1.1rem; max-width: 36ch; }
+.board { position: relative; background: #1b2a27; color: #e9f0ed; border-radius: 10px; padding: clamp(14px, 2.2vw, 32px); box-shadow: inset 0 2px 0 #40544f, inset 0 -3px 0 #0b1412, 0 18px 0 -6px #8fa19b; user-select: none; }
+.board::before, .board::after { content: ""; position: absolute; width: 12px; height: 12px; top: 12px; border-radius: 50%; background: linear-gradient(40deg, #7e8d88 46%, #2a3835 46% 54%, #aebbb6 54%); }
+.board::before { left: 12px; } .board::after { right: 12px; }
+.jacks { display: grid; grid-template-columns: 1fr 1fr; gap: 0 28%; }
+.side h2 { font: 700 1rem/1.2 var(--font-body); letter-spacing: 0; margin-bottom: 12px; text-align: center; }
+.side ul { display: grid; gap: clamp(8px, 1.4vh, 16px); }
+.jack { width: 100%; display: flex; align-items: center; gap: 14px; padding: 4px; border: 0; background: none; text-align: left; touch-action: none; border-radius: 8px; }
+.jack b { flex: 1; padding: 7px 12px; background: #e9e4d2; color: #14211e; border-radius: 2px; font-weight: 700; line-height: 1.2; box-shadow: 0 1px 0 #0b1412; }
+.hole { flex: none; width: 54px; height: 54px; border-radius: 50%; background: radial-gradient(circle, #050908 0 25%, #8d9a95 27% 33%, #35433f 35% 46%, #c9d2ce 48% 60%, #75827d 64% 70%, transparent 71%); }
+.lamp { flex: none; width: 14px; height: 14px; border-radius: 50%; background: #43201a; box-shadow: inset 0 0 0 2px #0b1412; }
+.on > .lamp { background: #ffd95c; box-shadow: inset 0 0 0 2px #9a7a1c, inset 2px 2px 3px #fff; }
+.then .jack { flex-direction: row-reverse; } .then .jack b { text-align: right; }
+.jack:hover .hole, .jack[aria-pressed="true"] .hole { filter: brightness(1.25); }
+.board :focus-visible { outline-color: #f4d35e; }
+#cables { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.tape { margin-top: clamp(14px, 2vh, 22px); background: #f3efdf; color: #14211e; padding: 12px 18px; min-height: 100px; display: grid; align-content: center; gap: 2px; border-radius: 2px; }
+.tape p { max-width: none; } .tape p:not(:first-child) { color: #55615d; }
+.under { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between; padding-top: 34px; }
+
+/* ---- what travels ---- */
+section.part { padding-block: var(--space-section) 0; }
+.map { display: grid; gap: 0; margin-top: var(--space-6); }
+.map table { width: 100%; background: var(--surface); } .map caption { text-align: left; font-weight: 700; padding-bottom: 12px; }
+.map th, .map td { text-align: left; padding: 14px clamp(10px, 2vw, 24px); border-top: 2px solid var(--paper); vertical-align: top; } .map th { font-weight: 700; } .map td:nth-child(2) { background: var(--ink); color: #f4d35e; }
+.two { display: grid; gap: var(--space-5) var(--space-7); }
+
+/* ---- loose ---- */
+.loose { margin-top: var(--space-section); background: var(--accent-2); padding-block: var(--space-section); }
+.line { list-style: none; margin-top: var(--space-7); display: grid; gap: 0; border-left: 6px solid var(--ink); }
+.line li { padding: 0 0 28px 22px; position: relative; } .line li::before { content: ""; position: absolute; left: -15px; top: 6px; width: 24px; height: 24px; border-radius: 50%; background: var(--accent-2); border: 6px solid var(--ink); }
+.line b { display: block; font: 700 1.5rem/1.1 var(--font-display); }
+
+/* ---- price ---- */
+.price { display: grid; gap: var(--space-6); align-items: end; }
+.price output { display: block; font: 700 clamp(4.6rem, 2rem + 13vw, 13rem)/.82 var(--font-display); letter-spacing: -.06em; font-variant-numeric: tabular-nums; }
+.price label { display: block; font-weight: 700; font-size: 1.2rem; margin-bottom: 10px; }
+input[type=range] { appearance: none; width: 100%; height: 56px; background: none; margin: 0; cursor: pointer; }
+input[type=range]::-webkit-slider-runnable-track { height: 16px; border-radius: 8px; background: var(--ink); } input[type=range]::-moz-range-track { height: 16px; border-radius: 8px; background: var(--ink); }
+input[type=range]::-webkit-slider-thumb { appearance: none; width: 52px; height: 52px; margin-top: -18px; border-radius: 50%; border: 0; background: radial-gradient(circle, #7d1c08 0 18%, #c93113 20% 62%, #8f220b 64%); } input[type=range]::-moz-range-thumb { width: 52px; height: 52px; border-radius: 50%; border: 0; background: var(--accent); }
+footer { margin-top: var(--space-section); background: var(--ink); color: #e9f0ed; padding-block: var(--space-8) var(--space-6); }
+footer .fits { font: 700 clamp(1.5rem, 1rem + 2.2vw, 2.9rem)/1.18 var(--font-display); letter-spacing: -.03em; max-width: none; }
+footer .small { margin-top: var(--space-7); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; } footer a { display: inline-flex; align-items: center; min-height: 44px; }
+@media (min-width: 900px) { .intro { grid-template-columns: 1.7fr 1fr; } .two { grid-template-columns: 1fr 1.5fr; align-items: start; } .price { grid-template-columns: 1fr 1fr; }
+  .line { border-left: 0; border-top: 6px solid var(--ink); grid-template-columns: 1.5fr 1.2fr 1.8fr 2.2fr 1.8fr; } .line li { padding: 28px 18px 0 0; } .line li::before { left: -2px; top: -15px; } }
+@media (max-width: 640px) { .jacks { gap: 0 16%; } .jack { flex-direction: column !important; gap: 6px; align-items: center; } .jack b { text-align: center !important; width: 100%; font-size: .875rem; padding: 6px; flex: none; min-height: 46px; display: grid; place-items: center; } .lamp { position: absolute; opacity: 0; } .hole { width: 50px; height: 50px; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#board">Skip to the board</a>
+<header><div class="wrap"><a class="name" href="#top">Kabel</a><a class="btn" href="#price">What it costs</a></div></header>
+<main id="top">
+  <div class="wrap">
+    <div class="intro"><h1>Pull a cable from what happens to what comes next</h1><p>Drag from a hole on the left to a hole on the right. That is the whole program. It works with two taps too.</p></div>
+    <div class="board" id="board">
+      <div class="jacks">
+        <div class="side when"><h2 id="w">When</h2><ul id="when" aria-labelledby="w"></ul></div>
+        <div class="side then"><h2 id="t">Then</h2><ul id="then" aria-labelledby="t"></ul></div>
+      </div>
+      <noscript><p style="padding:14px 0">Orders, forms, invoices and meetings on the left; labels, chat, spreadsheets and mail on the right. The board itself needs script.</p></noscript>
+      <div class="tape" id="tape" aria-live="polite"><p>When an order comes in, print the address label.</p></div>
+      <svg id="cables" aria-hidden="true"><defs><filter id="soft" x="-20%" y="-20%" width="140%" height="160%"><feGaussianBlur stdDeviation="5"/></filter></defs><g id="shade" filter="url(#soft)" opacity=".5"></g><g id="wires"></g></svg>
+    </div>
+    <div class="under"><p>Two cables are free, for as long as you like.</p><button class="btn" id="test">Send a test order through</button></div>
+  </div>
+
+  <section class="part"><div class="wrap two">
+    <div><h2>What goes in, and what comes out</h2><p style="margin-top:18px">Every cable shows its fields side by side. Drag one onto the other if Kabel guessed wrong. Nothing else is sent.</p></div>
+    <div class="map"><table><caption>Order 1042, on its way to the label printer</caption><thead><tr><th scope="col">In the shop</th><th scope="col">On the label</th></tr></thead><tbody><tr><td>shipping_name</td><td>M. de Wit</td></tr><tr><td>street, number</td><td>Oude Gracht 112</td></tr><tr><td>postcode, city</td><td>3511 AW Utrecht</td></tr><tr><td>phone</td><td>left out, you switched this off</td></tr></tbody></table></div>
+  </div></section>
+
+  <section class="loose"><div class="wrap"><h2>When a cable comes loose, you hear it before your customer does</h2>
+    <ol class="line"><li><b>At once</b>The lamp goes out and the order waits in line.</li><li><b>1 minute</b>First new attempt.</li><li><b>10 minutes</b>Second attempt, and a message to you.</li><li><b>1 hour</b>Last attempt. After that nothing is thrown away.</li><li><b>Your turn</b>Plug it in again and the line empties in order.</li></ol></div></section>
+
+  <section class="part" id="price"><div class="wrap price">
+    <div><h2>You pay per cable</h2><p style="margin:18px 0 30px">The first two are free. Each one after that is €3 a month, however much goes through it.</p><label for="n">Cables: <span id="many">6</span></label><input id="n" type="range" min="1" max="40" value="6"></div>
+    <div><output id="sum" for="n">€12</output><p>a month, and you can stop at any time.</p></div>
+  </div></section>
+</main>
+<footer><div class="wrap"><p class="fits">Fits web shops, mailboxes, calendars, spreadsheets, printers, tills, forms, phones, and the thing your cousin built.</p>
+  <div class="small"><span>Kabel does not exist. It is an example made with the handcraft design skill.</span><a href="https://github.com/JayavandePol/Handcraft">See how it was made</a></div></div></footer>
+
+<script type="module">
+const when = [['An order comes in', 'When an order comes in'], ['A form is filled in', 'When somebody fills in a form'], ['An invoice is paid', 'When an invoice is paid'], ['A meeting is moved', 'When a meeting is moved']];
+const then = [['Print a label', 'print the address label', 'the label is printed'], ['Tell the team', 'tell the team in the chat', 'the team knows'], ['Add a row', 'add a row to the spreadsheet', 'there is a new row in the spreadsheet'], ['Send a thank you', 'send a thank-you mail', 'the thank-you is in the mail']];
+const colours = ['#e5482a', '#f4d35e', '#5fb0a0', '#f0ece0', '#e79ab0', '#6d9be0'];
+const $ = (s) => document.querySelector(s), board = $('#board'), svg = 'http://www.w3.org/2000/svg', calm = matchMedia('(prefers-reduced-motion: reduce)');
+const make = (list, host, kind) => list.map(([label], i) => { const li = document.createElement('li'), b = document.createElement('button'); b.className = 'jack'; b.type = 'button'; b.dataset.kind = kind; b.dataset.i = i; b.innerHTML = `<span class="lamp"></span><b>${label}</b><span class="hole"></span>`; b.setAttribute('aria-pressed', 'false'); li.append(b); host.append(li); return b; });
+const left = make(when, $('#when'), 'when'), right = make(then, $('#then'), 'then');
+
+/* ---- cables: a chain of points that hangs, swings and comes to rest ---- */
+const N = 16, cables = []; let raf = 0, colour = 0;
+const hole = (b) => { const r = b.querySelector('.hole').getBoundingClientRect(), o = board.getBoundingClientRect(); return { x: r.left + r.width / 2 - o.left, y: r.top + r.height / 2 - o.top }; };
+const el = (tag, at, host) => { const e = document.createElementNS(svg, tag); for (const k in at) e.setAttribute(k, at[k]); host.append(e); return e; };
+function cable(from, to, end) {
+  const c = { from, to, hue: colours[colour++ % colours.length], end: end || hole(to || from) };
+  const a = hole(from); c.p = Array.from({ length: N }, (_, i) => { const u = i / (N - 1), x = a.x + (c.end.x - a.x) * u, y = a.y + (c.end.y - a.y) * u + Math.sin(u * Math.PI) * 30; return { x, y, px: x, py: y }; });
+  c.shade = el('path', { fill: 'none', stroke: '#000', 'stroke-width': 10, 'stroke-linecap': 'round' }, $('#shade'));
+  c.g = el('g', {}, $('#wires')); const w = (s, sw, o = 1) => el('path', { fill: 'none', stroke: s, 'stroke-width': sw, 'stroke-linecap': 'round', opacity: o }, c.g);
+  c.lines = [w('#0b1412', 13), w(c.hue, 10), w('#fff', 2.4, 0.45)];
+  c.plugs = [0, 1].map(() => { const g = el('g', {}, c.g); el('circle', { r: 20, fill: '#0b1412' }, g); el('circle', { r: 18, fill: c.hue }, g); el('circle', { r: 18, fill: 'none', stroke: '#000', 'stroke-opacity': 0.25, 'stroke-width': 5 }, g); el('path', { d: 'M-11,-7 A13,13 0 0 1 4,-12.5', stroke: '#fff', 'stroke-opacity': 0.6, 'stroke-width': 3, fill: 'none', 'stroke-linecap': 'round' }, g); el('circle', { r: 7, fill: '#000', opacity: 0.28 }, g); return g; });
+  cables.push(c); return c;
+}
+const remove = (c) => { c.g.remove(); c.shade.remove(); cables.splice(cables.indexOf(c), 1); };
+function physics(c) {
+  const a = hole(c.from), b = c.to ? hole(c.to) : c.end, far = Math.hypot(b.x - a.x, b.y - a.y), rest = (far * 1.04 + Math.min(60, far * 0.18)) / (N - 1); let move = 0;
+  for (const p of c.p) { const vx = (p.x - p.px) * 0.94, vy = (p.y - p.py) * 0.94; p.px = p.x; p.py = p.y; p.x += vx; p.y += vy + 0.9; move = Math.max(move, Math.abs(vx) + Math.abs(vy)); }
+  for (let k = 0; k < 14; k++) { for (let i = 0; i < N - 1; i++) { const p = c.p[i], q = c.p[i + 1], dx = q.x - p.x, dy = q.y - p.y, d = Math.hypot(dx, dy) || 1, f = (d - rest) / d / 2; p.x += dx * f; p.y += dy * f; q.x -= dx * f; q.y -= dy * f; } Object.assign(c.p[0], a); Object.assign(c.p[N - 1], b); }
+  return move;
+}
+function paint(c) {
+  const p = c.p; let d = `M${p[0].x},${p[0].y}`; for (let i = 1; i < N - 1; i++) d += ` Q${p[i].x.toFixed(1)},${p[i].y.toFixed(1)} ${((p[i].x + p[i + 1].x) / 2).toFixed(1)},${((p[i].y + p[i + 1].y) / 2).toFixed(1)}`; d += ` L${p[N - 1].x},${p[N - 1].y}`;
+  c.lines[0].setAttribute('d', d); c.lines[1].setAttribute('d', d); c.lines[2].setAttribute('d', d); c.lines[2].setAttribute('transform', 'translate(-1.5 -2.5)'); c.shade.setAttribute('d', d); c.shade.setAttribute('transform', 'translate(8 20)');
+  c.plugs[0].setAttribute('transform', `translate(${p[0].x} ${p[0].y})`); c.plugs[1].setAttribute('transform', `translate(${p[N - 1].x} ${p[N - 1].y})`);
+}
+let quiet = 0;
+const tick = () => { raf = 0; let m = 0; for (const c of cables) { m = Math.max(m, physics(c)); paint(c); } quiet = m < 0.06 ? quiet + 1 : 0; if (quiet < 20) raf = requestAnimationFrame(tick); };
+const wake = () => { quiet = 0; if (calm.matches) { for (const c of cables) { for (let i = 0; i < 240; i++) physics(c); paint(c); } } else raf ||= requestAnimationFrame(tick); };
+
+/* ---- plugging in ---- */
+let held = null, armed = false;
+const say = (t) => { const p = document.createElement('p'); p.textContent = t; $('#tape').prepend(p); while ($('#tape').children.length > 3) $('#tape').lastChild.remove(); };
+const lamps = () => { for (const b of [...left, ...right]) { const on = cables.some((c) => c.to && (c.from === b || c.to === b)); b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on || held?.from === b)); } };
+function connect(c, to) { cables.filter((x) => x !== c && (x.to === to)).forEach(remove); c.to = to; held = null; armed = false; say(`${when[c.from.dataset.i][1]}, ${then[to.dataset.i][1]}.`); lamps(); wake(); }
+const drop = () => { if (held) remove(held); held = null; armed = false; lamps(); wake(); };
+const local = (e) => { const o = board.getBoundingClientRect(); return { x: e.clientX - o.left, y: e.clientY - o.top }; };
+board.addEventListener('pointerdown', (e) => {
+  const b = e.target.closest('.jack'); if (!b) return; e.preventDefault(); b.focus({ preventScroll: true });
+  if (b.dataset.kind === 'then') { if (held) return connect(held, b); const c = cables.find((x) => x.to === b); if (c) { c.to = null; c.end = local(e); held = c; lamps(); wake(); } return; }
+  if (held) drop(); const h = hole(b); held = cable(b, null, { x: h.x + 40, y: h.y + 70 }); lamps(); wake();
+});
+addEventListener('pointermove', (e) => { if (held && e.buttons) { held.end = local(e); wake(); } });
+addEventListener('pointerup', (e) => { if (!held) return; const b = document.elementFromPoint(e.clientX, e.clientY)?.closest?.('.jack'); if (b?.dataset.kind === 'then') return connect(held, b); if (b === held.from) { armed = true; const h = hole(b); held.end = { x: h.x + 40, y: h.y + 70 }; return wake(); } if (!armed || !b) drop(); });
+board.addEventListener('keydown', (e) => { const b = e.target.closest('.jack'); if (e.key === 'Escape') return drop(); if (!b || (e.key !== 'Enter' && e.key !== ' ')) return; e.preventDefault();
+  if (b.dataset.kind === 'when') { if (held) drop(); const h = hole(b); held = cable(b, null, { x: h.x + 40, y: h.y + 70 }); armed = true; lamps(); say(`Cable in "${when[b.dataset.i][0]}". Now choose a hole on the right.`); wake(); }
+  else if (held) connect(held, b); else { const c = cables.find((x) => x.to === b); if (c) { remove(c); lamps(); say(`"${then[b.dataset.i][0]}" is unplugged.`); wake(); } } });
+
+cable(left[0], right[0]); cable(left[2], right[3]); lamps(); document.fonts.ready.then(wake);
+new ResizeObserver(wake).observe(board);
+
+let order = 1042;
+$('#test').onclick = () => { const live = cables.filter((c) => c.from === left[0] && c.to); if (!live.length) return say('Nothing is plugged into "An order comes in" yet.'); order++;
+  for (const c of live) { say(`Order ${order} went through: ${then[c.to.dataset.i][2]}.`); if (calm.matches) continue; const dot = el('circle', { r: 8, fill: '#fff' }, c.g), len = c.lines[1].getTotalLength(), t0 = performance.now(); const go = (t) => { const u = (t - t0) / 700; if (u >= 1) { dot.remove(); for (const p of c.p.slice(-5)) p.y += 6; return wake(); } const q = c.lines[1].getPointAtLength(len * u); dot.setAttribute('cx', q.x); dot.setAttribute('cy', q.y); requestAnimationFrame(go); }; requestAnimationFrame(go); } };
+$('#n').oninput = (e) => { const n = +e.target.value; $('#many').textContent = n; $('#sum').textContent = n <= 2 ? '€0' : `€${(n - 2) * 3}`; };
+</script>
+</body>
+</html>
