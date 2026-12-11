@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eighty-Eight: piano lessons from the first eight notes</title>
+<meta name="description" content="A small piano school. Play the real keys inside a photo of an open piano, and find the scale every pianist learns first. A design from the skill; the school is invented.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant:wght@500;600;700&amp;family=Golos+Text:wght@400;500;700&amp;display=swap">
+<link rel="stylesheet" href="../../kit/base.css">
+<style>
+:root {
+  --paper: #0e0d0c; --surface: #191715; --ink: #f2eee6; --muted: #b9b1a4; --accent: #d7b46a; --on-accent: #17130c; --focus: #d7b46a;
+  --font-display: "Cormorant", Georgia, serif; --font-body: "Golos Text", system-ui, sans-serif; --display-weight: 600; --display-tracking: -.01em; --display-leading: .95; --text-body: 1.0625rem; --edge: clamp(18px, 4vw, 64px);
+  --light: #efeeea; --dark-ink: #171512;
+}
+body { background: var(--paper); color: var(--ink); }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 6px 24px; border: 0; background: var(--accent); color: var(--on-accent); font-weight: 700; text-decoration: none; cursor: pointer; } .btn:hover { background: #e6c983; } .btn:active { translate: 0 2px; }
+/* the hand: black ground on the left for the words, the photo on the right, the hand reaching across to them */
+.open { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr); min-height: 100svh; }
+.open > img { grid-column: 2; grid-row: 1 / 3; width: 100%; height: 100%; object-fit: cover; object-position: 30% 50%; -webkit-mask-image: linear-gradient(90deg, transparent, #000 18%); mask-image: linear-gradient(90deg, transparent, #000 18%); }
+.open nav { grid-column: 1 / -1; grid-row: 1; z-index: 1; align-self: start; display: flex; gap: 22px; align-items: center; min-height: 72px; padding: 0 var(--edge); }
+.open nav a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 500; text-decoration: none; } .open nav a:first-child { margin-right: auto; font: 700 1.625rem/1 var(--font-display); } .open nav a:hover { text-decoration: underline; text-underline-offset: .25em; }
+.open .say { grid-column: 1; grid-row: 1 / 3; align-self: center; z-index: 1; padding: 96px 0 64px var(--edge); }
+.open h1 { font-size: clamp(3rem, 1rem + 3.8vw, 6rem); max-width: 11ch; }
+.open .say p { margin-top: 20px; max-width: 32ch; font-size: 1.125rem; line-height: 1.55; color: var(--muted); }
+.open .say .btn { margin-top: 26px; }
+/* the inside: the open piano, and every key in the photo can be played */
+.inside { background: var(--paper); padding-bottom: clamp(48px, 6vw, 96px); }
+.inside .head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px 48px; align-items: end; padding: clamp(64px, 8vw, 120px) var(--edge) 32px; }
+.inside h2 { font-size: clamp(2.5rem, 1rem + 3.6vw, 5rem); max-width: 12ch; }
+.inside .head p { max-width: 44ch; line-height: 1.55; color: var(--muted); }
+/* the box shows the lower half of the photo, hammers and keys; photo and keys stay locked together at the bottom */
+.piano { position: relative; aspect-ratio: 1600 / 600; overflow: clip; }
+.piano img, .piano svg { position: absolute; left: 0; bottom: 0; width: 100%; max-width: none; height: auto; aspect-ratio: 1600 / 1067; }
+.piano svg { touch-action: none; }
+.piano polygon { fill: transparent; stroke: none; cursor: pointer; outline: none; }
+.piano polygon.w:hover { fill: rgb(215 180 106 / .18); } .piano polygon.b:hover { fill: rgb(215 180 106 / .32); }
+.piano polygon.on { fill: rgb(215 180 106 / .55); }
+.piano polygon:focus-visible { stroke: var(--accent); stroke-width: 4; }
+.piano text { fill: var(--dark-ink); font: 700 22px var(--font-body); pointer-events: none; text-anchor: middle; }
+.read { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px 32px; align-items: center; padding: 22px var(--edge) 0; }
+.played { display: flex; flex-wrap: wrap; gap: 6px; min-height: 44px; margin: 0; padding: 0; list-style: none; }
+.played li { display: grid; place-items: center; min-width: 44px; height: 44px; padding: 0 8px; border: 1px solid #4a443c; font-weight: 700; }
+.played li.ok { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.read .msg { grid-column: 1 / -1; min-height: 3em; font-size: 1.125rem; line-height: 1.5; }
+.read button { min-height: 44px; padding: 0 16px; border: 1px solid #4a443c; background: transparent; color: var(--ink); font: 500 1rem var(--font-body); cursor: pointer; } .read button:hover { border-color: var(--ink); }
+.keys-hint { font-size: .9375rem; color: var(--muted); }
+/* the lessons: one room, on light paper */
+.room { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); background: var(--light); color: var(--dark-ink); }
+.room img { width: 100%; height: 100%; min-height: 520px; object-fit: cover; object-position: 70% 50%; }
+.room .t { padding: clamp(48px, 6vw, 104px) var(--edge); }
+.room h2 { font-size: clamp(2.5rem, 1rem + 3.2vw, 4.5rem); max-width: 11ch; }
+.room .lede { margin-top: 14px; max-width: 42ch; line-height: 1.55; color: #4e4940; }
+.room dl { display: grid; grid-template-columns: 1fr auto; margin: 28px 0 0; border-top: 1px solid var(--dark-ink); }
+.room dt, .room dd { padding: 14px 0; border-bottom: 1px solid #c9c5bd; } .room dd { margin: 0; font: 700 1.75rem/1 var(--font-display); } .room dt small { display: block; color: #5a554b; font-size: .9375rem; }
+.room .btn { margin-top: 26px; background: var(--dark-ink); color: var(--light); } .room .btn:hover { background: #3a352d; }
+footer { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px 48px; padding: clamp(56px, 7vw, 104px) var(--edge) 36px; background: var(--paper); }
+footer .big { font: 600 clamp(2.25rem, 1rem + 3vw, 4rem)/1 var(--font-display); max-width: 14ch; }
+footer p { color: var(--muted); line-height: 1.55; } footer .end { grid-column: 1 / -1; padding-top: 18px; border-top: 1px solid #3a352f; font-size: .9375rem; }
+@media (max-width: 860px) {
+  .open { grid-template-columns: 1fr; grid-template-rows: auto auto 46svh; min-height: 0; }
+  .open nav { grid-row: 1; } .open nav a:not(:first-child):not(:last-child) { display: none; }
+  .open .say { grid-column: 1; grid-row: 2; padding: 4px var(--edge) 4px; } .open h1 { font-size: clamp(2.5rem, 1rem + 6vw, 3.25rem); }
+  .open > img { grid-column: 1; grid-row: 3; -webkit-mask-image: linear-gradient(180deg, transparent, #000 22%); mask-image: linear-gradient(180deg, transparent, #000 22%); object-position: 62% 50%; }
+  .open .say p { margin-top: 12px; } .open .say .btn { margin-top: 16px; }
+  .inside .head { grid-template-columns: 1fr; }
+  .piano { aspect-ratio: auto; height: 66vw; } /* the keys at the size of a finger: the photo wider than the screen */
+  .piano img, .piano svg { left: -6%; width: 176%; }
+  .read { grid-template-columns: 1fr; } .keys-hint { display: none; }
+  .room { grid-template-columns: 1fr; } .room img { min-height: 0; height: 70vw; }
+  footer { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the piano</a>
+<header class="open">
+  <nav aria-label="Main"><a href="#main">Eighty-Eight</a><a href="#main">Play</a><a href="#lessons">Lessons</a></nav>
+  <img src="photo/hand.webp" srcset="photo/hand-s.webp 900w, photo/hand.webp 1800w" sizes="(max-width: 860px) 100vw, 60vw" width="1800" height="1200" alt="A hand in a dark room resting its fingers on the keys of a piano, lit from one side.">
+  <div class="say">
+    <h1>Every pianist started with the same eight notes</h1>
+    <p>Piano lessons in one quiet room, for adults and for children from seven. The first half hour is free, and it starts where everyone starts.</p>
+    <a class="btn" href="#main">Play the eight notes</a>
+  </div>
+</header>
+<main id="main">
+  <section class="inside" aria-labelledby="in-h">
+    <div class="head">
+      <h2 id="in-h">The keys in this photo play</h2>
+      <p>This is the piano in our room with its lid off. Press its keys, or type A to K on a keyboard. Play the white keys from any C up to the next C and you have played the first scale we teach.</p>
+    </div>
+    <div class="piano" id="piano">
+      <img src="photo/inside.webp" srcset="photo/inside-s.webp 900w, photo/inside.webp 1600w" sizes="(max-width: 860px) 176vw, 100vw" width="1600" height="1067" alt="Inside an open upright piano: rows of felt hammers and strings above the black and white keys.">
+      <svg viewBox="0 0 1600 1067" id="keys" role="group" aria-label="Piano keys, middle C to F two octaves up"></svg>
+    </div>
+    <div class="read">
+      <ol class="played" id="played" aria-label="Notes you played"></ol>
+      <p><button type="button" id="again">Start again</button></p>
+      <p class="msg" id="msg" aria-live="polite">Nothing played yet. Middle C is the white key marked C.</p>
+    </div>
+  </section>
+  <section class="room" id="lessons" aria-labelledby="room-h">
+    <img src="photo/room.webp" srcset="photo/room-s.webp 900w, photo/room.webp 1600w" sizes="(max-width: 860px) 100vw, 52vw" width="1600" height="1037" alt="A bright room with an upright piano with its front panel open, a leather lounge chair and a red rug." loading="lazy">
+    <div class="t">
+      <h2 id="room-h">One room, one piano, one teacher at a time</h2>
+      <p class="lede">Lessons run Monday to Saturday, from nine in the morning until nine at night. You keep the same weekly time and the same teacher.</p>
+      <dl>
+        <dt>Trial lesson<small>30 minutes, once</small></dt><dd>free</dd>
+        <dt>Half hour<small>for beginners and children</small></dt><dd>€26</dd>
+        <dt>Three quarters<small>from the second year</small></dt><dd>€36</dd>
+        <dt>Full hour<small>for exams and adults who practise</small></dt><dd>€46</dd>
+      </dl>
+      <a class="btn" href="#main">Book the free half hour</a>
+    </div>
+  </section>
+</main>
+<footer>
+  <p class="big">Practise ten minutes a day, not an hour on Sunday</p>
+  <p>Kerkstraat 12, first floor, the door with the brass plate. No piano at home yet? We rent a digital one for €18 a month.</p>
+  <p class="end">Eighty-Eight does not exist. Made as a design for the skill, with photos that are free to use.</p>
+</footer>
+<noscript><p style="padding: 16px var(--edge)">Without JavaScript the keys in the photo stay silent. The first scale is C, D, E, F, G, A, B and C again.</p></noscript>
+<script type="module">
+const $ = (s) => document.querySelector(s);
+// the photo's perspective, measured on the photo: each white key has a straight front face from FRONT up to its lip,
+// then its top runs back towards a point above x0; the black keys sit higher and have their own, gentler slope
+const FRONT = 1067, LIP = 1020, TOP = 835, X0 = 780, W = 77.6, FIRST = 145.4, BF = 950, BB = 835;
+// the black keys' front ends, measured one by one on the photo at y 950, from C sharp 4 to D sharp 6
+const BLACK = [300, 373, 493, 578, 649, 770, 850, 970, 1047, 1125, 1246, 1329];
+const wx = (x, y) => X0 + (x - X0) * (1 - (LIP - y) * .13 / 70);
+const NAMES = ['C', 'D', 'E', 'F', 'G', 'A', 'B'], SEMI = [0, 2, 4, 5, 7, 9, 11];
+const svg = $('#keys'), NS = 'http://www.w3.org/2000/svg', keys = [];
+const poly = (pts, cls, midi, name) => {
+  const p = document.createElementNS(NS, 'polygon');
+  p.setAttribute('points', pts.map((q) => q.map((v) => v.toFixed(1)).join(',')).join(' '));
+  p.setAttribute('class', cls); p.setAttribute('tabindex', '0'); p.setAttribute('role', 'button'); p.setAttribute('aria-label', name);
+  p.dataset.midi = midi; p.dataset.name = name; keys.push(p); return p;
+};
+const whites = [], blacks = [];
+for (let i = 0; i < 18; i++) {
+  const a = FIRST + i * W, b = a + W, oct = 4 + Math.floor(i / 7), n = NAMES[i % 7], midi = 12 * (oct + 1) + SEMI[i % 7];
+  whites.push(poly([[a, FRONT], [b, FRONT], [b, LIP], [wx(b, TOP), TOP], [wx(a, TOP), TOP], [a, LIP]], 'w', midi, n + oct));
+  if (!['E', 'B'].includes(n) && i < 17) {
+    const xf = BLACK[blacks.length], xb = X0 + (xf - X0) * .816;
+    blacks.push(poly([[xb - 17, BB], [xb + 17, BB], [xf + 21, BF], [xf - 21, BF]], 'b', midi + 1, n + '♯' + oct));
+  }
+}
+whites.forEach((p) => svg.append(p)); blacks.forEach((p) => svg.append(p));
+// a small C on each C, low on the white key, so middle C can be found
+whites.forEach((p, i) => { if (i % 7 === 0) { const t = document.createElementNS(NS, 'text'); t.setAttribute('x', FIRST + i * W + W / 2); t.setAttribute('y', 1040); t.textContent = 'C'; svg.append(t); } });
+// sound: two oscillators with a fast attack and a slow fall, close enough to a struck string
+let ctx;
+function play(midi) {
+  ctx ??= new AudioContext();
+  const f = 440 * 2 ** ((midi - 69) / 12), t = ctx.currentTime, g = ctx.createGain();
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.32, t + .008); g.gain.exponentialRampToValueAtTime(.001, t + 1.8);
+  g.connect(ctx.destination);
+  for (const [type, mul, vol] of [['triangle', 1, 1], ['sine', 2, .35], ['sine', 3, .12]]) {
+    const o = ctx.createOscillator(), v = ctx.createGain(); o.type = type; o.frequency.value = f * mul; v.gain.value = vol;
+    o.connect(v).connect(g); o.start(t); o.stop(t + 1.9);
+  }
+}
+const played = [], list = $('#played'), msg = $('#msg');
+const MAJOR = [0, 2, 4, 5, 7, 9, 11, 12];
+function press(p) {
+  const midi = +p.dataset.midi;
+  try { play(midi); } catch { /* no sound here; the notes still count */ }
+  p.classList.add('on'); setTimeout(() => p.classList.remove('on'), 220);
+  played.push({ midi, name: p.dataset.name }); if (played.length > 12) played.shift();
+  const last = played.slice(-8), base = last[0]?.midi;
+  const scale = last.length === 8 && base % 12 === 0 && last.every((n, i) => n.midi - base === MAJOR[i]);
+  list.innerHTML = played.map((n, i) => `<li class="${scale && i >= played.length - 8 ? 'ok' : ''}">${n.name.replace(/\d/, '')}</li>`).join('');
+  if (scale) msg.textContent = `That is C major, from ${last[0].name} to ${last[7].name}: the first scale we teach. In the trial lesson we play it with both hands.`;
+  else if (played.length === 1) msg.textContent = `${p.dataset.name.replace('♯', ' sharp ')}. Now find a C and climb the white keys to the next one.`;
+  else msg.textContent = `${played.length >= 12 ? 'The last twelve notes. ' : ''}A scale is eight white keys from one C up to the next, without skipping one.`;
+}
+let down = false;
+svg.addEventListener('pointerdown', (e) => { const p = e.target.closest('polygon'); if (!p) return; down = true; svg.releasePointerCapture?.(e.pointerId); press(p); });
+svg.addEventListener('pointerover', (e) => { if (!down) return; const p = e.target.closest('polygon'); if (p) press(p); });
+addEventListener('pointerup', () => { down = false; });
+svg.addEventListener('keydown', (e) => { const p = e.target.closest('polygon'); if (p && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); press(p); } });
+// a computer keyboard: A S D F G H J K are the white keys from middle C, W E T Y U the black ones
+const MAP = { a: 'C4', s: 'D4', d: 'E4', f: 'F4', g: 'G4', h: 'A4', j: 'B4', k: 'C5', w: 'C♯4', e: 'D♯4', t: 'F♯4', y: 'G♯4', u: 'A♯4' };
+addEventListener('keydown', (e) => {
+  if (e.repeat || e.metaKey || e.ctrlKey || e.altKey || /input|textarea|select/i.test(document.activeElement?.tagName ?? '')) return;
+  const name = MAP[e.key.toLowerCase()]; if (!name) return;
+  const sec = $('.inside').getBoundingClientRect(); if (sec.bottom < 0 || sec.top > innerHeight) return;
+  press(keys.find((p) => p.dataset.name === name));
+});
+$('#again').addEventListener('click', () => { played.length = 0; list.innerHTML = ''; msg.textContent = 'Nothing played yet. Middle C is the white key marked C.'; });
+</script>
+</body>
+</html>
