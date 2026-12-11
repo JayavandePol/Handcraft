@@ -1,0 +1,18 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "handcraft",
+  "owner": {
+    "name": "JayavandePol"
+  },
+  "metadata": {
+    "description": "A growing set of handmade skills for Claude Code."
+  },
+  "plugins": [
+    {
+      "name": "design",
+      "source": "./plugins/design",
+      "description": "Design interfaces with a point of view, from first direction to final check.",
+      "category": "design"
+    }
+  ]
+}

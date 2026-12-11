@@ -1,0 +1,12 @@
+{
+  "name": "design",
+  "version": "0.1.0",
+  "description": "Design interfaces with a point of view, from first direction to final check.",
+  "author": {
+    "name": "JayavandePol"
+  },
+  "homepage": "https://github.com/JayavandePol/Handcraft",
+  "repository": "https://github.com/JayavandePol/Handcraft",
+  "license": "MIT",
+  "keywords": ["design", "ui", "frontend"]
+}
