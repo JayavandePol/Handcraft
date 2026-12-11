@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 420" role="img" aria-label="handcraft">
+  <title>handcraft</title>
+  <defs>
+    <path id="h" d="M0 60V300M0 225V217A50 50 0 0 1 100 217V300"/>
+    <path id="a" d="M116 225A58 58 0 1 1 0 225A58 58 0 1 1 116 225M116 150V300"/>
+    <path id="n" d="M0 150V300M0 225V217A50 50 0 0 1 100 217V300"/>
+    <path id="d" d="M116 225A58 58 0 1 1 0 225A58 58 0 1 1 116 225M116 60V300"/>
+    <path id="c" d="M101.500 186.200A58 58 0 1 0 101.500 263.800"/>
+    <path id="r" d="M0 150V300M0 225A58 58 0 0 1 58 167H70"/>
+    <path id="f" d="M66 77H52A52 52 0 0 0 0 129V300M-34 167H58"/>
+    <path id="t" d="M0 100V231A52 52 0 0 0 52 283H64M-34 167H58"/>
+  </defs>
+  <rect width="1280" height="420" rx="24" fill="#1f5f50"/>
+  <path d="M40 40V360M80 40V360M120 40V360M160 40V360M200 40V360M240 40V360M280 40V360M320 40V360M360 40V360M400 40V360M440 40V360M480 40V360M520 40V360M560 40V360M600 40V360M640 40V360M680 40V360M720 40V360M760 40V360M800 40V360M840 40V360M880 40V360M920 40V360M960 40V360M1000 40V360M1040 40V360M1080 40V360M1120 40V360M1160 40V360M1200 40V360M1240 40V360M40 40H1240M40 80H1240M40 120H1240M40 160H1240M40 200H1240M40 240H1240M40 280H1240M40 320H1240M40 360H1240" stroke="#d8ecc4" stroke-opacity=".17" fill="none"/>
+  <path d="M40 360L360 40M1240 360L920 40" stroke="#d8ecc4" stroke-opacity=".3" fill="none"/>
+  <path d="M40 360v14M48 360v7M56 360v7M64 360v7M72 360v7M80 360v14M88 360v7M96 360v7M104 360v7M112 360v7M120 360v14M128 360v7M136 360v7M144 360v7M152 360v7M160 360v14M168 360v7M176 360v7M184 360v7M192 360v7M200 360v14M208 360v7M216 360v7M224 360v7M232 360v7M240 360v14M248 360v7M256 360v7M264 360v7M272 360v7M280 360v14M288 360v7M296 360v7M304 360v7M312 360v7M320 360v14M328 360v7M336 360v7M344 360v7M352 360v7M360 360v14M368 360v7M376 360v7M384 360v7M392 360v7M400 360v14M408 360v7M416 360v7M424 360v7M432 360v7M440 360v14M448 360v7M456 360v7M464 360v7M472 360v7M480 360v14M488 360v7M496 360v7M504 360v7M512 360v7M520 360v14M528 360v7M536 360v7M544 360v7M552 360v7M560 360v14M568 360v7M576 360v7M584 360v7M592 360v7M600 360v14M608 360v7M616 360v7M624 360v7M632 360v7M640 360v14M648 360v7M656 360v7M664 360v7M672 360v7M680 360v14M688 360v7M696 360v7M704 360v7M712 360v7M720 360v14M728 360v7M736 360v7M744 360v7M752 360v7M760 360v14M768 360v7M776 360v7M784 360v7M792 360v7M800 360v14M808 360v7M816 360v7M824 360v7M832 360v7M840 360v14M848 360v7M856 360v7M864 360v7M872 360v7M880 360v14M888 360v7M896 360v7M904 360v7M912 360v7M920 360v14M928 360v7M936 360v7M944 360v7M952 360v7M960 360v14M968 360v7M976 360v7M984 360v7M992 360v7M1000 360v14M1008 360v7M1016 360v7M1024 360v7M1032 360v7M1040 360v14M1048 360v7M1056 360v7M1064 360v7M1072 360v7M1080 360v14M1088 360v7M1096 360v7M1104 360v7M1112 360v7M1120 360v14M1128 360v7M1136 360v7M1144 360v7M1152 360v7M1160 360v14M1168 360v7M1176 360v7M1184 360v7M1192 360v7M1200 360v14M1208 360v7M1216 360v7M1224 360v7M1232 360v7M1240 360v14" stroke="#d8ecc4" stroke-opacity=".6" fill="none"/>
+  <g fill="#d8ecc4" fill-opacity=".75" font-family="Helvetica, Arial, sans-serif" font-size="15" text-anchor="middle"><text x="40" y="396">0</text><text x="240" y="396">5</text><text x="440" y="396">10</text><text x="640" y="396">15</text><text x="840" y="396">20</text><text x="1040" y="396">25</text><text x="1240" y="396">30</text></g>
+  <g fill="none" stroke-width="34" transform="translate(93.9 55.2) scale(0.86)">
+    <g stroke="#0c3329" opacity=".45">
+      <use href="#h" transform="translate(22 7) rotate(-1.4 50 225)"/>
+      <use href="#a" transform="translate(173 9) rotate(1.1 58 225)"/>
+      <use href="#n" transform="translate(340 6) rotate(-0.6 50 225)"/>
+      <use href="#d" transform="translate(491 7) rotate(1.6 58 225)"/>
+      <use href="#c" transform="translate(658 8) rotate(-1.8 48.5 225)"/>
+      <use href="#r" transform="translate(806 5) rotate(0.9 26.5 225)"/>
+      <use href="#a" transform="translate(910 8) rotate(-1 58 225)"/>
+      <use href="#f" transform="translate(1094 7) rotate(1.3 16 225)"/>
+      <use href="#t" transform="translate(1211 8) rotate(-1.5 15 225)"/>
+    </g>
+    <g>
+      <use href="#h" stroke="#fbfaf4" transform="translate(17 0) rotate(-1.4 50 225)"/>
+      <use href="#a" stroke="#fbfaf4" transform="translate(168 2) rotate(1.1 58 225)"/>
+      <use href="#n" stroke="#fbfaf4" transform="translate(335 -1) rotate(-0.6 50 225)"/>
+      <use href="#d" stroke="#fbfaf4" transform="translate(486 0) rotate(1.6 58 225)"/>
+      <use href="#c" stroke="#f7cf4a" transform="translate(653 1) rotate(-1.8 48.5 225)"/>
+      <use href="#r" stroke="#f7cf4a" transform="translate(801 -2) rotate(0.9 26.5 225)"/>
+      <use href="#a" stroke="#f7cf4a" transform="translate(905 1) rotate(-1 58 225)"/>
+      <use href="#f" stroke="#f7cf4a" transform="translate(1089 0) rotate(1.3 16 225)"/>
+      <use href="#t" stroke="#f7cf4a" transform="translate(1206 1) rotate(-1.5 15 225)"/>
+    </g>
+  </g>
+</svg>
