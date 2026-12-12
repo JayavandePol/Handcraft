@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sweep: find the build folders you forgot</title>
+<meta name="description" content="Landing page for a command line tool that finds old dependency and build folders and moves them to a trash it can restore from. The first screen is a terminal you can type in. A design from the skill; the tool does not exist.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&amp;family=Ubuntu+Sans:wght@400;500;700&amp;family=Ubuntu+Sans+Mono:wght@400;500;700&amp;display=swap">
+<link rel="stylesheet" href="../../kit/base.css">
+<style>
+:root {
+  --paper: #f1d548; --surface: #f7e68f; --ink: #16140d; --muted: #463f22; --accent: #16140d; --on-accent: #f1d548; --focus: #16140d;
+  --font-display: "Chakra Petch", system-ui, sans-serif; --font-body: "Ubuntu Sans", system-ui, sans-serif; --mono: "Ubuntu Sans Mono", ui-monospace, monospace;
+  --display-weight: 700; --display-tracking: -.02em; --display-leading: .98; --text-body: 1.0625rem; --edge: clamp(16px, 3.5vw, 48px);
+  --term: #15140f; --tline: #2c2a20; --tink: #ebe6d3; --tdim: #a39c84; --tg: #a3e87a; --ty: #f1d548; --tr: #ff9a88; --tb: #8ecbff;
+}
+body { background: var(--paper); color: var(--ink); }
+.wrap { max-width: 1360px; margin-inline: auto; padding-inline: var(--edge); }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.hero { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 32px 48px; padding-block: 24px 56px; align-items: start; }
+.term { background: var(--term); color: var(--tink); border-radius: 12px; font: 400 .9375rem/1.55 var(--mono); box-shadow: 10px 10px 0 var(--ink); min-width: 0; }
+.bar { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-bottom: 1px solid var(--tline); color: var(--tdim); font-size: .875rem; }
+.bar i { width: 11px; height: 11px; border-radius: 50%; background: #3b382c; } .bar span { margin-left: 8px; }
+.out { padding: 14px 18px 4px; min-height: 24em; white-space: pre-wrap; overflow-wrap: anywhere; }
+.out p { margin: 0; } .out .row { display: grid; grid-template-columns: 6ch minmax(0, 26ch) 9ch auto; gap: 0 1ch; padding-left: 2ch; } .out .cmd { color: var(--tink); } .out .cmd b { color: var(--ty); font-weight: 500; }
+.g { color: var(--tg); } .y { color: var(--ty); } .r { color: var(--tr); } .d { color: var(--tdim); } .bl { color: var(--tb); }
+.line { display: flex; align-items: center; gap: 8px; padding: 4px 18px 16px; }
+.line label { color: var(--ty); white-space: nowrap; }
+.line input { flex: 1; min-width: 0; min-height: 44px; border: 0; background: transparent; color: var(--tink); font: inherit; caret-color: var(--ty); padding: 0; }
+.line input:focus-visible { outline: 0; } .term:focus-within { box-shadow: 10px 10px 0 var(--ink), 0 0 0 3px var(--ink); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 18px 16px; border-top: 1px solid var(--tline); }
+.chips button { min-height: 44px; padding: 0 12px; border: 1px solid #4a4636; border-radius: 6px; background: transparent; color: var(--tink); font: 500 .875rem var(--mono); cursor: pointer; }
+.chips button:hover { border-color: var(--ty); color: var(--ty); }
+.side h1 { font-size: clamp(2.5rem, 1.3rem + 3.4vw, 4.5rem); text-transform: uppercase; }
+.side > p { margin-top: 16px; font-size: 1.1875rem; max-width: 34ch; }
+.inst { display: flex; align-items: center; gap: 8px; margin-top: 22px; background: var(--ink); color: var(--paper); border-radius: 8px; padding: 6px 6px 6px 16px; font: 500 1rem var(--mono); max-width: 26rem; }
+.inst code { flex: 1; min-width: 0; overflow-wrap: anywhere; } .inst button { min-height: 44px; padding: 0 14px; border: 0; border-radius: 6px; background: var(--paper); color: var(--ink); font: 700 .9375rem var(--font-body); cursor: pointer; }
+.disk { margin-top: 28px; max-width: 30rem; }
+.disk h2 { font: 700 1rem var(--font-body); letter-spacing: 0; }
+.meter { display: flex; height: 28px; margin-top: 10px; border: 2px solid var(--ink); border-radius: 6px; overflow: hidden; background: var(--surface); }
+.meter span { display: block; height: 100%; } .meter .u { background: var(--ink); } .meter .f { background: repeating-linear-gradient(45deg, var(--ink) 0 3px, transparent 3px 8px); border-right: 2px solid var(--ink); }
+.disk ul { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 4px; font-size: .9375rem; }
+.disk li { display: flex; align-items: center; gap: 10px; } .disk li i { width: 18px; height: 12px; border: 2px solid var(--ink); border-radius: 2px; } .disk .ku { background: var(--ink); } .disk .kf { background: repeating-linear-gradient(45deg, var(--ink) 0 3px, transparent 3px 8px); }
+.disk li b { font-family: var(--mono); }
+section { padding-block: 64px; border-top: 2px solid var(--ink); }
+h2 { font-family: var(--font-display); font-weight: 700; letter-spacing: -.01em; line-height: 1.05; font-size: clamp(1.75rem, 1.2rem + 1.8vw, 2.875rem); text-transform: uppercase; }
+.never { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 24px 56px; }
+.never ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; }
+.never li { display: grid; grid-template-columns: 28px 1fr; gap: 12px; padding: 14px 0; border-bottom: 1px solid #b59f2f; }
+.never li svg { margin-top: 2px; } .never li b { display: block; } .never li span { color: var(--muted); }
+.never > div p { margin-top: 12px; color: var(--muted); max-width: 36ch; }
+.cfg { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 28px 56px; align-items: start; }
+table { width: 100%; border-collapse: collapse; margin-top: 18px; }
+th, td { text-align: left; padding: 10px 14px 10px 0; border-bottom: 1px solid #b59f2f; vertical-align: top; }
+th { font-weight: 500; color: var(--muted); } td:first-child, td:nth-child(2) { font-family: var(--mono); white-space: nowrap; }
+.cfg pre { margin: 0; background: var(--term); color: var(--tink); border-radius: 10px; padding: 18px 20px; font: 400 .9375rem/1.6 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; min-width: 0; }
+.cfg pre .d { color: var(--tdim); }
+.get { background: var(--ink); color: var(--paper); border-top: 0; }
+.get .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 24px 56px; align-items: center; }
+.get p { margin-top: 10px; color: #d9c35a; max-width: 38ch; }
+.oses { display: grid; gap: 10px; }
+.os { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr) auto; gap: 12px; align-items: center; border: 1px solid #4a4636; border-radius: 8px; padding: 6px 6px 6px 16px; }
+.os b { font-weight: 500; color: #d9c35a; } .os code { font: 500 1rem var(--mono); color: var(--tink); overflow-wrap: anywhere; }
+.os button { min-height: 44px; padding: 0 14px; border: 0; border-radius: 6px; background: var(--paper); color: var(--ink); font: 700 .9375rem var(--font-body); cursor: pointer; }
+.get :focus-visible { outline-color: var(--paper); }
+footer { padding-block: 26px 40px; font-size: .9375rem; color: var(--muted); }
+@media (max-width: 980px) { .hero { grid-template-columns: 1fr; } .side { order: -1; } .out { min-height: 0; } .never, .cfg, .get .wrap { grid-template-columns: 1fr; } }
+@media (max-width: 640px) { .never ul { grid-template-columns: 1fr; } .os { grid-template-columns: 1fr auto; } .os b { grid-column: 1 / -1; padding-top: 6px; } td:first-child, td:nth-child(2) { white-space: normal; } .out .row { grid-template-columns: 6ch minmax(0, 1fr) auto; padding-left: 0; } .out .row span:last-child { grid-column: 2 / -1; } .term { box-shadow: 6px 6px 0 var(--ink); } }
+</style>
+</head>
+<body>
+<a class="skip" href="#cmd">Skip to the terminal</a>
+<main>
+  <div class="wrap hero">
+    <div class="term" aria-label="A terminal running Sweep, made up in this page">
+      <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>~/code, 256 GB disk</span></div>
+      <div class="out" id="out" aria-live="polite" data-bake="out"><!--bake:out--><p><span class="cmd"><b>$</b> sweep scan</span></p><p><span class="d">Scanned 6 projects, docker and the pip cache.</span></p><p class="row"><span><span class="d">new</span></span><span>shop-web/node_modules</span><span class="d">812 MB</span><span class="d">3 days ago</span></p><p class="row"><span><span class="d">new</span></span><span>shop-web/.next</span><span class="d">240 MB</span><span class="d">3 days ago</span></p><p class="row"><span><span class="y">old</span></span><span>old-blog/node_modules</span><span class="d">455 MB</span><span class="d">214 days ago</span></p><p class="row"><span><span class="y">old</span></span><span>old-blog/dist</span><span class="d">38 MB</span><span class="d">214 days ago</span></p><p class="row"><span><span class="d">new</span></span><span>api/target</span><span class="d">2.1 GB</span><span class="d">9 days ago</span></p><p class="row"><span><span class="y">old</span></span><span>ml-notes/.venv</span><span class="d">1.4 GB</span><span class="d">96 days ago</span></p><p class="row"><span><span class="y">old</span></span><span>ml-notes/__pycache__</span><span class="d">12 MB</span><span class="d">96 days ago</span></p><p class="row"><span><span class="y">old</span></span><span>game-jam/node_modules</span><span class="d">690 MB</span><span class="d">401 days ago</span></p><p class="row"><span><span class="y">old</span></span><span>game-jam/build</span><span class="d">120 MB</span><span class="d">401 days ago</span></p><p class="row"><span><span class="y">old</span></span><span>~/.cache/pip</span><span class="d">380 MB</span><span class="d">41 days ago</span></p><p class="row"><span><span class="y">old</span></span><span>docker</span><span class="d">3.2 GB</span><span class="d">58 days ago</span></p><p><span class="y">6.4 GB</span> unused for 30 days or more, in 8 folders. Run <span class="y">sweep clean</span> to move it.</p><!--/bake:out--></div>
+      <form class="line" id="line" autocomplete="off"><label for="cmd">~/code $</label><input id="cmd" spellcheck="false" autocapitalize="off" aria-describedby="hint" placeholder="type sweep help, or press a button below"></form>
+      <div class="chips" aria-label="Commands to try"><span id="hint" class="d" style="width: 100%; font-size: .875rem">Tab completes, the up arrow brings back the last command.</span><button type="button" data-run="sweep scan">sweep scan</button><button type="button" data-run="sweep clean --dry-run">sweep clean --dry-run</button><button type="button" data-run="sweep keep ml-notes">sweep keep ml-notes</button><button type="button" data-run="sweep clean">sweep clean</button><button type="button" data-run="sweep undo">sweep undo</button></div>
+    </div>
+    <div class="side">
+      <h1>Find the build folders you forgot</h1>
+      <p>Sweep looks through your projects for dependency and build folders nobody has opened in a month, and moves them to a trash it can bring back from.</p>
+      <div class="inst"><code id="i1">brew install sweep-cli</code><button type="button" data-copy="i1">Copy</button></div>
+      <div class="disk" data-bake="disk"><!--bake:disk--><h2>Your disk, 25.0 GB free</h2><div class="meter" role="img" aria-label="231.0 GB of 256.0 GB used, 6.4 GB of it unused for 30 days"><span class="u" style="width: 87.73515625%"></span><span class="f" style="width: 2.482421875%"></span></div><ul><li><i class="ku"></i>In use <b>224.6 GB</b></li><li><i class="kf"></i>Unused for 30 days <b>6.4 GB</b></li></ul><!--/bake:disk--></div>
+    </div>
+  </div>
+
+  <section aria-labelledby="n-h"><div class="wrap never">
+    <div><h2 id="n-h">What it will not touch</h2><p>Sweep only removes what a single install or build command can make again. Everything else is out of reach.</p></div>
+    <ul>
+      <li><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="9" fill="none" stroke="#16140d" stroke-width="2"/><path d="M5 17L17 5" stroke="#16140d" stroke-width="2"/></svg><div><b>Your source files</b><span>Only folders on a fixed list: node_modules, target, .venv, dist, build and a few more.</span></div></li>
+      <li><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="9" fill="none" stroke="#16140d" stroke-width="2"/><path d="M5 17L17 5" stroke="#16140d" stroke-width="2"/></svg><div><b>Projects with uncommitted work</b><span>If git reports changes, the whole project is skipped and the scan says why.</span></div></li>
+      <li><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="9" fill="none" stroke="#16140d" stroke-width="2"/><path d="M5 17L17 5" stroke="#16140d" stroke-width="2"/></svg><div><b>Anything on your keep list</b><span>sweep keep adds a project for good. It is a plain text file you can edit.</span></div></li>
+      <li><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="9" fill="none" stroke="#16140d" stroke-width="2"/><path d="M5 17L17 5" stroke="#16140d" stroke-width="2"/></svg><div><b>Anything used this month</b><span>A folder counts as used when any file in it was read or changed in the last 30 days.</span></div></li>
+    </ul>
+  </div></section>
+
+  <section aria-labelledby="c-h"><div class="wrap cfg">
+    <div><h2 id="c-h">Four settings, one file</h2>
+      <table><thead><tr><th scope="col">Setting</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody>
+        <tr><td>older_than</td><td>30d</td><td>How long a folder must sit unused.</td></tr>
+        <tr><td>roots</td><td>~/code</td><td>Where to look. Sweep never leaves these folders.</td></tr>
+        <tr><td>trash_days</td><td>7</td><td>How long sweep undo can bring things back.</td></tr>
+        <tr><td>keep</td><td>empty</td><td>Projects that are never touched.</td></tr>
+      </tbody></table>
+    </div>
+    <pre aria-label="Example settings file"><span class="d"># ~/.config/sweep.toml</span>
+older_than = "30d"
+roots      = ["~/code", "~/work"]
+trash_days = 7
+keep       = ["ml-notes", "dotfiles"]
+
+<span class="d"># also clear these, off by default</span>
+pip_cache    = true
+docker_images = true</pre>
+  </div></section>
+
+  <section class="get" aria-labelledby="g-h"><div class="wrap">
+    <div><h2 id="g-h">Get it</h2><p>One file, no account, nothing sent anywhere. Free and open source under the MIT licence.</p></div>
+    <div class="oses">
+      <div class="os"><b>macOS</b><code id="i2">brew install sweep-cli</code><button type="button" data-copy="i2">Copy</button></div>
+      <div class="os"><b>Linux</b><code id="i3">curl -fsSL sweep.example/install | sh</code><button type="button" data-copy="i3">Copy</button></div>
+      <div class="os"><b>With Rust</b><code id="i4">cargo install sweep-cli</code><button type="button" data-copy="i4">Copy</button></div>
+    </div>
+  </div></section>
+</main>
+<footer><div class="wrap">Sweep does not exist; its install lines point at example names. Made as a design for the skill. The terminal above is a made-up folder in your browser and deletes nothing.</div></footer>
+<script type="module">
+const $ = (s, r = document) => r.querySelector(s);
+const DISK = 256000, OTHER = 221400;
+const ITEMS = [
+  ['shop-web', 'node_modules', 'npm', 812, 3], ['shop-web', '.next', 'build', 240, 3],
+  ['old-blog', 'node_modules', 'npm', 455, 214], ['old-blog', 'dist', 'build', 38, 214],
+  ['api', 'target', 'cargo', 2150, 9],
+  ['ml-notes', '.venv', 'python', 1420, 96], ['ml-notes', '__pycache__', 'python', 12, 96],
+  ['game-jam', 'node_modules', 'npm', 690, 401], ['game-jam', 'build', 'build', 120, 401],
+  ['~/.cache', 'pip', 'pip cache', 380, 41], ['docker', '6 unused images', 'images', 3240, 58]].map(([p, f, k, mb, d], i) => ({ i, p, f, k, mb, d, gone: false }));
+const keep = new Set(), trash = [];
+let lines = [], hist = [], hi = 0;
+const size = (mb) => (mb >= 1000 ? `${(mb / 1000).toFixed(1)} GB` : `${mb} MB`);
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const where = (it) => (it.p === 'docker' ? 'docker' : it.p.startsWith('~') ? `${it.p}/${it.f}` : `${it.p}/${it.f}`);
+const ago = (d) => (d < 1 ? 'today' : d === 1 ? '1 day ago' : `${d} days ago`);
+function pick(older) { return ITEMS.filter((it) => !it.gone && it.d >= older && !keep.has(it.p)); }
+function say(...L) { lines.push(...L); }
+function rows(list, mark) { list.forEach((it) => say({ row: `<span>${mark(it)}</span><span>${esc(where(it))}</span><span class="d">${size(it.mb)}</span><span class="d">${ago(it.d)}</span>` })); }
+const total = (l) => l.reduce((s, it) => s + it.mb, 0);
+function olderArg(a) { const i = a.indexOf('--older'); if (i < 0) return 30; const m = /^(\d+)d$/.exec(a[i + 1] || ''); return m ? +m[1] : NaN; }
+const CMDS = ['sweep scan', 'sweep scan --older 7d', 'sweep clean', 'sweep clean --dry-run', 'sweep clean --older 7d', 'sweep keep ', 'sweep undo', 'sweep help', 'ls', 'clear'];
+function run(raw) {
+  const cmd = raw.trim().replace(/\s+/g, ' ');
+  if (!cmd) return;
+  say(`<span class="cmd"><b>$</b> ${esc(cmd)}</span>`);
+  hist.push(cmd); hi = hist.length;
+  const a = cmd.split(' ');
+  if (cmd === 'clear') { lines = []; return; }
+  if (a[0] === 'ls') { say(['api', 'dotfiles', 'game-jam', 'ml-notes', 'old-blog', 'shop-web'].map((p) => `<span class="bl">${p}/</span>`).join('  ')); return; }
+  if (a[0] !== 'sweep') { say(`<span class="r">${esc(a[0])}: command not found.</span> <span class="d">This terminal knows sweep, ls and clear.</span>`); return; }
+  const sub = a[1] || 'help', older = olderArg(a);
+  if (Number.isNaN(older)) { say('<span class="r">--older needs days, like --older 7d</span>'); return; }
+  if (sub === 'help') { say('<span class="y">sweep scan</span>     list what could go, and how old it is', '<span class="y">sweep clean</span>    move folders unused for 30 days to the trash', '<span class="y">  --dry-run</span>    show what clean would move, move nothing', '<span class="y">  --older 7d</span>   change the 30 days', '<span class="y">sweep keep</span> name  never touch that project', '<span class="y">sweep undo</span>     bring back the last clean'); return; }
+  if (sub === 'scan') {
+    const all = ITEMS.filter((it) => !it.gone), go = pick(older);
+    if (!all.length) { say('<span class="g">Nothing left to sweep.</span>'); return; }
+    say(`<span class="d">Scanned 6 projects, docker and the pip cache.</span>`);
+    rows(all, (it) => (keep.has(it.p) ? '<span class="d">keep</span>' : it.d >= older ? '<span class="y">old</span>' : '<span class="d">new</span>'));
+    say(`<span class="y">${size(total(go))}</span> unused for ${older} days or more, in ${go.length} folders. Run <span class="y">sweep clean${older !== 30 ? ` --older ${older}d` : ''}</span> to move it.`);
+    return;
+  }
+  if (sub === 'clean') {
+    const go = pick(older), dry = a.includes('--dry-run');
+    if (!go.length) { say(`<span class="g">Nothing unused for ${older} days.</span> <span class="d">Try sweep scan.</span>`); return; }
+    rows(go, () => (dry ? '<span class="d">move</span>' : '<span class="g">moved</span>'));
+    if (dry) { say(`Would free <span class="y">${size(total(go))}</span>. Nothing was moved.`); return; }
+    go.forEach((it) => { it.gone = true; }); trash.push(go);
+    say(`<span class="g">Freed ${size(total(go))}.</span> <span class="d">In the trash for 7 days; sweep undo brings it back.</span>`); disk(); return;
+  }
+  if (sub === 'undo') {
+    const back = trash.pop();
+    if (!back) { say('<span class="d">Nothing to bring back.</span>'); return; }
+    back.forEach((it) => { it.gone = false; });
+    say(`<span class="g">Brought back ${back.length} folders, ${size(total(back))}.</span>`); disk(); return;
+  }
+  if (sub === 'keep') {
+    const p = a[2];
+    if (!p) { say(keep.size ? `Keep list: ${[...keep].join(', ')}` : '<span class="d">The keep list is empty. Add one: sweep keep ml-notes</span>'); return; }
+    if (!ITEMS.some((it) => it.p === p)) { say(`<span class="r">No project called ${esc(p)}.</span> <span class="d">ls shows them.</span>`); return; }
+    keep.add(p); say(`<span class="g">Sweep will never touch ${esc(p)}.</span>`); disk(); return;
+  }
+  const near = ['scan', 'clean', 'keep', 'undo', 'help'].find((w) => w[0] === sub[0]);
+  say(`<span class="r">sweep: unknown command '${esc(sub)}'.</span>${near ? ` Did you mean <span class="y">sweep ${near}</span>?` : ' Try sweep help.'}`);
+}
+function draw() { $('[data-bake=out]').innerHTML = lines.slice(-20).map((l) => (l.row ? `<p class="row">${l.row}</p>` : `<p>${l}</p>`)).join(''); }
+function disk() {
+  const left = ITEMS.filter((it) => !it.gone), used = OTHER + total(left), free = total(pick(30));
+  $('[data-bake=disk]').innerHTML = `<h2>Your disk, ${size(DISK - used)} free</h2><div class="meter" role="img" aria-label="${size(used)} of ${size(DISK)} used, ${size(free)} of it unused for 30 days"><span class="u" style="width: ${((used - free) / DISK) * 100}%"></span><span class="f" style="width: ${(free / DISK) * 100}%"></span></div><ul><li><i class="ku"></i>In use <b>${size(used - free)}</b></li><li><i class="kf"></i>Unused for 30 days <b>${size(free)}</b></li></ul>`;
+}
+run('sweep scan'); draw(); disk();
+$('#line').addEventListener('submit', (e) => { e.preventDefault(); run($('#cmd').value); $('#cmd').value = ''; draw(); });
+$('#cmd').addEventListener('keydown', (e) => {
+  const inp = e.currentTarget;
+  if (e.key === 'Tab' && inp.value.trim()) { const m = CMDS.filter((c) => c.startsWith(inp.value)); if (m.length) { e.preventDefault(); inp.value = m.length === 1 ? m[0] : m.reduce((p, c) => { let i = 0; while (i < p.length && p[i] === c[i]) i++; return p.slice(0, i); }); } }
+  if (e.key === 'ArrowUp' && hist.length) { e.preventDefault(); hi = Math.max(0, hi - 1); inp.value = hist[hi]; }
+  if (e.key === 'ArrowDown' && hist.length) { e.preventDefault(); hi = Math.min(hist.length, hi + 1); inp.value = hist[hi] || ''; }
+});
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-run]');
+  if (b) { run(b.dataset.run); draw(); return; }
+  const c = e.target.closest('[data-copy]');
+  if (c) { navigator.clipboard?.writeText($(`#${c.dataset.copy}`).textContent).catch(() => {}); c.textContent = 'Copied'; setTimeout(() => { c.textContent = 'Copy'; }, 1400); }
+});
+</script>
+</body>
+</html>
