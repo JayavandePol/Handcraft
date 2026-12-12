@@ -1,6 +1,6 @@
 ---
 name: design
-description: Designs and builds websites, landing pages, shops, product pages, portfolios and app screens that look made by a studio. Starts from 46 complete designs (photo-led, type-led, drawn, working tools and real-time 3D) plus 86 palettes, and checks the result against generated-looking design. Use when the user asks to design, build, restyle, redesign or review the look of a page, component, web app or online shop (also Shopify, WooCommerce and PrestaShop), or asks for photos used well, animation, 3D, a theme, or something that does not look like AI made it. Not for backend work or for visual changes of one line.
+description: Designs and builds websites, landing pages, shops, product pages, portfolios, dashboards and app screens that look made by a studio. Starts from 71 complete designs (photo-led, type-led, drawn, data dashboards, working tools and real-time 3D) plus 86 palettes, and checks the result against generated-looking design. Use when the user asks to design, build, restyle, redesign or review the look of a page, dashboard, component, web app or online shop (also Shopify, WooCommerce and PrestaShop), or asks for photos used well, animation, 3D, a theme, or something that does not look like AI made it. Not for backend work or for visual changes of one line.
 argument-hint: "[what to design, optionally with links or screenshots | review <path> | redesign <path> | themes <words>]"
 ---
 
@@ -10,7 +10,7 @@ Make one page that could only belong to this subject, and build it so well that 
 
 ## What is in here
 
-- **46 themes** in `designs/`. Each is a complete, working page for an invented business, with `design.md` (what it is for, what to take, what never to do) and `preview.webp`. 33 are led by photos, five of them with a person as the picture. Others are led by type, by drawing, by a working tool, or by 3D. They set the quality bar and give parts worth taking. They are not templates: never hand back a theme with the names changed.
+- **71 themes** in `designs/`. Each is a complete, working page for an invented business, with `design.md` (what it is for, what to take, what never to do) and `preview.webp`. 33 are led by photos, five of them with a person as the picture. 16 are led by data: dashboards and a status page. Others are led by type, by drawing, by a working tool such as a bot, an API or an app, or by 3D. They set the quality bar and give parts worth taking. They are not templates: never hand back a theme with the names changed.
 - **86 palettes** in `palettes/`: colour and type only, for a theme of your own.
 - **Checks**: `check.mjs` reads the code, `look.mjs` opens the page in Chrome and photographs it.
 - **Kit**: tokens and `base.css`, motion, a print press for pictures, and a three.js stage. Take only what the page uses.
@@ -45,7 +45,7 @@ Read the project first: framework, tokens, components, content, pictures, `CLAUD
 Ask at most two questions, and only when the answer changes the whole page. Otherwise decide and say what you assumed. `references/direction.md` has the rest.
 
 ### 2. Choose what leads, then a theme
-One thing leads the first screen: **a photo, a person, type, a drawing, the working product, or a 3D object**. Pick it from the material, not from what is impressive. Good photos of the subject? They lead. No pictures at all? Type, a drawing or the product leads, and 3D only when the subject is a thing with a shape worth turning.
+One thing leads the first screen: **a photo, a person, type, a drawing, the data, the working product, or a 3D object**. Pick it from the material, not from what is impressive. Good photos of the subject? They lead. No pictures at all? Type, a drawing or the product leads. A dashboard or status page is led by its data, stated as a sentence. 3D comes only when the subject is a thing with a shape worth turning.
 
 ```bash
 node "${CLAUDE_SKILL_DIR}/scripts/theme.mjs" pick "<what, for whom, where>"       # three themes, two palettes
