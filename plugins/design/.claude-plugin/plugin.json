@@ -1,12 +1,12 @@
 {
   "name": "design",
-  "version": "0.4.0",
-  "description": "Design and build pages that look made by a studio: 46 complete designs led by photos, people, type, drawing, working tools or 3D, 86 palettes, motion, shop guides and a check against generated-looking design.",
+  "version": "0.5.0",
+  "description": "Design and build pages that look made by a studio: 71 complete designs led by photos, people, type, drawing, data, working tools or 3D, 86 palettes, motion, shop guides and a check against generated-looking design.",
   "author": {
     "name": "JayavandePol"
   },
   "homepage": "https://github.com/JayavandePol/Handcraft",
   "repository": "https://github.com/JayavandePol/Handcraft",
   "license": "MIT",
-  "keywords": ["design", "frontend", "themes", "animation", "3d", "threejs", "shopify", "woocommerce", "prestashop"]
+  "keywords": ["design", "frontend", "themes", "dashboard", "animation", "3d", "threejs", "shopify", "woocommerce", "prestashop"]
 }
