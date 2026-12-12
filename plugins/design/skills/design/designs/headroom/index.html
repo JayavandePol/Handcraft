@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Headroom: payments-api error budget</title>
+<meta name="description" content="A reliability dashboard led by the error budget: how much downtime a service may still have this month, the line that burns it down, what one more outage would cost, and latency against its target. A design from the skill; the product and service are invented.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Martian+Mono:wght@400;500;700&amp;family=Host+Grotesk:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="../../kit/base.css">
+<style>
+:root {
+  --paper: #ffffff; --surface: #ffffff; --ink: #111214; --muted: #5b5e66; --accent: #1f4bff; --on-accent: #fff; --focus: #1f4bff;
+  --font-display: "Martian Mono", ui-monospace, monospace; --font-body: "Host Grotesk", system-ui, sans-serif;
+  --display-weight: 500; --display-tracking: -.03em; --display-leading: 1.05; --text-body: 1rem; --edge: clamp(14px, 3vw, 48px);
+  --line: #e4e5e9; --grid: #eeeff2; --good: #0aac23; --warning: #fbb315; --critical: #dc3c3d;
+}
+.top { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 24px; min-height: 58px; padding: 0 var(--edge); border-bottom: 1px solid var(--ink); }
+.top .mark { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font: 700 .9375rem var(--font-display); letter-spacing: -.02em; color: inherit; text-decoration: none; }
+.crumbs { display: flex; gap: 8px; align-items: center; font: .875rem var(--font-display); color: var(--muted); } .crumbs b { color: var(--ink); font-weight: 500; }
+.top nav { display: flex; gap: 2px; } .top nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; color: var(--muted); text-decoration: none; font-weight: 500; } .top nav a:hover { color: var(--ink); } .top nav a[aria-current] { color: var(--ink); text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; }
+main { max-width: 1380px; margin: 0 auto; padding: 0 var(--edge) 56px; }
+/* the opening: the budget as the headline, the burn line under it */
+.budget { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr); border-bottom: 1px solid var(--ink); }
+.budget .say { padding: 34px 32px 30px 0; border-right: 1px solid var(--line); }
+.budget h1 { font-size: clamp(1.875rem, 1rem + 2.2vw, 3rem); max-width: 12ch; }
+.budget h1 b { font-weight: 700; }
+.state { display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; padding: 6px 12px 6px 8px; border: 1.5px solid currentColor; border-radius: 999px; font-weight: 600; font-size: .9375rem; }
+.state svg { width: 18px; height: 18px; } .state.good { color: #0a7d1c; } .state.warning { color: #8a5a00; } .state.critical { color: var(--critical); }
+.say dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 18px; margin: 22px 0 0; font-size: .9375rem; } .say dt { color: var(--muted); } .say dd { margin: 0; font-family: var(--font-display); font-size: .875rem; }
+.whatif { margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--line); }
+.whatif label { display: flex; justify-content: space-between; gap: 12px; font-weight: 600; } .whatif output { font: 500 .9375rem var(--font-display); color: var(--accent); }
+.whatif input { width: 100%; height: 44px; margin: 4px 0 0; accent-color: var(--accent); cursor: pointer; }
+.whatif p { color: var(--muted); font-size: .9375rem; min-height: 3em; }
+.burn { padding: 28px 0 22px 32px; min-width: 0; }
+.burn h2, .card h2 { font: 500 1rem var(--font-display); letter-spacing: -.02em; } .sub { color: var(--muted); font-size: .9375rem; margin-top: 2px; }
+.plot { position: relative; margin-top: 12px; } .plot svg { display: block; width: 100%; height: auto; overflow: visible; } .plot text { font: 11px var(--font-display); fill: var(--muted); paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; }
+.key { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 10px; font-size: .875rem; color: var(--muted); } .key span { display: inline-flex; align-items: center; gap: 8px; } .key i { display: inline-block; width: 18px; height: 0; border-top: 2px solid var(--c); } .key i.d { border-top-style: dashed; border-top-width: 1.5px; }
+.tip { position: absolute; z-index: 2; pointer-events: none; padding: 8px 10px; background: var(--ink); color: #fff; font-size: .8125rem; line-height: 1.35; white-space: nowrap; translate: -50% calc(-100% - 12px); opacity: 0; } .tip.on { opacity: 1; } .tip b { font-family: var(--font-display); font-weight: 500; }
+.filters { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 26px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.filters > span { font: .8125rem var(--font-display); color: var(--muted); }
+.seg { display: flex; border: 1px solid var(--ink); } .seg button { min-height: 44px; min-width: 52px; padding: 0 14px; border: 0; border-right: 1px solid var(--ink); background: none; font: 500 .875rem var(--font-display); color: var(--ink); cursor: pointer; } .seg button:last-child { border-right: 0; } .seg button:hover { background: #f1f3ff; } .seg button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.row { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); gap: 0; }
+.card { padding: 24px 28px 24px 0; min-width: 0; } .row .card + .card { padding: 24px 0 24px 28px; border-left: 1px solid var(--line); }
+.inc { margin: 12px 0 0; padding: 0; list-style: none; } .inc li { padding: 12px 0; border-top: 1px solid var(--line); } .inc li:first-child { border-top: 0; }
+.inc button { display: grid; grid-template-columns: auto 1fr auto; gap: 2px 12px; width: 100%; min-height: 44px; padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+.inc .d { font: .8125rem var(--font-display); color: var(--muted); padding-top: 2px; } .inc .t { font-weight: 600; } .inc .m { font: 500 .875rem var(--font-display); color: #b42318; } .inc small { grid-column: 2 / -1; color: var(--muted); font-size: .875rem; }
+.inc li.on .t { text-decoration: underline; text-underline-offset: 4px; }
+.ep { width: 100%; margin-top: 10px; border-collapse: collapse; font-size: .9375rem; } .ep th { padding: 8px 6px; font: 500 .75rem var(--font-display); color: var(--muted); text-align: left; border-bottom: 1px solid var(--ink); } .ep td { padding: 9px 6px; border-bottom: 1px solid var(--line); } .ep td:nth-child(n+2), .ep th:nth-child(n+2) { text-align: right; } .ep code { font: .8125rem var(--font-display); } .ep .num { font-family: var(--font-display); font-size: .8125rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ep .over { color: #b42318; } .ep .over::before { content: "▲ "; font-size: .625rem; vertical-align: 1px; }
+details { margin-top: 8px; } summary { display: inline-flex; align-items: center; min-height: 44px; cursor: pointer; color: var(--accent); font-weight: 500; }
+details table { width: 100%; border-collapse: collapse; font: .8125rem var(--font-display); } details td, details th { padding: 4px 6px; border-bottom: 1px solid var(--grid); text-align: right; } details td:first-child, details th:first-child { text-align: left; }
+footer { padding: 22px var(--edge) 34px; border-top: 1px solid var(--ink); color: var(--muted); font-size: .9375rem; }
+@media (max-width: 1050px) { .budget, .row { grid-template-columns: 1fr; } .budget .say { padding-right: 0; border-right: 0; border-bottom: 1px solid var(--line); } .burn { padding-left: 0; } .card, .row .card + .card { padding: 24px 0; border-left: 0; } .row .card + .card { border-top: 1px solid var(--line); } }
+@media (max-width: 640px) { .top { grid-template-columns: 1fr auto; } .top nav { display: none; } .crumbs span:first-child { display: none; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the error budget</a>
+<header class="top" id="top">
+  <a class="mark" href="#top"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><rect x="1" y="1" width="20" height="20" fill="none" stroke="#111214" stroke-width="2"/><path d="M1 8h20" stroke="#1f4bff" stroke-width="2"/></svg>headroom</a>
+  <nav aria-label="Main"><a href="#main" aria-current="page">Budget</a><a href="#latency">Latency</a><a href="#incidents">Incidents</a></nav>
+  <p class="crumbs"><span>Kiln Pay</span><span>/</span><b>payments-api</b><span>prod</span></p>
+</header>
+<main id="main">
+  <section class="budget" aria-labelledby="budget-h">
+    <div class="say">
+      <h1 id="budget-h" data-bake="h1"><!--bake:h1--><b>46%</b> of the error budget left, 12 days to go<!--/bake:h1--></h1>
+      <p class="state" data-bake="state"><!--bake:state--><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2 17 16H1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path><path d="M9 7v4M9 13v.5" stroke="currentColor" stroke-width="1.8"></path></svg>Spend with care<!--/bake:state--></p>
+      <dl>
+        <dt>Promise</dt><dd>99.9% of requests succeed</dd>
+        <dt>Window</dt><dd>1 to 30 November</dd>
+        <dt>Budget</dt><dd>43.2 minutes of failure</dd>
+        <dt>Spent</dt><dd data-bake="spent"><!--bake:spent-->23.4 minutes, 19.8 left<!--/bake:spent--></dd>
+      </dl>
+      <div class="whatif">
+        <label for="out"><span>If we go down today for</span><output id="outv" for="out">0 minutes</output></label>
+        <input type="range" id="out" min="0" max="40" step="1" value="0" aria-valuetext="0 minutes">
+        <p id="ifsay" aria-live="polite" data-bake="ifsay"><!--bake:ifsay-->At this month's pace we end with 4.2 minutes to spare. Move the slider to see what one outage would cost.<!--/bake:ifsay--></p>
+      </div>
+    </div>
+    <div class="burn">
+      <h2>Budget left, day by day</h2>
+      <p class="sub">The straight grey line is spending it evenly. Steep steps are incidents.</p>
+      <div class="plot" id="bplot"><svg id="bsvg" viewBox="0 0 860 340" aria-hidden="true" data-bake="bsvg"><!--bake:bsvg--><line x1="44" x2="804" y1="300" y2="300" stroke="#eeeff2"></line><text x="36" y="304" text-anchor="end">-10</text><line x1="44" x2="804" y1="246.2" y2="246.2" stroke="#111214"></line><text x="36" y="250.2" text-anchor="end">0</text><line x1="44" x2="804" y1="192.5" y2="192.5" stroke="#eeeff2"></line><text x="36" y="196.5" text-anchor="end">10</text><line x1="44" x2="804" y1="138.7" y2="138.7" stroke="#eeeff2"></line><text x="36" y="142.7" text-anchor="end">20</text><line x1="44" x2="804" y1="85" y2="85" stroke="#eeeff2"></line><text x="36" y="89" text-anchor="end">30</text><line x1="44" x2="804" y1="31.2" y2="31.2" stroke="#eeeff2"></line><text x="36" y="35.2" text-anchor="end">40</text><text x="44" y="262.2">budget gone</text><text x="69.3" y="322" text-anchor="middle">1</text><text x="145.3" y="322" text-anchor="middle">4</text><text x="221.3" y="322" text-anchor="middle">7</text><text x="297.3" y="322" text-anchor="middle">10</text><text x="373.3" y="322" text-anchor="middle">13</text><text x="449.3" y="322" text-anchor="middle">16</text><text x="525.3" y="322" text-anchor="middle">19</text><text x="601.3" y="322" text-anchor="middle">22</text><text x="677.3" y="322" text-anchor="middle">25</text><text x="753.3" y="322" text-anchor="middle">28</text><text x="804" y="338" text-anchor="end">day of November</text><line x1="44" y1="14" x2="804" y2="246.2" stroke="#8a8d96" stroke-width="1.5" stroke-dasharray="6 4"></line><path d="M44,14L69.3,16.2L94.7,17.8L120,20.5L145.3,53.2L170.7,55.4L196,56.5L221.3,59.7L246.7,61.3L272,63.5L297.3,66.1L322.7,111.3L348,112.9L373.3,114L398.7,116.1L424,118.8L449.3,136L474.7,138.2L500,139.8" fill="none" stroke="#111214" stroke-width="2" stroke-linejoin="round"></path><path d="M500,139.8L804,223.7" fill="none" stroke="#1f4bff" stroke-width="1.5" stroke-dasharray="6 4"></path><line x1="500" x2="500" y1="14" y2="300" stroke="#c9cbd1"></line><text x="506" y="24">today</text><circle cx="500" cy="139.8" r="5" fill="#111214" stroke="#fff" stroke-width="2"></circle><text x="510" y="131.8" style="fill: #111214; font-weight: 700">19.8 min</text><text x="804" y="215.7" text-anchor="end" style="fill: #1f4bff">4.2 left on the 30th</text><line id="bx" x1="0" x2="0" y1="14" y2="300" stroke="#111214" opacity="0"></line><!--/bake:bsvg--></svg><div class="tip" id="btip" aria-hidden="true"></div></div>
+      <p class="key" aria-hidden="true"><span><i style="--c: #111214"></i>left</span><span><i class="d" style="--c: #1f4bff"></i>where it is heading</span><span><i class="d" style="--c: #8a8d96"></i>even spending</span></p>
+      <details><summary>The thirty days as a table</summary><table><thead><tr><th scope="col">Day</th><th scope="col">Spent, minutes</th><th scope="col">Left</th></tr></thead><tbody id="btable" data-bake="btable"><!--bake:btable--><tr><td>1 Nov</td><td>0.4</td><td>42.8</td></tr><tr><td>2 Nov</td><td>0.3</td><td>42.5</td></tr><tr><td>3 Nov</td><td>0.5</td><td>42.0</td></tr><tr><td>4 Nov</td><td>6.1</td><td>35.9</td></tr><tr><td>5 Nov</td><td>0.4</td><td>35.5</td></tr><tr><td>6 Nov</td><td>0.2</td><td>35.3</td></tr><tr><td>7 Nov</td><td>0.6</td><td>34.7</td></tr><tr><td>8 Nov</td><td>0.3</td><td>34.4</td></tr><tr><td>9 Nov</td><td>0.4</td><td>34.0</td></tr><tr><td>10 Nov</td><td>0.5</td><td>33.5</td></tr><tr><td>11 Nov</td><td>8.4</td><td>25.1</td></tr><tr><td>12 Nov</td><td>0.3</td><td>24.8</td></tr><tr><td>13 Nov</td><td>0.2</td><td>24.6</td></tr><tr><td>14 Nov</td><td>0.4</td><td>24.2</td></tr><tr><td>15 Nov</td><td>0.5</td><td>23.7</td></tr><tr><td>16 Nov</td><td>3.2</td><td>20.5</td></tr><tr><td>17 Nov</td><td>0.4</td><td>20.1</td></tr><tr><td>18 Nov</td><td>0.3</td><td>19.8</td></tr><!--/bake:btable--></tbody></table></details>
+    </div>
+  </section>
+  <div class="filters" role="group" aria-label="Filters for latency">
+    <span id="reg-l">Region</span><div class="seg" id="reg" role="group" aria-labelledby="reg-l"><button type="button" data-r="all" aria-pressed="true">all</button><button type="button" data-r="eu" aria-pressed="false">eu-west</button><button type="button" data-r="us" aria-pressed="false">us-east</button><button type="button" data-r="ap" aria-pressed="false">ap-south</button></div>
+    <span id="pc-l">Percentile</span><div class="seg" id="pc" role="group" aria-labelledby="pc-l"><button type="button" data-p="50" aria-pressed="false">p50</button><button type="button" data-p="95" aria-pressed="true">p95</button><button type="button" data-p="99" aria-pressed="false">p99</button></div>
+  </div>
+  <div class="row">
+    <section class="card" id="latency" aria-labelledby="lat-h">
+      <h2 id="lat-h">Latency, last 24 hours</h2>
+      <p class="sub" id="latsub" data-bake="latsub"><!--bake:latsub-->p95 in milliseconds, all regions. Over the target for 85 minutes.<!--/bake:latsub--></p>
+      <div class="plot" id="lplot"><svg id="lsvg" viewBox="0 0 860 260" aria-hidden="true" data-bake="lsvg"><!--bake:lsvg--><line x1="48" x2="810" y1="226" y2="226" stroke="#eeeff2"></line><text x="40" y="230" text-anchor="end">0</text><line x1="48" x2="810" y1="199" y2="199" stroke="#eeeff2"></line><text x="40" y="203" text-anchor="end">50</text><line x1="48" x2="810" y1="172" y2="172" stroke="#eeeff2"></line><text x="40" y="176" text-anchor="end">100</text><line x1="48" x2="810" y1="145" y2="145" stroke="#eeeff2"></line><text x="40" y="149" text-anchor="end">150</text><line x1="48" x2="810" y1="118" y2="118" stroke="#eeeff2"></line><text x="40" y="122" text-anchor="end">200</text><line x1="48" x2="810" y1="91" y2="91" stroke="#eeeff2"></line><text x="40" y="95" text-anchor="end">250</text><line x1="48" x2="810" y1="64" y2="64" stroke="#eeeff2"></line><text x="40" y="68" text-anchor="end">300</text><line x1="48" x2="810" y1="37" y2="37" stroke="#eeeff2"></line><text x="40" y="41" text-anchor="end">350</text><line x1="48" x2="810" y1="10" y2="10" stroke="#eeeff2"></line><text x="40" y="14" text-anchor="end">400</text><text x="48" y="246" text-anchor="middle">00:00</text><text x="143.6" y="246" text-anchor="middle">03:00</text><text x="239.2" y="246" text-anchor="middle">06:00</text><text x="334.7" y="246" text-anchor="middle">09:00</text><text x="430.3" y="246" text-anchor="middle">12:00</text><text x="525.9" y="246" text-anchor="middle">15:00</text><text x="621.5" y="246" text-anchor="middle">18:00</text><text x="717.1" y="246" text-anchor="middle">21:00</text><text x="810" y="246" text-anchor="middle">00:00</text><path d="M48,116.9L50.7,100.7L53.3,116.4L56,99.1L58.6,110.4L61.3,113.7L63.9,114.2L66.6,112.1L69.2,104.5L71.9,107.7L74.6,105.6L77.2,109.4L79.9,106.7L82.5,98.6L85.2,100.2L87.8,105.6L90.5,110.4L93.1,100.2L95.8,106.7L98.4,100.2L101.1,115.8L103.8,110.4L106.4,103.4L109.1,104.5L111.7,113.7L114.4,114.8L117,109.4L119.7,99.6L122.3,102.9L125,112.1L127.7,104.5L130.3,99.6L133,114.2L135.6,107.2L138.3,107.2L140.9,115.3L143.6,101.3L146.2,28.9L148.9,22.4L151.5,41.3L154.2,41.3L156.9,40.8L159.5,107.7L162.2,116.9L164.8,102.9L167.5,114.8L170.1,99.1L172.8,104L175.4,110.4L178.1,116.4L180.8,102.3L183.4,116.4L186.1,116.4L188.7,111L191.4,100.2L194,113.7L196.7,99.6L199.3,111.5L202,104.5L204.6,112.1L207.3,106.1L210,115.8L212.6,105.6L215.3,100.7L217.9,116.4L220.6,105.6L223.2,108.3L225.9,111.5L228.5,113.1L231.2,115.3L233.9,105L236.5,113.1L239.2,112.1L241.8,102.3L244.5,104.5L247.1,114.2L249.8,114.8L252.4,100.2L255.1,111L257.7,115.3L260.4,103.4L263.1,111L265.7,113.1L268.4,100.7L271,99.1L273.7,115.8L276.3,104.5L279,98.6L281.6,107.2L284.3,113.7L287,99.1L289.6,108.3L292.3,107.2L294.9,100.2L297.6,105L300.2,98L302.9,112.6L305.5,98L308.2,111L310.9,113.1L313.5,108.8L316.2,112.1L318.8,110.4L321.5,101.8L324.1,102.9L326.8,112.6L329.4,98.6L332.1,105L334.7,100.2L337.4,104.5L340.1,116.4L342.7,107.2L345.4,99.1L348,114.2L350.7,99.6L353.3,107.2L356,112.6L358.6,103.4L361.3,108.3L364,98.6L366.6,105L369.3,114.2L371.9,101.3L374.6,110.4L377.2,112.6L379.9,94.8L382.5,107.2L385.2,94.8L387.8,111.5L390.5,102.9L393.2,98L395.8,107.7L398.5,98L401.1,101.8L403.8,97.5L406.4,102.9L409.1,94.8L411.7,106.1L414.4,106.7L417.1,95.9L419.7,93.2L422.4,106.7L425,100.7L427.7,91L430.3,105L433,99.6L435.6,102.9L438.3,100.7L440.9,83.4L443.6,87.2L446.3,85.1L448.9,97.5L451.6,79.7L454.2,77.5L456.9,97.5L459.5,79.1L462.2,84.5L464.8,84L467.5,72.6L470.2,81.3L472.8,91.5L475.5,71.6L478.1,72.1L480.8,87.8L483.4,79.7L486.1,67.8L488.7,84.5L491.4,81.3L494,63.5L496.7,70.5L499.4,71.6L502,71L504.7,69.4L507.3,74.8L510,65.6L512.6,73.2L515.3,62.9L517.9,79.7L520.6,62.9L523.3,55.9L525.9,75.3L528.6,72.6L531.2,58.6L533.9,59.1L536.5,56.4L539.2,57L541.8,55.4L544.5,68.9L547.1,75.9L549.8,70.5L552.5,73.2L555.1,71L557.8,55.4L560.4,66.7L563.1,74.8L565.7,76.4L568.4,71L571,58.6L573.7,66.7L576.4,60.2L579,75.9L581.7,80.2L584.3,73.2L587,81.8L589.6,68.9L592.3,81.8L594.9,75.3L597.6,66.7L600.3,73.7L602.9,67.8L605.6,74.3L608.2,82.9L610.9,86.7L613.5,74.3L616.2,75.3L618.8,91L621.5,86.7L624.1,96.4L626.8,85.6L629.5,96.9L632.1,80.7L634.8,92.1L637.4,98.6L640.1,93.2L642.7,98L645.4,101.8L648,99.6L650.7,102.9L653.4,88.8L656,100.2L658.7,89.9L661.3,98.6L664,100.7L666.6,94.2L669.3,99.1L671.9,100.2L674.6,107.7L677.2,98L679.9,93.2L682.6,108.8L685.2,95.9L687.9,92.6L690.5,94.8L693.2,98L695.8,109.9L698.5,103.4L701.1,109.9L703.8,101.8L706.5,96.4L709.1,109.9L711.8,104.5L714.4,99.6L717.1,97.5L719.7,101.8L722.4,96.4L725,110.4L727.7,106.1L730.3,100.7L733,98.6L735.7,107.7L738.3,112.6L741,106.1L743.6,102.9L746.3,112.1L748.9,106.1L751.6,114.8L754.2,105L756.9,110.4L759.6,104.5L762.2,109.4L764.9,114.2L767.5,116.9L770.2,111L772.8,112.6L775.5,113.1L778.1,107.7L780.8,115.3L783.4,110.4L786.1,107.2L788.8,101.8L791.4,101.8L794.1,114.2L796.7,100.2L799.4,98.6L802,104.5L804.7,107.7L807.3,112.1L810,102.9" fill="none" stroke="#1f4bff" stroke-width="2" stroke-linejoin="round"></path><line x1="48" x2="810" y1="64" y2="64" stroke="#5b5e66" stroke-width="1.5" stroke-dasharray="6 4"></line><text x="810" y="58" text-anchor="end">target 300 ms</text><line id="lx" x1="0" x2="0" y1="10" y2="226" stroke="#111214" opacity="0"></line><!--/bake:lsvg--></svg><div class="tip" id="ltip" aria-hidden="true"></div></div>
+      <table class="ep">
+        <caption class="sr-only">Slowest endpoints at the chosen percentile</caption>
+        <thead><tr><th scope="col">Endpoint</th><th scope="col">Calls a minute</th><th scope="col" id="epcol">p95</th></tr></thead>
+        <tbody id="eps" data-bake="eps"><!--bake:eps--><tr><td><code>POST /charges</code></td><td class="num">412</td><td class="num over">308 ms<span class="sr-only">, over target</span></td></tr><tr><td><code>POST /refunds</code></td><td class="num">38</td><td class="num ">253 ms</td></tr><tr><td><code>GET /charges/:id</code></td><td class="num">960</td><td class="num ">121 ms</td></tr><tr><td><code>POST /payouts</code></td><td class="num">22</td><td class="num over">374 ms<span class="sr-only">, over target</span></td></tr><tr><td><code>GET /balance</code></td><td class="num">280</td><td class="num ">88 ms</td></tr><!--/bake:eps--></tbody>
+      </table>
+    </section>
+    <section class="card" id="incidents" aria-labelledby="inc-h">
+      <h2 id="inc-h">Incidents this window</h2>
+      <p class="sub">Pick one to find it on the budget line.</p>
+      <ol class="inc" id="inc">
+        <li data-day="4"><button type="button"><span class="d">4 Nov</span><span class="t">Card network timeouts</span><span class="m">−6.1 min</span><small>A provider slowed down; retries made it worse. Retries now back off.</small></button></li>
+        <li data-day="11"><button type="button"><span class="d">11 Nov</span><span class="t">Bad deploy of the fraud check</span><span class="m">−8.4 min</span><small>Rolled back after 22 minutes. Deploys now go to 5% first.</small></button></li>
+        <li data-day="16"><button type="button"><span class="d">16 Nov</span><span class="t">Database failover</span><span class="m">−3.2 min</span><small>Planned, but took longer than the test. Writes waited 90 seconds.</small></button></li>
+      </ol>
+    </section>
+  </div>
+</main>
+<footer>Headroom, Kiln Pay and payments-api do not exist. Made as a design for the skill; every number on this page is invented.</footer>
+<script type="module">
+const $ = (s) => document.querySelector(s);
+const BUDGET = 43.2, TODAY = 18, DAYS = 30;
+// minutes of failure spent per day, 1 to 18 November
+const SPENT = [0.4, 0.3, 0.5, 6.1, 0.4, 0.2, 0.6, 0.3, 0.4, 0.5, 8.4, 0.3, 0.2, 0.4, 0.5, 3.2, 0.4, 0.3];
+const ICON = { good: '<path d="M4 9.5 7.5 13 14 5" fill="none" stroke="currentColor" stroke-width="2.2"/>', warning: '<path d="M9 2 17 16H1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 7v4M9 13v.5" stroke="currentColor" stroke-width="1.8"/>', critical: '<circle cx="9" cy="9" r="7.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M6 6l6 6M12 6l-6 6" stroke="currentColor" stroke-width="1.8"/>' };
+const fmt = (v) => (Math.round(v * 10) / 10).toFixed(1);
+let OUT = 0, SEL = null;
+const left = () => { const l = []; let b = BUDGET; SPENT.forEach((s) => { b -= s; l.push(b); }); return l; };
+function view(svg, h) { const w = Math.round(Math.max(330, Math.min(860, svg.parentNode.clientWidth || 860))); svg.setAttribute('viewBox', `0 0 ${w} ${h}`); return w; }
+function budget() {
+  const L = left(), now = L[TODAY - 1] - OUT, rate = (BUDGET - L[TODAY - 1]) / TODAY, end = now - rate * (DAYS - TODAY), pct = Math.max(0, now / BUDGET * 100);
+  const st = now <= 0 ? 'critical' : pct < 20 ? 'critical' : pct < 50 ? 'warning' : 'good';
+  const word = { good: 'On track', warning: 'Spend with care', critical: now <= 0 ? 'Budget gone: freeze releases' : 'Nearly gone: freeze risky releases' }[st];
+  $('[data-bake=h1]').innerHTML = `<b>${Math.round(pct)}%</b> of the error budget left, ${DAYS - TODAY} days to go`;
+  $('[data-bake=state]').className = `state ${st}`; $('[data-bake=state]').innerHTML = `<svg viewBox="0 0 18 18" aria-hidden="true">${ICON[st]}</svg>${word}`;
+  $('[data-bake=spent]').textContent = `${fmt(BUDGET - now)} minutes, ${fmt(Math.max(0, now))} left`;
+  $('#outv').textContent = `${OUT} minute${OUT === 1 ? '' : 's'}`; $('#out').setAttribute('aria-valuetext', `${OUT} minutes`);
+  $('#ifsay').textContent = OUT === 0 ? `At this month's pace we end with ${fmt(Math.max(0, end))} minutes to spare. Move the slider to see what one outage would cost.` : now <= 0 ? `That outage spends the rest of the budget, and ${fmt(-now)} minutes more. The promise to customers is broken for November.` : end <= 0 ? `We would still be inside the budget today, but at our usual pace it runs out before the 30th.` : `We would keep ${Math.round(pct)}% and end the month with ${fmt(end)} minutes to spare.`;
+  // the burn line
+  const svg = $('#bsvg'), W = view(svg, 340), X0 = 44, X1 = W - 12, Y0 = 300, Y1 = 14, x = (d) => +(X0 + (d / DAYS) * (X1 - X0)).toFixed(1), lo = Math.min(-10, Math.floor((end - 2) / 10) * 10), y = (v) => +(Y0 - ((v - lo) / (BUDGET - lo)) * (Y0 - Y1)).toFixed(1);
+  let s = '';
+  for (let v = Math.ceil(lo / 10) * 10; v <= 40; v += 10) s += `<line x1="${X0}" x2="${X1}" y1="${y(v)}" y2="${y(v)}" stroke="${v === 0 ? '#111214' : '#eeeff2'}"/><text x="${X0 - 8}" y="${y(v) + 4}" text-anchor="end">${v}</text>`;
+  s += `<text x="${X0}" y="${y(0) + 16}">budget gone</text>`;
+  for (let d = 1; d <= DAYS; d += W < 560 ? 7 : 3) s += `<text x="${x(d)}" y="${Y0 + 22}" text-anchor="middle">${d}</text>`;
+  s += `<text x="${X1}" y="${Y0 + 38}" text-anchor="end">day of November</text>`;
+  s += `<line x1="${x(0)}" y1="${y(BUDGET)}" x2="${x(DAYS)}" y2="${y(0)}" stroke="#8a8d96" stroke-width="1.5" stroke-dasharray="6 4"/>`;
+  const pts = [[0, BUDGET], ...L.map((v, i) => [i + 1, v])]; if (OUT) pts.push([TODAY, now]);
+  if (SEL) s += `<rect x="${x(SEL - 1)}" y="${Y1}" width="${x(SEL) - x(SEL - 1)}" height="${Y0 - Y1}" fill="#1f4bff" opacity=".08"/>`;
+  s += `<path d="M${pts.map(([d, v]) => `${x(d)},${y(v)}`).join('L')}" fill="none" stroke="#111214" stroke-width="2" stroke-linejoin="round"/>`;
+  s += `<path d="M${x(TODAY)},${y(now)}L${x(DAYS)},${y(end)}" fill="none" stroke="#1f4bff" stroke-width="1.5" stroke-dasharray="6 4"/>`;
+  s += `<line x1="${x(TODAY)}" x2="${x(TODAY)}" y1="${Y1}" y2="${Y0}" stroke="#c9cbd1"/><text x="${x(TODAY) + 6}" y="${Y1 + 10}">today</text>`;
+  s += `<circle cx="${x(TODAY)}" cy="${y(now)}" r="5" fill="#111214" stroke="#fff" stroke-width="2"/><text x="${x(TODAY) + 10}" y="${y(now) - 8}" style="fill: #111214; font-weight: 700">${fmt(now)} min</text>`;
+  s += `<text x="${X1}" y="${y(end) - 8}" text-anchor="end" style="fill: #1f4bff">${end > 0 ? fmt(end) + ' left on the 30th' : 'gone by the 30th'}</text>`;
+  s += `<line id="bx" x1="0" x2="0" y1="${Y1}" y2="${Y0}" stroke="#111214" opacity="0"/>`;
+  svg.innerHTML = s; svg._m = { x, y, X0, X1, W };
+  $('#btable').innerHTML = SPENT.map((v, i) => `<tr><td>${i + 1} Nov</td><td>${fmt(v)}</td><td>${fmt(L[i])}</td></tr>`).join('');
+}
+// latency: 288 five-minute points; afternoons are busier; an incident at 03:00 in us-east
+const REG = { eu: 1, us: 1.12, ap: 1.38 }, PC = { 50: 82, 95: 188, 99: 410 }, TARGET = { 50: 120, 95: 300, 99: 600 };
+function series(r, p) {
+  let s = (r.length * 11 + +p) * 7; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  const rs = r === 'all' ? ['eu', 'us', 'ap'] : [r];
+  return Array.from({ length: 288 }, (_, i) => { const h = i / 12, day = 1 + .35 * Math.exp(-((h - 15.5) ** 2) / 10), inc = rs.includes('us') && h > 3 && h < 3.5 ? (r === 'all' ? 1.6 : 2.4) : 1; return Math.round(PC[p] * (rs.reduce((a, q) => a + REG[q], 0) / rs.length) * day * inc * (0.92 + rnd() * 0.16)); });
+}
+let RG = 'all', P = '95';
+function latency() {
+  const v = series(RG, P), t = TARGET[P], over = v.filter((u) => u > t).length, svg = $('#lsvg'), W = view(svg, 260), X0 = 48, X1 = W - 10, Y0 = 226, Y1 = 10, hi = Math.max(t * 1.25, ...v), step = hi > 900 ? 200 : hi > 450 ? 100 : 50, top = Math.ceil(hi / step) * step;
+  const x = (i) => +(X0 + (i / 287) * (X1 - X0)).toFixed(1), y = (u) => +(Y0 - (u / top) * (Y0 - Y1)).toFixed(1);
+  let s = '';
+  for (let u = 0; u <= top; u += step) s += `<line x1="${X0}" x2="${X1}" y1="${y(u)}" y2="${y(u)}" stroke="#eeeff2"/><text x="${X0 - 8}" y="${y(u) + 4}" text-anchor="end">${u}</text>`;
+  for (let h = 0; h <= 24; h += W < 560 ? 6 : 3) s += `<text x="${x(Math.min(287, h * 12))}" y="${Y0 + 20}" text-anchor="middle">${String(h % 24).padStart(2, '0')}:00</text>`;
+  s += `<path d="M${v.map((u, i) => `${x(i)},${y(u)}`).join('L')}" fill="none" stroke="#1f4bff" stroke-width="2" stroke-linejoin="round"/>`;
+  s += `<line x1="${X0}" x2="${X1}" y1="${y(t)}" y2="${y(t)}" stroke="#5b5e66" stroke-width="1.5" stroke-dasharray="6 4"/><text x="${X1}" y="${y(t) - 6}" text-anchor="end">target ${t} ms</text>`;
+  s += `<line id="lx" x1="0" x2="0" y1="${Y1}" y2="${Y0}" stroke="#111214" opacity="0"/>`;
+  svg.innerHTML = s; svg._m = { v, x, y, X0, X1, W };
+  $('[data-bake=latsub]').textContent = `p${P} in milliseconds, ${RG === 'all' ? 'all regions' : { eu: 'eu-west', us: 'us-east', ap: 'ap-south' }[RG]}. ${over ? `Over the target for ${over * 5} minutes.` : 'Under the target all day.'}`;
+  $('#epcol').textContent = `p${P}`;
+  const EP = [['POST /charges', 412, 1.4], ['POST /refunds', 38, 1.15], ['GET /charges/:id', 960, .55], ['POST /payouts', 22, 1.7], ['GET /balance', 280, .4]];
+  const k = PC[P] * (RG === 'all' ? 1.17 : REG[RG]);
+  $('#eps').innerHTML = EP.map(([e, c, f]) => { const ms = Math.round(k * f); return `<tr><td><code>${e}</code></td><td class="num">${c}</td><td class="num ${ms > t ? 'over' : ''}">${ms} ms${ms > t ? '<span class="sr-only">, over target</span>' : ''}</td></tr>`; }).join('');
+  document.querySelectorAll('#reg button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.r === RG));
+  document.querySelectorAll('#pc button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.p === P));
+}
+function hoverOn(svg, tipEl, lineId, read) {
+  const show = (e) => { const r = svg.getBoundingClientRect(), m = svg._m, vx = ((e.clientX - r.left) / r.width) * m.W; const o = read(vx, m); if (!o) return; const f = r.width / m.W; const ln = svg.querySelector(lineId); ln.setAttribute('x1', o.x); ln.setAttribute('x2', o.x); ln.setAttribute('opacity', .5); tipEl.innerHTML = o.html; tipEl.style.left = o.x * f + 'px'; tipEl.style.top = o.y * f + 'px'; tipEl.classList.add('on'); };
+  svg.addEventListener('pointermove', show); svg.addEventListener('click', show);
+  svg.addEventListener('pointerleave', () => { tipEl.classList.remove('on'); svg.querySelector(lineId)?.setAttribute('opacity', 0); });
+}
+hoverOn($('#bsvg'), $('#btip'), '#bx', (vx, m) => { const d = Math.round(((vx - m.X0) / (m.X1 - m.X0)) * DAYS); if (d < 1 || d > TODAY) return null; const L = left(); return { x: m.x(d), y: m.y(L[d - 1]), html: `<b>${d} Nov</b><br>spent ${fmt(SPENT[d - 1])} min, ${fmt(L[d - 1])} left` }; });
+hoverOn($('#lsvg'), $('#ltip'), '#lx', (vx, m) => { const i = Math.max(0, Math.min(287, Math.round(((vx - m.X0) / (m.X1 - m.X0)) * 287))); const mm = i * 5; return { x: m.x(i), y: m.y(m.v[i]), html: `<b>${String(Math.floor(mm / 60)).padStart(2, '0')}:${String(mm % 60).padStart(2, '0')}</b> · ${m.v[i]} ms` }; });
+$('#out').addEventListener('input', (e) => { OUT = +e.target.value; budget(); });
+$('#reg').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { RG = b.dataset.r; latency(); } });
+$('#pc').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { P = b.dataset.p; latency(); } });
+$('#inc').addEventListener('click', (e) => { const li = e.target.closest('li'); if (!li) return; SEL = SEL === +li.dataset.day ? null : +li.dataset.day; document.querySelectorAll('#inc li').forEach((l) => l.classList.toggle('on', +l.dataset.day === SEL)); budget(); $('#bplot').scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); });
+budget(); latency();
+let rs; addEventListener('resize', () => { clearTimeout(rs); rs = setTimeout(() => { budget(); latency(); }, 120); });
+</script>
+</body>
+</html>
