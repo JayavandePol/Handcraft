@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inkwell: who keeps writing</title>
+<meta name="description" content="A retention dashboard for a journaling app where the cohort triangle leads: each month's sign-ups, and how many still write one, two, three months on. A design from the skill; the app and its numbers are invented.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600;700&amp;family=Heebo:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="../../kit/base.css">
+<style>
+:root {
+  --paper: #ffffff; --surface: #f5f7f6; --ink: #14201f; --muted: #556260; --accent: #0a4c46; --on-accent: #fff; --focus: #2a63c9;
+  --font-display: "Spectral", Georgia, serif; --font-body: "Heebo", system-ui, sans-serif;
+  --display-weight: 600; --display-tracking: -.015em; --display-leading: 1.06; --text-body: 1.0625rem; --edge: clamp(14px, 3vw, 44px);
+  --line: #e2e8e6; --c1: #2a63c9; --c2: #d0541c; --c3: #8a3fb5;
+}
+.top { display: flex; align-items: center; gap: 18px; min-height: 60px; padding: 0 var(--edge); border-bottom: 1px solid var(--line); }
+.top .mark { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; font: 700 1.3125rem var(--font-display); color: inherit; text-decoration: none; }
+.top nav { display: flex; margin-right: auto; } .top nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; color: var(--muted); text-decoration: none; } .top nav a:hover { color: var(--ink); } .top nav a[aria-current] { color: var(--ink); font-weight: 600; }
+.top .asof { color: var(--muted); font-size: .9375rem; }
+main { max-width: 1320px; margin: 0 auto; padding: 26px var(--edge) 56px; }
+.head { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 34px; align-items: end; }
+.head h1 { font-size: clamp(2.125rem, 1.2rem + 2.4vw, 3.5rem); max-width: 20ch; }
+.head .lede { color: #34413f; font-size: 1.125rem; }
+.seg { display: inline-flex; margin-top: 14px; padding: 3px; background: var(--surface); border-radius: 24px; } .seg button { min-height: 44px; padding: 0 16px; border: 0; border-radius: 22px; background: none; font: 500 .9375rem var(--font-body); color: var(--muted); cursor: pointer; } .seg button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+/* the triangle */
+.tri { margin-top: 22px; overflow-x: auto; }
+.tri table { width: 100%; min-width: 760px; border-collapse: separate; border-spacing: 3px; font-variant-numeric: tabular-nums; }
+.tri th { font-weight: 500; font-size: .875rem; color: var(--muted); text-align: center; padding: 4px 2px; }
+.tri thead th:first-child, .tri tbody th { text-align: left; }
+.tri tbody th { padding: 0; }
+.tri tbody th button { display: flex; align-items: center; gap: 9px; width: 100%; min-height: 44px; padding: 0 10px 0 8px; border: 1.5px solid transparent; border-radius: 6px; background: none; font: 500 .9375rem var(--font-body); color: var(--ink); text-align: left; cursor: pointer; white-space: nowrap; }
+.tri tbody th button:hover { background: var(--surface); } .tri tbody th button[aria-pressed="true"] { border-color: var(--ink); }
+.tri tbody th button i { width: 12px; height: 12px; border-radius: 3px; border: 1.5px solid #b8c4c1; flex: none; } .tri tbody th button small { color: var(--muted); font-size: .8125rem; margin-left: auto; }
+.tri td { height: 44px; text-align: center; font-size: .875rem; font-weight: 500; border-radius: 4px; }
+.tri td.none { background: none; }
+.tri tr.after-line td, .tri tr.after-line th { border-top: 0; }
+.tri .mark-row td:first-child { position: relative; }
+.split td, .split th { padding: 0; height: 22px; } .split th span { display: inline-flex; align-items: center; gap: 8px; font-size: .8125rem; color: var(--ink); font-weight: 600; } .split th span::before { content: ""; width: 26px; border-top: 2px dashed var(--ink); }
+.scale { display: flex; align-items: center; gap: 10px; margin-top: 10px; font-size: .875rem; color: var(--muted); } .scale i { display: flex; } .scale i b { width: 30px; height: 12px; }
+.ctip { position: fixed; z-index: 5; pointer-events: none; padding: 7px 10px; background: var(--ink); color: #fff; border-radius: 6px; font-size: .875rem; white-space: nowrap; translate: -50% calc(-100% - 10px); opacity: 0; } .ctip.on { opacity: 1; }
+/* curves and sign-ups */
+.pair { margin-top: 36px; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 34px; }
+.pair h2 { font-size: clamp(1.625rem, 1.2rem + 1vw, 2.25rem); } .sub { color: var(--muted); margin-top: 4px; }
+.plot { position: relative; margin-top: 12px; } .plot svg { display: block; width: 100%; height: auto; overflow: visible; }
+.plot text { font: 13px var(--font-body); fill: var(--muted); } .plot .lab { font-weight: 600; fill: var(--ink); paint-order: stroke; stroke: #fff; stroke-width: 4px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 8px; font-size: .9375rem; } .legend span { display: inline-flex; align-items: center; gap: 8px; }
+.tip { position: absolute; pointer-events: none; padding: 7px 10px; background: var(--ink); color: #fff; border-radius: 6px; font-size: .875rem; line-height: 1.45; white-space: nowrap; translate: -50% calc(-100% - 12px); opacity: 0; } .tip.on { opacity: 1; }
+.signups { padding: 22px; background: var(--surface); border-radius: 12px; align-self: start; } .signups .plot text { } .signups .plot .lab { stroke: var(--surface); }
+details { margin-top: 8px; } summary { display: inline-flex; align-items: center; min-height: 44px; cursor: pointer; font-weight: 600; color: var(--accent); }
+details table { width: 100%; border-collapse: collapse; font-size: .9375rem; font-variant-numeric: tabular-nums; } details td, details th { padding: 4px 8px; text-align: right; border-bottom: 1px solid var(--line); } details td:first-child, details th:first-child { text-align: left; }
+footer { padding: 22px var(--edge) 34px; color: var(--muted); font-size: .9375rem; border-top: 1px solid var(--line); }
+@media (max-width: 1000px) { .head, .pair { grid-template-columns: 1fr; gap: 16px; } }
+@media (max-width: 640px) { .top nav, .top .asof { display: none; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the cohorts</a>
+<header class="top">
+  <a class="mark" href="#main"><svg width="22" height="26" viewBox="0 0 22 26" aria-hidden="true"><path d="M11 1C5 9 3 14 3 18a8 8 0 0 0 16 0c0-4-2-9-8-17z" fill="#0a4c46"/><path d="M11 12v9" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>Inkwell</a>
+  <nav aria-label="Main"><a href="#main" aria-current="page">Retention</a><a href="#curves">Curves</a><a href="#signups">Sign-ups</a></nav>
+  <span class="asof">Growth review · data to 30 November 2026</span>
+</header>
+<main id="main">
+  <div class="head">
+    <div>
+      <h1 data-bake="h1"><!--bake:h1-->Since the April editor, twice as many people are still writing after three months<!--/bake:h1--></h1>
+    </div>
+    <div>
+      <p class="lede" data-bake="lede"><!--bake:lede-->Three months in, 20% of the January to March sign-ups still wrote an entry; from April on it is 41%. The September price rise took a little off the newest months.<!--/bake:lede--></p>
+      <div class="seg" role="group" aria-label="Show"><button type="button" data-m="share" aria-pressed="true">Share still writing</button><button type="button" data-m="people" aria-pressed="false">People still writing</button></div>
+    </div>
+  </div>
+
+  <div class="tri" role="region" aria-labelledby="tri-cap" tabindex="0">
+    <table>
+      <caption class="sr-only" id="tri-cap">Each month's sign-ups and how many still wrote an entry one to ten months later. Choose up to three months to compare their curves below.</caption>
+      <thead data-bake="thead"><!--bake:thead--><tr><th scope="col">Joined</th><th scope="col">month 0</th><th scope="col">+1</th><th scope="col">+2</th><th scope="col">+3</th><th scope="col">+4</th><th scope="col">+5</th><th scope="col">+6</th><th scope="col">+7</th><th scope="col">+8</th><th scope="col">+9</th><th scope="col">+10</th></tr><!--/bake:thead--></thead>
+      <tbody id="rows" data-bake="rows"><!--bake:rows--><tr><th scope="row"><button type="button" data-c="0" aria-pressed="false"><i style=""></i>Jan<small>1,840</small></button></th><td style="background: #eef2f1; color: #14201f" data-c="0" data-m="0">100%</td><td style="background: #0a4c46; color: #fff" data-c="0" data-m="1">49%</td><td style="background: #257a6e; color: #fff" data-c="0" data-m="2">30%</td><td style="background: #3d9283; color: #06100f" data-c="0" data-m="3">21%</td><td style="background: #5aa999; color: #06100f" data-c="0" data-m="4">16%</td><td style="background: #7cc0b1; color: #06100f" data-c="0" data-m="5">15%</td><td style="background: #7cc0b1; color: #06100f" data-c="0" data-m="6">13%</td><td style="background: #7cc0b1; color: #06100f" data-c="0" data-m="7">13%</td><td style="background: #7cc0b1; color: #06100f" data-c="0" data-m="8">13%</td><td style="background: #7cc0b1; color: #06100f" data-c="0" data-m="9">13%</td><td style="background: #7cc0b1; color: #06100f" data-c="0" data-m="10">13%</td></tr><tr><th scope="row"><button type="button" data-c="1" aria-pressed="true"><i style="background: #2a63c9; border-color: #2a63c9"></i>Feb<small>1,710</small></button></th><td style="background: #eef2f1; color: #14201f" data-c="1" data-m="0">100%</td><td style="background: #0a4c46; color: #fff" data-c="1" data-m="1">52%</td><td style="background: #257a6e; color: #fff" data-c="1" data-m="2">30%</td><td style="background: #5aa999; color: #06100f" data-c="1" data-m="3">19%</td><td style="background: #5aa999; color: #06100f" data-c="1" data-m="4">15%</td><td style="background: #7cc0b1; color: #06100f" data-c="1" data-m="5">14%</td><td style="background: #7cc0b1; color: #06100f" data-c="1" data-m="6">14%</td><td style="background: #7cc0b1; color: #06100f" data-c="1" data-m="7">13%</td><td style="background: #7cc0b1; color: #06100f" data-c="1" data-m="8">12%</td><td style="background: #7cc0b1; color: #06100f" data-c="1" data-m="9">14%</td><td class="none"></td></tr><tr><th scope="row"><button type="button" data-c="2" aria-pressed="false"><i style=""></i>Mar<small>1,960</small></button></th><td style="background: #eef2f1; color: #14201f" data-c="2" data-m="0">100%</td><td style="background: #0a4c46; color: #fff" data-c="2" data-m="1">50%</td><td style="background: #257a6e; color: #fff" data-c="2" data-m="2">28%</td><td style="background: #5aa999; color: #06100f" data-c="2" data-m="3">20%</td><td style="background: #5aa999; color: #06100f" data-c="2" data-m="4">17%</td><td style="background: #7cc0b1; color: #06100f" data-c="2" data-m="5">15%</td><td style="background: #7cc0b1; color: #06100f" data-c="2" data-m="6">13%</td><td style="background: #7cc0b1; color: #06100f" data-c="2" data-m="7">14%</td><td style="background: #7cc0b1; color: #06100f" data-c="2" data-m="8">13%</td><td class="none"></td><td class="none"></td></tr><tr class="split" aria-hidden="true"><th colspan="12"><span>the new editor ships, daily prompt with it</span></th></tr><tr><th scope="row"><button type="button" data-c="3" aria-pressed="false"><i style=""></i>Apr<small>2,380</small></button></th><td style="background: #eef2f1; color: #14201f" data-c="3" data-m="0">100%</td><td style="background: #063833; color: #fff" data-c="3" data-m="1">67%</td><td style="background: #0a4c46; color: #fff" data-c="3" data-m="2">49%</td><td style="background: #14635a; color: #fff" data-c="3" data-m="3">41%</td><td style="background: #14635a; color: #fff" data-c="3" data-m="4">36%</td><td style="background: #257a6e; color: #fff" data-c="3" data-m="5">34%</td><td style="background: #257a6e; color: #fff" data-c="3" data-m="6">31%</td><td style="background: #257a6e; color: #fff" data-c="3" data-m="7">30%</td><td class="none"></td><td class="none"></td><td class="none"></td></tr><tr><th scope="row"><button type="button" data-c="4" aria-pressed="true"><i style="background: #d0541c; border-color: #d0541c"></i>May<small>2,620</small></button></th><td style="background: #eef2f1; color: #14201f" data-c="4" data-m="0">100%</td><td style="background: #063833; color: #fff" data-c="4" data-m="1">68%</td><td style="background: #0a4c46; color: #fff" data-c="4" data-m="2">51%</td><td style="background: #14635a; color: #fff" data-c="4" data-m="3">40%</td><td style="background: #14635a; color: #fff" data-c="4" data-m="4">37%</td><td style="background: #14635a; color: #fff" data-c="4" data-m="5">34%</td><td style="background: #257a6e; color: #fff" data-c="4" data-m="6">33%</td><td class="none"></td><td class="none"></td><td class="none"></td><td class="none"></td></tr><tr><th scope="row"><button type="button" data-c="5" aria-pressed="false"><i style=""></i>Jun<small>2,510</small></button></th><td style="background: #eef2f1; color: #14201f" data-c="5" data-m="0">100%</td><td style="background: #063833; color: #fff" data-c="5" data-m="1">67%</td><td style="background: #0a4c46; color: #fff" data-c="5" data-m="2">51%</td><td style="background: #14635a; color: #fff" data-c="5" data-m="3">41%</td><td style="background: #14635a; color: #fff" data-c="5" data-m="4">37%</td><td style="background: #257a6e; color: #fff" data-c="5" data-m="5">33%</td><td class="none"></td><td class="none"></td><td class="none"></td><td class="none"></td><td class="none"></td></tr><tr><th scope="row"><button type="button" data-c="6" aria-pressed="false"><i style=""></i>Jul<small>2,940</small></button></th><td style="background: #eef2f1; color: #14201f" data-c="6" data-m="0">100%</td><td style="background: #063833; color: #fff" data-c="6" data-m="1">67%</td><td style="background: #0a4c46; color: #fff" data-c="6" data-m="2">51%</td><td style="background: #14635a; color: #fff" data-c="6" data-m="3">43%</td><td style="background: #14635a; color: #fff" data-c="6" data-m="4">37%</td><td class="none"></td><td class="none"></td><td class="none"></td><td class="none"></td><td class="none"></td><td class="none"></td></tr><tr><th scope="row"><button type="button" data-c="7" aria-pressed="false"><i style=""></i>Aug<small>3,120</small></button></th><td style="background: #eef2f1; color: #14201f" data-c="7" data-m="0">100%</td><td style="background: #063833; color: #fff" data-c="7" data-m="1">67%</td><td style="background: #0a4c46; color: #fff" data-c="7" data-m="2">51%</td><td style="background: #14635a; color: #fff" data-c="7" data-m="3">41%</td><td class="none"></td><td class="none"></td><td class="none"></td><td class="none"></td><td class="none"></td><td class="none"></td><td class="none"></td></tr><tr><th scope="row"><button type="button" data-c="8" aria-pressed="false"><i style=""></i>Sep<small>2,780</small></button></th><td style="background: #eef2f1; color: #14201f" data-c="8" data-m="0">100%</td><td style="background: #063833; color: #fff" data-c="8" data-m="1">64%</td><td style="background: #0a4c46; color: #fff" data-c="8" data-m="2">47%</td><td class="none"></td><td class="none"></td><td class="none"></td><td class="none"></td><td class="none"></td><td class="none"></td><td class="none"></td><td class="none"></td></tr><tr><th scope="row"><button type="button" data-c="9" aria-pressed="false"><i style=""></i>Oct<small>3,360</small></button></th><td style="background: #eef2f1; color: #14201f" data-c="9" data-m="0">100%</td><td style="background: #063833; color: #fff" data-c="9" data-m="1">65%</td><td class="none"></td><td class="none"></td><td class="none"></td><td class="none"></td><td class="none"></td><td class="none"></td><td class="none"></td><td class="none"></td><td class="none"></td></tr><tr><th scope="row"><button type="button" data-c="10" aria-pressed="false"><i style=""></i>Nov<small>3,510</small></button></th><td style="background: #eef2f1; color: #14201f" data-c="10" data-m="0">100%</td><td class="none"></td><td class="none"></td><td class="none"></td><td class="none"></td><td class="none"></td><td class="none"></td><td class="none"></td><td class="none"></td><td class="none"></td><td class="none"></td></tr><!--/bake:rows--></tbody>
+    </table>
+  </div>
+  <p class="scale" aria-hidden="true" data-bake="scale"><!--bake:scale--><span>under 15%</span><i><b style="background: #7cc0b1"></b><b style="background: #5aa999"></b><b style="background: #3d9283"></b><b style="background: #257a6e"></b><b style="background: #14635a"></b><b style="background: #0a4c46"></b><b style="background: #063833"></b></i><span>56% and over still writing</span><!--/bake:scale--></p>
+
+  <div class="pair">
+    <section id="curves" aria-labelledby="cv-h">
+      <h2 id="cv-h">How fast each month fades</h2>
+      <p class="sub">Share still writing, by months since sign-up. Choose months in the table to draw them here.</p>
+      <div class="plot"><svg id="cv" viewBox="0 0 700 330" aria-hidden="true" data-bake="cv"><!--bake:cv--><line x1="40" x2="556" y1="300" y2="300" stroke="#b8c4c1"></line><text x="34" y="304" text-anchor="end">0%</text><line x1="40" x2="556" y1="228.5" y2="228.5" stroke="#eef2f1"></line><text x="34" y="232.5" text-anchor="end">25%</text><line x1="40" x2="556" y1="157" y2="157" stroke="#eef2f1"></line><text x="34" y="161" text-anchor="end">50%</text><line x1="40" x2="556" y1="85.5" y2="85.5" stroke="#eef2f1"></line><text x="34" y="89.5" text-anchor="end">75%</text><line x1="40" x2="556" y1="14" y2="14" stroke="#eef2f1"></line><text x="34" y="18" text-anchor="end">100%</text><text x="40" y="322" text-anchor="middle">0</text><text x="91.6" y="322" text-anchor="middle">1</text><text x="143.2" y="322" text-anchor="middle">2</text><text x="194.8" y="322" text-anchor="middle">3</text><text x="246.4" y="322" text-anchor="middle">4</text><text x="298" y="322" text-anchor="middle">5</text><text x="349.6" y="322" text-anchor="middle">6</text><text x="401.2" y="322" text-anchor="middle">7</text><text x="452.8" y="322" text-anchor="middle">8</text><text x="504.4" y="322" text-anchor="middle">9</text><text x="556" y="322" text-anchor="middle">10</text><path d="M40.0 14.0L91.6 155.7L143.2 216.5L194.8 242.9L246.4 254.3L298.0 258.8L349.6 262.4L401.2 262.8L452.8 264.0L504.4 261.6L556.0 261.5" fill="none" stroke="#8b9794" stroke-width="2" stroke-dasharray="6 5"></path><text class="lab" x="562" y="265.5220735071215" style="fill: #556260; font-weight: 500">Jan to Mar, average</text><path d="M40.0 14.0L91.6 109.9L143.2 156.9L194.8 182.6L246.4 195.2L298.0 204.0L349.6 208.9L401.2 213.5" fill="none" stroke="#8b9794" stroke-width="2" stroke-dasharray="6 5"></path><text class="lab" x="407.2" y="217.48643628785877" style="fill: #556260; font-weight: 500">Apr to Nov, average</text><path d="M40.0 14.0L91.6 152.1L143.2 215.5L194.8 245.1L246.4 256.4L298.0 260.7L349.6 260.1L401.2 263.1L452.8 265.8L504.4 259.7" fill="none" stroke="#2a63c9" stroke-width="2.5" stroke-linejoin="round"></path><circle cx="504.4" cy="259.7047393260193" r="4" fill="#2a63c9" stroke="#fff" stroke-width="2"></circle><text class="lab" x="512.4" y="263.7047393260193">Feb</text><path d="M40.0 14.0L91.6 105.3L143.2 155.4L194.8 185.5L246.4 195.5L298.0 202.0L349.6 207.0" fill="none" stroke="#d0541c" stroke-width="2.5" stroke-linejoin="round"></path><circle cx="349.6" cy="207.04152484647562" r="4" fill="#d0541c" stroke="#fff" stroke-width="2"></circle><text class="lab" x="357.6" y="211.04152484647562">May</text><line id="cross" x1="0" x2="0" y1="14" y2="300" stroke="#14201f" stroke-width="1" opacity="0"></line><rect id="hit" x="40" y="14" width="516" height="286" fill="transparent"></rect><!--/bake:cv--></svg><div class="tip" id="tip"></div></div>
+      <p class="legend" aria-hidden="true" data-bake="legend"><!--bake:legend--><span><svg width="24" height="10"><path d="M1 5h22" stroke="#2a63c9" stroke-width="2.5"></path></svg>joined in February</span><span><svg width="24" height="10"><path d="M1 5h22" stroke="#d0541c" stroke-width="2.5"></path></svg>joined in May</span><span><svg width="24" height="10"><path d="M1 5h22" stroke="#8b9794" stroke-width="2" stroke-dasharray="6 5"></path></svg>average before and after April</span><!--/bake:legend--></p>
+    </section>
+    <section class="signups" id="signups" aria-labelledby="su-h">
+      <h2 id="su-h">Sign-ups and what shipped</h2>
+      <p class="sub">New writers each month, with the three releases that mattered.</p>
+      <div class="plot"><svg id="su" viewBox="0 0 520 300" aria-hidden="true" data-bake="su"><!--bake:su--><line x1="40" x2="483" y1="272" y2="272" stroke="#b8c4c1"></line><text x="34" y="276" text-anchor="end">0</text><line x1="40" x2="483" y1="219" y2="219" stroke="#e2e8e6"></line><text x="34" y="223" text-anchor="end">1k</text><line x1="40" x2="483" y1="166" y2="166" stroke="#e2e8e6"></line><text x="34" y="170" text-anchor="end">2k</text><line x1="40" x2="483" y1="113" y2="113" stroke="#e2e8e6"></line><text x="34" y="117" text-anchor="end">3k</text><line x1="40" x2="483" y1="60" y2="60" stroke="#e2e8e6"></line><text x="34" y="64" text-anchor="end">4k</text><path d="M49.13636363636364 272V178.48000000000002q0 -4 4 -4h14q4 0 4 4V272z" fill="#7cc0b1"></path><text x="60.13636363636364" y="292" text-anchor="middle">Jan</text><path d="M89.4090909090909 272V185.37q0 -4 4 -4h14q4 0 4 4V272z" fill="#7cc0b1"></path><text x="100.4090909090909" y="292" text-anchor="middle">Feb</text><path d="M129.6818181818182 272V172.12q0 -4 4 -4h14q4 0 4 4V272z" fill="#7cc0b1"></path><text x="140.6818181818182" y="292" text-anchor="middle">Mar</text><path d="M169.95454545454547 272V149.86q0 -4 4 -4h14q4 0 4 4V272z" fill="#0a4c46"></path><text x="180.95454545454547" y="292" text-anchor="middle">Apr</text><path d="M210.22727272727272 272V137.14q0 -4 4 -4h14q4 0 4 4V272z" fill="#0a4c46"></path><text x="221.22727272727272" y="292" text-anchor="middle">May</text><path d="M250.5 272V142.97000000000003q0 -4 4 -4h14q4 0 4 4V272z" fill="#0a4c46"></path><text x="261.5" y="292" text-anchor="middle">Jun</text><path d="M290.77272727272725 272V120.18q0 -4 4 -4h14q4 0 4 4V272z" fill="#0a4c46"></path><text x="301.77272727272725" y="292" text-anchor="middle">Jul</text><path d="M331.04545454545456 272V110.63999999999999q0 -4 4 -4h14q4 0 4 4V272z" fill="#0a4c46"></path><text x="342.04545454545456" y="292" text-anchor="middle">Aug</text><path d="M371.3181818181818 272V128.66000000000003q0 -4 4 -4h14q4 0 4 4V272z" fill="#0a4c46"></path><text x="382.3181818181818" y="292" text-anchor="middle">Sep</text><path d="M411.5909090909091 272V97.92000000000002q0 -4 4 -4h14q4 0 4 4V272z" fill="#0a4c46"></path><text x="422.5909090909091" y="292" text-anchor="middle">Oct</text><path d="M451.8636363636364 272V89.97000000000001q0 -4 4 -4h14q4 0 4 4V272z" fill="#0a4c46"></path><text x="462.8636363636364" y="292" text-anchor="middle">Nov</text><line x1="180.95454545454547" x2="180.95454545454547" y1="18" y2="141.86" stroke="#14201f" stroke-dasharray="3 3"></line><text class="lab" x="176.95454545454547" y="14" text-anchor="start" style="stroke: #f5f7f6">The new editor and daily prompt</text><line x1="301.77272727272725" x2="301.77272727272725" y1="35" y2="112.18" stroke="#14201f" stroke-dasharray="3 3"></line><text class="lab" x="305.77272727272725" y="31" text-anchor="end" style="stroke: #f5f7f6">Streaks</text><line x1="382.3181818181818" x2="382.3181818181818" y1="52" y2="120.66000000000001" stroke="#14201f" stroke-dasharray="3 3"></line><text class="lab" x="386.3181818181818" y="48" text-anchor="end" style="stroke: #f5f7f6">Price up to €4 a month</text><!--/bake:su--></svg></div>
+      <details><summary>Sign-ups and releases, as a table</summary><table><thead><tr><th scope="col">Month</th><th scope="col">Sign-ups</th><th scope="col">Shipped</th></tr></thead><tbody data-bake="sutbl"><!--bake:sutbl--><tr><td>January</td><td>1,840</td><td style="text-align: left"></td></tr><tr><td>February</td><td>1,710</td><td style="text-align: left"></td></tr><tr><td>March</td><td>1,960</td><td style="text-align: left"></td></tr><tr><td>April</td><td>2,380</td><td style="text-align: left">The new editor and daily prompt</td></tr><tr><td>May</td><td>2,620</td><td style="text-align: left"></td></tr><tr><td>June</td><td>2,510</td><td style="text-align: left"></td></tr><tr><td>July</td><td>2,940</td><td style="text-align: left">Streaks</td></tr><tr><td>August</td><td>3,120</td><td style="text-align: left"></td></tr><tr><td>September</td><td>2,780</td><td style="text-align: left">Price up to €4 a month</td></tr><tr><td>October</td><td>3,360</td><td style="text-align: left"></td></tr><tr><td>November</td><td>3,510</td><td style="text-align: left"></td></tr><!--/bake:sutbl--></tbody></table></details>
+    </section>
+  </div>
+</main>
+<footer>Inkwell does not exist. Made as a design for the skill; the cohorts are worked out from invented sign-ups and an invented curve.</footer>
+<div class="ctip" id="ctip" aria-hidden="true"></div>
+<script type="module">
+const $ = (s) => document.querySelector(s);
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov'];
+const FULL = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November'];
+const SIGN = [1840, 1710, 1960, 2380, 2620, 2510, 2940, 3120, 2780, 3360, 3510];
+const SHIP = { 3: 'The new editor and daily prompt', 6: 'Streaks', 8: 'Price up to €4 a month' };
+// a fixed, invented retention curve; better after the April release
+let seed = 5; const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+const D = SIGN.map((n, c) => {
+  const after = c >= 3, floor = after ? .3 : .13, k = after ? .46 : .62, dip = c >= 8 ? .03 : 0;
+  const ages = 10 - c;
+  const share = [1]; for (let m = 1; m <= ages; m++) share.push(Math.max(.05, floor - dip + (1 - floor) * Math.exp(-k * m * 1.35) + (rnd() - .5) * .025 - (c === 6 && m > 1 ? -.02 : 0)));
+  return { c, n, share, people: share.map((s) => Math.round(s * n)) };
+});
+let mode = 'share', pick = [1, 4, null], order = [1, 4]; // each chosen month keeps its colour slot
+const RAMP = ['#7cc0b1', '#5aa999', '#3d9283', '#257a6e', '#14635a', '#0a4c46', '#063833'], BREAKS = [.15, .2, .26, .34, .44, .56];
+const lum = (h) => { const v = [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255).map((c) => c <= .04045 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4); return .2126 * v[0] + .7152 * v[1] + .0722 * v[2]; };
+const textOn = (h) => (lum(h) + .05) / (lum('#06100f') + .05) >= 1.05 / (lum(h) + .05) ? '#06100f' : '#fff';
+const step = (s) => { let i = 0; while (i < BREAKS.length && s >= BREAKS[i]) i++; return i; };
+const COL = ['var(--c1)', 'var(--c2)', 'var(--c3)'], HEX = ['#2a63c9', '#d0541c', '#8a3fb5'];
+const pct = (s) => `${Math.round(s * 100)}%`;
+const avg = (rows, m) => { const r = rows.filter((d) => d.share.length > m); return r.length ? r.reduce((a, d) => a + d.share[m], 0) / r.length : null; };
+function head() {
+  const before = D.slice(0, 3), after = D.slice(3), b3 = avg(before, 3), a3 = avg(after, 3), x = a3 / b3;
+  $('[data-bake=h1]').textContent = `Since the April editor, ${x >= 1.9 ? 'twice as many' : `${x.toFixed(1)} times as many`} people are still writing after three months`;
+  $('[data-bake=lede]').textContent = `Three months in, ${pct(b3)} of the January to March sign-ups still wrote an entry; from April on it is ${pct(a3)}. The September price rise took a little off the newest months.`;
+}
+function table() {
+  let th = '<tr><th scope="col">Joined</th>'; for (let m = 0; m <= 10; m++) th += `<th scope="col">${m ? `+${m}` : 'month 0'}</th>`;
+  $('[data-bake=thead]').innerHTML = th + '</tr>';
+  let rows = '';
+  D.forEach((d, c) => {
+    if (c === 3) rows += `<tr class="split" aria-hidden="true"><th colspan="12"><span>the new editor ships, ${SHIP[3].toLowerCase().replace('the new editor and ', '')} with it</span></th></tr>`;
+    const p = pick.indexOf(c);
+    let r = `<tr><th scope="row"><button type="button" data-c="${c}" aria-pressed="${p >= 0}"><i style="${p >= 0 ? `background: ${HEX[p]}; border-color: ${HEX[p]}` : ''}"></i>${MONTHS[c]}<small>${d.n.toLocaleString('en-GB')}</small></button></th>`;
+    for (let m = 0; m <= 10; m++) {
+      if (m >= d.share.length) { r += '<td class="none"></td>'; continue; }
+      const s = d.share[m], bg = m === 0 ? '#eef2f1' : RAMP[step(s)], fg = m === 0 ? '#14201f' : textOn(bg), v = mode === 'share' ? pct(s) : d.people[m].toLocaleString('en-GB');
+      r += `<td style="background: ${bg}; color: ${fg}" data-c="${c}" data-m="${m}">${v}</td>`;
+    }
+    rows += r + '</tr>';
+  });
+  $('#rows').innerHTML = rows;
+  $('[data-bake=scale]').innerHTML = `<span>under 15%</span><i>${RAMP.map((h) => `<b style="background: ${h}"></b>`).join('')}</i><span>56% and over still writing</span>`;
+}
+// the curves: up to three chosen months, plus the two group averages
+let P = [];
+function curves() {
+  const svg = $('#cv'), W = Math.max(330, Math.min(700, svg.parentNode.clientWidth || 700)), H = 330, L = 40, R = W < 500 ? 44 : 110, T = 14, B = 30, x = (m) => L + (W - L - R) * m / 10, y = (s) => T + (H - T - B) * (1 - s);
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  let g = '';
+  for (let s = 0; s <= 1.001; s += .25) g += `<line x1="${L}" x2="${W - R}" y1="${y(s)}" y2="${y(s)}" stroke="${s ? '#eef2f1' : '#b8c4c1'}"/><text x="${L - 6}" y="${y(s) + 4}" text-anchor="end">${pct(s)}</text>`;
+  for (let m = 0; m <= 10; m += W < 500 ? 2 : 1) g += `<text x="${x(m)}" y="${H - 8}" text-anchor="middle">${m}</text>`;
+  const line = (arr) => arr.map((s, m) => `${m ? 'L' : 'M'}${x(m).toFixed(1)} ${y(s).toFixed(1)}`).join('');
+  const groups = [['Jan to Mar', D.slice(0, 3)], ['Apr to Nov', D.slice(3)]].map(([n, rows]) => [n, Array.from({ length: 11 }, (_, m) => avg(rows, m)).filter((v) => v != null)]);
+  groups.forEach(([n, a]) => { g += `<path d="${line(a)}" fill="none" stroke="#8b9794" stroke-width="2" stroke-dasharray="6 5"/><text class="lab" x="${x(a.length - 1) + 6}" y="${y(a.at(-1)) + 4}" style="fill: #556260; font-weight: 500">${W < 500 ? '' : `${n}, average`}</text>`; });
+  P = pick.map((c, i) => ({ c, i, d: D[c] })).filter((q) => q.c != null);
+  P.forEach(({ c, i, d }) => { g += `<path d="${line(d.share)}" fill="none" stroke="${HEX[i]}" stroke-width="2.5" stroke-linejoin="round"/>`; const e = d.share.length - 1; g += `<circle cx="${x(e)}" cy="${y(d.share[e])}" r="4" fill="${HEX[i]}" stroke="#fff" stroke-width="2"/><text class="lab" x="${x(e) + 8}" y="${y(d.share[e]) + 4}">${MONTHS[c]}</text>`; });
+  g += `<line id="cross" x1="0" x2="0" y1="${T}" y2="${H - B}" stroke="#14201f" stroke-width="1" opacity="0"/><rect id="hit" x="${L}" y="${T}" width="${W - L - R}" height="${H - T - B}" fill="transparent"/>`;
+  svg.innerHTML = g; svg.dataset.geo = JSON.stringify({ W, L, R });
+  $('[data-bake=legend]').innerHTML = P.map(({ c, i }) => `<span><svg width="24" height="10"><path d="M1 5h22" stroke="${HEX[i]}" stroke-width="2.5"/></svg>joined in ${FULL[c]}</span>`).join('') + '<span><svg width="24" height="10"><path d="M1 5h22" stroke="#8b9794" stroke-width="2" stroke-dasharray="6 5"/></svg>average before and after April</span>';
+}
+function signups() {
+  const svg = $('#su'), W = Math.max(320, Math.min(520, svg.parentNode.clientWidth || 520)), H = 300, L = 40, R = 6, T = 60, B = 28, max = 4000, bw = (W - L - R) / 11, y = (v) => T + (H - T - B) * (1 - v / max);
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  let g = '';
+  for (let v = 0; v <= max; v += 1000) g += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="${v ? '#e2e8e6' : '#b8c4c1'}"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${v ? `${v / 1000}k` : 0}</text>`;
+  const w = Math.min(22, bw * .55);
+  SIGN.forEach((n, c) => { const cx = L + bw * (c + .5); g += `<path d="M${cx - w / 2} ${y(0)}V${y(n) + 4}q0 -4 4 -4h${w - 8}q4 0 4 4V${y(0)}z" fill="${c >= 3 ? '#0a4c46' : '#7cc0b1'}"/>`; if (W > 420 || c % 2 === 0) g += `<text x="${cx}" y="${H - 8}" text-anchor="middle">${MONTHS[c]}</text>`; });
+  let k = 0; for (const [c, what] of Object.entries(SHIP)) { const cx = L + bw * (+c + .5), ty = 14 + (k++) * 17; g += `<line x1="${cx}" x2="${cx}" y1="${ty + 4}" y2="${y(SIGN[c]) - 4}" stroke="#14201f" stroke-dasharray="3 3"/><text class="lab" x="${cx > W * .6 ? cx + 4 : cx - 4}" y="${ty}" text-anchor="${cx > W * .6 ? 'end' : 'start'}" style="stroke: #f5f7f6">${W < 420 ? what.split(' ').slice(0, 2).join(' ') : what}</text>`; }
+  svg.innerHTML = g;
+  $('[data-bake=sutbl]').innerHTML = SIGN.map((n, c) => `<tr><td>${FULL[c]}</td><td>${n.toLocaleString('en-GB')}</td><td style="text-align: left">${SHIP[c] || ''}</td></tr>`).join('');
+}
+function draw() { head(); table(); curves(); signups(); }
+draw();
+$('.seg').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; mode = b.dataset.m; document.querySelectorAll('.seg button').forEach((x) => x.setAttribute('aria-pressed', x === b)); table(); });
+$('#rows').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const c = +b.dataset.c, i = pick.indexOf(c); if (i >= 0) { pick[i] = null; order = order.filter((x) => x !== c); } else { let slot = pick.indexOf(null); if (slot < 0) { slot = pick.indexOf(order.shift()); } pick[slot] = c; order.push(c); } table(); curves(); $(`#rows button[data-c="${c}"]`).focus(); });
+const ct = $('#ctip');
+$('#rows').addEventListener('pointerover', (e) => { const td = e.target.closest('td[data-m]'); if (!td) return ct.classList.remove('on'); const d = D[+td.dataset.c], m = +td.dataset.m, r = td.getBoundingClientRect(); ct.innerHTML = `<b>${FULL[d.c]}, ${m ? `${m} month${m > 1 ? 's' : ''} on` : 'first month'}</b><br>${d.people[m].toLocaleString('en-GB')} of ${d.n.toLocaleString('en-GB')} still writing, ${pct(d.share[m])}`; ct.style.left = `${r.left + r.width / 2}px`; ct.style.top = `${r.top}px`; ct.classList.add('on'); });
+$('#rows').addEventListener('pointerleave', () => ct.classList.remove('on'));
+const cv = $('#cv'), tip = $('#tip');
+cv.addEventListener('pointermove', (e) => {
+  const g = JSON.parse(cv.dataset.geo), b = cv.getBoundingClientRect(), f = b.width / g.W, mx = (e.clientX - b.left) / f, m = Math.max(0, Math.min(10, Math.round((mx - g.L) / (g.W - g.L - g.R) * 10))), x = g.L + (g.W - g.L - g.R) * m / 10;
+  const cr = $('#cross'); cr.setAttribute('x1', x); cr.setAttribute('x2', x); cr.setAttribute('opacity', 1);
+  const lines = P.filter(({ d }) => d.share.length > m).map(({ c, i, d }) => `<span style="color: ${['#9cc0ff', '#ffb08a', '#d9a8f5'][i]}">■</span> ${MONTHS[c]} ${pct(d.share[m])}`);
+  tip.innerHTML = `<b>${m ? `${m} month${m > 1 ? 's' : ''} on` : 'month 0'}</b>${lines.length ? '<br>' + lines.join('<br>') : ''}<br>average Jan to Mar ${avg(D.slice(0, 3), m) != null ? pct(avg(D.slice(0, 3), m)) : 'not yet'} · Apr to Nov ${avg(D.slice(3), m) != null ? pct(avg(D.slice(3), m)) : 'not yet'}`;
+  tip.style.left = `${Math.min(b.width - 120, Math.max(120, x * f))}px`; tip.style.top = `${(e.clientY - b.top)}px`; tip.classList.add('on');
+});
+cv.addEventListener('pointerleave', () => { tip.classList.remove('on'); $('#cross')?.setAttribute('opacity', 0); });
+let rs; addEventListener('resize', () => { clearTimeout(rs); rs = setTimeout(() => { curves(); signups(); }, 120); });
+</script>
+</body>
+</html>
