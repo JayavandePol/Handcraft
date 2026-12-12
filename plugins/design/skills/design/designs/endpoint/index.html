@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shortline API: short links with one request</title>
+<meta name="description" content="Landing page for a link shortening API: a request builder where you pick an endpoint, fill in the fields, read the request as curl, JavaScript or Python, and send it to see the response, errors included. A design from the skill; the API does not exist.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spline+Sans:wght@400;500;700&amp;family=Spline+Sans+Mono:wght@400;500;700&amp;display=swap">
+<link rel="stylesheet" href="../../kit/base.css">
+<style>
+:root {
+  --paper: #f6f7f5; --surface: #fff; --ink: #0f1418; --muted: #525b63; --accent: #0e7490; --on-accent: #fff; --focus: #0e7490;
+  --font-display: "Spline Sans", system-ui, sans-serif; --font-body: "Spline Sans", system-ui, sans-serif; --mono: "Spline Sans Mono", ui-monospace, monospace;
+  --display-weight: 700; --display-tracking: -.035em; --display-leading: 1.02; --text-body: 1.0625rem; --edge: clamp(16px, 4vw, 56px);
+  --con: #0c1319; --con2: #131c24; --cl: #22303b; --cink: #dce4ea; --cmuted: #91a1ad; --k: #7dd3fc; --s: #a7f3d0; --n: #fcd34d; --e: #fda4af;
+}
+body { background: var(--paper); color: var(--ink); }
+.wrap { max-width: 1320px; margin-inline: auto; padding-inline: var(--edge); }
+header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; }
+.name { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font: 700 1.375rem var(--font-display); letter-spacing: -.03em; color: inherit; text-decoration: none; }
+header nav { display: flex; } header nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; color: var(--muted); text-decoration: none; } header nav a:hover { color: var(--ink); }
+.btn { white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 22px; border: 0; border-radius: 8px; background: var(--accent); color: var(--on-accent); font: 700 1.0625rem var(--font-body); text-decoration: none; cursor: pointer; }
+.btn:hover { background: #0b5d74; }
+h1, h2 { font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-tracking); line-height: var(--display-leading); }
+h2 { font-size: clamp(1.75rem, 1.2rem + 1.7vw, 2.75rem); }
+.top { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: end; gap: 14px 48px; padding-block: 8px 20px; }
+.top h1 { font-size: clamp(2.25rem, 1.4rem + 2.4vw, 3.5rem); max-width: 18ch; }
+.top p { color: var(--muted); max-width: 46ch; } .top .acts { display: flex; gap: 12px; align-items: center; margin-top: 12px; flex-wrap: wrap; } .top .acts span { color: var(--muted); font-size: .9375rem; }
+.con { background: var(--con); color: var(--cink); border-radius: 16px; display: grid; grid-template-columns: 17.5rem minmax(0, 1fr) minmax(0, 1fr); overflow: hidden; }
+.con h2 { font: 500 .8125rem var(--mono); color: var(--cmuted); letter-spacing: 0; padding: 12px 16px 8px; }
+.eps { border-right: 1px solid var(--cl); padding-bottom: 12px; }
+.eps button { display: grid; grid-template-columns: 3.4rem 1fr; gap: 8px; width: 100%; min-height: 48px; padding: 8px 16px; border: 0; background: transparent; color: var(--cink); text-align: left; font: 500 .9375rem var(--mono); cursor: pointer; align-items: center; }
+.eps button:hover { background: var(--con2); }
+.eps button[aria-current="true"] { background: var(--con2); box-shadow: inset 3px 0 0 var(--k); }
+.eps .m { font-weight: 700; font-size: .8125rem; } .m.post { color: var(--s); } .m.get { color: var(--k); }
+.eps p { padding: 8px 16px 0; color: var(--cmuted); font-size: .875rem; }
+.req { border-right: 1px solid var(--cl); display: grid; align-content: start; }
+.form { padding: 4px 16px 14px; display: grid; gap: 10px; }
+.form label { display: grid; gap: 4px; font: 500 .875rem var(--mono); color: var(--cmuted); }
+.form label b { color: var(--cink); font-weight: 500; } .form label em { font-style: normal; color: var(--n); }
+.form input, .form select { min-height: 44px; padding: 0 12px; border: 1.5px solid var(--cl); border-radius: 8px; background: var(--con2); color: var(--cink); font: 500 1rem var(--mono); width: 100%; }
+.form input:focus-visible, .form select:focus-visible { outline: 2px solid var(--k); outline-offset: 1px; }
+.form .send { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.form .send .btn { min-height: 46px; background: #22d3ee; color: #061017; }
+.form .send .btn:hover { background: #67e8f9; }
+.form .send small { color: var(--cmuted); font-size: .8125rem; }
+.tabs { display: flex; gap: 2px; padding: 0 12px; border-top: 1px solid var(--cl); border-bottom: 1px solid var(--cl); }
+.tabs button { min-height: 44px; padding: 0 12px; border: 0; background: transparent; color: var(--cmuted); font: 500 .875rem var(--mono); cursor: pointer; }
+.tabs button[aria-selected="true"] { color: var(--cink); box-shadow: inset 0 -2px 0 var(--k); }
+.tabs .copy { margin-left: auto; }
+pre { margin: 0; padding: 14px 16px; font: 400 .875rem/1.6 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; color: var(--cink); }
+.res { display: grid; align-content: start; }
+.status { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; padding: 4px 16px 10px; font: 500 .9375rem var(--mono); }
+.status b { padding: 2px 8px; border-radius: 6px; } .status b.ok { background: #134e3a; color: var(--s); } .status b.bad { background: #5a1f2a; color: var(--e); }
+.status span { color: var(--cmuted); }
+.heads { padding: 0 16px 8px; font: 400 .8125rem/1.6 var(--mono); color: var(--cmuted); }
+.j .k { color: var(--k); } .j .s { color: var(--s); } .j .n { color: var(--n); } .j .p { color: var(--cmuted); }
+.hist { list-style: none; margin: 0; padding: 8px 16px 14px; border-top: 1px solid var(--cl); display: grid; gap: 4px; font: 400 .8125rem var(--mono); color: var(--cmuted); }
+.hist li { display: flex; gap: 10px; } .hist .c2 { color: var(--s); } .hist .c4 { color: var(--e); }
+section { padding-block: 64px; }
+.errs { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 28px 56px; align-items: start; }
+.errs p { color: var(--muted); margin-top: 12px; max-width: 44ch; }
+table { width: 100%; border-collapse: collapse; font-size: .9375rem; }
+th, td { text-align: left; padding: 11px 14px 11px 0; border-bottom: 1px solid #dde1e4; vertical-align: top; }
+th { color: var(--muted); font-weight: 500; } td code { font: 500 .9375rem var(--mono); } td:first-child { font: 700 .9375rem var(--mono); white-space: nowrap; }
+.plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 22px; }
+.plan { background: var(--surface); border: 1.5px solid #dde1e4; border-radius: 14px; padding: 22px; }
+.plan h3 { font-size: 1.125rem; } .plan .p { font: 700 2.25rem var(--font-display); letter-spacing: -.03em; margin-top: 6px; } .plan .p small { font-size: 1rem; font-weight: 400; color: var(--muted); letter-spacing: 0; }
+.plan ul { margin-top: 10px; padding-left: 1.1em; color: var(--muted); display: grid; gap: 4px; }
+.sdk { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; } .sdk code { font: 500 1rem var(--mono); padding: 10px 14px; background: var(--surface); border: 1.5px solid #dde1e4; border-radius: 8px; }
+footer { padding-block: 28px 40px; color: var(--muted); font-size: .9375rem; border-top: 1px solid #dde1e4; }
+@media (max-width: 1100px) { .con { grid-template-columns: 1fr 1fr; } .eps { grid-column: 1 / -1; border-right: 0; border-bottom: 1px solid var(--cl); display: flex; flex-wrap: wrap; padding-bottom: 6px; } .eps h2, .eps p { width: 100%; } .eps button { width: auto; } }
+@media (max-width: 760px) { header nav { display: none; } .top { grid-template-columns: 1fr; } .con { grid-template-columns: 1fr; } .req { border-right: 0; border-bottom: 1px solid var(--cl); } .errs { grid-template-columns: 1fr; } .plans { grid-template-columns: 1fr; } td:first-child { white-space: normal; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the request builder</a>
+<header><div class="wrap">
+  <a class="name" href="#main"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M3 14h9M16 14h9" stroke="#0e7490" stroke-width="3" stroke-linecap="round"/><circle cx="14" cy="14" r="3" fill="#0f1418"/><path d="M8 8l-5 6 5 6M20 8l5 6-5 6" fill="none" stroke="#0f1418" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Shortline</a>
+  <nav aria-label="Main"><a href="#errors">Errors</a><a href="#pricing">Pricing</a><a href="#sdks">Libraries</a></nav>
+</div></header>
+<main id="main">
+  <div class="wrap top">
+    <h1>Short links with one request, and errors you can read</h1>
+    <div><p>A small REST API for short links and their clicks. JSON in, JSON out, the same shape every time. Try it below; nothing leaves this page.</p><div class="acts"><a class="btn" href="#pricing">Get an API key</a><span>1,000 links a month free.</span></div></div>
+  </div>
+  <div class="wrap">
+    <div class="con" aria-label="Request builder">
+      <div class="eps"><h2>endpoints</h2><div data-bake="eps"><!--bake:eps--><button type="button" data-ep="create" aria-current="true"><span class="m post">POST</span><span>/links<br><span style="color: var(--cmuted); font-size: .8125rem">Make a short link</span></span></button><button type="button" data-ep="get" aria-current="false"><span class="m get">GET</span><span>/links/{code}<br><span style="color: var(--cmuted); font-size: .8125rem">Look up a link</span></span></button><button type="button" data-ep="clicks" aria-current="false"><span class="m get">GET</span><span>/links/{code}/clicks<br><span style="color: var(--cmuted); font-size: .8125rem">Clicks by day or country</span></span></button><!--/bake:eps--></div><p>Links you create here can be fetched with the other two.</p></div>
+      <div class="req">
+        <h2>request</h2>
+        <form class="form" id="form" data-bake="form" autocomplete="off"><!--bake:form--><p style="font: 500 .9375rem var(--mono)"><span class="m post" style="font-weight: 700">POST</span> /links</p><label for="f-url"><span><b>url</b> <em>required</em> · the long link</span><input id="f-url" data-k="url" value="https://bakery.example/menu/winter" spellcheck="false"></label><label for="f-alias"><span><b>alias</b>  · your own code, optional</span><input id="f-alias" data-k="alias" value="" spellcheck="false"></label><label for="f-expires_in_days"><span><b>expires_in_days</b>  · optional, 1 to 365</span><input id="f-expires_in_days" data-k="expires_in_days" value="" spellcheck="false" inputmode="numeric"></label><div class="send"><button class="btn" type="submit">Send request</button><small>to a pretend server in this page</small></div><!--/bake:form--></form>
+        <div class="tabs" role="tablist" aria-label="Request as code"><button type="button" role="tab" data-l="curl" aria-selected="true" aria-controls="code" id="t-curl">curl</button><button type="button" role="tab" data-l="js" aria-selected="false" aria-controls="code" id="t-js">JavaScript</button><button type="button" role="tab" data-l="py" aria-selected="false" aria-controls="code" id="t-py">Python</button><button type="button" class="copy" id="copy">Copy</button></div>
+        <pre id="code" role="tabpanel" aria-labelledby="t-curl" data-bake="code"><!--bake:code-->curl https://api.shortline.example/v1/links \
+  -X POST \
+  -H "Authorization: Bearer $SHORTLINE_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"url":"https://bakery.example/menu/winter"}'<!--/bake:code--></pre>
+      </div>
+      <div class="res">
+        <h2>response</h2>
+        <div aria-live="polite" data-bake="res"><!--bake:res--><p class="status"><b class="ok">201 Created</b><span>80 ms</span></p><p class="heads">content-type: application/json<br>x-ratelimit-remaining: 998</p><pre class="j">{
+  <span class="k">"code"</span><span class="p">:</span> <span class="s">"kr25js"</span>,
+  <span class="k">"short_url"</span><span class="p">:</span> <span class="s">"https://sl.example/kr25js"</span>,
+  <span class="k">"url"</span><span class="p">:</span> <span class="s">"https://bakery.example/menu/winter"</span>,
+  <span class="k">"created_at"</span><span class="p">:</span> <span class="s">"2026-12-12T10:42:00Z"</span>,
+  <span class="k">"expires_at"</span><span class="p">:</span> <span class="n">null</span>
+}</pre><!--/bake:res--></div>
+        <ol class="hist" aria-label="Requests sent" data-bake="hist"><!--bake:hist--><li><span class="c2">201</span><span>POST /links</span></li><!--/bake:hist--></ol>
+      </div>
+    </div>
+  </div>
+
+  <section class="wrap errs" id="errors" aria-labelledby="e-h">
+    <div><h2 id="e-h">Every error says what to fix</h2><p>Errors share one shape: an HTTP status, a code you can switch on, and a sentence a person can read. Try a link without https, or the alias <code>launch</code>, in the builder above.</p></div>
+    <table><thead><tr><th scope="col">Status</th><th scope="col">Code</th><th scope="col">When</th></tr></thead><tbody>
+      <tr><td>400</td><td><code>invalid_url</code></td><td>The link does not start with http:// or https://.</td></tr>
+      <tr><td>400</td><td><code>invalid_alias</code></td><td>The alias has characters other than a to z, 0 to 9 and dashes.</td></tr>
+      <tr><td>404</td><td><code>not_found</code></td><td>No link has that code.</td></tr>
+      <tr><td>409</td><td><code>alias_taken</code></td><td>Someone already uses that alias.</td></tr>
+      <tr><td>429</td><td><code>rate_limited</code></td><td>More than 10 requests in a second. The <code>Retry-After</code> header says when to try again.</td></tr>
+    </tbody></table>
+  </section>
+
+  <section class="wrap" id="pricing" aria-labelledby="p-h">
+    <h2 id="p-h">Pay for links, not for clicks</h2>
+    <div class="plans">
+      <div class="plan"><h3>Hobby</h3><p class="p">€0</p><ul><li>1,000 new links a month</li><li>Clicks counted for 30 days</li></ul></div>
+      <div class="plan"><h3>Team</h3><p class="p">€9 <small>a month</small></p><ul><li>50,000 new links a month</li><li>Your own domain</li><li>Clicks kept for a year</li></ul></div>
+      <div class="plan"><h3>Volume</h3><p class="p">€0.10 <small>per 1,000 links</small></p><ul><li>No monthly limit</li><li>Clicks kept for as long as the link lives</li></ul></div>
+    </div>
+  </section>
+
+  <section class="wrap" id="sdks" aria-labelledby="s-h">
+    <h2 id="s-h">Or use a small library</h2>
+    <div class="sdk"><code>npm install shortline</code><code>pip install shortline</code><code>go get shortline.example/go</code></div>
+  </section>
+</main>
+<footer><div class="wrap">Shortline does not exist; its addresses use example domains on purpose. Made as a design for the skill; every response on this page is made up in your browser.</div></footer>
+<script type="module">
+const $ = (s, r = document) => r.querySelector(s);
+const API = 'https://api.shortline.example/v1';
+const EPS = [
+  { id: 'create', m: 'POST', p: '/links', d: 'Make a short link', f: [['url', 'https://bakery.example/menu/winter', 1, 'the long link'], ['alias', '', 0, 'your own code, optional'], ['expires_in_days', '', 0, 'optional, 1 to 365']] },
+  { id: 'get', m: 'GET', p: '/links/{code}', d: 'Look up a link', f: [['code', 'spring', 1, 'the short code']] },
+  { id: 'clicks', m: 'GET', p: '/links/{code}/clicks', d: 'Clicks by day or country', f: [['code', 'spring', 1, 'the short code'], ['by', 'day', 1, 'day or country'], ['days', '7', 0, '1 to 30']] }];
+const days30 = (b, m) => Array.from({ length: 30 }, (_, i) => b + (i * 37 + 11) % m);
+const DB = { spring: { url: 'https://garden.example/spring-sale', created: '2026-11-12T09:12:00Z', clicks: days30(28, 31), share: { NL: .53, BE: .23, DE: .16, FR: .08 } }, launch: { url: 'https://studio.example/launch', created: '2026-10-02T14:00:00Z', clicks: days30(1, 6), share: { GB: .8, IE: .2 } } };
+let ep = EPS[0], lang = 'curl', vals = {}, sent = [], last = null;
+EPS.forEach((e) => e.f.forEach(([k, v]) => { vals[`${e.id}.${k}`] = v; }));
+const v = (k) => (vals[`${ep.id}.${k}`] ?? '').trim();
+const code6 = (s) => { let h = 7; for (const c of s) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h.toString(36).slice(0, 6); };
+function path() { return ep.p.replace('{code}', encodeURIComponent(v('code') || '{code}')); }
+function body() { if (ep.m !== 'POST') return null; const b = { url: v('url') }; if (v('alias')) b.alias = v('alias'); if (v('expires_in_days')) b.expires_in_days = +v('expires_in_days'); return b; }
+function query() { if (ep.id !== 'clicks') return ''; const q = [`by=${encodeURIComponent(v('by') || 'day')}`]; if (v('days')) q.push(`days=${encodeURIComponent(v('days'))}`); return `?${q.join('&')}`; }
+function code() {
+  const url = `${API}${path()}${query()}`, b = body(), js = b ? JSON.stringify(b, null, 2) : '';
+  if (lang === 'curl') return `curl ${url} \\\n${ep.m === 'POST' ? '  -X POST \\\n' : ''}  -H "Authorization: Bearer $SHORTLINE_KEY"${b ? ` \\\n  -H "Content-Type: application/json" \\\n  -d '${JSON.stringify(b)}'` : ''}`;
+  if (lang === 'js') return `const res = await fetch("${url}", {\n  method: "${ep.m}",\n  headers: {\n    Authorization: \`Bearer \${process.env.SHORTLINE_KEY}\`,${b ? '\n    "Content-Type": "application/json",' : ''}\n  },${b ? `\n  body: JSON.stringify(${js.replace(/\n/g, '\n  ')}),` : ''}\n});\nconst data = await res.json();`;
+  return `import os, requests\n\nres = requests.${ep.m.toLowerCase()}(\n    "${url}",\n    headers={"Authorization": f"Bearer {os.environ['SHORTLINE_KEY']}"},${b ? `\n    json=${JSON.stringify(b).replace(/":/g, '": ')},` : ''}\n)\ndata = res.json()`;
+}
+const err = (st, c, msg) => ({ st, json: { error: { code: c, message: msg } } });
+function respond() {
+  if (ep.id === 'create') {
+    const u = v('url'), a = v('alias'), d = v('expires_in_days');
+    if (!/^https?:\/\/[^\s.]+\.[^\s]+$/.test(u)) return err(400, 'invalid_url', 'The url must start with http:// or https:// and have a domain.');
+    if (a && !/^[a-z0-9-]{2,30}$/.test(a)) return err(400, 'invalid_alias', 'Use 2 to 30 characters: a to z, 0 to 9 and dashes.');
+    if (a && DB[a]) return err(409, 'alias_taken', `The alias "${a}" is already in use. Leave it out to get a random code.`);
+    if (d && !(/^\d+$/.test(d) && +d >= 1 && +d <= 365)) return err(400, 'invalid_expiry', 'expires_in_days must be a whole number from 1 to 365.');
+    const c = a || code6(u); DB[c] = { url: u, created: '2026-12-12T10:42:00Z', clicks: Array(30).fill(0), share: {} };
+    return { st: 201, json: { code: c, short_url: `https://sl.example/${c}`, url: u, created_at: DB[c].created, expires_at: d ? new Date(Date.UTC(2026, 11, 12 + +d, 10, 42)).toISOString().replace('.000', '') : null } };
+  }
+  const c = v('code'), L = DB[c];
+  if (!L) return err(404, 'not_found', `No link has the code "${c}".`);
+  if (ep.id === 'get') return { st: 200, json: { code: c, short_url: `https://sl.example/${c}`, url: L.url, clicks_total: L.clicks.reduce((p, q) => p + q, 0), created_at: L.created } };
+  const by = v('by') || 'day', dd = v('days') || '7';
+  if (!/^\d+$/.test(dd) || +dd < 1 || +dd > 30) return err(400, 'invalid_days', 'days must be a whole number from 1 to 30.');
+  const n = +dd, last = L.clicks.slice(30 - n), sum = last.reduce((p, q) => p + q, 0);
+  if (by === 'country') return { st: 200, json: { code: c, by, days: n, countries: Object.entries(L.share).map(([k, x]) => ({ country: k, clicks: Math.round(sum * x) })) } };
+  return { st: 200, json: { code: c, by, total: sum, days: last.map((x, i) => ({ date: new Date(Date.UTC(2026, 11, 12 - n + i)).toISOString().slice(0, 10), clicks: x })) } };
+}
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+function pretty(o, ind = 0) {
+  const p = '  '.repeat(ind);
+  if (o === null) return '<span class="n">null</span>';
+  if (Array.isArray(o)) return o.length ? `[\n${o.map((x) => `${p}  ${pretty(x, ind + 1)}`).join(',\n')}\n${p}]` : '[]';
+  if (typeof o === 'object') return `{\n${Object.entries(o).map(([k, x]) => `${p}  <span class="k">${esc(JSON.stringify(k))}</span><span class="p">:</span> ${pretty(x, ind + 1)}`).join(',\n')}\n${p}}`;
+  if (typeof o === 'number') return `<span class="n">${o}</span>`;
+  return `<span class="s">${esc(JSON.stringify(o))}</span>`;
+}
+const TEXT = { 200: 'OK', 201: 'Created', 400: 'Bad Request', 404: 'Not Found', 409: 'Conflict' };
+function draw() {
+  $('[data-bake=eps]').innerHTML = EPS.map((e) => `<button type="button" data-ep="${e.id}" aria-current="${e === ep}"><span class="m ${e.m.toLowerCase()}">${e.m}</span><span>${e.p}<br><span style="color: var(--cmuted); font-size: .8125rem">${e.d}</span></span></button>`).join('');
+  $('[data-bake=form]').innerHTML = `<p style="font: 500 .9375rem var(--mono)"><span class="m ${ep.m.toLowerCase()}" style="font-weight: 700">${ep.m}</span> ${ep.p}</p>` + ep.f.map(([k, , req, hint]) => `<label for="f-${k}"><span><b>${k}</b> ${req ? '<em>required</em>' : ''} · ${hint}</span>${k === 'by' ? `<select id="f-${k}" data-k="${k}"><option${v(k) === 'day' ? ' selected' : ''}>day</option><option${v(k) === 'country' ? ' selected' : ''}>country</option></select>` : `<input id="f-${k}" data-k="${k}" value="${esc(v(k))}" spellcheck="false" ${k === 'expires_in_days' || k === 'days' ? 'inputmode="numeric"' : ''}>`}</label>`).join('') + `<div class="send"><button class="btn" type="submit">Send request</button><small>to a pretend server in this page</small></div>`;
+  codeOnly();
+  res();
+}
+function codeOnly() { $('[data-bake=code]').textContent = code(); }
+function res() {
+  if (!last) { $('[data-bake=res]').innerHTML = '<p class="status"><span>Press Send to see the response.</span></p>'; }
+  else {
+    const ok = last.st < 300;
+    $('[data-bake=res]').innerHTML = `<p class="status"><b class="${ok ? 'ok' : 'bad'}">${last.st} ${TEXT[last.st]}</b><span>${last.ms} ms</span></p><p class="heads">content-type: application/json<br>x-ratelimit-remaining: ${999 - sent.length}</p><pre class="j">${pretty(last.json)}</pre>`;
+  }
+  $('[data-bake=hist]').innerHTML = sent.slice(-4).reverse().map((s) => `<li><span class="${s.st < 300 ? 'c2' : 'c4'}">${s.st}</span><span>${s.m} ${esc(s.p)}</span></li>`).join('');
+}
+draw();
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-ep]');
+  if (b) { ep = EPS.find((x) => x.id === b.dataset.ep); last = null; draw(); $(`[data-ep="${ep.id}"]`).focus(); return; }
+  const t = e.target.closest('.tabs [data-l]');
+  if (t) { lang = t.dataset.l; document.querySelectorAll('.tabs [data-l]').forEach((x) => x.setAttribute('aria-selected', x === t)); $('#code').setAttribute('aria-labelledby', t.id); codeOnly(); }
+});
+$('#copy').addEventListener('click', (e) => { navigator.clipboard?.writeText(code()).catch(() => {}); e.currentTarget.textContent = 'Copied'; setTimeout(() => { $('#copy').textContent = 'Copy'; }, 1400); });
+$('#form').addEventListener('input', (e) => { const k = e.target.dataset.k; if (k) { vals[`${ep.id}.${k}`] = e.target.value; codeOnly(); } });
+function send() {
+  const r = respond(); const p = `${path()}${query()}`;
+  last = { ...r, ms: 38 + (p.length * 7) % 60 }; sent.push({ st: r.st, m: ep.m, p }); res();
+  if (ep.id === 'create' && r.st === 201) { vals['get.code'] = r.json.code; vals['clicks.code'] = r.json.code; }
+}
+$('#form').addEventListener('submit', (e) => { e.preventDefault(); send(); });
+send();
+</script>
+</body>
+</html>
