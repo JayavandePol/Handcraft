@@ -6,7 +6,7 @@
  * A palette is only colour and type, for when you make your own theme.
  *
  *   node theme.mjs pick "natural wine bar in Ghent" [--lead photo,person] [--not a,b]
- *       three themes and two palettes. --lead: photo, person, type, drawing, tool, 3d
+ *       three themes and two palettes. --lead: photo, person, type, drawing, tool, data, 3d
  *   node theme.mjs list [palettes]
  *   node theme.mjs show <name>                               the design book, picture and code
  *   node theme.mjs add <name> <dir> [--kit motion,3d|none]   write tokens.css and copy the kit
@@ -148,7 +148,7 @@ const card = (t) => [
 
 const sheetOf = (d, extra = '') => [
   `${d.slug}${extra}`,
-  `  led by     ${{ photo: 'a photo', person: 'a person in a photo', type: 'type', drawing: 'drawing', tool: 'a working tool', '3d': 'a 3D scene' }[d.lead]}   (motion ${d.motion}, depth ${d.depth}, ${d.build})`,
+  `  led by     ${{ photo: 'a photo', person: 'a person in a photo', type: 'type', drawing: 'drawing', tool: 'a working tool', data: 'data', '3d': 'a 3D scene' }[d.lead]}   (motion ${d.motion}, depth ${d.depth}, ${d.build})`,
   `  feels      ${d.feel}`,
   `  opens with ${d.opens}`,
   `  needs      ${d.shows}`,
