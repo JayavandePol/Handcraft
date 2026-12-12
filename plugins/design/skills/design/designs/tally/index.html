@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tallyhouse: revenue for Fernhill Software</title>
+<meta name="description" content="A subscription revenue dashboard drawn as a page in a ledger: each month's opening and closing revenue, with what came in and what went out in two inks. A design from the skill; the product and its numbers are invented.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&amp;family=Commissioner:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="../../kit/base.css">
+<style>
+:root {
+  --paper: #fbfaf6; --surface: #fff; --ink: #1d211f; --muted: #58615c; --accent: #0f5c3c; --on-accent: #fff; --focus: #0f5c3c;
+  --font-display: "Source Serif 4", Georgia, serif; --font-body: "Commissioner", system-ui, sans-serif;
+  --display-weight: 600; --display-tracking: -.01em; --display-leading: 1.05; --text-body: 1rem; --edge: clamp(16px, 3vw, 40px);
+  --rule: #d7e3db; --margin: #e2aaa4; --gain: #0f7d4f; --loss: #c62f22; --grid: #e7ece8;
+}
+body { font-feature-settings: "lnum"; }
+.num { font-family: var(--font-display); font-variant-numeric: tabular-nums lining-nums; }
+.bar { display: flex; align-items: center; gap: 28px; min-height: 60px; padding: 0 var(--edge); border-bottom: 1px solid var(--rule); background: var(--surface); }
+.bar .mark { display: flex; align-items: center; min-height: 44px; gap: 10px; font: 600 1.125rem var(--font-display); color: inherit; text-decoration: none; }
+.bar .mark svg { width: 22px; height: 22px; }
+.bar nav { display: flex; gap: 4px; margin-right: auto; }
+.bar nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; color: var(--muted); font-weight: 500; text-decoration: none; border-radius: 6px; } .bar nav a:hover { color: var(--ink); background: #f1f4f2; }
+.bar nav a[aria-current] { color: var(--ink); box-shadow: inset 0 -2px var(--accent); border-radius: 0; }
+.bar .who { color: var(--muted); font-size: .9375rem; }
+main { padding: 28px var(--edge) 56px; max-width: 1360px; margin: 0 auto; }
+.head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px 40px; }
+.head h1 { font-size: clamp(1.75rem, 1rem + 2vw, 2.75rem); }
+.hero { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+.hero b { font: 700 clamp(2.25rem, 1.2rem + 2.6vw, 3.5rem)/1 var(--font-body); letter-spacing: -.02em; }
+.hero span { font-weight: 600; } .hero .up { color: var(--gain); } .hero .down { color: var(--loss); }
+.filters { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin: 22px 0 24px; padding: 12px 0; border-block: 1px solid var(--rule); }
+.seg { display: flex; flex-wrap: wrap; gap: 4px; } .seg > span { align-self: center; margin-right: 6px; color: var(--muted); font-size: .875rem; font-weight: 500; }
+.seg button { min-height: 44px; min-width: 44px; padding: 0 11px; border: 1px solid transparent; border-radius: 6px; background: none; font: 500 .9375rem var(--font-body); color: var(--ink); cursor: pointer; }
+.seg button:hover { background: #eef3f0; } .seg button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+.grid { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 28px; align-items: start; }
+.card { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 20px 22px; }
+.card h2 { font-size: 1.25rem; } .card .sub { color: var(--muted); font-size: .9375rem; margin-top: 2px; }
+/* the ledger: ruled lines, a red double margin, gains and losses in two inks */
+.page { position: relative; padding: 22px 22px 18px 74px; background: #fffef9; border: 1px solid var(--rule); border-radius: 10px; }
+.page::before { content: ""; position: absolute; top: 0; bottom: 0; left: 52px; width: 5px; border-inline: 1px solid var(--margin); }
+.page h2 { font-size: 1.375rem; } .page .sub { color: var(--muted); }
+.ledger { width: 100%; margin-top: 12px; border-collapse: collapse; }
+.ledger th { padding: 0 8px 6px; font: italic 400 .9375rem var(--font-display); color: var(--muted); text-align: left; border-bottom: 1px solid var(--ink); }
+.ledger td { height: 48px; padding: 0 8px; border-bottom: 1px solid var(--rule); }
+.ledger td:nth-child(2), .ledger th:nth-child(2), .ledger td:nth-child(3), .ledger th:nth-child(3) { text-align: right; white-space: nowrap; }
+.ledger td:nth-child(2) { font-size: 1.125rem; } .ledger td:nth-child(3) { color: var(--muted); font-size: .875rem; font-family: var(--font-body); }
+.ledger th:last-child { width: 40%; text-align: center; }
+.ledger tr.total td { font-weight: 600; } .ledger tr.total:last-child td { border-top: 1px solid var(--ink); border-bottom: 3px double var(--ink); }
+.ledger tr.g td:nth-child(2) { color: var(--gain); } .ledger tr.l td:nth-child(2) { color: var(--loss); }
+.track { position: relative; height: 18px; } .track::before { content: ""; position: absolute; left: 50%; top: -15px; bottom: -15px; width: 1px; background: #aab6af; }
+.track i { position: absolute; top: 2px; height: 14px; } .track i.g { left: 50%; background: var(--gain); border-radius: 0 4px 4px 0; } .track i.l { right: 50%; background: var(--loss); border-radius: 4px 0 0 4px; }
+.page .key { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 12px; font-size: .875rem; color: var(--muted); } .key i { display: inline-block; width: 10px; height: 10px; margin-right: 6px; border-radius: 2px; vertical-align: -1px; }
+.side { display: grid; gap: 16px; }
+.tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.tile { padding: 14px 16px; background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; } .tile { min-width: 0; } .tile span { display: block; color: var(--muted); font-size: .8125rem; font-weight: 500; } .tile b { display: block; margin-top: 4px; font: 700 1.5rem var(--font-body); }
+.mix { display: flex; gap: 2px; height: 34px; margin-top: 14px; } .mix i { display: block; height: 100%; transition: opacity .2s; } .mix i:first-child { border-radius: 4px 0 0 4px; } .mix i:last-child { border-radius: 0 4px 4px 0; } .mix i.dim { opacity: .3; }
+.mixkey { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 10px 0 0; padding: 0; list-style: none; font-size: .875rem; } .mixkey li { display: flex; align-items: center; gap: 7px; } .mixkey i { width: 10px; height: 10px; border-radius: 2px; } .mixkey b { font-weight: 600; }
+.entries { margin: 10px 0 0; padding: 0; list-style: none; } .entries li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; padding: 10px 0; border-bottom: 1px solid var(--grid); }
+.entries small { color: var(--muted); font-size: .8125rem; } .entries .num { grid-row: span 2; align-self: center; font-size: 1.0625rem; } .entries .g { color: var(--gain); } .entries .l { color: var(--loss); }
+.trend { margin-top: 28px; }
+.trend .plot { position: relative; margin-top: 10px; } .trend svg { display: block; width: 100%; height: auto; overflow: visible; }
+.trend text { font: 12px var(--font-body); fill: var(--muted); }
+.tip { position: absolute; pointer-events: none; padding: 7px 10px; background: var(--ink); color: #fff; border-radius: 6px; font-size: .875rem; white-space: nowrap; translate: -50% -115%; opacity: 0; transition: opacity .12s; } .tip.on { opacity: 1; }
+details { margin-top: 12px; } summary { display: inline-flex; align-items: center; min-height: 44px; cursor: pointer; font-weight: 500; color: var(--accent); }
+details table { width: 100%; border-collapse: collapse; font-size: .9375rem; } details th, details td { padding: 6px 8px; border-bottom: 1px solid var(--grid); text-align: right; } details th:first-child, details td:first-child { text-align: left; }
+footer { padding: 22px var(--edge) 36px; color: var(--muted); font-size: .9375rem; border-top: 1px solid var(--rule); }
+@media (max-width: 1000px) { .grid { grid-template-columns: 1fr; } }
+@media (max-width: 640px) {
+  .bar nav, .bar .who { display: none; } .bar { justify-content: space-between; }
+  .page { padding-left: 46px; padding-right: 12px; } .page::before { left: 28px; }
+  .ledger td:nth-child(3), .ledger th:nth-child(3) { display: none; } .ledger th:last-child { width: 34%; }
+  #months { flex-wrap: nowrap; overflow-x: auto; max-width: 100%; padding-bottom: 4px; } #months > span { position: sticky; left: 0; background: var(--paper); padding-right: 6px; }
+  .filters { display: grid; }
+  .tiles { grid-template-columns: 1fr 1fr; } .tile:last-child { grid-column: 1 / -1; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the ledger</a>
+<header class="bar" id="top">
+  <a class="mark" href="#top"><svg viewBox="0 0 22 22" aria-hidden="true"><rect x="1" y="1" width="20" height="20" rx="3" fill="#0f5c3c"/><path d="M6 7h10M6 11h10M6 15h6" stroke="#fff" stroke-width="1.6"/></svg>Tallyhouse</a>
+  <nav aria-label="Main"><a href="#ledger" aria-current="page">Revenue</a><a href="#entries">Movements</a><a href="#trend">Twelve months</a></nav>
+  <span class="who">Fernhill Software</span>
+</header>
+<main id="main">
+  <div class="head">
+    <div>
+      <h1 id="title">November in the ledger</h1>
+    </div>
+    <p class="hero" data-bake="hero"><!--bake:hero--><b>€79,450</b><span>a month, <span class="up">+€3,470</span> this month</span><!--/bake:hero--></p>
+  </div>
+  <div class="filters" role="group" aria-label="Filters">
+    <div class="seg" id="months" role="group" aria-label="Month" data-bake="months"><!--bake:months--><span>Month</span><button type="button" data-i="0" aria-pressed="false" aria-label="December 2025">Dec</button><button type="button" data-i="1" aria-pressed="false" aria-label="January 2026">Jan</button><button type="button" data-i="2" aria-pressed="false" aria-label="February 2026">Feb</button><button type="button" data-i="3" aria-pressed="false" aria-label="March 2026">Mar</button><button type="button" data-i="4" aria-pressed="false" aria-label="April 2026">Apr</button><button type="button" data-i="5" aria-pressed="false" aria-label="May 2026">May</button><button type="button" data-i="6" aria-pressed="false" aria-label="June 2026">Jun</button><button type="button" data-i="7" aria-pressed="false" aria-label="July 2026">Jul</button><button type="button" data-i="8" aria-pressed="false" aria-label="August 2026">Aug</button><button type="button" data-i="9" aria-pressed="false" aria-label="September 2026">Sep</button><button type="button" data-i="10" aria-pressed="false" aria-label="October 2026">Oct</button><button type="button" data-i="11" aria-pressed="true" aria-label="November 2026">Nov</button><!--/bake:months--></div>
+    <div class="seg" id="plans" role="group" aria-label="Plan"><span>Plan</span><button type="button" data-p="all" aria-pressed="true">All plans</button><button type="button" data-p="starter" aria-pressed="false">Starter</button><button type="button" data-p="team" aria-pressed="false">Team</button><button type="button" data-p="business" aria-pressed="false">Business</button></div>
+  </div>
+  <div class="grid">
+    <section class="page" id="ledger" aria-labelledby="ledger-h">
+      <h2 id="ledger-h">Monthly recurring revenue</h2>
+      <p class="sub" id="ledger-sub" data-bake="sub"><!--bake:sub-->All plans, November 2026. Opening is the revenue on the first day; closing is the revenue on the last.<!--/bake:sub--></p>
+      <table class="ledger">
+        <caption class="sr-only">Opening and closing monthly revenue with the month's movements</caption>
+        <thead><tr><th scope="col">Entry</th><th scope="col">Amount</th><th scope="col">of opening</th><th scope="col"><span class="sr-only">Movement drawn from zero</span><span aria-hidden="true">out · in</span></th></tr></thead>
+        <tbody id="rows" data-bake="rows"><!--bake:rows--><tr class="total"><td>Opening</td><td class="num">€75,980</td><td></td><td></td></tr><tr class="g"><td>New accounts</td><td class="num">+€3,770</td><td>5.0%</td><td><div class="track"><i class="g" style="width: 47.01%"></i></div></td></tr><tr class="g"><td>Expansion</td><td class="num">+€2,560</td><td>3.4%</td><td><div class="track"><i class="g" style="width: 31.92%"></i></div></td></tr><tr class="l"><td>Contraction</td><td class="num">−€830</td><td>1.1%</td><td><div class="track"><i class="l" style="width: 10.35%"></i></div></td></tr><tr class="l"><td>Churn</td><td class="num">−€2,030</td><td>2.7%</td><td><div class="track"><i class="l" style="width: 25.31%"></i></div></td></tr><tr class="g"><td>Net movement</td><td class="num">+€3,470</td><td>4.6%</td><td><div class="track"><i class="g" style="width: 43.27%"></i></div></td></tr><tr class="total"><td>Closing</td><td class="num">€79,450</td><td></td><td></td></tr><!--/bake:rows--></tbody>
+      </table>
+      <p class="key"><span><i style="background: var(--gain)"></i>money in</span><span><i style="background: var(--loss)"></i>money out</span><span>Bars share one scale for every month of this plan.</span></p>
+    </section>
+    <div class="side">
+      <div class="tiles" data-bake="tiles"><!--bake:tiles--><div class="tile"><span>Kept from existing accounts</span><b>99.6%</b></div><div class="tile"><span>Lost to churn</span><b>2.7%</b></div><div class="tile"><span>Growth this month</span><b>+4.6%</b></div><!--/bake:tiles--></div>
+      <section class="card" aria-labelledby="mix-h">
+        <h2 id="mix-h">Where the revenue comes from</h2>
+        <p class="sub">Closing revenue by plan, cheapest to dearest.</p>
+        <div class="mix" id="mix" aria-hidden="true" data-bake="mix"><!--bake:mix--><i class="" style="flex: 8500; background: #8fb3d9"></i><i class="" style="flex: 31960; background: #3f78b5"></i><i class="" style="flex: 38990; background: #1c3f6e"></i><!--/bake:mix--></div>
+        <ul class="mixkey" id="mixkey" data-bake="mixkey"><!--bake:mixkey--><li><i style="background: #8fb3d9"></i>Starter <b class="num">€8,500</b><span>11%</span></li><li><i style="background: #3f78b5"></i>Team <b class="num">€31,960</b><span>40%</span></li><li><i style="background: #1c3f6e"></i>Business <b class="num">€38,990</b><span>49%</span></li><!--/bake:mixkey--></ul>
+      </section>
+      <section class="card" id="entries" aria-labelledby="ent-h">
+        <h2 id="ent-h">Largest movements</h2>
+        <ul class="entries" id="list" data-bake="list"><!--bake:list--><li><span>Larkspur Yoga</span><span class="num l">−€780</span><small>Left Business</small></li><li><span>Juniper Optics</span><span class="num g">+€594</span><small>New on Team</small></li><li><span>Halyard Sailing</span><span class="num l">−€594</span><small>Left Team</small></li><li><span>Fieldfare Farm Shop</span><span class="num l">−€495</span><small>Left Team</small></li><li><span>Wren Legal</span><span class="num g">+€396</span><small>Added 4 seats on Team</small></li><li><span>Fennel &amp; Rye</span><span class="num g">+€390</span><small>New on Business</small></li><!--/bake:list--></ul>
+      </section>
+    </div>
+  </div>
+  <section class="card trend" id="trend" aria-labelledby="trend-h">
+    <h2 id="trend-h">Closing revenue, twelve months</h2>
+    <p class="sub" id="trend-sub">Point at a month to read it, click to open it in the ledger.</p>
+    <div class="plot"><svg id="line" viewBox="0 0 900 250" aria-hidden="true" data-bake="line"><!--bake:line--><line x1="64" x2="880" y1="220" y2="220" stroke="#e7ece8"></line><text x="54" y="224" text-anchor="end">€40K</text><line x1="64" x2="880" y1="169" y2="169" stroke="#e7ece8"></line><text x="54" y="173" text-anchor="end">€50K</text><line x1="64" x2="880" y1="118" y2="118" stroke="#e7ece8"></line><text x="54" y="122" text-anchor="end">€60K</text><line x1="64" x2="880" y1="67" y2="67" stroke="#e7ece8"></line><text x="54" y="71" text-anchor="end">€70K</text><line x1="64" x2="880" y1="16" y2="16" stroke="#e7ece8"></line><text x="54" y="20" text-anchor="end">€80K</text><text x="64" y="242" text-anchor="middle">Dec</text><text x="138.2" y="242" text-anchor="middle">Jan</text><text x="212.4" y="242" text-anchor="middle">Feb</text><text x="286.5" y="242" text-anchor="middle">Mar</text><text x="360.7" y="242" text-anchor="middle">Apr</text><text x="434.9" y="242" text-anchor="middle">May</text><text x="509.1" y="242" text-anchor="middle">Jun</text><text x="583.3" y="242" text-anchor="middle">Jul</text><text x="657.5" y="242" text-anchor="middle">Aug</text><text x="731.6" y="242" text-anchor="middle">Sep</text><text x="805.8" y="242" text-anchor="middle">Oct</text><text x="880" y="242" text-anchor="middle">Nov</text><path d="M64,185.1L138.2,171.4L212.4,156.1L286.5,142.7L360.7,124.7L434.9,108.7L509.1,93.9L583.3,78.6L657.5,64.5L731.6,52.1L805.8,36.5L880,18.8" fill="none" stroke="#0f5c3c" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"></path><line id="cross" x1="0" x2="0" y1="16" y2="220" stroke="#9aa59f" opacity="0"></line><circle cx="880" cy="18.8" r="5" fill="#0f5c3c" stroke="#fff" stroke-width="2"></circle><text x="880" y="6.800000000000001" text-anchor="end" style="font-weight: 600; fill: #1d211f">€79,450</text><!--/bake:line--></svg><div class="tip" id="tip" aria-hidden="true"></div></div>
+    <details><summary>The twelve months as a table</summary><table><thead><tr><th scope="col">Month</th><th scope="col">Opening</th><th scope="col">In</th><th scope="col">Out</th><th scope="col">Closing</th></tr></thead><tbody id="year" data-bake="year"><!--bake:year--><tr><td>December 2025</td><td>€43,400</td><td>+€5,590</td><td>−€2,140</td><td>€46,850</td></tr><tr><td>January 2026</td><td>€46,850</td><td>+€5,190</td><td>−€2,520</td><td>€49,520</td></tr><tr><td>February 2026</td><td>€49,520</td><td>+€5,480</td><td>−€2,470</td><td>€52,530</td></tr><tr><td>March 2026</td><td>€52,530</td><td>+€5,120</td><td>−€2,490</td><td>€55,160</td></tr><tr><td>April 2026</td><td>€55,160</td><td>+€6,360</td><td>−€2,830</td><td>€58,690</td></tr><tr><td>May 2026</td><td>€58,690</td><td>+€5,620</td><td>−€2,490</td><td>€61,820</td></tr><tr><td>June 2026</td><td>€61,820</td><td>+€5,320</td><td>−€2,410</td><td>€64,730</td></tr><tr><td>July 2026</td><td>€64,730</td><td>+€5,670</td><td>−€2,670</td><td>€67,730</td></tr><tr><td>August 2026</td><td>€67,730</td><td>+€5,370</td><td>−€2,600</td><td>€70,500</td></tr><tr><td>September 2026</td><td>€70,500</td><td>+€5,370</td><td>−€2,940</td><td>€72,930</td></tr><tr><td>October 2026</td><td>€72,930</td><td>+€5,740</td><td>−€2,690</td><td>€75,980</td></tr><tr><td>November 2026</td><td>€75,980</td><td>+€6,330</td><td>−€2,860</td><td>€79,450</td></tr><!--/bake:year--></tbody></table></details>
+  </section>
+</main>
+<footer>Tallyhouse and Fernhill Software do not exist. Made as a design for the skill; every number on this page is invented.</footer>
+<script type="module">
+const $ = (s) => document.querySelector(s);
+const MON = ['December 2025', 'January 2026', 'February 2026', 'March 2026', 'April 2026', 'May 2026', 'June 2026', 'July 2026', 'August 2026', 'September 2026', 'October 2026', 'November 2026'];
+const SHORT = ['Dec', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov'];
+// n new, e expansion, c contraction, x churn: euros of monthly revenue, per plan and month
+const D = {"starter":{"start":5200,"price":29,"n":[450,820,580,560,790,720,640,840,860,770,850,840],"e":[80,60,70,80,80,60,90,80,100,100,60,90],"c":[80,70,70,70,80,80,60,60,80,60,60,60],"x":[400,380,550,460,520,570,350,410,500,500,480,420]},"team":{"start":14800,"price":99,"n":[1870,1120,1430,1440,1780,2070,1690,1370,1640,1540,1650,1750],"e":[650,750,800,640,970,770,980,890,900,860,870,980],"c":[330,250,300,230,300,260,260,280,350,380,240,380],"x":[520,660,570,550,970,630,830,620,780,860,650,1050]},"business":{"start":23400,"price":390,"n":[1420,1450,1470,1520,1440,1090,910,1110,990,950,1480,1180],"e":[1120,990,1130,880,1300,910,1010,1380,880,1150,830,1490],"c":[340,400,230,410,270,440,360,390,310,300,310,390],"x":[470,760,750,770,690,510,550,910,580,840,950,560]}};
+const PLANS = ['starter', 'team', 'business'], NAME = { starter: 'Starter', team: 'Team', business: 'Business', all: 'All plans' }, TIER = { starter: '#8fb3d9', team: '#3f78b5', business: '#1c3f6e' };
+const eur = (v) => '€' + Math.abs(v).toLocaleString('en-GB'), sign = (v) => (v < 0 ? '−' : '+') + eur(v), pct = (v) => (Math.round(v * 1000) / 10).toFixed(1) + '%';
+const month = (p, i) => {
+  const ps = p === 'all' ? PLANS : [p], g = (k) => ps.reduce((a, q) => a + D[q][k][i], 0);
+  let open = ps.reduce((a, q) => a + D[q].start, 0);
+  for (let k = 0; k < i; k++) open += ps.reduce((a, q) => a + D[q].n[k] + D[q].e[k] - D[q].c[k] - D[q].x[k], 0);
+  const m = { open, n: g('n'), e: g('e'), c: g('c'), x: g('x') }; m.net = m.n + m.e - m.c - m.x; m.close = m.open + m.net; return m;
+};
+const scale = (p) => Math.max(...SHORT.map((_, i) => { const m = month(p, i); return Math.max(m.n, m.e, m.c, m.x, Math.abs(m.net)); }));
+// the largest movements: drawn from a fixed list of invented customers, the same every time for a month
+const WHO = ['Kestrel Bakery', 'Morrow & Vane Architects', 'Lindqvist Dental', 'Oakum Studio', 'Harbour Lane Vets', 'Copperleaf Books', 'Pelham Cycles', 'Northgate Physio', 'Saltmarsh Brewing', 'Fennel & Rye', 'Tidewater Surveys', 'Brightmoor Music School', 'Quarry Hill Climbing', 'Ashgrove Florists', 'Wren Legal', 'Halyard Sailing', 'Juniper Optics', 'Calder Print', 'Fieldfare Farm Shop', 'Ironbridge Joinery', 'Larkspur Yoga', 'Old Mill Pottery', 'Greyfriars Tutoring', 'Moss & Marten'];
+function moves(p, i) {
+  let s = 97 + i * 31 + (p.length * 7); const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  const out = [];
+  for (let k = 0; k < 14; k++) {
+    const q = p === 'all' ? PLANS[Math.floor(r() * 3)] : p, t = ['n', 'n', 'e', 'e', 'c', 'x', 'x'][Math.floor(r() * 7)], seats = 1 + Math.floor(r() * (q === 'business' ? 2 : 6));
+    const v = D[q].price * seats * (t === 'c' || t === 'x' ? -1 : 1), what = { n: `New on ${NAME[q]}`, e: `Added ${seats} seat${seats > 1 ? 's' : ''} on ${NAME[q]}`, c: `Dropped ${seats} seat${seats > 1 ? 's' : ''} on ${NAME[q]}`, x: `Left ${NAME[q]}` }[t];
+    out.push({ who: WHO[Math.floor(r() * WHO.length)], what, v });
+  }
+  return [...new Map(out.map((o) => [o.who, o])).values()].sort((a, b) => Math.abs(b.v) - Math.abs(a.v)).slice(0, 6);
+}
+let I = 11, P = 'all';
+function render() {
+  const m = month(P, I), mx = scale(P), w = (v) => `${(Math.abs(v) / mx * 50).toFixed(2)}%`;
+  $('#title').textContent = `${MON[I].split(' ')[0]} in the ledger`;
+  $('[data-bake=hero]').innerHTML = `<b>${eur(m.close)}</b><span>a month, <span class="${m.net < 0 ? 'down' : 'up'}">${sign(m.net)}</span> this month</span>`;
+  $('#months').innerHTML = '<span>Month</span>' + SHORT.map((s, k) => `<button type="button" data-i="${k}" aria-pressed="${k === I}" aria-label="${MON[k]}">${s}</button>`).join('');
+  document.querySelectorAll('#plans button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.p === P));
+  $('#ledger-sub').textContent = `${NAME[P]}, ${MON[I]}. Opening is the revenue on the first day; closing is the revenue on the last.`;
+  const row = (cls, name, v, money, bar) => `<tr class="${cls}"><td>${name}</td><td class="num">${money}</td><td>${cls === 'total' ? '' : pct(Math.abs(v) / m.open)}</td><td>${bar ? `<div class="track"><i class="${v < 0 ? 'l' : 'g'}" style="width: ${w(v)}"></i></div>` : ''}</td></tr>`;
+  $('#rows').innerHTML = row('total', 'Opening', m.open, eur(m.open)) + row('g', 'New accounts', m.n, sign(m.n), 1) + row('g', 'Expansion', m.e, sign(m.e), 1) + row('l', 'Contraction', -m.c, sign(-m.c), 1) + row('l', 'Churn', -m.x, sign(-m.x), 1) + row(m.net < 0 ? 'l' : 'g', 'Net movement', m.net, sign(m.net), 1) + row('total', 'Closing', m.close, eur(m.close));
+  $('[data-bake=tiles]').innerHTML = `<div class="tile"><span>Kept from existing accounts</span><b>${pct((m.open + m.e - m.c - m.x) / m.open)}</b></div><div class="tile"><span>Lost to churn</span><b>${pct(m.x / m.open)}</b></div><div class="tile"><span>Growth this month</span><b>${(m.net < 0 ? '−' : '+') + pct(Math.abs(m.net) / m.open)}</b></div>`;
+  const all = month('all', I), parts = PLANS.map((q) => [q, month(q, I).close]);
+  $('#mix').innerHTML = parts.map(([q, v]) => `<i class="${P !== 'all' && P !== q ? 'dim' : ''}" style="flex: ${v}; background: ${TIER[q]}"></i>`).join('');
+  $('#mixkey').innerHTML = parts.map(([q, v]) => `<li><i style="background: ${TIER[q]}"></i>${NAME[q]} <b class="num">${eur(v)}</b><span>${Math.round(v / all.close * 100)}%</span></li>`).join('');
+  $('#list').innerHTML = moves(P, I).map((o) => `<li><span>${o.who}</span><span class="num ${o.v < 0 ? 'l' : 'g'}">${sign(o.v)}</span><small>${o.what}</small></li>`).join('');
+  line();
+}
+// the twelve-month line: one series, so no legend; the chosen month carries a dot and its value
+let X0 = 64, X1 = 880, VW = 900; const Y0 = 220, Y1 = 16;
+let pts = [];
+function line() {
+  VW = Math.round(Math.min(900, Math.max(320, $('#line').parentNode.clientWidth || 900))); X0 = VW < 600 ? 48 : 64; X1 = VW - 20; $('#line').setAttribute('viewBox', `0 0 ${VW} 250`);
+  const v = SHORT.map((_, k) => month(P, k).close), lo = Math.min(...v), hi = Math.max(...v);
+  const step = [500, 1000, 2000, 5000, 10000].find((s) => (hi - lo) / s <= 5), a = Math.floor(lo / step) * step, b = Math.ceil(hi / step) * step;
+  const x = (k) => +(X0 + (k / 11) * (X1 - X0)).toFixed(1), y = (u) => +(Y0 - ((u - a) / (b - a)) * (Y0 - Y1)).toFixed(1);
+  pts = v.map((u, k) => [x(k), y(u), u]);
+  let s = '';
+  for (let t = a; t <= b; t += step) s += `<line x1="${X0}" x2="${X1}" y1="${y(t)}" y2="${y(t)}" stroke="#e7ece8"/><text x="${X0 - 10}" y="${y(t) + 4}" text-anchor="end">${t >= 10000 ? '€' + t / 1000 + 'K' : eur(t)}</text>`;
+  s += SHORT.map((m, k) => (VW < 600 && k % 2 && k !== 11) ? '' : `<text x="${x(k)}" y="${Y0 + 22}" text-anchor="middle">${m}</text>`).join('');
+  s += `<path d="M${pts.map((p) => p[0] + ',' + p[1].toFixed(1)).join('L')}" fill="none" stroke="#0f5c3c" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
+  const [px, py, pv] = pts[I];
+  s += `<line id="cross" x1="0" x2="0" y1="${Y1}" y2="${Y0}" stroke="#9aa59f" opacity="0"/><circle cx="${px}" cy="${py}" r="5" fill="#0f5c3c" stroke="#fff" stroke-width="2"/><text x="${px}" y="${py - 12}" text-anchor="${I > 9 ? 'end' : 'middle'}" style="font-weight: 600; fill: #1d211f">${eur(pv)}</text>`;
+  $('#line').innerHTML = s;
+  $('#year').innerHTML = SHORT.map((_, k) => { const m = month(P, k); return `<tr><td>${MON[k]}</td><td>${eur(m.open)}</td><td>${sign(m.n + m.e)}</td><td>${sign(-(m.c + m.x))}</td><td>${eur(m.close)}</td></tr>`; }).join('');
+}
+const svg = $('#line'), tip = $('#tip');
+const near = (e) => { const r = svg.getBoundingClientRect(), vx = ((e.clientX - r.left) / r.width) * VW; let k = Math.round(((vx - X0) / (X1 - X0)) * 11); return Math.max(0, Math.min(11, k)); };
+svg.addEventListener('pointermove', (e) => {
+  const k = near(e), [px, py, pv] = pts[k], r = svg.getBoundingClientRect(), f = r.width / VW;
+  const c = $('#cross'); c.setAttribute('x1', px); c.setAttribute('x2', px); c.setAttribute('opacity', 1);
+  tip.innerHTML = `<b>${MON[k]}</b> · ${eur(pv)}`; tip.style.left = px * f + 'px'; tip.style.top = py * f + 'px'; tip.classList.add('on');
+});
+svg.addEventListener('pointerleave', () => { tip.classList.remove('on'); $('#cross')?.setAttribute('opacity', 0); });
+svg.addEventListener('click', (e) => { I = near(e); render(); });
+$('#months').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { I = +b.dataset.i; render(); $(`#months [data-i="${I}"]`).focus(); } });
+$('#plans').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { P = b.dataset.p; render(); } });
+render();
+let rs; addEventListener('resize', () => { clearTimeout(rs); rs = setTimeout(line, 120); });
+</script>
+</body>
+</html>
