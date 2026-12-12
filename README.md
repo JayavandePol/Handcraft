@@ -34,7 +34,7 @@ Then install a skill by name:
 
 | Skill | What it does | Run it with | Status |
 | :-- | :-- | :-- | :-- |
-| [**design**](#design) | Designs and builds pages that look made by a studio, led by photos, people, type, working tools or 3D. | `/design:design` | New |
+| [**design**](#design) | Designs and builds pages and dashboards that look made by a studio, led by photos, people, type, data, working tools or 3D. | `/design:design` | New |
 
 You can type the command, or just ask for what you need. Claude picks the skill up by itself when your request fits.
 
@@ -44,7 +44,7 @@ You can type the command, or just ask for what you need. Claude picks the skill 
   <img src="assets/design/wall.webp" width="100%" alt="Sixteen of the designs side by side: a sea pool under a giant name, the word Crust cut from a loaf, a woman whose flower crown is the O in Flowers, an ice cream cone held up against pink, the back of a head between the words Back and Sides, a departure board, three tulip fields under one headline, a newspaper front page, a lit theatre curtain, an old man behind a magnifier, a sail with the words Sail by Sunday, a battery in front of a headline, a church nave in a pointed arch, a honeycomb drawn around a beekeeper, a dancer in front of giant letters, and a vegetable stall with price tags">
 </p>
 
-Ask for a page and you get one idea that belongs to your subject, instead of the layout every generator makes. Not every page needs 3D: most of the designs are led by a photo, a person, type or the product itself, and 3D only comes in when it shows something a photo cannot.
+Ask for a page and you get one idea that belongs to your subject, instead of the layout every generator makes. Not every page needs 3D: most of the designs are led by a photo, a person, type, data or the product itself, and 3D only comes in when it shows something a photo cannot.
 
 ```
 /design:design a landing page for our tinned fish shop in Lisbon
@@ -52,11 +52,14 @@ Ask for a page and you get one idea that belongs to your subject, instead of the
 /design:design review src/pages/index.astro
 /design:design a page for my hair salon, I have photos of the team
 /design:design redesign the product page, calmer, with the chair in 3D
+/design:design a dashboard for the moderators of our Discord bot
+/design:design a landing page for our API, with a request you can try
 ```
 
 ### What is in it
 
-- **46 complete designs.** Working pages, each with its own composition, type, copy and interaction, a design book that says what to take and what never to do, and a picture. The picker deals three that fit your brief, always led by different things, and skips the ones it used last.
+- **71 complete designs.** Working pages, each with its own composition, type, copy and interaction, a design book that says what to take and what never to do, and a picture. The picker deals three that fit your brief, always led by different things, and skips the ones it used last.
+- **Dashboards and software.** Sixteen dashboards that state their point as a sentence, with charts you can read without colour, a table behind every chart and controls that change the numbers. Ten pages for software, from bots and APIs to a command line tool and an app, where the first screen is the product working.
 - **Photos used well.** The whole first screen as a photo, a person cut out to stand in front of the name, a photo cropped to its own shape, text in the quiet part instead of under a dark veil, and never over a face.
 - **86 palettes.** Colour and type for when you make a design of your own.
 - **3D that belongs.** Cans, bottles, boxes, books, letters, cloth, landscapes and more, with studio light and real shadows. Your own models work too. Every 3D scene has a still picture behind it for slow phones.
@@ -117,12 +120,35 @@ Every design is a whole page for a business that does not exist. Open a folder f
 | [**gazette**](plugins/design/skills/design/designs/gazette) | a town paper as a front page | [**bluenote**](plugins/design/skills/design/designs/bluenote) | a jazz club in cut paper, with sound |
 | [**assay**](plugins/design/skills/design/designs/assay) | test results you can read |  | |
 
-**Led by a working tool** (4)
+**Led by a working tool** (13)
 
 | Design | Page | Design | Page |
 | :-- | :-- | :-- | :-- |
 | [**flightdeck**](plugins/design/skills/design/designs/flightdeck) | a yard planner on a departure board | [**passbook**](plugins/design/skills/design/designs/passbook) | a savings account as a paper book |
 | [**cabinet**](plugins/design/skills/design/designs/cabinet) | an arcade game that fills the screen | [**switchboard**](plugins/design/skills/design/designs/switchboard) | automation with cables you pull |
+| [**tollgate**](plugins/design/skills/design/designs/tollgate) | a moderation bot, a live channel it guards | [**campfire**](plugins/design/skills/design/designs/campfire) | a levels bot with slash commands you type |
+| [**relay**](plugins/design/skills/design/designs/relay) | a support assistant that shows its sources | [**pacer**](plugins/design/skills/design/designs/pacer) | sprint planning, stories stacked in a box |
+| [**endpoint**](plugins/design/skills/design/designs/endpoint) | an API, build a request and send it | [**sweep**](plugins/design/skills/design/designs/sweep) | a command line tool in a terminal you type in |
+| [**calm**](plugins/design/skills/design/designs/calm) | a browser extension, drag across before and after | [**splice**](plugins/design/skills/design/designs/splice) | a diff library with a live playground |
+| [**sprout**](plugins/design/skills/design/designs/sprout) | a plant app, a phone that works |  |  |
+
+<p align="center">
+  <img src="assets/design/tech.webp" width="100%" alt="The 25 designs added in 0.5.0: fifteen dashboards for revenue, retention, an error budget, live readers, delivery vans, coffee stock, home energy, a greenhouse, a football match, chat moderation, a sprint, a household budget, air quality, a support queue and training runs, then pages for a moderation bot, a levels bot, a support assistant, sprint planning, an API, a command line tool, a browser extension, a diff library, a plant app and a status page">
+  <br><sub>New in 0.5.0: 15 dashboards and 10 pages for software, each one working.</sub>
+</p>
+
+**Led by data** (16)
+
+| Design | Page | Design | Page |
+| :-- | :-- | :-- | :-- |
+| [**tally**](plugins/design/skills/design/designs/tally) | subscription revenue, month by month | [**cohort**](plugins/design/skills/design/designs/cohort) | retention as a cohort table |
+| [**headroom**](plugins/design/skills/design/designs/headroom) | an error budget, days left to spend | [**newsroom**](plugins/design/skills/design/designs/newsroom) | who is reading right now |
+| [**route**](plugins/design/skills/design/designs/route) | a dispatch board with vans on a map | [**stockroom**](plugins/design/skills/design/designs/stockroom) | coffee stock and when to reorder |
+| [**meter**](plugins/design/skills/design/designs/meter) | where the power came from today | [**glasshouse**](plugins/design/skills/design/designs/glasshouse) | tomorrow's greenhouse climate |
+| [**pitch**](plugins/design/skills/design/designs/pitch) | a football match as a shot map | [**watchkeep**](plugins/design/skills/design/designs/watchkeep) | chat moderation for a bot |
+| [**standup**](plugins/design/skills/design/designs/standup) | a sprint burndown and its board | [**envelope**](plugins/design/skills/design/designs/envelope) | a household budget in envelopes |
+| [**smog**](plugins/design/skills/design/designs/smog) | a city's air, with levers to test | [**helpdesk**](plugins/design/skills/design/designs/helpdesk) | a support queue to share out |
+| [**runs**](plugins/design/skills/design/designs/runs) | training runs to compare and stop | [**allclear**](plugins/design/skills/design/designs/allclear) | a status page, 90 days of uptime |
 
 **Led by 3D** (6)
 
@@ -171,7 +197,7 @@ handcraft
             └── design
                 ├── SKILL.md     the instructions Claude follows
                 ├── references   guides it opens when needed
-                ├── designs      46 complete pages, each with a design book
+                ├── designs      71 complete pages, each with a design book
                 ├── palettes     colour and type for a design of your own
                 ├── kit          styles, motion and 3D to build with
                 └── scripts      theme picker and checks
