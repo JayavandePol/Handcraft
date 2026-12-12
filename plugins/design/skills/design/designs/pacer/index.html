@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pacer: plan a sprint your team can finish</title>
+<meta name="description" content="Landing page for a sprint planning app: stories fill a sprint box against the team's real capacity, days off and a safety margin move the line, and a chart shows how much past sprints committed against what they finished. A design from the skill; the app and team are invented.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&amp;family=Encode+Sans:wght@400;500;700&amp;display=swap">
+<link rel="stylesheet" href="../../kit/base.css">
+<style>
+:root {
+  --paper: #eef2fb; --surface: #fff; --ink: #0d1b3d; --muted: #4f5b78; --accent: #00785a; --on-accent: #fff; --focus: #00785a;
+  --font-display: "Syne", system-ui, sans-serif; --font-body: "Encode Sans", system-ui, sans-serif;
+  --display-weight: 800; --display-tracking: -.02em; --display-leading: 1; --text-body: 1.0625rem; --edge: clamp(16px, 4vw, 56px);
+  --line: #d5dcec; --over: #c8331a; --story: #d9e3fa; --story2: #c4d3f6;
+}
+body { background: var(--paper); color: var(--ink); }
+.wrap { max-width: 1280px; margin-inline: auto; padding-inline: var(--edge); }
+header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 66px; }
+.name { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font: 800 1.5rem var(--font-display); color: inherit; text-decoration: none; }
+header nav { display: flex; } header nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; color: var(--muted); text-decoration: none; } header nav a:hover { color: var(--ink); }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 24px; border: 0; border-radius: 6px; background: var(--accent); color: var(--on-accent); font: 700 1.0625rem var(--font-body); text-decoration: none; cursor: pointer; }
+.btn:hover { background: #005e46; }
+h1, h2 { font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-tracking); line-height: var(--display-leading); }
+h2 { font-size: clamp(1.75rem, 1.2rem + 1.8vw, 2.75rem); }
+.intro { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px 40px; padding-block: 14px 18px; }
+.intro h1 { font-size: clamp(2.25rem, 1.2rem + 3.2vw, 4.25rem); max-width: 17ch; }
+.intro p { color: var(--muted); max-width: 44ch; font-size: 1.125rem; margin-bottom: 12px; }
+.box { background: var(--surface); border-radius: 14px; padding: 16px 18px 14px; border: 1.5px solid var(--line); }
+.boxhead { display: flex; flex-wrap: wrap; gap: 6px 24px; align-items: baseline; justify-content: space-between; }
+.boxhead p { font-weight: 700; font-size: 1.125rem; } .boxhead .st { display: inline-flex; align-items: center; gap: 8px; }
+.boxhead small { color: var(--muted); font-size: .9375rem; }
+.fill { position: relative; margin-top: 30px; height: 76px; }
+.fill .track { position: absolute; inset: 0; border-radius: 8px; background: repeating-linear-gradient(90deg, #f3f5fb 0 calc(10% - 1px), #e6eaf4 calc(10% - 1px) 10%); }
+.fill .seg { position: absolute; top: 6px; bottom: 6px; border-radius: 6px; background: var(--story); border: 1.5px solid #9fb3e6; display: flex; flex-direction: column; justify-content: center; padding: 0 8px; overflow: hidden; white-space: nowrap; font-size: .8125rem; }
+.fill .seg:nth-child(odd) { background: var(--story2); }
+.fill .seg b { font-size: .9375rem; } .fill .seg.out { background: repeating-linear-gradient(135deg, #fde3dd 0 5px, #f7c3b8 5px 10px); border-color: var(--over); }
+.fill .mark { position: absolute; top: -26px; bottom: -6px; width: 0; border-left: 2.5px solid var(--ink); }
+.fill .mark span { position: absolute; top: 0; left: 6px; white-space: nowrap; font-weight: 700; font-size: .875rem; }
+.fill .mark.safe { border-left-style: dashed; border-color: var(--accent); } .fill .mark.safe span { color: var(--accent); left: auto; right: 6px; }
+.scale { display: flex; justify-content: space-between; margin-top: 8px; color: var(--muted); font-size: .8125rem; }
+.plan { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 18px; margin-top: 18px; }
+.panel { background: var(--surface); border-radius: 14px; padding: 16px 18px; border: 1.5px solid var(--line); }
+.panel h2 { font: 700 1.1875rem var(--font-body); letter-spacing: 0; }
+.panel .sub { color: var(--muted); font-size: .9375rem; margin-top: 2px; }
+.cal { display: grid; gap: 6px; margin-top: 12px; }
+.cal .row { display: grid; grid-template-columns: 5.5rem repeat(10, minmax(0, 1fr)) 3.5rem; gap: 4px; align-items: center; }
+.cal .row.head span { font-size: .75rem; color: var(--muted); text-align: center; }
+.cal .row.head span:nth-child(7) { border-left: 2px solid var(--line); }
+.cal .who { font-weight: 700; font-size: .9375rem; } .cal .who small { display: block; font-weight: 400; color: var(--muted); font-size: .8125rem; }
+.cal .d { height: 38px; border: 1.5px solid #9fb3e6; border-radius: 6px; background: var(--story); cursor: pointer; padding: 0; }
+.cal .d:nth-child(7) { margin-left: 4px; }
+.cal .d[aria-pressed="false"] { background: repeating-linear-gradient(135deg, #fff 0 4px, #e3e8f3 4px 8px); border-style: dashed; border-color: #a5afc6; }
+.cal .n { font: 700 .9375rem var(--font-body); text-align: right; }
+.cal .tot { margin-top: 6px; display: flex; justify-content: space-between; font-weight: 700; padding-top: 8px; border-top: 1px solid var(--line); }
+.mg { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; margin-top: 12px; align-items: center; }
+.mg label { font-weight: 700; } .mg output { font-weight: 700; } .mg input { grid-column: 1 / -1; width: 100%; min-height: 44px; accent-color: var(--accent); } .mg small { grid-column: 1 / -1; color: var(--muted); font-size: .875rem; }
+.back { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 6px; }
+.back li { display: grid; grid-template-columns: 44px 1fr auto; gap: 10px; align-items: center; padding: 4px 0; border-bottom: 1px solid var(--line); }
+.back button { width: 44px; height: 44px; border: 1.5px solid #9fb3e6; border-radius: 8px; background: #fff; cursor: pointer; display: grid; place-items: center; }
+.back button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); }
+.back .t { font-size: .9375rem; } .back .t small { display: block; color: var(--muted); font-size: .8125rem; }
+.back .p { font: 800 1.125rem var(--font-display); min-width: 2.2ch; text-align: right; }
+section { padding-block: 64px; }
+.hist { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 28px 56px; align-items: start; }
+.hist p { color: var(--muted); margin-top: 12px; max-width: 46ch; }
+.plot { position: relative; } .plot svg { display: block; width: 100%; height: auto; overflow: visible; }
+.plot text { font: 500 12.5px var(--font-body); fill: var(--muted); } .plot text.lab { font-weight: 700; fill: var(--ink); paint-order: stroke; stroke: var(--paper); stroke-width: 4px; }
+.key { display: flex; gap: 16px; color: var(--muted); font-size: .9375rem; margin-bottom: 8px; flex-wrap: wrap; } .key span { display: inline-flex; gap: 6px; align-items: center; } .key i { width: 14px; height: 14px; border-radius: 3px; display: inline-block; }
+.tip { position: absolute; pointer-events: none; padding: 7px 10px; border-radius: 8px; background: var(--ink); color: #fff; font-size: .875rem; white-space: nowrap; opacity: 0; transform: translate(-50%, calc(-100% - 8px)); } .tip.on { opacity: 1; }
+details { margin-top: 10px; } summary { min-height: 44px; display: inline-flex; align-items: center; font-weight: 700; color: var(--accent); cursor: pointer; }
+table { border-collapse: collapse; font-size: .9375rem; } th, td { padding: 6px 16px 6px 0; border-bottom: 1px solid var(--line); text-align: right; } th:first-child, td:first-child { text-align: left; }
+.feat { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; margin-top: 22px; }
+.feat div { background: var(--surface); border-radius: 14px; padding: 20px; border: 1.5px solid var(--line); }
+.feat h3 { font: 800 1.25rem var(--font-display); } .feat p { color: var(--muted); margin-top: 8px; }
+.end { background: var(--ink); color: #fff; border-radius: 22px; padding: clamp(24px, 4vw, 52px); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px; }
+.end p { color: #c4cbe0; margin-top: 10px; max-width: 46ch; }
+.end .btn { background: #fff; color: var(--ink); }
+footer { padding-block: 28px 40px; color: var(--muted); font-size: .9375rem; border-top: 1px solid var(--line); }
+@media (max-width: 980px) { .plan, .hist { grid-template-columns: 1fr; } .feat { grid-template-columns: 1fr; } }
+@media (max-width: 600px) { header nav { display: none; } .cal .row { grid-template-columns: 3.75rem repeat(10, minmax(0, 1fr)) 2.5rem; gap: 2px; } .cal .d:nth-child(7) { margin-left: 2px; } .fill .seg span { display: none; } .fill .seg { padding: 0 3px; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the sprint</a>
+<header><div class="wrap">
+  <a class="name" href="#main"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="3" y="9" width="24" height="12" rx="3" fill="none" stroke="#0d1b3d" stroke-width="2.4"/><rect x="6" y="12" width="13" height="6" rx="1.5" fill="#00785a"/><path d="M22 6v18" stroke="#0d1b3d" stroke-width="2.4" stroke-linecap="round"/></svg>Pacer</a>
+  <nav aria-label="Main"><a href="#history">Why</a><a href="#features">What else</a><a href="#start">Start</a></nav>
+</div></header>
+<main id="main">
+  <div class="wrap intro">
+    <h1>Plan a sprint your team can finish</h1>
+    <div><p>Pacer counts who is actually around, keeps room for the work nobody planned, and tells you before the sprint starts that it will not fit.</p><a class="btn" href="#start">Plan your next sprint</a></div>
+  </div>
+  <div class="wrap">
+    <div class="box" aria-labelledby="box-h">
+      <div class="boxhead"><p id="box-h" data-bake="boxh"><!--bake:boxh--><span class="st"><svg width="20" height="20" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 1l8.2 15H.8z" fill="#c8331a"></path><path d="M9 6.2v4.6" stroke="#fff" stroke-width="2.2" stroke-linecap="round"></path><circle cx="9" cy="13.4" r="1.3" fill="#fff"></circle></svg>47 points planned, 6 more than the team can do</span><!--/bake:boxh--></p><small>Sprint 14 · Monday 11 to Friday 22 January · a pretend team</small></div>
+      <div class="fill" data-bake="fill" role="img" aria-label="Stories in the sprint against capacity"><!--bake:fill--><div class="track"></div><div class="seg" style="left: calc(0.00% + 1px); width: calc(13.33% - 2px)"><b>8</b><span>PAY-212</span></div><div class="seg" style="left: calc(13.33% + 1px); width: calc(8.33% - 2px)"><b>5</b><span>PAY-219</span></div><div class="seg" style="left: calc(21.67% + 1px); width: calc(8.33% - 2px)"><b>5</b><span>PAY-201</span></div><div class="seg" style="left: calc(30.00% + 1px); width: calc(5.00% - 2px)"><b>3</b><span>PAY-224</span></div><div class="seg" style="left: calc(35.00% + 1px); width: calc(13.33% - 2px)"><b>8</b><span>PAY-230</span></div><div class="seg" style="left: calc(48.33% + 1px); width: calc(8.33% - 2px)"><b>5</b><span>PAY-198</span></div><div class="seg" style="left: calc(56.67% + 1px); width: calc(21.67% - 2px)"><b>13</b><span>PAY-240</span></div><div class="seg out" style="left: calc(69.00%); width: calc(9.33%); background: repeating-linear-gradient(135deg, rgba(253,227,221,.7) 0 5px, rgba(247,195,184,.85) 5px 10px); border-style: dashed" aria-hidden="true"></div><span class="mark" style="left: 69.00%"><span>team can do 41</span></span><span class="mark safe" style="left: 62.10%"><span>safe 37</span></span><!--/bake:fill--></div>
+      <div class="scale" aria-hidden="true"><span>0 points</span><span>10</span><span>20</span><span>30</span><span>40</span><span>50</span><span>60</span></div>
+    </div>
+    <div class="plan">
+      <div class="panel">
+        <h2>Who is around</h2>
+        <p class="sub">Tap a day to take it off or give it back. Each available day is worth 0.9 points, the team’s pace over the last six sprints.</p>
+        <div class="cal" data-bake="cal"><!--bake:cal--><div class="row head" aria-hidden="true"><span></span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>days</span></div><div class="row"><span class="who">Ana<small>developer</small></span><button type="button" class="d" data-p="0" data-d="0" aria-pressed="true" aria-label="Ana, week 1 Monday: working"></button><button type="button" class="d" data-p="0" data-d="1" aria-pressed="true" aria-label="Ana, week 1 Tuesday: working"></button><button type="button" class="d" data-p="0" data-d="2" aria-pressed="true" aria-label="Ana, week 1 Wednesday: working"></button><button type="button" class="d" data-p="0" data-d="3" aria-pressed="true" aria-label="Ana, week 1 Thursday: working"></button><button type="button" class="d" data-p="0" data-d="4" aria-pressed="true" aria-label="Ana, week 1 Friday: working"></button><button type="button" class="d" data-p="0" data-d="5" aria-pressed="true" aria-label="Ana, week 2 Monday: working"></button><button type="button" class="d" data-p="0" data-d="6" aria-pressed="true" aria-label="Ana, week 2 Tuesday: working"></button><button type="button" class="d" data-p="0" data-d="7" aria-pressed="true" aria-label="Ana, week 2 Wednesday: working"></button><button type="button" class="d" data-p="0" data-d="8" aria-pressed="true" aria-label="Ana, week 2 Thursday: working"></button><button type="button" class="d" data-p="0" data-d="9" aria-pressed="true" aria-label="Ana, week 2 Friday: working"></button><span class="n">10</span></div><div class="row"><span class="who">Joost<small>developer</small></span><button type="button" class="d" data-p="1" data-d="0" aria-pressed="true" aria-label="Joost, week 1 Monday: working"></button><button type="button" class="d" data-p="1" data-d="1" aria-pressed="true" aria-label="Joost, week 1 Tuesday: working"></button><button type="button" class="d" data-p="1" data-d="2" aria-pressed="true" aria-label="Joost, week 1 Wednesday: working"></button><button type="button" class="d" data-p="1" data-d="3" aria-pressed="true" aria-label="Joost, week 1 Thursday: working"></button><button type="button" class="d" data-p="1" data-d="4" aria-pressed="true" aria-label="Joost, week 1 Friday: working"></button><button type="button" class="d" data-p="1" data-d="5" aria-pressed="true" aria-label="Joost, week 2 Monday: working"></button><button type="button" class="d" data-p="1" data-d="6" aria-pressed="true" aria-label="Joost, week 2 Tuesday: working"></button><button type="button" class="d" data-p="1" data-d="7" aria-pressed="true" aria-label="Joost, week 2 Wednesday: working"></button><button type="button" class="d" data-p="1" data-d="8" aria-pressed="false" aria-label="Joost, week 2 Thursday: off"></button><button type="button" class="d" data-p="1" data-d="9" aria-pressed="false" aria-label="Joost, week 2 Friday: off"></button><span class="n">8</span></div><div class="row"><span class="who">Priya<small>developer</small></span><button type="button" class="d" data-p="2" data-d="0" aria-pressed="true" aria-label="Priya, week 1 Monday: working"></button><button type="button" class="d" data-p="2" data-d="1" aria-pressed="true" aria-label="Priya, week 1 Tuesday: working"></button><button type="button" class="d" data-p="2" data-d="2" aria-pressed="true" aria-label="Priya, week 1 Wednesday: working"></button><button type="button" class="d" data-p="2" data-d="3" aria-pressed="true" aria-label="Priya, week 1 Thursday: working"></button><button type="button" class="d" data-p="2" data-d="4" aria-pressed="true" aria-label="Priya, week 1 Friday: working"></button><button type="button" class="d" data-p="2" data-d="5" aria-pressed="true" aria-label="Priya, week 2 Monday: working"></button><button type="button" class="d" data-p="2" data-d="6" aria-pressed="true" aria-label="Priya, week 2 Tuesday: working"></button><button type="button" class="d" data-p="2" data-d="7" aria-pressed="true" aria-label="Priya, week 2 Wednesday: working"></button><button type="button" class="d" data-p="2" data-d="8" aria-pressed="true" aria-label="Priya, week 2 Thursday: working"></button><button type="button" class="d" data-p="2" data-d="9" aria-pressed="true" aria-label="Priya, week 2 Friday: working"></button><span class="n">10</span></div><div class="row"><span class="who">Mo<small>designer</small></span><button type="button" class="d" data-p="3" data-d="0" aria-pressed="true" aria-label="Mo, week 1 Monday: working"></button><button type="button" class="d" data-p="3" data-d="1" aria-pressed="true" aria-label="Mo, week 1 Tuesday: working"></button><button type="button" class="d" data-p="3" data-d="2" aria-pressed="true" aria-label="Mo, week 1 Wednesday: working"></button><button type="button" class="d" data-p="3" data-d="3" aria-pressed="true" aria-label="Mo, week 1 Thursday: working"></button><button type="button" class="d" data-p="3" data-d="4" aria-pressed="false" aria-label="Mo, week 1 Friday: off"></button><button type="button" class="d" data-p="3" data-d="5" aria-pressed="true" aria-label="Mo, week 2 Monday: working"></button><button type="button" class="d" data-p="3" data-d="6" aria-pressed="true" aria-label="Mo, week 2 Tuesday: working"></button><button type="button" class="d" data-p="3" data-d="7" aria-pressed="true" aria-label="Mo, week 2 Wednesday: working"></button><button type="button" class="d" data-p="3" data-d="8" aria-pressed="true" aria-label="Mo, week 2 Thursday: working"></button><button type="button" class="d" data-p="3" data-d="9" aria-pressed="true" aria-label="Mo, week 2 Friday: working"></button><span class="n">9</span></div><div class="row"><span class="who">Lieke<small>tester</small></span><button type="button" class="d" data-p="4" data-d="0" aria-pressed="false" aria-label="Lieke, week 1 Monday: off"></button><button type="button" class="d" data-p="4" data-d="1" aria-pressed="true" aria-label="Lieke, week 1 Tuesday: working"></button><button type="button" class="d" data-p="4" data-d="2" aria-pressed="true" aria-label="Lieke, week 1 Wednesday: working"></button><button type="button" class="d" data-p="4" data-d="3" aria-pressed="true" aria-label="Lieke, week 1 Thursday: working"></button><button type="button" class="d" data-p="4" data-d="4" aria-pressed="true" aria-label="Lieke, week 1 Friday: working"></button><button type="button" class="d" data-p="4" data-d="5" aria-pressed="true" aria-label="Lieke, week 2 Monday: working"></button><button type="button" class="d" data-p="4" data-d="6" aria-pressed="true" aria-label="Lieke, week 2 Tuesday: working"></button><button type="button" class="d" data-p="4" data-d="7" aria-pressed="true" aria-label="Lieke, week 2 Wednesday: working"></button><button type="button" class="d" data-p="4" data-d="8" aria-pressed="true" aria-label="Lieke, week 2 Thursday: working"></button><button type="button" class="d" data-p="4" data-d="9" aria-pressed="true" aria-label="Lieke, week 2 Friday: working"></button><span class="n">9</span></div><p class="tot"><span>46 person-days × 0.9</span><span>41 points</span></p><!--/bake:cal--></div>
+        <div class="mg"><label for="mg">Room for unplanned work</label><output id="mgo" for="mg">10%</output><input type="range" id="mg" min="0" max="30" step="5" value="10"><small>Bugs, support and questions always come. The dashed line keeps space for them.</small></div>
+      </div>
+      <div class="panel">
+        <h2>Backlog</h2>
+        <p class="sub">In priority order. The tick puts a story in the sprint.</p>
+        <ul class="back" data-bake="back"><!--bake:back--><li><button type="button" data-s="0" aria-pressed="true"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="sr-only">PAY-212 in the sprint</span></button><span class="t">Split a bill between two cards<small>PAY-212</small></span><span class="p">8</span></li><li><button type="button" data-s="1" aria-pressed="true"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="sr-only">PAY-219 in the sprint</span></button><span class="t">Receipts by email<small>PAY-219</small></span><span class="p">5</span></li><li><button type="button" data-s="2" aria-pressed="true"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="sr-only">PAY-201 in the sprint</span></button><span class="t">Refunds show in the history<small>PAY-201</small></span><span class="p">5</span></li><li><button type="button" data-s="3" aria-pressed="true"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="sr-only">PAY-224 in the sprint</span></button><span class="t">Bank name on the card picker<small>PAY-224</small></span><span class="p">3</span></li><li><button type="button" data-s="4" aria-pressed="true"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="sr-only">PAY-230 in the sprint</span></button><span class="t">Save cards for later<small>PAY-230</small></span><span class="p">8</span></li><li><button type="button" data-s="5" aria-pressed="false"><span class="sr-only">PAY-233 in the sprint</span></button><span class="t">Fix: date wrong after midnight<small>PAY-233</small></span><span class="p">2</span></li><li><button type="button" data-s="6" aria-pressed="true"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="sr-only">PAY-198 in the sprint</span></button><span class="t">Currency shown on every amount<small>PAY-198</small></span><span class="p">5</span></li><li><button type="button" data-s="7" aria-pressed="true"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="sr-only">PAY-240 in the sprint</span></button><span class="t">Pay in three parts<small>PAY-240</small></span><span class="p">13</span></li><li><button type="button" data-s="8" aria-pressed="false"><span class="sr-only">PAY-241 in the sprint</span></button><span class="t">Export the month to CSV<small>PAY-241</small></span><span class="p">3</span></li><li><button type="button" data-s="9" aria-pressed="false"><span class="sr-only">PAY-245 in the sprint</span></button><span class="t">Dark mode for the receipt page<small>PAY-245</small></span><span class="p">3</span></li><!--/bake:back--></ul>
+      </div>
+    </div>
+  </div>
+
+  <section class="wrap hist" id="history" aria-labelledby="h-h">
+    <div>
+      <h2 id="h-h">Teams promise more than they finish</h2>
+      <p>This team planned by gut for six sprints and missed every time. Pacer plans to the points a team actually finishes per person-day, so the plan starts honest.</p>
+      <details><summary>The six sprints as a table</summary><table data-bake="tab"><!--bake:tab--><thead><tr><th scope="col">Sprint</th><th scope="col">Promised</th><th scope="col">Finished</th></tr></thead><tbody><tr><th scope="row">8</th><td>44</td><td>35</td></tr><tr><th scope="row">9</th><td>46</td><td>38</td></tr><tr><th scope="row">10</th><td>42</td><td>36</td></tr><tr><th scope="row">11</th><td>48</td><td>37</td></tr><tr><th scope="row">12</th><td>45</td><td>39</td></tr><tr><th scope="row">13</th><td>47</td><td>38</td></tr></tbody><!--/bake:tab--></table></details>
+    </div>
+    <div>
+      <p class="key" aria-hidden="true"><span><i style="background: #b7c3dd"></i>promised</span><span><i style="background: #0d1b3d"></i>finished</span></p>
+      <div class="plot"><svg id="hc" viewBox="0 0 700 300" role="img" aria-label="Points promised and finished in sprints 8 to 13" data-bake="hc"><!--bake:hc--><line x1="30" x2="576" y1="270" y2="270" stroke="#a9b3c8"></line><text x="24" y="274" text-anchor="end">0</text><line x1="30" x2="576" y1="218.8" y2="218.8" stroke="#dbe1ee"></line><text x="24" y="222.8" text-anchor="end">10</text><line x1="30" x2="576" y1="167.6" y2="167.6" stroke="#dbe1ee"></line><text x="24" y="171.6" text-anchor="end">20</text><line x1="30" x2="576" y1="116.4" y2="116.4" stroke="#dbe1ee"></line><text x="24" y="120.4" text-anchor="end">30</text><line x1="30" x2="576" y1="65.19999999999999" y2="65.19999999999999" stroke="#dbe1ee"></line><text x="24" y="69.19999999999999" text-anchor="end">40</text><line x1="30" x2="576" y1="14" y2="14" stroke="#dbe1ee"></line><text x="24" y="18" text-anchor="end">50</text><path d="M44.5 270V48.72q0 -4 4 -4h22q4 0 4 4V270z" fill="#b7c3dd"></path><path d="M76.5 270V94.80000000000001q0 -4 4 -4h22q4 0 4 4V270z" fill="#0d1b3d"></path><text x="75.5" y="290" text-anchor="middle">sprint 8</text><path d="M135.5 270V38.47999999999999q0 -4 4 -4h22q4 0 4 4V270z" fill="#b7c3dd"></path><path d="M167.5 270V79.44q0 -4 4 -4h22q4 0 4 4V270z" fill="#0d1b3d"></path><text x="166.5" y="290" text-anchor="middle">sprint 9</text><path d="M226.5 270V58.96000000000001q0 -4 4 -4h22q4 0 4 4V270z" fill="#b7c3dd"></path><path d="M258.5 270V89.68q0 -4 4 -4h22q4 0 4 4V270z" fill="#0d1b3d"></path><text x="257.5" y="290" text-anchor="middle">sprint 10</text><path d="M317.5 270V28.24000000000001q0 -4 4 -4h22q4 0 4 4V270z" fill="#b7c3dd"></path><path d="M349.5 270V84.56q0 -4 4 -4h22q4 0 4 4V270z" fill="#0d1b3d"></path><text x="348.5" y="290" text-anchor="middle">sprint 11</text><path d="M408.5 270V43.599999999999994q0 -4 4 -4h22q4 0 4 4V270z" fill="#b7c3dd"></path><path d="M440.5 270V74.32q0 -4 4 -4h22q4 0 4 4V270z" fill="#0d1b3d"></path><text x="439.5" y="290" text-anchor="middle">sprint 12</text><path d="M499.5 270V33.360000000000014q0 -4 4 -4h22q4 0 4 4V270z" fill="#b7c3dd"></path><path d="M531.5 270V79.44q0 -4 4 -4h22q4 0 4 4V270z" fill="#0d1b3d"></path><text x="530.5" y="290" text-anchor="middle">sprint 13</text><text class="lab" x="576" y="18" text-anchor="end">finished 82% of what was promised</text><rect id="hit" x="30" y="14" width="546" height="256" fill="transparent"></rect><!--/bake:hc--></svg><div class="tip" id="tip"></div></div>
+    </div>
+  </section>
+
+  <section class="wrap" id="features" aria-labelledby="f-h">
+    <h2 id="f-h">What else it does</h2>
+    <div class="feat">
+      <div><h3>Reads your tracker</h3><p>Pulls the backlog and estimates from the tool you already use, by CSV or its API, and writes the sprint back.</p></div>
+      <div><h3>Knows the calendar</h3><p>Public holidays per country and everyone’s leave come in on their own, so nobody has to remember them at planning.</p></div>
+      <div><h3>Says it early</h3><p>Halfway through, it tells you which stories will not make it at the current pace, while there is still time to talk.</p></div>
+    </div>
+  </section>
+
+  <section class="wrap" id="start" aria-labelledby="s-h">
+    <div class="end"><div><h2 id="s-h">Your next planning, half as long</h2><p>Free for one team. €6 a person a month after that.</p></div><a class="btn" href="#start">Plan your next sprint</a></div>
+  </section>
+</main>
+<footer><div class="wrap">Pacer and the team in it do not exist. Made as a design for the skill; the people, stories and sprints are invented.</div></footer>
+<script type="module">
+const $ = (s, r = document) => r.querySelector(s);
+const RATE = .9, MAX = 60;
+const DAYS = ['M', 'T', 'W', 'T', 'F', 'M', 'T', 'W', 'T', 'F'];
+const TEAM = [
+  { n: 'Ana', r: 'developer', off: [] }, { n: 'Joost', r: 'developer', off: [8, 9] }, { n: 'Priya', r: 'developer', off: [] },
+  { n: 'Mo', r: 'designer', off: [4] }, { n: 'Lieke', r: 'tester', off: [0] }];
+TEAM.forEach((p) => { p.days = DAYS.map((_, i) => !p.off.includes(i)); });
+const STORIES = [
+  ['PAY-212', 'Split a bill between two cards', 8, 1], ['PAY-219', 'Receipts by email', 5, 1], ['PAY-201', 'Refunds show in the history', 5, 1],
+  ['PAY-224', 'Bank name on the card picker', 3, 1], ['PAY-230', 'Save cards for later', 8, 1], ['PAY-233', 'Fix: date wrong after midnight', 2, 0],
+  ['PAY-198', 'Currency shown on every amount', 5, 1], ['PAY-240', 'Pay in three parts', 13, 1], ['PAY-241', 'Export the month to CSV', 3, 0], ['PAY-245', 'Dark mode for the receipt page', 3, 0]];
+const inS = STORIES.map((s) => !!s[3]);
+let margin = .1;
+const avail = () => TEAM.reduce((a, p) => a + p.days.filter(Boolean).length, 0);
+const cap = () => avail() * RATE, safe = () => cap() * (1 - margin);
+const planned = () => STORIES.reduce((a, s, i) => a + (inS[i] ? s[2] : 0), 0);
+const r1 = (v) => Math.round(v);
+const OK = '<svg width="20" height="20" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="#00785a"/><path d="M5 9.3l2.6 2.5L13 6.4" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const BAD = (c) => `<svg width="20" height="20" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 1l8.2 15H.8z" fill="${c}"/><path d="M9 6.2v4.6" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><circle cx="9" cy="13.4" r="1.3" fill="#fff"/></svg>`;
+function draw() {
+  const P = planned(), C = cap(), S = safe();
+  const st = P <= S ? `${OK}${P} points planned, inside the safe line of ${r1(S)}` : P <= C ? `${BAD('#a86200')}${P} points planned: fits, but leaves only ${r1(C - P)} for unplanned work` : `${BAD('#c8331a')}${P} points planned, ${r1(P - C)} more than the team can do`;
+  $('[data-bake=boxh]').innerHTML = `<span class="st">${st}</span>`;
+  let x = 0; const pc = (v) => `${(v / MAX * 100).toFixed(2)}%`;
+  let segs = STORIES.map((s, i) => [s, i]).filter(([, i]) => inS[i]).map(([s]) => { const a = x, b = x + s[2]; x = b; const out = a >= C ? ' out' : ''; return `<div class="seg${out}" style="left: calc(${pc(a)} + 1px); width: calc(${pc(Math.min(b, MAX) - a)} - 2px)"><b>${s[2]}</b><span>${s[0]}</span></div>`; }).join('');
+  if (x > C) segs += `<div class="seg out" style="left: calc(${pc(C)}); width: calc(${pc(Math.min(x, MAX) - C)}); background: repeating-linear-gradient(135deg, rgba(253,227,221,.7) 0 5px, rgba(247,195,184,.85) 5px 10px); border-style: dashed" aria-hidden="true"></div>`;
+  segs += `<span class="mark" style="left: ${pc(C)}"><span>team can do ${r1(C)}</span></span><span class="mark safe" style="left: ${pc(S)}"><span>safe ${r1(S)}</span></span>`;
+  $('[data-bake=fill]').innerHTML = `<div class="track"></div>${segs}`;
+  $('[data-bake=fill]').setAttribute('aria-label', `${P} points of stories against a capacity of ${r1(C)} and a safe line of ${r1(S)}`);
+  $('[data-bake=cal]').innerHTML = `<div class="row head" aria-hidden="true"><span></span>${DAYS.map((d) => `<span>${d}</span>`).join('')}<span>days</span></div>` + TEAM.map((p, pi) => `<div class="row"><span class="who">${p.n}<small>${p.r}</small></span>${p.days.map((on, di) => `<button type="button" class="d" data-p="${pi}" data-d="${di}" aria-pressed="${on}" aria-label="${p.n}, ${di < 5 ? 'week 1' : 'week 2'} ${['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'][di % 5]}: ${on ? 'working' : 'off'}"></button>`).join('')}<span class="n">${p.days.filter(Boolean).length}</span></div>`).join('') + `<p class="tot"><span>${avail()} person-days × 0.9</span><span>${r1(C)} points</span></p>`;
+  $('[data-bake=back]').innerHTML = STORIES.map((s, i) => `<li><button type="button" data-s="${i}" aria-pressed="${inS[i]}">${inS[i] ? '<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>' : ''}<span class="sr-only">${s[0]} in the sprint</span></button><span class="t">${s[1]}<small>${s[0]}</small></span><span class="p">${s[2]}</span></li>`).join('');
+}
+const H = [['8', 44, 35], ['9', 46, 38], ['10', 42, 36], ['11', 48, 37], ['12', 45, 39], ['13', 47, 38]];
+function hist() {
+  const svg = $('#hc'), W = Math.max(300, Math.min(760, svg.parentElement.clientWidth || 700)), Ht = W < 500 ? 240 : 300, L = 30, R = 6, T = 14, B = 30;
+  svg.setAttribute('viewBox', `0 0 ${W} ${Ht}`);
+  const cw = (W - L - R) / H.length, y = (v) => Ht - B - v / 50 * (Ht - B - T), bw = Math.min(30, cw / 2 - 5);
+  let g = '';
+  for (let v = 0; v <= 50; v += 10) g += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="${v ? '#dbe1ee' : '#a9b3c8'}"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${v}</text>`;
+  H.forEach(([n, a, b], i) => {
+    const c = L + cw * i + cw / 2, bar = (v, x, col) => `<path d="M${x} ${y(0)}V${y(v) + 4}q0 -4 4 -4h${bw - 8}q4 0 4 4V${y(0)}z" fill="${col}"/>`;
+    g += bar(a, c - bw - 1, '#b7c3dd') + bar(b, c + 1, '#0d1b3d') + `<text x="${c}" y="${Ht - 10}" text-anchor="middle">${W < 500 ? '' : 'sprint '}${n}</text>`;
+  });
+  const sa = H.reduce((p, h) => p + h[1], 0), sb = H.reduce((p, h) => p + h[2], 0);
+  g += `<text class="lab" x="${W - R}" y="${T + 4}" text-anchor="end">finished ${Math.round(sb / sa * 100)}% of what was promised</text>`;
+  g += `<rect id="hit" x="${L}" y="${T}" width="${W - L - R}" height="${Ht - B - T}" fill="transparent"/>`;
+  svg.innerHTML = g; svg.dataset.w = W; svg.dataset.cw = cw; svg.dataset.l = L;
+  $('[data-bake=tab]').innerHTML = `<thead><tr><th scope="col">Sprint</th><th scope="col">Promised</th><th scope="col">Finished</th></tr></thead><tbody>${H.map(([n, a, b]) => `<tr><th scope="row">${n}</th><td>${a}</td><td>${b}</td></tr>`).join('')}</tbody>`;
+}
+draw(); hist();
+document.addEventListener('click', (e) => {
+  const d = e.target.closest('.cal .d');
+  if (d) { const p = TEAM[+d.dataset.p]; p.days[+d.dataset.d] = !p.days[+d.dataset.d]; draw(); $(`.cal .d[data-p="${d.dataset.p}"][data-d="${d.dataset.d}"]`).focus(); return; }
+  const s = e.target.closest('.back button');
+  if (s) { inS[+s.dataset.s] = !inS[+s.dataset.s]; draw(); $(`.back button[data-s="${s.dataset.s}"]`).focus(); }
+});
+$('#mg').addEventListener('input', (e) => { margin = +e.target.value / 100; $('#mgo').textContent = `${e.target.value}%`; draw(); });
+$('#hc').addEventListener('pointermove', (e) => {
+  if (e.target.id !== 'hit') return;
+  const s = $('#hc'), r = s.getBoundingClientRect(), vx = (e.clientX - r.left) * (+s.dataset.w / r.width), i = Math.max(0, Math.min(H.length - 1, Math.floor((vx - +s.dataset.l) / +s.dataset.cw)));
+  const tip = $('#tip'); tip.innerHTML = `<b>Sprint ${H[i][0]}</b>: promised ${H[i][1]}, finished ${H[i][2]}`; tip.classList.add('on');
+  const cx = (+s.dataset.l + (i + .5) * +s.dataset.cw) * r.width / +s.dataset.w, tw = tip.offsetWidth / 2, pw = s.parentElement.clientWidth;
+  tip.style.left = `${Math.max(tw, Math.min(pw - tw, cx))}px`; tip.style.top = '30px';
+});
+$('#hc').addEventListener('pointerleave', () => $('#tip').classList.remove('on'));
+let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(hist, 120); });
+</script>
+</body>
+</html>
