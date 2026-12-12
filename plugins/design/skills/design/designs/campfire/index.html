@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Campfire: levels and roles for your community</title>
+<meta name="description" content="Landing page for a levels bot for Discord communities: type its slash commands in a playground and see the replies, give XP and watch the leaderboard change, and work out how long a member takes to reach a role. A design from the skill; the bot and members are invented.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&amp;family=Reddit+Sans:wght@400;500;700&amp;family=Reddit+Mono:wght@500;700&amp;display=swap">
+<link rel="stylesheet" href="../../kit/base.css">
+<style>
+:root {
+  --paper: #0f1a15; --surface: #18261f; --ink: #f3efe6; --muted: #b5bfb6; --accent: #ffa630; --on-accent: #1a1206; --focus: #ffd089;
+  --font-display: "Baloo 2", system-ui, sans-serif; --font-body: "Reddit Sans", system-ui, sans-serif; --mono: "Reddit Mono", ui-monospace, monospace;
+  --display-weight: 800; --display-tracking: -.02em; --display-leading: .98; --text-body: 1.0625rem; --edge: clamp(16px, 4vw, 56px);
+  --line: #2b3d33;
+}
+body { background: radial-gradient(1200px 520px at 50% -120px, #3a2a12 0%, rgba(58, 42, 18, 0) 70%), var(--paper); color: var(--ink); }
+.wrap { max-width: 1180px; margin-inline: auto; padding-inline: var(--edge); }
+header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 68px; }
+.name { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font: 800 1.625rem var(--font-display); color: inherit; text-decoration: none; }
+header nav { display: flex; } header nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; color: var(--muted); text-decoration: none; } header nav a:hover { color: var(--ink); }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 24px; border: 0; border-radius: 26px; background: var(--accent); color: var(--on-accent); font: 700 1.0625rem var(--font-body); text-decoration: none; cursor: pointer; }
+.btn:hover { background: #ffbb5c; }
+h1, h2 { font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-tracking); line-height: var(--display-leading); }
+h2 { font-size: clamp(2rem, 1.4rem + 2vw, 3.25rem); }
+.hero { text-align: center; padding-block: 8px 36px; }
+.hero h1 { font-size: clamp(2.5rem, 1.4rem + 3vw, 4.25rem); max-width: 20ch; margin-inline: auto; }
+.hero .lede { margin: 14px auto 0; max-width: 52ch; color: var(--muted); font-size: 1.1875rem; }
+.hero .acts { margin-top: 20px; display: flex; justify-content: center; flex-wrap: wrap; gap: 10px 18px; align-items: center; }
+.hero .acts span { color: var(--muted); }
+.play { max-width: 760px; margin: 26px auto 0; text-align: left; }
+.out { list-style: none; padding: 0; margin: 0 0 12px; display: grid; gap: 10px; }
+.reply { display: grid; grid-template-columns: 40px 1fr; gap: 4px 12px; }
+.reply .av { width: 40px; height: 40px; border-radius: 12px; background: var(--accent); display: grid; place-items: center; }
+.reply .who { font-weight: 700; } .reply .who small { color: var(--muted); font-weight: 400; margin-left: 6px; font-family: var(--mono); }
+.card { grid-column: 2; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
+.card.err { border-color: #6b4a1f; }
+.rank { display: grid; grid-template-columns: auto 1fr auto; gap: 6px 14px; align-items: center; }
+.rank .lv { width: 64px; height: 64px; border-radius: 50%; border: 4px solid var(--accent); display: grid; place-items: center; font: 800 1.5rem var(--font-display); line-height: 1; text-align: center; }
+.rank .lv small { display: block; font: 500 .8125rem var(--font-body); color: var(--muted); }
+.rank b { font-size: 1.25rem; } .rank .pos { font: 700 1rem var(--mono); color: var(--muted); }
+.xpbar { grid-column: 2 / -1; height: 12px; border-radius: 6px; background: #2b3d33; overflow: hidden; } .xpbar i { display: block; height: 100%; border-radius: 6px; background: var(--accent); }
+.rank .xp { grid-column: 2 / -1; font: 500 .9375rem var(--mono); color: var(--muted); }
+.board { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+.board li { display: grid; grid-template-columns: 1.75rem 6rem 1fr 6.5rem; gap: 10px; align-items: center; font-size: .9375rem; }
+.board .n { font: 700 1rem var(--mono); color: var(--muted); } .board .b { height: 10px; border-radius: 5px; background: #6a7d71; } .board .me .b { background: var(--accent); } .board .me { font-weight: 700; }
+.board .x { font-family: var(--mono); text-align: right; }
+.dots { display: grid; grid-template-columns: repeat(14, 1fr); gap: 6px; margin-top: 8px; }
+.dots i { aspect-ratio: 1; border-radius: 50%; border: 2px solid #4b6155; } .dots i.on { background: var(--accent); border-color: var(--accent); }
+.days { display: flex; justify-content: space-between; color: var(--muted); font: 500 .8125rem var(--mono); margin-top: 4px; }
+.composer { position: relative; display: flex; gap: 8px; align-items: center; padding: 8px 8px 8px 16px; background: #22332a; border: 2px solid #3d5546; border-radius: 16px; }
+.composer:focus-within { border-color: var(--accent); }
+.composer input { flex: 1; min-width: 0; min-height: 48px; border: 0; background: transparent; color: var(--ink); font: 500 1.125rem var(--mono); }
+.composer input:focus-visible { outline: 3px solid var(--focus); outline-offset: 6px; border-radius: 6px; }
+.composer input::placeholder { color: #8d9a91; }
+.sug { list-style: none; padding: 6px; margin: 0; position: absolute; left: 0; right: 0; bottom: calc(100% + 8px); background: #22332a; border: 1px solid #3d5546; border-radius: 14px; display: grid; gap: 2px; z-index: 5; }
+.sug[hidden] { display: none; }
+.sug button { width: 100%; min-height: 48px; display: grid; grid-template-columns: 9rem 1fr; gap: 10px; align-items: center; padding: 0 12px; border: 0; border-radius: 10px; background: transparent; color: var(--ink); text-align: left; font: inherit; cursor: pointer; }
+.sug button[aria-selected="true"], .sug button:hover { background: #31473a; }
+.sug b { font: 700 1rem var(--mono); } .sug span { color: var(--muted); font-size: .9375rem; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; justify-content: center; }
+.chips button { min-height: 44px; padding: 0 14px; border: 1.5px solid #3d5546; border-radius: 22px; background: transparent; color: var(--ink); font: 500 .9375rem var(--mono); cursor: pointer; }
+.chips button:hover { border-color: var(--accent); }
+section { padding-block: 60px; }
+.earn { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px 56px; align-items: start; }
+.earn p { color: var(--muted); margin-top: 12px; max-width: 46ch; }
+.earn ul { margin-top: 14px; padding-left: 1.1em; color: var(--muted); display: grid; gap: 6px; }
+.calc { background: var(--surface); border-radius: 18px; padding: 22px; border: 1px solid var(--line); }
+.calc label { display: flex; justify-content: space-between; font-weight: 700; margin-top: 12px; } .calc label:first-child { margin-top: 0; }
+.calc output { font: 700 1.0625rem var(--mono); color: var(--accent); }
+.calc input[type="range"] { width: 100%; min-height: 44px; accent-color: var(--accent); }
+.calc .res { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 1.125rem; }
+.calc .res b { font: 800 2.25rem var(--font-display); color: var(--accent); display: block; line-height: 1.1; }
+.ladder { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 24px; align-items: end; }
+.step { background: var(--surface); border: 1px solid var(--line); border-radius: 16px 16px 6px 6px; padding: 16px; display: grid; align-content: end; gap: 4px; }
+.step b { font: 800 1.5rem var(--font-display); } .step span { color: var(--muted); font-size: .9375rem; } .step .lvl { font: 700 .9375rem var(--mono); color: var(--accent); }
+.ladder .step:nth-child(1) { min-height: 140px; } .ladder .step:nth-child(2) { min-height: 180px; } .ladder .step:nth-child(3) { min-height: 220px; } .ladder .step:nth-child(4) { min-height: 260px; }
+.cmds { margin-top: 20px; width: 100%; border-collapse: collapse; }
+.cmds th, .cmds td { text-align: left; padding: 12px 16px 12px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.cmds th { color: var(--muted); font-weight: 500; } .cmds td:first-child { font: 700 1rem var(--mono); white-space: nowrap; color: var(--accent); }
+.end { text-align: center; } .end p { color: var(--muted); margin: 12px auto 22px; max-width: 46ch; }
+footer { padding-block: 28px 40px; color: var(--muted); font-size: .9375rem; border-top: 1px solid var(--line); }
+@media (max-width: 860px) { .earn { grid-template-columns: 1fr; } .ladder { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ladder .step { min-height: 0 !important; } }
+@media (max-width: 560px) { header nav { display: none; } .board li { grid-template-columns: 1.5rem 4.5rem 1fr 5.25rem; } .sug button { grid-template-columns: 1fr; gap: 0; padding: 6px 12px; } .cmds td, .cmds th { display: block; padding: 2px 0; border: 0; } .cmds tr { display: block; padding: 10px 0; border-bottom: 1px solid var(--line); } .cmds thead { display: none; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the playground</a>
+<header><div class="wrap">
+  <a class="name" href="#main"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 3c2 5 7 7 7 13a7 7 0 0 1-14 0c0-3 2-5 3-6 0 3 2 4 3 4-1-4 0-8 1-11z" fill="#ffa630"/><path d="M6 26l18-4M6 22l18 4" stroke="#b5bfb6" stroke-width="2.4" stroke-linecap="round"/></svg>Campfire</a>
+  <nav aria-label="Main"><a href="#earn">How XP works</a><a href="#roles">Roles</a><a href="#commands">Commands</a></nav>
+</div></header>
+<main id="main">
+  <div class="wrap hero">
+    <h1>Levels that reward people for showing up</h1>
+    <p class="lede">Campfire is a levels bot for Discord communities. Members earn XP for talking and hanging out in voice, and get new roles as they level up. Try its commands below; you are kofi, a moderator.</p>
+    <div class="acts"><a class="btn" href="#end">Add Campfire to a server</a><span>Free, with no paid perks for XP.</span></div>
+    <div class="play" id="play">
+      <ol class="out" id="out" aria-live="polite" data-bake="out"><!--bake:out--><li class="reply"><span class="av" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 30 30"><path d="M15 3c2 5 7 7 7 13a7 7 0 0 1-14 0c0-3 2-5 3-6 0 3 2 4 3 4-1-4 0-8 1-11z" fill="#1a1206"></path></svg></span><span class="who">Campfire <small>/top</small></span><div class="card"><ol class="board"><li class=""><span class="n">1</span><span>ines</span><span class="b" style="width: 100.0%"></span><span class="x">6,480</span></li><li class=""><span class="n">2</span><span>maru</span><span class="b" style="width: 91.2%"></span><span class="x">5,910</span></li><li class="me"><span class="n">3</span><span>kofi</span><span class="b" style="width: 82.1%"></span><span class="x">5,320</span></li><li class=""><span class="n">4</span><span>wren</span><span class="b" style="width: 73.6%"></span><span class="x">4,770</span></li><li class=""><span class="n">5</span><span>dex</span><span class="b" style="width: 47.1%"></span><span class="x">3,050</span></li></ol></div></li><!--/bake:out--></ol>
+      <form class="composer" id="cmd" autocomplete="off">
+        <label class="sr-only" for="q">Type a command</label>
+        <input id="q" type="text" placeholder="Type / for commands" role="combobox" aria-expanded="false" aria-controls="sug" aria-autocomplete="list" spellcheck="false">
+        <button class="btn" type="submit" style="min-height: 48px; border-radius: 12px">Send</button>
+        <ul class="sug" id="sug" role="listbox" aria-label="Commands" hidden></ul>
+      </form>
+      <div class="chips" aria-label="Try one"><button type="button" data-try="/rank">/rank</button><button type="button" data-try="/top">/top</button><button type="button" data-try="/give @dex 800">/give @dex 800</button><button type="button" data-try="/streak">/streak</button><button type="button" data-try="/roles">/roles</button></div>
+    </div>
+  </div>
+
+  <section class="wrap earn" id="earn" aria-labelledby="earn-h">
+    <div>
+      <h2 id="earn-h">XP for being there, not for spamming</h2>
+      <p>Every member earns the same way, and nobody can buy their way up.</p>
+      <ul>
+        <li>20 XP for a message, at most once a minute.</li>
+        <li>10 XP for every ten minutes in a voice channel with someone else in it.</li>
+        <li>Nothing for messages the moderators remove.</li>
+        <li>A streak bonus of 50 XP after seven days in a row.</li>
+      </ul>
+    </div>
+    <form class="calc" aria-label="How long to the Flame role" onsubmit="return false">
+      <label for="msgs">Messages that count, per day <output id="msgso" for="msgs">15</output></label>
+      <input type="range" id="msgs" min="0" max="60" value="15">
+      <label for="voice">Minutes in voice, per day <output id="voiceo" for="voice">30</output></label>
+      <input type="range" id="voice" min="0" max="180" step="10" value="30">
+      <p class="res" data-bake="calc"><!--bake:calc--><b>12 days</b>to reach Flame at level 10, earning 330 XP a day.<!--/bake:calc--></p>
+    </form>
+  </section>
+
+  <section class="wrap" id="roles" aria-labelledby="roles-h">
+    <h2 id="roles-h">Four roles to climb to</h2>
+    <div class="ladder" data-bake="ladder"><!--bake:ladder--><div class="step"><span class="lvl">level 5</span><b>Kindling</b><span>can post pictures</span><span>7 of 7 here</span></div><div class="step"><span class="lvl">level 10</span><b>Flame</b><span>can start threads</span><span>4 of 7 here</span></div><div class="step"><span class="lvl">level 15</span><b>Bonfire</b><span>can use soundboard</span><span>nobody here yet</span></div><div class="step"><span class="lvl">level 20</span><b>Beacon</b><span>picks the weekly topic</span><span>nobody here yet</span></div><!--/bake:ladder--></div>
+  </section>
+
+  <section class="wrap" id="commands" aria-labelledby="cmd-h">
+    <h2 id="cmd-h">Every command</h2>
+    <table class="cmds"><thead><tr><th scope="col">Command</th><th scope="col">What it does</th><th scope="col">Who</th></tr></thead><tbody data-bake="cmds"><!--bake:cmds--><tr><td>/rank [member]</td><td>shows a level card</td><td>everyone</td></tr><tr><td>/top</td><td>shows the five highest</td><td>everyone</td></tr><tr><td>/streak</td><td>shows your last 14 days</td><td>everyone</td></tr><tr><td>/roles</td><td>lists the roles and who has them</td><td>everyone</td></tr><tr><td>/give @member amount</td><td>gives XP, up to 1,000 at a time</td><td>moderators</td></tr><tr><td>/help</td><td>lists these commands</td><td>everyone</td></tr><!--/bake:cmds--></tbody></table>
+  </section>
+
+  <section class="wrap end" id="end" aria-labelledby="end-h">
+    <h2 id="end-h">Light it in your server</h2>
+    <p>Add the bot, pick a channel for level-up messages, and it starts counting from the next message.</p>
+    <a class="btn" href="#end">Add Campfire to a server</a>
+  </section>
+</main>
+<footer><div class="wrap">Campfire does not exist, and neither do kofi, ines or anyone else here. Made as a design for the skill. Discord is named only to say where such a bot would run.</div></footer>
+<script type="module">
+const $ = (s, r = document) => r.querySelector(s);
+const fmt = (n) => n.toLocaleString('en-GB');
+const total = (n) => Math.round(60 * n ** 1.8);
+const level = (xp) => { let n = 0; while (total(n + 1) <= xp) n++; return n; };
+const M = { ines: 6480, maru: 5910, kofi: 5320, wren: 4770, dex: 3050, ola: 2240, pell: 1180 };
+const ROLES = [[5, 'Kindling', 'can post pictures'], [10, 'Flame', 'can start threads'], [15, 'Bonfire', 'can use soundboard'], [20, 'Beacon', 'picks the weekly topic']];
+const CMDS = [
+  ['/rank', '[member]', 'shows a level card', 'everyone'], ['/top', '', 'shows the five highest', 'everyone'], ['/streak', '', 'shows your last 14 days', 'everyone'],
+  ['/roles', '', 'lists the roles and who has them', 'everyone'], ['/give', '@member amount', 'gives XP, up to 1,000 at a time', 'moderators'], ['/help', '', 'lists these commands', 'everyone']];
+const AV = '<span class="av" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 30 30"><path d="M15 3c2 5 7 7 7 13a7 7 0 0 1-14 0c0-3 2-5 3-6 0 3 2 4 3 4-1-4 0-8 1-11z" fill="#1a1206"/></svg></span>';
+const order = () => Object.entries(M).sort((a, b) => b[1] - a[1]);
+function rank(who) {
+  const xp = M[who], lv = level(xp), lo = total(lv), hi = total(lv + 1), pos = order().findIndex(([n]) => n === who) + 1;
+  return `<div class="rank"><span class="lv">${lv}<small>level</small></span><b>${who}</b><span class="pos">#${pos} of ${Object.keys(M).length}</span><span class="xpbar" aria-hidden="true"><i style="width: ${((xp - lo) / (hi - lo) * 100).toFixed(1)}%"></i></span><span class="xp">${fmt(xp)} XP · ${fmt(hi - xp)} to level ${lv + 1}</span></div>`;
+}
+function top() { const o = order().slice(0, 5), mx = o[0][1]; return `<ol class="board">${o.map(([n, x], k) => `<li class="${n === 'kofi' ? 'me' : ''}"><span class="n">${k + 1}</span><span>${n}</span><span class="b" style="width: ${(x / mx * 100).toFixed(1)}%"></span><span class="x">${fmt(x)}</span></li>`).join('')}</ol>`; }
+function streak() { const on = [1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1]; return `<p>${on.slice(-3).every(Boolean) ? 'Three days in a row' : 'Streak'}; 11 of the last 14 days.</p><div class="dots" role="img" aria-label="Active on 11 of the last 14 days">${on.map((o) => `<i class="${o ? 'on' : ''}"></i>`).join('')}</div><div class="days"><span>14 days ago</span><span>today</span></div>`; }
+function roles() { return `<ol class="board" style="gap: 8px">${ROLES.map(([lv, n, p]) => { const who = order().filter(([, x]) => level(x) >= lv).map(([m]) => m); return `<li style="grid-template-columns: 4.5rem 1fr"><span class="n">lv ${lv}</span><span><b>${n}</b>, ${p}. ${who.length ? `Held by ${who.join(', ')}.` : 'Nobody yet.'}</span></li>`; }).join('')}</ol>`; }
+const help = () => `<ol class="board">${CMDS.map(([c, a, d]) => `<li style="grid-template-columns: 11rem 1fr"><span class="n" style="color: var(--accent)">${c} ${a}</span><span>${d}</span></li>`).join('')}</ol>`;
+function run(t) {
+  const p = t.trim().split(/\s+/), c = p[0]?.toLowerCase();
+  if (c === '/rank') { const w = (p[1] || 'kofi').replace('@', '').toLowerCase(); return M[w] !== undefined ? rank(w) : [`There is nobody called ${w} here. Try ${Object.keys(M).slice(0, 3).join(', ')}.`, 1]; }
+  if (c === '/top') return top();
+  if (c === '/streak') return streak();
+  if (c === '/roles') return roles();
+  if (c === '/help') return help();
+  if (c === '/give') {
+    const w = (p[1] || '').replace('@', '').toLowerCase(), a = parseInt(p[2], 10);
+    if (M[w] === undefined) return [`Who should get it? Write it like /give @wren 600.`, 1];
+    if (!(a > 0)) return [`How much? Write a number after the name, like /give @${w} 600.`, 1];
+    if (a > 1000) return ['At most 1,000 XP at a time, so one gift cannot jump anyone past a role.', 1];
+    if (w === 'kofi') return ['You cannot give XP to yourself.', 1];
+    const before = level(M[w]); M[w] += a; const after = level(M[w]);
+    return `<p>kofi gave ${w} ${fmt(a)} XP. ${w} is now at ${fmt(M[w])} XP, place ${order().findIndex(([n]) => n === w) + 1}.${after > before ? ` Level up: ${before} to ${after}.` : ''}</p>${after > before ? `<p style="margin-top: 6px; color: var(--accent)">${ROLES.filter(([lv]) => lv > before && lv <= after).map(([, n]) => `${w} now has the ${n} role.`).join(' ')}</p>` : ''}`;
+  }
+  return [`Campfire does not know ${c || 'that'}. Type / to see what it can do.`, 1];
+}
+const log = [];
+function say(t) {
+  const r = run(t), [html, err] = Array.isArray(r) ? [`<p>${r[0]}</p>`, 1] : [r, 0];
+  log.push(`<li class="reply">${AV}<span class="who">Campfire <small>${t.trim()}</small></span><div class="card${err ? ' err' : ''}">${html}</div></li>`);
+  $('[data-bake=out]').innerHTML = log.slice(-1).join('');
+  ladder(); calc();
+}
+const input = $('#q'), sug = $('#sug'); let pick = 0;
+function suggest() {
+  const v = input.value; const show = v.startsWith('/') && !v.includes(' ');
+  const list = show ? CMDS.filter(([c]) => c.startsWith(v.toLowerCase())) : [];
+  sug.hidden = !list.length; input.setAttribute('aria-expanded', list.length > 0);
+  pick = Math.min(pick, Math.max(0, list.length - 1));
+  sug.innerHTML = list.map(([c, a, d], k) => `<li><button type="button" role="option" id="o${k}" aria-selected="${k === pick}" data-c="${c} "><b>${c} <span>${a}</span></b><span>${d}</span></button></li>`).join('');
+  if (list.length) input.setAttribute('aria-activedescendant', `o${pick}`); else input.removeAttribute('aria-activedescendant');
+}
+input.addEventListener('input', () => { pick = 0; suggest(); });
+input.addEventListener('keydown', (e) => {
+  const opts = [...sug.querySelectorAll('button')];
+  if (sug.hidden || !opts.length) return;
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); pick = (pick + (e.key === 'ArrowDown' ? 1 : -1) + opts.length) % opts.length; suggest(); }
+  if (e.key === 'Tab' || (e.key === 'Enter' && !input.value.includes(' ') && opts[pick].dataset.c.trim() !== input.value.trim())) { e.preventDefault(); input.value = opts[pick].dataset.c; suggest(); }
+  if (e.key === 'Escape') { sug.hidden = true; input.setAttribute('aria-expanded', 'false'); }
+});
+sug.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { input.value = b.dataset.c; input.focus(); suggest(); } });
+$('#cmd').addEventListener('submit', (e) => { e.preventDefault(); if (!input.value.trim()) return; say(input.value); input.value = ''; suggest(); });
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-try]'); if (b) say(b.dataset.try); });
+function calc() {
+  const m = +$('#msgs').value, v = +$('#voice').value, perDay = m * 20 + v, need = total(10), d = perDay ? Math.ceil(need / perDay) : 0;
+  $('#msgso').textContent = m; $('#voiceo').textContent = v;
+  $('[data-bake=calc]').innerHTML = perDay ? `<b>${d} ${d === 1 ? 'day' : 'days'}</b>to reach Flame at level 10, earning ${fmt(perDay)} XP a day.` : '<b>Never</b>without talking or joining voice.';
+}
+function ladder() {
+  $('[data-bake=ladder]').innerHTML = ROLES.map(([lv, n, p]) => { const c = order().filter(([, x]) => level(x) >= lv).length; return `<div class="step"><span class="lvl">level ${lv}</span><b>${n}</b><span>${p}</span><span>${c ? `${c} of ${Object.keys(M).length} here` : 'nobody here yet'}</span></div>`; }).join('');
+}
+document.addEventListener('input', (e) => { if (e.target.type === 'range') calc(); });
+$('[data-bake=cmds]').innerHTML = CMDS.map(([c, a, d, w]) => `<tr><td>${c}${a ? ` ${a}` : ''}</td><td>${d}</td><td>${w}</td></tr>`).join('');
+say('/top');
+</script>
+</body>
+</html>
