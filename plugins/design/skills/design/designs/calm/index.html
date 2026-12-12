@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calm: the page, without the shouting</title>
+<meta name="description" content="Landing page for a browser extension that removes cookie banners, sign-up popups, ads and autoplay video. The first screen is a before and after slider over a cluttered recipe page, with switches for each kind of clutter. A design from the skill; the extension does not exist.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gelasio:ital,wght@0,500;0,700;1,500&amp;family=Jost:wght@400;500;600&amp;display=swap">
+<link rel="stylesheet" href="../../kit/base.css">
+<style>
+:root {
+  --paper: #edf0f3; --surface: #fff; --ink: #18202c; --muted: #4b5567; --accent: #2650b8; --on-accent: #fff; --focus: #2650b8;
+  --font-display: "Gelasio", Georgia, serif; --font-body: "Jost", system-ui, sans-serif;
+  --display-weight: 500; --display-tracking: -.015em; --display-leading: 1.08; --text-body: 1.0625rem; --edge: clamp(16px, 4vw, 56px);
+}
+body { background: var(--paper); color: var(--ink); }
+.wrap { max-width: 1240px; margin-inline: auto; padding-inline: var(--edge); }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+header .wrap { display: flex; justify-content: space-between; align-items: center; min-height: 68px; gap: 16px; }
+.name { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font: 600 1.25rem var(--font-body); color: inherit; text-decoration: none; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; border-radius: 999px; background: var(--accent); color: var(--on-accent); font: 600 1rem var(--font-body); text-decoration: none; border: 0; cursor: pointer; white-space: nowrap; }
+.btn:hover { background: #1d3f93; } .btn.ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); } .btn.ghost:hover { background: #dfe4ea; }
+h1, h2 { font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-tracking); line-height: var(--display-leading); }
+.intro { text-align: center; padding-block: 12px 24px; }
+.intro h1 { font-size: clamp(2.25rem, 1.3rem + 2.8vw, 3.75rem); max-width: 22ch; margin-inline: auto; }
+
+.intro p { margin: 12px auto 0; max-width: 54ch; color: var(--muted); font-size: 1.125rem; }
+.stage { display: grid; grid-template-columns: minmax(0, 1fr) 17rem; gap: 20px; align-items: start; }
+.cmp { position: relative; border-radius: 14px; overflow: hidden; background: #fff; box-shadow: 0 1px 0 #cfd6de, 0 18px 40px -24px #18202c66; border: 1px solid #cfd6de; }
+.cmp:focus-within { outline: 3px solid var(--focus); outline-offset: 3px; }
+.chrome { display: flex; align-items: center; gap: 10px; padding: 8px 12px; background: #e4e8ed; border-bottom: 1px solid #cfd6de; font-size: .875rem; color: var(--muted); }
+.chrome span { flex: 1; background: #fff; border-radius: 999px; padding: 3px 14px; } .chrome b { font-weight: 600; color: var(--accent); }
+.view { position: relative; height: 34rem; }
+.layer { position: absolute; inset: 0; overflow: hidden; }
+.before { clip-path: inset(0 calc(100% - var(--x, 50%)) 0 0); }
+.split { position: absolute; top: 0; bottom: 0; left: var(--x, 50%); width: 3px; margin-left: -1.5px; background: var(--ink); pointer-events: none; z-index: 5; }
+.split i { position: absolute; top: 50%; left: 50%; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; background: var(--ink); display: grid; place-items: center; }
+.tags { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 12px; border-top: 1px solid #cfd6de; background: #e4e8ed; font-size: .875rem; color: var(--muted); }
+.tagb, .taga { padding: 3px 12px; border-radius: 999px; font-weight: 600; color: #fff; } .tagb { background: var(--ink); } .taga { background: var(--accent); }
+#x { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; z-index: 7; margin: 0; }
+/* the made-up cluttered site */
+.site { position: absolute; inset: 0; font: 400 15px/1.5 var(--font-body); color: #22262e; background: #fff; }
+.s-top { display: flex; align-items: center; justify-content: space-between; padding: 10px 18px; border-bottom: 1px solid #e3e3e3; font: 700 18px var(--font-display); }
+.s-top small { font: 500 13px var(--font-body); color: #555; }
+.s-ad1 { margin: 10px 18px 0; height: 58px; border-radius: 6px; background: #ffd84d; color: #3a2a00; display: flex; align-items: center; justify-content: center; gap: 10px; font: 700 17px var(--font-body); }
+.s-ad1 small { font-weight: 500; font-size: 12px; }
+.s-body { display: grid; grid-template-columns: minmax(0, 1fr) 13rem; gap: 20px; padding: 14px 18px; }
+.s-body.solo { grid-template-columns: minmax(0, 36rem); justify-content: center; }
+.s-art h3 { font: 700 26px/1.15 var(--font-display); }
+.s-art .by { font-size: 13px; color: #5b6270; margin: 4px 0 10px; }
+.s-art p { margin: 0 0 10px; max-width: 60ch; } .s-art ul { margin: 0 0 10px; padding-left: 1.1em; }
+.s-pic { height: 120px; border-radius: 8px; background: #e9dcc8; margin-bottom: 12px; display: grid; place-items: center; }
+.s-side { display: grid; gap: 12px; align-content: start; }
+.s-trend { border: 1px solid #e3e3e3; border-radius: 6px; padding: 10px; font-size: 13px; } .s-trend b { display: block; font-size: 12px; color: #b3261e; } .s-trend p { margin: 6px 0 0; }
+.s-ad2 { height: 150px; border-radius: 6px; background: #2e7d32; color: #fff; padding: 12px; font: 700 18px/1.2 var(--font-body); } .s-ad2 small { display: block; font: 500 12px var(--font-body); margin-top: 6px; }
+.s-ad3 { height: 90px; border-radius: 6px; background: #6a1b9a; color: #fff; padding: 12px; font: 700 15px var(--font-body); }
+.s-cookie { position: absolute; left: 0; right: 0; bottom: 0; background: #1f2430; color: #fff; padding: 12px 18px; display: flex; gap: 12px; align-items: center; font-size: 13px; z-index: 3; }
+.s-cookie span { flex: 1; } .s-cookie b { background: #3d7bff; padding: 7px 12px; border-radius: 4px; white-space: nowrap; } .s-cookie u { text-decoration: none; padding: 7px 12px; border: 1px solid #8a93a6; border-radius: 4px; white-space: nowrap; }
+.s-dim { position: absolute; inset: 0; background: #0f141c99; z-index: 2; display: grid; place-items: center; }
+.s-pop { width: min(22rem, 80%); background: #fff; border-radius: 10px; padding: 20px; text-align: center; } .s-pop h4 { font: 700 20px var(--font-display); } .s-pop p { margin: 6px 0 12px; font-size: 13px; color: #444; } .s-pop b { display: block; background: #e8433a; color: #fff; padding: 9px; border-radius: 6px; } .s-pop small { display: block; margin-top: 8px; font-size: 12px; color: #555; }
+.s-vid { position: absolute; right: 14px; bottom: 74px; width: 210px; height: 124px; border-radius: 8px; background: #111; color: #fff; z-index: 4; padding: 10px; font-size: 12px; display: grid; align-content: space-between; } .s-vid b { font-size: 13px; }
+.panel { background: var(--surface); border: 1px solid #cfd6de; border-radius: 14px; padding: 18px; }
+.panel h2 { font: 600 1.0625rem var(--font-body); letter-spacing: 0; }
+.panel ul { list-style: none; margin: 10px 0 0; padding: 0; display: grid; }
+.sw { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; width: 100%; border: 0; border-bottom: 1px solid #e3e8ee; background: none; padding: 4px 0; font: 500 1rem var(--font-body); color: var(--ink); cursor: pointer; text-align: left; }
+.sw small { display: block; color: var(--muted); font-size: .8125rem; font-weight: 400; }
+.sw i { flex: none; width: 44px; height: 26px; border-radius: 999px; background: #b6bfca; position: relative; }
+.sw i::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: transform .2s; }
+.sw[aria-pressed="true"] i { background: var(--accent); } .sw[aria-pressed="true"] i::after { transform: translateX(18px); }
+.saved { margin-top: 14px; font-size: .9375rem; color: var(--muted); } .saved b { color: var(--ink); font-weight: 600; display: block; font-size: 1.375rem; font-family: var(--font-display); font-weight: 500; }
+.acts { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 18px; }
+section { padding-block: 72px; }
+.perm { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 28px 64px; align-items: start; }
+.perm h2, .rules h2, .end h2 { font-size: clamp(1.75rem, 1.2rem + 1.6vw, 2.625rem); }
+.perm > div > p { margin-top: 12px; color: var(--muted); max-width: 40ch; }
+dl.asks { margin: 0; display: grid; grid-template-columns: max-content minmax(0, 1fr); background: var(--surface); border-radius: 14px; border: 1px solid #cfd6de; }
+dl.asks dt, dl.asks dd { margin: 0; padding: 16px 20px; border-bottom: 1px solid #e3e8ee; } dl.asks dt { font-weight: 600; } dl.asks dd { color: var(--muted); }
+dl.asks dt:last-of-type, dl.asks dd:last-of-type { border-bottom: 0; }
+.rules { background: var(--ink); color: #e8ecf2; }
+.rules .wrap { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 28px 64px; align-items: center; }
+.rules pre { margin: 0; background: #0f151e; border-radius: 12px; padding: 18px 20px; font: 400 .9375rem/1.7 ui-monospace, monospace; color: #c9d3e0; white-space: pre-wrap; overflow-wrap: anywhere; min-width: 0; } .rules pre span { color: #8fa3bb; }
+.rules p { margin-top: 12px; color: #b8c3d1; max-width: 40ch; }
+.rules :focus-visible { outline-color: #9db8ff; }
+.end { text-align: center; } .end p { margin: 10px auto 0; color: var(--muted); max-width: 44ch; }
+footer { padding-block: 26px 40px; font-size: .9375rem; color: var(--muted); border-top: 1px solid #cfd6de; }
+@media (max-width: 1020px) { .stage { grid-template-columns: 1fr; } .panel ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; } }
+@media (max-width: 760px) {
+  .s-body, .s-body.solo { grid-template-columns: 1fr; } .s-side { display: none; } .view { height: 30rem; }
+  .s-vid { width: 150px; height: 92px; bottom: 96px; } .s-cookie { flex-wrap: wrap; } .s-cookie span { flex-basis: 100%; }
+  .panel ul { grid-template-columns: 1fr; } .perm, .rules .wrap { grid-template-columns: 1fr; } dl.asks { grid-template-columns: 1fr; } dl.asks dt { border-bottom: 0; padding-bottom: 0; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#x">Skip to the comparison</a>
+<header><div class="wrap">
+  <a class="name" href="#x"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="11" fill="none" stroke="#18202c" stroke-width="2"/><path d="M6 15c3-3 5 3 7 0s4-3 7 0" fill="none" stroke="#2650b8" stroke-width="2.4" stroke-linecap="round"/></svg>Calm</a>
+  <a class="btn ghost" href="#get">Add to your browser</a>
+</div></header>
+<main>
+  <div class="wrap intro">
+    <h1>The page you came for, without the shouting</h1>
+    <p>Calm is a browser extension that takes away cookie banners, sign-up popups, ads and video that plays by itself. Drag across the page to compare.</p>
+  </div>
+  <div class="wrap stage">
+    <div class="cmp" id="cmp" style="--x: 50%">
+      <div class="chrome" aria-hidden="true"><svg width="40" height="10" viewBox="0 0 40 10"><circle cx="5" cy="5" r="4" fill="#b6bfca"/><circle cx="20" cy="5" r="4" fill="#b6bfca"/><circle cx="35" cy="5" r="4" fill="#b6bfca"/></svg><span>dailyspoon.example/lentil-soup</span><b>Calm</b></div>
+      <div class="view">
+        <div class="layer after" data-bake="after" aria-hidden="true"><!--bake:after--><div class="site">
+<div class="s-top">The Daily Spoon<small>Recipes · Weeknights · Baking</small></div>
+
+<div class="s-body solo"><div class="s-art"><h3>A lentil soup for cold weeknights</h3><p class="by">By the Daily Spoon kitchen · 35 minutes · serves 4</p>
+<div class="s-pic"><svg width="120" height="80" viewBox="0 0 120 80" aria-hidden="true"><path d="M10 30h100c0 28-22 42-50 42S10 58 10 30z" fill="#f4f1ea" stroke="#6b5a44" stroke-width="3"></path><ellipse cx="60" cy="31" rx="46" ry="7" fill="#c8742f"></ellipse><path d="M48 14c-4-6 4-8 0-13M62 14c-4-6 4-8 0-13M76 14c-4-6 4-8 0-13" fill="none" stroke="#8a7a66" stroke-width="2" stroke-linecap="round"></path></svg></div>
+<p>Red lentils cook down in twenty minutes, so this soup is done before the bread is warm. Cumin and a squeeze of lemon at the end do most of the work.</p>
+<ul><li>250 g red lentils, rinsed</li><li>1 onion and 2 carrots, chopped</li><li>1 litre stock and 1 tin of tomatoes</li><li>2 tsp cumin, half a lemon</li></ul>
+<p>Soften the onion and carrot in oil for eight minutes. Add the cumin, then the lentils, stock and tomatoes. Simmer for twenty minutes, blend half, and finish with the lemon.</p></div>
+</div>
+
+
+
+</div><!--/bake:after--></div>
+        <div class="layer before" data-bake="before" aria-hidden="true"><!--bake:before--><div class="site">
+<div class="s-top">The Daily Spoon<small>Recipes · Weeknights · Baking</small></div>
+<div class="s-ad1">MEGA KITCHEN SALE, 70% OFF <small>Advertisement</small></div>
+<div class="s-body"><div class="s-art"><h3>A lentil soup for cold weeknights</h3><p class="by">By the Daily Spoon kitchen · 35 minutes · serves 4</p>
+<div class="s-pic"><svg width="120" height="80" viewBox="0 0 120 80" aria-hidden="true"><path d="M10 30h100c0 28-22 42-50 42S10 58 10 30z" fill="#f4f1ea" stroke="#6b5a44" stroke-width="3"></path><ellipse cx="60" cy="31" rx="46" ry="7" fill="#c8742f"></ellipse><path d="M48 14c-4-6 4-8 0-13M62 14c-4-6 4-8 0-13M76 14c-4-6 4-8 0-13" fill="none" stroke="#8a7a66" stroke-width="2" stroke-linecap="round"></path></svg></div>
+<p>Red lentils cook down in twenty minutes, so this soup is done before the bread is warm. Cumin and a squeeze of lemon at the end do most of the work.</p>
+<ul><li>250 g red lentils, rinsed</li><li>1 onion and 2 carrots, chopped</li><li>1 litre stock and 1 tin of tomatoes</li><li>2 tsp cumin, half a lemon</li></ul>
+<p>Soften the onion and carrot in oil for eight minutes. Add the cumin, then the lentils, stock and tomatoes. Simmer for twenty minutes, blend half, and finish with the lemon.</p></div>
+<div class="s-side"><div class="s-trend"><b>TRENDING NOW</b><p>You have been cutting onions wrong</p><p>12 foods you should never freeze</p><p>This chef hates your kettle</p></div><div class="s-ad2">New air fryer, now with an app<small>Sponsored</small></div><div class="s-ad3">Win a kitchen! Click here</div></div></div>
+<div class="s-vid"><b>10 kitchen hacks</b><span>Playing, sound on · 0:03</span></div>
+<div class="s-dim"><div class="s-pop"><h4>Wait! Before you cook...</h4><p>Get our 5 best soups in your inbox every day.</p><b>Yes, sign me up</b><small>No thanks, I hate soup</small></div></div>
+<div class="s-cookie"><span>We and our 842 partners use cookies to improve your experience.</span><b>Accept all</b><u>Settings</u></div>
+</div><!--/bake:before--></div>
+        <div class="split"><i><svg width="22" height="14" viewBox="0 0 22 14" aria-hidden="true"><path d="M7 2L2 7l5 5M15 2l5 5-5 5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></div>
+        <input type="range" id="x" min="0" max="100" value="50" aria-label="Compare: share of the page shown without Calm" aria-valuetext="50% without Calm">
+      </div>
+      <div class="tags" aria-hidden="true"><span class="tagb">Without Calm</span><span>Drag the line</span><span class="taga">With Calm</span></div>
+    </div>
+    <div class="panel">
+      <h2>What Calm takes away</h2>
+      <ul data-bake="sw"><!--bake:sw--><li><button type="button" class="sw" data-k="cookie" aria-pressed="true"><span>Cookie banners<small>and says no for you</small></span><i aria-hidden="true"></i></button></li><li><button type="button" class="sw" data-k="pop" aria-pressed="true"><span>Sign-up popups<small>newsletters, offers, apps</small></span><i aria-hidden="true"></i></button></li><li><button type="button" class="sw" data-k="ads" aria-pressed="true"><span>Ads<small>banners and boxes</small></span><i aria-hidden="true"></i></button></li><li><button type="button" class="sw" data-k="vid" aria-pressed="true"><span>Video that plays itself<small>stopped before it loads</small></span><i aria-hidden="true"></i></button></li><li><button type="button" class="sw" data-k="trend" aria-pressed="true"><span>Trending lists<small>the sidebar of other stories</small></span><i aria-hidden="true"></i></button></li><!--/bake:sw--></ul>
+      <p class="saved" aria-live="polite" data-bake="saved"><!--bake:saved--><b>7 things gone, 7.1 MB not loaded</b>on this one page<!--/bake:saved--></p>
+    </div>
+  </div>
+  <div class="wrap"><div class="acts" id="get"><a class="btn" href="#get">Add to Firefox</a><a class="btn" href="#get">Add to Chrome</a><a class="btn ghost" href="#get">Add to Safari</a></div></div>
+
+  <section aria-labelledby="p-h"><div class="wrap perm">
+    <div><h2 id="p-h">It asks your browser for two things</h2><p>Calm works on your computer. It has no server, no account and nothing to send.</p></div>
+    <dl class="asks">
+      <dt>Change the pages you open</dt><dd>To hide the clutter before you see it. Calm reads the page's layout, never what you type into it.</dd>
+      <dt>Store a little data</dt><dd>Your switches and the sites where you paused Calm. About 40 KB, on your machine only.</dd>
+      <dt>Not asked for</dt><dd>Your history, your tabs, your downloads, or a connection to anywhere but the rule list.</dd>
+    </dl>
+  </div></section>
+
+  <section class="rules" aria-labelledby="r-h"><div class="wrap">
+    <pre aria-label="Part of the rule list"><span># cookie banners, updated every Monday</span>
+dailyspoon.example##.consent-bar
+dailyspoon.example##.newsletter-modal
+*##[class^="cookie-notice"]
+*##div[aria-label="Subscribe to our newsletter"]
+<span># autoplay video</span>
+*##video[autoplay]:not([controls])</pre>
+    <div><h2 id="r-h">Rules you can read</h2><p>Calm hides things with a plain list of rules, kept in public and checked by people before each weekly update. If a site breaks, one click pauses Calm there and tells us which rule did it.</p></div>
+  </div></section>
+
+  <section class="end" aria-labelledby="e-h"><div class="wrap">
+    <h2 id="e-h">Free, and it stays that way</h2>
+    <p>No paid tier, no ads of our own, no deals with sites to let theirs through.</p>
+    <div class="acts"><a class="btn" href="#get">Add Calm to your browser</a></div>
+  </div></section>
+</main>
+<footer><div class="wrap">Calm does not exist, nor does the recipe site in the comparison. Made as a design for the skill.</div></footer>
+<script type="module">
+const $ = (s, r = document) => r.querySelector(s);
+const KINDS = [
+  { id: 'cookie', name: 'Cookie banners', note: 'and says no for you', n: 1, kb: 120 },
+  { id: 'pop', name: 'Sign-up popups', note: 'newsletters, offers, apps', n: 1, kb: 210 },
+  { id: 'ads', name: 'Ads', note: 'banners and boxes', n: 3, kb: 1640 },
+  { id: 'vid', name: 'Video that plays itself', note: 'stopped before it loads', n: 1, kb: 4800 },
+  { id: 'trend', name: 'Trending lists', note: 'the sidebar of other stories', n: 1, kb: 310 }];
+const on = new Set(KINDS.map((k) => k.id));
+function site(hide) {
+  const h = (id) => hide.has(id);
+  const side = !h('ads') || !h('trend');
+  return `<div class="site">
+<div class="s-top">The Daily Spoon<small>Recipes · Weeknights · Baking</small></div>
+${h('ads') ? '' : '<div class="s-ad1">MEGA KITCHEN SALE, 70% OFF <small>Advertisement</small></div>'}
+<div class="s-body${side ? '' : ' solo'}"><div class="s-art"><h3>A lentil soup for cold weeknights</h3><p class="by">By the Daily Spoon kitchen · 35 minutes · serves 4</p>
+<div class="s-pic"><svg width="120" height="80" viewBox="0 0 120 80" aria-hidden="true"><path d="M10 30h100c0 28-22 42-50 42S10 58 10 30z" fill="#f4f1ea" stroke="#6b5a44" stroke-width="3"/><ellipse cx="60" cy="31" rx="46" ry="7" fill="#c8742f"/><path d="M48 14c-4-6 4-8 0-13M62 14c-4-6 4-8 0-13M76 14c-4-6 4-8 0-13" fill="none" stroke="#8a7a66" stroke-width="2" stroke-linecap="round"/></svg></div>
+<p>Red lentils cook down in twenty minutes, so this soup is done before the bread is warm. Cumin and a squeeze of lemon at the end do most of the work.</p>
+<ul><li>250 g red lentils, rinsed</li><li>1 onion and 2 carrots, chopped</li><li>1 litre stock and 1 tin of tomatoes</li><li>2 tsp cumin, half a lemon</li></ul>
+<p>Soften the onion and carrot in oil for eight minutes. Add the cumin, then the lentils, stock and tomatoes. Simmer for twenty minutes, blend half, and finish with the lemon.</p></div>
+${side ? `<div class="s-side">${h('trend') ? '' : '<div class="s-trend"><b>TRENDING NOW</b><p>You have been cutting onions wrong</p><p>12 foods you should never freeze</p><p>This chef hates your kettle</p></div>'}${h('ads') ? '' : '<div class="s-ad2">New air fryer, now with an app<small>Sponsored</small></div><div class="s-ad3">Win a kitchen! Click here</div>'}</div>` : ''}</div>
+${h('vid') ? '' : '<div class="s-vid"><b>10 kitchen hacks</b><span>Playing, sound on · 0:03</span></div>'}
+${h('pop') ? '' : '<div class="s-dim"><div class="s-pop"><h4>Wait! Before you cook...</h4><p>Get our 5 best soups in your inbox every day.</p><b>Yes, sign me up</b><small>No thanks, I hate soup</small></div></div>'}
+${h('cookie') ? '' : '<div class="s-cookie"><span>We and our 842 partners use cookies to improve your experience.</span><b>Accept all</b><u>Settings</u></div>'}
+</div>`;
+}
+const size = (kb) => (kb >= 1000 ? `${(kb / 1000).toFixed(1)} MB` : `${kb} KB`);
+function draw() {
+  $('[data-bake=before]').innerHTML = site(new Set());
+  $('[data-bake=after]').innerHTML = site(on);
+  $('[data-bake=sw]').innerHTML = KINDS.map((k) => `<li><button type="button" class="sw" data-k="${k.id}" aria-pressed="${on.has(k.id)}"><span>${k.name}<small>${k.note}</small></span><i aria-hidden="true"></i></button></li>`).join('');
+  const hid = KINDS.filter((k) => on.has(k.id)), n = hid.reduce((s, k) => s + k.n, 0), kb = hid.reduce((s, k) => s + k.kb, 0);
+  $('[data-bake=saved]').innerHTML = n ? `<b>${n} ${n === 1 ? 'thing' : 'things'} gone, ${size(kb)} not loaded</b>on this one page` : '<b>Nothing hidden</b>Both sides now show the page as the site sends it.';
+}
+draw();
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('.sw');
+  if (!b) return;
+  const id = b.dataset.k; on.has(id) ? on.delete(id) : on.add(id); draw(); $(`.sw[data-k="${id}"]`).focus();
+});
+$('#x').addEventListener('input', (e) => { const v = e.target.value; $('#cmp').style.setProperty('--x', `${v}%`); e.target.setAttribute('aria-valuetext', `${v}% without Calm`); });
+</script>
+</body>
+</html>
