@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Standup: sprint 14 for the checkout team</title>
+<meta name="description" content="A sprint dashboard where the burndown leads and the board below it moves the line: finish a card and the forecast changes, add a late request and the scope steps up. A design from the skill; the product and the team are invented.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Recursive:slnt,wght,CASL@-15..0,400..800,0..1&amp;family=Afacad:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="../../kit/base.css">
+<style>
+:root {
+  --paper: #eceae4; --surface: #fff; --ink: #1d1b26; --muted: #5d5a68; --accent: #2b2350; --on-accent: #fff; --focus: #2b2350;
+  --font-display: "Recursive", system-ui, sans-serif; --font-body: "Afacad", system-ui, sans-serif;
+  --display-weight: 750; --display-tracking: -.02em; --display-leading: 1.02; --text-body: 1.0625rem; --edge: clamp(14px, 3vw, 44px);
+  --feature: #2f6fd6; --bug: #e0662b; --chore: #11957a; --line: #d9d6ce;
+}
+h1, h2, .num, .pts { font-variation-settings: "CASL" 1; }
+.top { display: flex; align-items: center; gap: 22px; min-height: 60px; padding: 0 var(--edge); }
+.top .mark { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; font: 800 1.125rem var(--font-display); font-variation-settings: "CASL" 1; color: inherit; text-decoration: none; }
+.top nav { display: flex; gap: 2px; margin-right: auto; } .top nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 999px; color: var(--muted); font-weight: 500; text-decoration: none; } .top nav a:hover { background: #dfdcd4; color: var(--ink); } .top nav a[aria-current] { background: var(--ink); color: #fff; }
+.team { display: flex; } .team i { display: grid; place-items: center; width: 34px; height: 34px; margin-left: -8px; border: 2px solid var(--paper); border-radius: 50%; background: var(--c); color: #fff; font: 700 .8125rem var(--font-body); font-style: normal; }
+main { max-width: 1400px; margin: 0 auto; padding: 8px var(--edge) 56px; }
+/* the opening: the forecast as the headline, the burndown beside the numbers that make it */
+.lead { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.6fr); gap: 24px; align-items: stretch; }
+.say { padding: 26px 4px 10px 0; }
+.say .k { display: inline-flex; gap: 10px; padding: 6px 12px; border-radius: 999px; background: #dfdcd4; font-weight: 600; font-size: .9375rem; }
+.say h1 { margin-top: 14px; font-size: clamp(2.125rem, 1rem + 2.7vw, 3.625rem); max-width: 13ch; }
+.say p { margin-top: 14px; max-width: 38ch; color: #3c3946; }
+.nums { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 22px; }
+.nums div { padding: 12px 14px; background: var(--surface); border-radius: 14px; } .nums span { display: block; font-size: .875rem; color: var(--muted); } .nums b { font: 750 1.75rem var(--font-display); font-variation-settings: "CASL" 1; }
+.late { display: flex; align-items: center; gap: 12px; margin-top: 16px; padding: 12px 14px; border: 2px dashed #bdb8ad; border-radius: 14px; }
+.late p { margin: 0; font-size: .9375rem; flex: 1; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 16px; border: 0; border-radius: 999px; background: var(--accent); color: #fff; font: 600 .9375rem var(--font-body); cursor: pointer; white-space: nowrap; } .btn:hover { background: #3c3170; } .btn.ghost { background: none; color: var(--accent); box-shadow: inset 0 0 0 2px var(--accent); }
+.chart { padding: 20px 22px 16px; background: var(--surface); border-radius: 20px; min-width: 0; }
+.chart h2, .board h2 { font-size: 1.25rem; } .sub { color: var(--muted); font-size: .9375rem; }
+.plot { position: relative; margin-top: 8px; } .plot svg { display: block; width: 100%; height: auto; overflow: visible; } .plot text { font: 12px var(--font-body); fill: var(--muted); paint-order: stroke; stroke: #fff; stroke-width: 4px; }
+.key { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: .875rem; color: var(--muted); } .key span { display: inline-flex; align-items: center; gap: 8px; } .key i { width: 18px; border-top: 2px solid var(--c); } .key i.d { border-top-style: dashed; }
+.tip { position: absolute; pointer-events: none; padding: 7px 10px; background: var(--ink); color: #fff; border-radius: 8px; font-size: .875rem; white-space: nowrap; translate: -50% calc(-100% - 12px); opacity: 0; } .tip.on { opacity: 1; }
+details { margin-top: 6px; } summary { display: inline-flex; align-items: center; min-height: 44px; cursor: pointer; color: var(--accent); font-weight: 600; }
+details table { width: 100%; border-collapse: collapse; font-size: .9375rem; } details td, details th { padding: 4px 8px; text-align: right; border-bottom: 1px solid #eee; } details td:first-child, details th:first-child { text-align: left; }
+/* the board: four columns of cards, each with one button to move it on */
+.board { margin-top: 28px; }
+.board .bh { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 10px 24px; }
+.types { display: flex; gap: 16px; font-size: .9375rem; } .types span { display: inline-flex; align-items: center; gap: 7px; } .types i { width: 12px; height: 12px; border-radius: 3px; background: var(--c); }
+.cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 14px; }
+.col { padding: 12px; background: #e2dfd7; border-radius: 18px; min-width: 0; } .col h3 { display: flex; justify-content: space-between; padding: 4px 6px 10px; font: 700 1rem var(--font-body); } .col h3 span { color: var(--muted); font-weight: 500; }
+.col ol { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; min-height: 60px; }
+.card { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 10px; padding: 12px 12px 10px 16px; background: var(--surface); border-radius: 12px; box-shadow: 0 1px 0 #cfcbc1; }
+.card::before { content: ""; position: absolute; left: 0; top: 10px; bottom: 10px; width: 4px; border-radius: 0 4px 4px 0; background: var(--c); }
+.card b { font-weight: 600; line-height: 1.3; } .card small { color: var(--muted); font-size: .875rem; }
+.card .pts { align-self: start; justify-self: end; display: grid; place-items: center; min-width: 30px; height: 30px; padding: 0 6px; border-radius: 9px; background: #f0eee8; font: 700 .9375rem var(--font-display); }
+.card .who { display: flex; align-items: center; gap: 6px; } .card .who i { width: 22px; height: 22px; border-radius: 50%; background: var(--c); color: #fff; display: grid; place-items: center; font: 700 .6875rem var(--font-body); font-style: normal; }
+.card .mv { display: flex; gap: 6px; } .card .mv button { min-height: 44px; min-width: 44px; padding: 0 10px; border: 0; border-radius: 999px; background: #f0eee8; color: var(--ink); font: 600 .875rem var(--font-body); cursor: pointer; } .card .mv button:hover { background: var(--ink); color: #fff; }
+.col.done .card { grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; padding-block: 6px; opacity: .78; } .col.done .card .who { display: none; } .col.done .card .pts { background: none; min-width: 22px; } .col.done .card b { text-decoration: line-through; text-decoration-color: #9a96a3; }
+.card.new { animation: pop .5s ease-out; } @keyframes pop { from { transform: translateY(-8px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .card.new { animation: none; } }
+footer { padding: 22px var(--edge) 34px; color: var(--muted); font-size: .9375rem; }
+@media (max-width: 1080px) { .lead { grid-template-columns: 1fr; } .cols { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 620px) { .top nav { display: none; } .top { justify-content: space-between; } .cols { grid-template-columns: 1fr; } .late { flex-wrap: wrap; } .nums b { font-size: 1.375rem; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the sprint</a>
+<header class="top" id="top">
+  <a class="mark" href="#top"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#2b2350"/><path d="M6 8l5 4-5 4M13 16h5" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>Standup</a>
+  <nav aria-label="Main"><a href="#main" aria-current="page">Sprint 14</a><a href="#board">Board</a><a href="#burn">Burndown</a></nav>
+  <span class="team" aria-label="Checkout team: Ines, Tomas, Priya and Joost"><i style="--c: #6b4fc9">I</i><i style="--c: #b5473a">T</i><i style="--c: #2c7a6b">P</i><i style="--c: #3c5fa8">J</i></span>
+</header>
+<main id="main">
+  <div class="lead">
+    <div class="say">
+      <span class="k"><span>Checkout team</span><span>·</span><span>Sprint 14</span></span>
+      <h1 data-bake="h1"><!--bake:h1-->Day 6 of 10: on pace to finish 2 points short<!--/bake:h1--></h1>
+      <p data-bake="said"><!--bake:said-->The team has done 24 points in 6 days. At that pace 2 points will still be open at the demo on Friday: move a card out now, not on Thursday.<!--/bake:said--></p>
+      <div class="nums" data-bake="nums"><!--bake:nums--><div><span>Points left</span><b>18</b></div><div><span>Done</span><b>24</b></div><div><span>Per day</span><b>4.0</b></div><!--/bake:nums--></div>
+      <div class="late" id="late"><p>Support asked for a refund button for gift cards. It is 5 points.</p><button class="btn ghost" type="button" id="addlate" aria-pressed="false">Take it in</button></div>
+    </div>
+    <section class="chart" id="burn" aria-labelledby="burn-h">
+      <h2 id="burn-h">Points left, day by day</h2>
+      <p class="sub">Finish a card on the board and today's point drops.</p>
+      <div class="plot" id="plot"><svg id="svg" viewBox="0 0 800 330" aria-hidden="true" data-bake="svg"><!--bake:svg--><line x1="40" x2="767" y1="290" y2="290" stroke="#cfcbc1"></line><text x="32" y="294" text-anchor="end">0</text><line x1="40" x2="767" y1="234.8" y2="234.8" stroke="#efede8"></line><text x="32" y="238.8" text-anchor="end">10</text><line x1="40" x2="767" y1="179.6" y2="179.6" stroke="#efede8"></line><text x="32" y="183.6" text-anchor="end">20</text><line x1="40" x2="767" y1="124.4" y2="124.4" stroke="#efede8"></line><text x="32" y="128.4" text-anchor="end">30</text><line x1="40" x2="767" y1="69.2" y2="69.2" stroke="#efede8"></line><text x="32" y="73.2" text-anchor="end">40</text><line x1="40" x2="767" y1="14" y2="14" stroke="#efede8"></line><text x="32" y="18" text-anchor="end">50</text><text x="40" y="312" text-anchor="middle">0</text><text x="112.7" y="312" text-anchor="middle">1</text><text x="185.4" y="312" text-anchor="middle">2</text><text x="258.1" y="312" text-anchor="middle">3</text><text x="330.8" y="312" text-anchor="middle">4</text><text x="403.5" y="312" text-anchor="middle">5</text><text x="476.2" y="312" text-anchor="middle" style="fill: #1d1b26; font-weight: 700">today</text><text x="548.9" y="312" text-anchor="middle">7</text><text x="621.6" y="312" text-anchor="middle">8</text><text x="694.3" y="312" text-anchor="middle">9</text><text x="767" y="312" text-anchor="middle">10</text><line x1="40" y1="58.2" x2="767" y2="290" stroke="#a19dab" stroke-width="1.5" stroke-dasharray="6 4"></line><path d="M40,58.2H112.7V69.2H185.4V85.8H258.1V107.8H330.8V141H403.5V168.6H476.2V190.6" fill="none" stroke="#1d1b26" stroke-width="2.5" stroke-linejoin="round"></path><line x1="476.2" y1="190.6" x2="767" y2="279" stroke="#2b2350" stroke-width="2" stroke-dasharray="6 4"></line><text x="763" y="269" text-anchor="end" style="fill: #2b2350; font-weight: 600">2 left at the demo</text><circle cx="476.2" cy="190.6" r="6" fill="#1d1b26" stroke="#fff" stroke-width="2"></circle><text x="486.2" y="180.6" style="fill: #1d1b26; font-weight: 700">18</text><line id="cx" x1="0" x2="0" y1="14" y2="290" stroke="#1d1b26" opacity="0"></line><!--/bake:svg--></svg><div class="tip" id="tip" aria-hidden="true"></div></div>
+      <p class="key" aria-hidden="true"><span><i style="--c: #1d1b26"></i>points left</span><span><i class="d" style="--c: #2b2350"></i>at this pace</span><span><i class="d" style="--c: #a19dab"></i>the plan</span></p>
+      <details><summary>The days as a table</summary><table><thead><tr><th scope="col">Day</th><th scope="col">Points left</th><th scope="col">Plan</th></tr></thead><tbody id="dtable" data-bake="dtable"><!--bake:dtable--><tr><td>Day 0</td><td>42</td><td>42</td></tr><tr><td>Day 1</td><td>40</td><td>38</td></tr><tr><td>Day 2</td><td>37</td><td>34</td></tr><tr><td>Day 3</td><td>33</td><td>29</td></tr><tr><td>Day 4</td><td>27</td><td>25</td></tr><tr><td>Day 5</td><td>22</td><td>21</td></tr><tr><td>Day 6, today</td><td>18</td><td>17</td></tr><!--/bake:dtable--></tbody></table></details>
+    </section>
+  </div>
+  <section class="board" id="board" aria-labelledby="board-h">
+    <div class="bh">
+      <div><h2 id="board-h">The board</h2><p class="sub">Each card has one button to move it on, and one to move it back.</p></div>
+      <p class="types" aria-label="Card types"><span><i style="--c: var(--feature)"></i>feature</span><span><i style="--c: var(--bug)"></i>bug</span><span><i style="--c: var(--chore)"></i>chore</span></p>
+    </div>
+    <div class="cols" id="cols" data-bake="cols"><!--bake:cols--><div class="col"><h3>To do<span>10 pts</span></h3><ol><li class="card" style="--c: var(--feature)"><b>Wallet pay button</b><span class="pts" aria-label="5 points">5</span><span class="who"><i style="--c: #b5473a" aria-hidden="true">T</i><small>Tomas</small></span><span class="mv"><button type="button" data-id="1" data-d="1" aria-label="Move Wallet pay button on to Doing">→</button></span></li><li class="card" style="--c: var(--feature)"><b>Receipt email in Dutch</b><span class="pts" aria-label="5 points">5</span><span class="who"><i style="--c: #2c7a6b" aria-hidden="true">P</i><small>Priya</small></span><span class="mv"><button type="button" data-id="8" data-d="1" aria-label="Move Receipt email in Dutch on to Doing">→</button></span></li></ol></div><div class="col"><h3>Doing<span>5 pts</span></h3><ol><li class="card" style="--c: var(--feature)"><b>Track where people give up</b><span class="pts" aria-label="5 points">5</span><span class="who"><i style="--c: #3c5fa8" aria-hidden="true">J</i><small>Joost</small></span><span class="mv"><button type="button" data-id="9" data-d="-1" aria-label="Move Track where people give up back to To do">←</button><button type="button" data-id="9" data-d="1" aria-label="Move Track where people give up on to Review">→</button></span></li></ol></div><div class="col"><h3>Review<span>3 pts</span></h3><ol><li class="card" style="--c: var(--feature)"><b>Show delivery cost before the last step</b><span class="pts" aria-label="3 points">3</span><span class="who"><i style="--c: #2c7a6b" aria-hidden="true">P</i><small>Priya</small></span><span class="mv"><button type="button" data-id="2" data-d="-1" aria-label="Move Show delivery cost before the last step back to Doing">←</button><button type="button" data-id="2" data-d="1" aria-label="Move Show delivery cost before the last step on to Done">→</button></span></li></ol></div><div class="col done"><h3>Done<span>24 pts</span></h3><ol><li class="card" style="--c: var(--feature)"><b>Save cards for next time</b><span class="pts" aria-label="8 points">8</span><span class="who"><i style="--c: #6b4fc9" aria-hidden="true">I</i><small>Ines</small></span><span class="mv"><button type="button" data-id="0" data-d="-1" aria-label="Move Save cards for next time back to Review">←</button></span></li><li class="card" style="--c: var(--bug)"><b>Address form forgets the postcode</b><span class="pts" aria-label="2 points">2</span><span class="who"><i style="--c: #3c5fa8" aria-hidden="true">J</i><small>Joost</small></span><span class="mv"><button type="button" data-id="3" data-d="-1" aria-label="Move Address form forgets the postcode back to Review">←</button></span></li><li class="card" style="--c: var(--bug)"><b>Totals round wrong with three items</b><span class="pts" aria-label="1 points">1</span><span class="who"><i style="--c: #2c7a6b" aria-hidden="true">P</i><small>Priya</small></span><span class="mv"><button type="button" data-id="4" data-d="-1" aria-label="Move Totals round wrong with three items back to Review">←</button></span></li><li class="card" style="--c: var(--bug)"><b>Promo code field accepts spaces</b><span class="pts" aria-label="1 points">1</span><span class="who"><i style="--c: #3c5fa8" aria-hidden="true">J</i><small>Joost</small></span><span class="mv"><button type="button" data-id="5" data-d="-1" aria-label="Move Promo code field accepts spaces back to Review">←</button></span></li><li class="card" style="--c: var(--chore)"><b>Upgrade the payment library</b><span class="pts" aria-label="3 points">3</span><span class="who"><i style="--c: #b5473a" aria-hidden="true">T</i><small>Tomas</small></span><span class="mv"><button type="button" data-id="6" data-d="-1" aria-label="Move Upgrade the payment library back to Review">←</button></span></li><li class="card" style="--c: var(--chore)"><b>Remove the old checkout flag</b><span class="pts" aria-label="2 points">2</span><span class="who"><i style="--c: #6b4fc9" aria-hidden="true">I</i><small>Ines</small></span><span class="mv"><button type="button" data-id="7" data-d="-1" aria-label="Move Remove the old checkout flag back to Review">←</button></span></li><li class="card" style="--c: var(--chore)"><b>Tests for refunds</b><span class="pts" aria-label="3 points">3</span><span class="who"><i style="--c: #6b4fc9" aria-hidden="true">I</i><small>Ines</small></span><span class="mv"><button type="button" data-id="10" data-d="-1" aria-label="Move Tests for refunds back to Review">←</button></span></li><li class="card" style="--c: var(--bug)"><b>Error page after a failed payment</b><span class="pts" aria-label="4 points">4</span><span class="who"><i style="--c: #b5473a" aria-hidden="true">T</i><small>Tomas</small></span><span class="mv"><button type="button" data-id="11" data-d="-1" aria-label="Move Error page after a failed payment back to Review">←</button></span></li></ol></div><!--/bake:cols--></div>
+  </section>
+</main>
+<footer>Standup and the checkout team do not exist. Made as a design for the skill; the cards and the points are invented.</footer>
+<script type="module">
+const $ = (s) => document.querySelector(s);
+const COLS = ['To do', 'Doing', 'Review', 'Done'], DAYS = 10, TODAY = 6;
+const P = { I: ['Ines', '#6b4fc9'], T: ['Tomas', '#b5473a'], P: ['Priya', '#2c7a6b'], J: ['Joost', '#3c5fa8'] };
+const TYPE = { feature: 'var(--feature)', bug: 'var(--bug)', chore: 'var(--chore)' };
+// points left at the end of days 0 to 5; today is worked out from the board
+const PAST = [42, 40, 37, 33, 27, 22];
+const CARDS = [
+  ['Save cards for next time', 'feature', 8, 'I', 3], ['Wallet pay button', 'feature', 5, 'T', 0], ['Show delivery cost before the last step', 'feature', 3, 'P', 2],
+  ['Address form forgets the postcode', 'bug', 2, 'J', 3], ['Totals round wrong with three items', 'bug', 1, 'P', 3], ['Promo code field accepts spaces', 'bug', 1, 'J', 3],
+  ['Upgrade the payment library', 'chore', 3, 'T', 3], ['Remove the old checkout flag', 'chore', 2, 'I', 3], ['Receipt email in Dutch', 'feature', 5, 'P', 0],
+  ['Track where people give up', 'feature', 5, 'J', 1], ['Tests for refunds', 'chore', 3, 'I', 3], ['Error page after a failed payment', 'bug', 4, 'T', 3],
+].map(([title, type, pts, who, col], id) => ({ id, title, type, pts, who, col }));
+const LATE = { id: 99, title: 'Refund button for gift cards', type: 'feature', pts: 5, who: 'P', col: 0, late: true };
+let cards = CARDS.map((c) => ({ ...c })), late = false;
+const total = () => cards.reduce((a, c) => a + c.pts, 0), left = () => cards.filter((c) => c.col < 3).reduce((a, c) => a + c.pts, 0);
+function render() {
+  const now = left(), done = total() - now, startPts = PAST[0] + (late ? 5 : 0), burned = startPts - now, pace = burned / TODAY, finish = pace > 0 ? TODAY + now / pace : Infinity, short = Math.max(0, Math.round(now - pace * (DAYS - TODAY)));
+  const word = now === 0 ? 'Everything is done, with days to spare' : finish <= DAYS || short === 0 ? `On pace to finish on day ${Math.min(DAYS, Math.ceil(finish))}` : `On pace to finish ${short} point${short === 1 ? '' : 's'} short`;
+  $('[data-bake=h1]').textContent = `Day ${TODAY} of ${DAYS}: ${word.charAt(0).toLowerCase() + word.slice(1)}`;
+  $('[data-bake=said]').textContent = now === 0 ? 'Nothing left on the board. Pull something small from the backlog, or tidy up.' : finish <= DAYS || short === 0 ? `The team has done ${burned} points in ${TODAY} days. At that pace the last card lands before the demo on Friday.` : `The team has done ${burned} points in ${TODAY} days. At that pace ${short} points will still be open at the demo on Friday: move a card out now, not on Thursday.`;
+  $('[data-bake=nums]').innerHTML = `<div><span>Points left</span><b>${now}</b></div><div><span>Done</span><b>${done}</b></div><div><span>Per day</span><b>${pace.toFixed(1)}</b></div>`;
+  $('#addlate').textContent = late ? 'Take it out again' : 'Take it in'; $('#addlate').setAttribute('aria-pressed', late);
+  // the burndown
+  const svg = $('#svg'), W = Math.round(Math.max(330, Math.min(800, svg.parentNode.clientWidth || 800))); svg.setAttribute('viewBox', `0 0 ${W} 330`);
+  const X0 = 40, X1 = W - 14, Y0 = 290, Y1 = 14, top = 50, x = (d) => +(X0 + (d / DAYS) * (X1 - X0)).toFixed(1), y = (v) => +(Y0 - (Math.max(0, v) / top) * (Y0 - Y1)).toFixed(1);
+  let s = '';
+  for (let v = 0; v <= top; v += 10) s += `<line x1="${X0}" x2="${X1}" y1="${y(v)}" y2="${y(v)}" stroke="${v ? '#efede8' : '#cfcbc1'}"/><text x="${X0 - 8}" y="${y(v) + 4}" text-anchor="end">${v}</text>`;
+  for (let d = 0; d <= DAYS; d++) s += `<text x="${x(d)}" y="${Y0 + 22}" text-anchor="middle" ${d === TODAY ? 'style="fill: #1d1b26; font-weight: 700"' : ''}>${d === TODAY ? 'today' : d}</text>`;
+  s += `<line x1="${x(0)}" y1="${y(PAST[0])}" x2="${x(DAYS)}" y2="${y(0)}" stroke="#a19dab" stroke-width="1.5" stroke-dasharray="6 4"/>`;
+  const pts = PAST.map((v, d) => [d, v + (late && d >= 4 ? 5 : 0)]); pts.push([TODAY, now]);
+  if (late) s += `<text x="${x(4) + 6}" y="${y(pts[4][1]) - 10}" style="fill: #2b2350">+5 late request</text>`;
+  s += `<path d="M${pts.map(([d, v], i) => (i ? `H${x(d)}V${y(v)}` : `${x(d)},${y(v)}`)).join('')}" fill="none" stroke="#1d1b26" stroke-width="2.5" stroke-linejoin="round"/>`;
+  if (now > 0 && pace > 0) { const e = now - pace * (DAYS - TODAY); s += `<line x1="${x(TODAY)}" y1="${y(now)}" x2="${x(Math.min(DAYS, finish))}" y2="${y(Math.max(0, e))}" stroke="#2b2350" stroke-width="2" stroke-dasharray="6 4"/>`; if (e > 0) s += `<text x="${x(DAYS) - 4}" y="${y(e) - 10}" text-anchor="end" style="fill: #2b2350; font-weight: 600">${Math.round(e)} left at the demo</text>`; }
+  s += `<circle cx="${x(TODAY)}" cy="${y(now)}" r="6" fill="#1d1b26" stroke="#fff" stroke-width="2"/><text x="${x(TODAY) + 10}" y="${y(now) - 10}" style="fill: #1d1b26; font-weight: 700">${now}</text>`;
+  s += `<line id="cx" x1="0" x2="0" y1="${Y1}" y2="${Y0}" stroke="#1d1b26" opacity="0"/>`;
+  svg.innerHTML = s; svg._m = { x, y, X0, X1, W, pts };
+  $('#dtable').innerHTML = pts.map(([d, v]) => `<tr><td>${d === TODAY ? 'Day 6, today' : 'Day ' + d}</td><td>${v}</td><td>${Math.round(PAST[0] * (1 - d / DAYS))}</td></tr>`).join('');
+  // the board
+  $('#cols').innerHTML = COLS.map((name, c) => { const list = cards.filter((k) => k.col === c); return `<div class="col${c === 3 ? ' done' : ''}"><h3>${name}<span>${list.reduce((a, k) => a + k.pts, 0)} pts</span></h3><ol>${list.map((k) => `<li class="card${k.fresh ? ' new' : ''}" style="--c: ${TYPE[k.type]}"><b>${k.title}</b><span class="pts" aria-label="${k.pts} points">${k.pts}</span><span class="who"><i style="--c: ${P[k.who][1]}" aria-hidden="true">${k.who}</i><small>${P[k.who][0]}${k.late ? ', late request' : ''}</small></span><span class="mv">${c > 0 ? `<button type="button" data-id="${k.id}" data-d="-1" aria-label="Move ${k.title} back to ${COLS[c - 1]}">←</button>` : ''}${c < 3 ? `<button type="button" data-id="${k.id}" data-d="1" aria-label="Move ${k.title} on to ${COLS[c + 1]}">→</button>` : ''}</span></li>`).join('')}</ol></div>`; }).join('');
+  cards.forEach((k) => delete k.fresh);
+}
+$('#cols').addEventListener('click', (e) => { const b = e.target.closest('button[data-id]'); if (!b) return; const k = cards.find((c) => c.id === +b.dataset.id); k.col = Math.max(0, Math.min(3, k.col + +b.dataset.d)); k.fresh = true; render(); const again = $(`#cols button[data-id="${k.id}"][data-d="${b.dataset.d}"]`) || $(`#cols button[data-id="${k.id}"]`); again?.focus(); });
+$('#addlate').addEventListener('click', () => { late = !late; cards = late ? [...cards, { ...LATE, fresh: true }] : cards.filter((c) => !c.late); render(); });
+const svg = $('#svg'), tip = $('#tip');
+const show = (e) => { const r = svg.getBoundingClientRect(), m = svg._m, vx = ((e.clientX - r.left) / r.width) * m.W, d = Math.round(((vx - m.X0) / (m.X1 - m.X0)) * DAYS); const p = m.pts.find((q) => q[0] === d); if (!p) return tip.classList.remove('on'); const f = r.width / m.W; const c = svg.querySelector('#cx'); c.setAttribute('x1', m.x(d)); c.setAttribute('x2', m.x(d)); c.setAttribute('opacity', .4); tip.textContent = `${d === TODAY ? 'Today' : 'Day ' + d}: ${p[1]} points left`; tip.style.left = m.x(d) * f + 'px'; tip.style.top = m.y(p[1]) * f + 'px'; tip.classList.add('on'); };
+svg.addEventListener('pointermove', show); svg.addEventListener('click', show); svg.addEventListener('pointerleave', () => { tip.classList.remove('on'); svg.querySelector('#cx')?.setAttribute('opacity', 0); });
+render();
+let rs; addEventListener('resize', () => { clearTimeout(rs); rs = setTimeout(render, 120); });
+</script>
+</body>
+</html>
