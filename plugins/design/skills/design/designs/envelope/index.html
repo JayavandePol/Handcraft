@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pocketful: November's envelopes</title>
+<meta name="description" content="A household budget dashboard built on envelopes: each one shows what is left and the day it runs dry at this pace, and you can move money between them. A design from the skill; the household and its spending are invented.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,600;0,700;1,600&amp;family=Cabin:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="../../kit/base.css">
+<style>
+:root {
+  --paper: #f1efea; --surface: #fff; --ink: #221d26; --muted: #5d5761; --accent: #5e2766; --on-accent: #fff; --focus: #2a63c9;
+  --font-display: "Lora", Georgia, serif; --font-body: "Cabin", system-ui, sans-serif;
+  --display-weight: 700; --display-tracking: -.015em; --display-leading: 1.05; --text-body: 1.0625rem; --edge: clamp(14px, 3vw, 40px);
+  --kraft: #e2d3b8; --kraft-dark: #c9b48f; --spent: #3c3442; --line: #e0dcd4; --ok: #2e7d32; --risk: #a86500; --dry: #c9302c;
+}
+.top { display: flex; align-items: center; gap: 18px; min-height: 60px; padding: 0 var(--edge); }
+.top .mark { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; font: italic 600 1.375rem var(--font-display); color: inherit; text-decoration: none; }
+.top nav { display: flex; margin-right: auto; } .top nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; color: var(--muted); font-weight: 500; text-decoration: none; } .top nav a:hover { color: var(--ink); } .top nav a[aria-current] { color: var(--ink); font-weight: 700; }
+.top .who { color: var(--muted); font-size: .9375rem; }
+main { max-width: 1400px; margin: 0 auto; padding: 14px var(--edge) 56px; }
+.open { display: grid; grid-template-columns: 22rem minmax(0, 1fr); gap: 30px; align-items: start; }
+.open h1 { font-size: clamp(2rem, 1.1rem + 1.6vw, 2.75rem); }
+.open .lede { margin-top: 12px; color: #3b3540; }
+.mover { margin-top: 20px; padding: 18px; background: var(--surface); border-radius: 14px; box-shadow: 0 1px 0 var(--line); }
+.mover h2 { font-size: 1.375rem; }
+.mover .two { display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 10px; }
+.mover label { display: block; font-weight: 600; font-size: .9375rem; }
+.mover select { width: 100%; min-height: 44px; margin-top: 4px; padding: 0 8px; border: 1.5px solid #bdb6ad; border-radius: 8px; background: #fff; font: 500 1rem var(--font-body); color: var(--ink); }
+.mover .amt { display: flex; justify-content: space-between; align-items: baseline; margin-top: 12px; } .mover output { font: 700 1.625rem var(--font-display); }
+.mover input[type=range] { width: 100%; height: 44px; margin: 0; accent-color: var(--accent); cursor: pointer; }
+.go { width: 100%; min-height: 48px; margin-top: 6px; border: 0; border-radius: 24px; background: var(--accent); color: #fff; font: 700 1.0625rem var(--font-body); cursor: pointer; } .go:hover { background: #4a1d51; } .go[disabled] { background: #b9adbb; cursor: default; }
+.moves { list-style: none; padding: 0; margin-top: 10px; font-size: .9375rem; } .moves li { display: flex; justify-content: space-between; align-items: center; gap: 8px; border-top: 1px solid var(--line); } .moves button { min-height: 44px; padding: 0 10px; border: 0; background: none; font: 600 .9375rem var(--font-body); color: var(--accent); text-decoration: underline; cursor: pointer; }
+/* the envelopes */
+.envs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.env { position: relative; display: block; width: 100%; padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+.env .paper { position: relative; padding: 46px 16px 14px; background: var(--kraft); border-radius: 6px; box-shadow: inset 0 0 0 1px var(--kraft-dark); }
+.env .flap { position: absolute; inset: 0 0 auto 0; height: 38px; }
+.env[aria-pressed="true"] .paper { box-shadow: inset 0 0 0 1px var(--kraft-dark), 0 0 0 3px var(--ink); }
+.env:hover .paper { background: #e8dbc3; }
+.env .paper, .env .left, .env .ename { display: block; } .env .ename { font: 700 1.25rem var(--font-display); }
+.env .left { margin-top: 2px; font: 700 2rem/1.1 var(--font-display); font-variant-numeric: lining-nums; }
+.env .left small { font: 500 .9375rem var(--font-body); color: #4a4247; }
+.env .bar { display: block; position: relative; height: 12px; margin-top: 10px; background: #f7f1e6; border-radius: 6px; overflow: hidden; }
+.env .bar i { position: absolute; top: 0; bottom: 0; left: 0; background: var(--spent); }
+.env .bar u { position: absolute; top: 0; bottom: 0; background: repeating-linear-gradient(135deg, #f7f1e6 0 2px, #6e6273 2px 4px); text-decoration: none; }
+.env .bar s { position: absolute; top: 0; bottom: 0; background: repeating-linear-gradient(135deg, #f7f1e6 0 2px, #c9302c 2px 4px); text-decoration: none; }
+.env .bar b { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--ink); }
+.env .st { display: flex; align-items: center; gap: 6px; margin-top: 8px; font-size: .9375rem; font-weight: 600; } .env .st svg { flex: none; }
+.ekey { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 12px; font-size: .9375rem; color: var(--muted); } .ekey span { display: inline-flex; align-items: center; gap: 8px; } .ekey i { width: 22px; height: 12px; border-radius: 3px; }
+/* pace and log */
+.below { margin-top: 34px; display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 30px; }
+.below h2 { font-size: clamp(1.625rem, 1.2rem + 1vw, 2.25rem); } .sub { color: var(--muted); margin-top: 4px; }
+.plot { position: relative; margin-top: 12px; } .plot svg { display: block; width: 100%; height: auto; overflow: visible; }
+.plot text { font: 13px var(--font-body); fill: var(--muted); } .plot .lab { font-weight: 600; fill: var(--ink); paint-order: stroke; stroke: var(--paper); stroke-width: 4px; }
+.tip { position: absolute; pointer-events: none; padding: 7px 10px; background: var(--ink); color: #fff; border-radius: 6px; font-size: .875rem; line-height: 1.45; white-space: nowrap; translate: -50% calc(-100% - 12px); opacity: 0; } .tip.on { opacity: 1; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 6px; font-size: .9375rem; } .legend span { display: inline-flex; align-items: center; gap: 8px; }
+.log { padding: 20px; background: var(--surface); border-radius: 14px; align-self: start; }
+.log ol { list-style: none; padding: 0; margin-top: 10px; } .log li { display: grid; grid-template-columns: 3.2rem minmax(0, 1fr) auto; gap: 10px; padding: 8px 0; border-top: 1px solid var(--line); font-size: .9375rem; } .log li span:first-child { color: var(--muted); } .log li b { font-variant-numeric: tabular-nums; } .log li small { display: block; color: var(--muted); }
+details { margin-top: 8px; } summary { display: inline-flex; align-items: center; min-height: 44px; cursor: pointer; font-weight: 700; color: var(--accent); }
+details table { width: 100%; border-collapse: collapse; font-size: .9375rem; font-variant-numeric: tabular-nums; } details td, details th { padding: 4px 8px; text-align: right; border-bottom: 1px solid var(--line); } details td:first-child, details th:first-child { text-align: left; }
+footer { padding: 22px var(--edge) 34px; color: var(--muted); font-size: .9375rem; }
+@media (max-width: 1180px) { .open { grid-template-columns: 1fr; } .envs { grid-template-columns: repeat(4, minmax(0, 1fr)); } .below { grid-template-columns: 1fr; } }
+@media (max-width: 900px) { .envs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .top nav, .top .who { display: none; } .envs { gap: 10px; } .env .paper { padding: 40px 12px 12px; } .env .left { font-size: 1.5rem; } .env .ename { font-size: 1.0625rem; } .env .st { font-size: .875rem; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the envelopes</a>
+<header class="top">
+  <a class="mark" href="#main"><svg width="28" height="22" viewBox="0 0 28 22" aria-hidden="true"><rect x="1" y="1" width="26" height="20" rx="3" fill="#e2d3b8" stroke="#5e2766" stroke-width="2"/><path d="M1.5 2.5 14 12 26.5 2.5" fill="none" stroke="#5e2766" stroke-width="2" stroke-linejoin="round"/></svg>Pocketful</a>
+  <nav aria-label="Main"><a href="#main" aria-current="page">Envelopes</a><a href="#pace">Pace</a><a href="#log">Spending</a></nav>
+  <span class="who">The Okafor-Lind household · November · today is the 17th</span>
+</header>
+<main id="main">
+  <div class="open">
+    <div>
+      <h1 data-bake="h1"><!--bake:h1-->Eating out runs dry on the 22nd, groceries on the 25th<!--/bake:h1--></h1>
+      <p class="lede" data-bake="lede"><!--bake:lede-->At this pace you are €166 short by the end of the month. Gifts has €155 that will not go out until December: move some of it.<!--/bake:lede--></p>
+      <form class="mover" id="mover">
+        <h2>Move money</h2>
+        <div class="two"><label>From<select id="from" data-bake="from"><!--bake:from--><option value="0">Groceries, €159 left</option><option value="1">Eating out, €24 left</option><option value="2">Transport, €69 left</option><option value="3">Fun, €60 left</option><option value="4" selected="">Gifts, €180 left</option><option value="5">Bills, €78 left</option><option value="6">Rent, €0 left</option><option value="7">Savings, €300 left</option><!--/bake:from--></select></label><label>To<select id="to" data-bake="to"><!--bake:to--><option value="0" selected="">Groceries, €159 left</option><option value="1">Eating out, €24 left</option><option value="2">Transport, €69 left</option><option value="3">Fun, €60 left</option><option value="4">Gifts, €180 left</option><option value="5">Bills, €78 left</option><option value="6">Rent, €0 left</option><option value="7">Savings, €300 left</option><!--/bake:to--></select></label></div>
+        <div class="amt"><label for="amt">How much</label><output id="amtout" for="amt">€60</output></div>
+        <input type="range" id="amt" min="10" max="200" step="10" value="60" aria-valuetext="60 euros">
+        <button class="go" type="submit" id="go">Move €60</button>
+        <ul class="moves" id="moves" aria-live="polite"></ul>
+      </form>
+    </div>
+    <div>
+      <div class="envs" id="envs" data-bake="envs"><!--bake:envs--><button class="env" type="button" data-i="0" aria-pressed="true"><span class="paper"><svg class="flap" viewBox="0 0 100 38" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 50 34 100 0" fill="#d6c4a3" stroke="#c9b48f" stroke-width="1" vector-effect="non-scaling-stroke"></path></svg><span class="ename">Groceries</span><span class="left">€159 <small>left of €520</small></span><span class="bar" aria-hidden="true"><i style="width: 56.7%"></i><u style="left: 56.7%; width: calc(81.6% - 56.7%)"></u><s style="left: 81.6%; width: calc(100.0% - 81.6%)"></s><b style="left: 46.3%"></b></span><span class="st"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 1l8.2 15H.8z" fill="#c9302c" stroke="#c9302c" stroke-linejoin="round"></path><path d="M9 6.2v4.6" stroke="#fff" stroke-width="2.2" stroke-linecap="round"></path><circle cx="9" cy="13.4" r="1.3" fill="#fff"></circle></svg>runs dry on the 25th</span></span></button><button class="env" type="button" data-i="1" aria-pressed="false"><span class="paper"><svg class="flap" viewBox="0 0 100 38" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 50 34 100 0" fill="#d6c4a3" stroke="#c9b48f" stroke-width="1" vector-effect="non-scaling-stroke"></path></svg><span class="ename">Eating out</span><span class="left">€24 <small>left of €120</small></span><span class="bar" aria-hidden="true"><i style="width: 56.7%"></i><u style="left: 56.7%; width: calc(70.8% - 56.7%)"></u><s style="left: 70.8%; width: calc(100.0% - 70.8%)"></s><b style="left: 40.1%"></b></span><span class="st"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 1l8.2 15H.8z" fill="#c9302c" stroke="#c9302c" stroke-linejoin="round"></path><path d="M9 6.2v4.6" stroke="#fff" stroke-width="2.2" stroke-linecap="round"></path><circle cx="9" cy="13.4" r="1.3" fill="#fff"></circle></svg>runs dry on the 22nd</span></span></button><button class="env" type="button" data-i="2" aria-pressed="false"><span class="paper"><svg class="flap" viewBox="0 0 100 38" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 50 34 100 0" fill="#d6c4a3" stroke="#c9b48f" stroke-width="1" vector-effect="non-scaling-stroke"></path></svg><span class="ename">Transport</span><span class="left">€69 <small>left of €140</small></span><span class="bar" aria-hidden="true"><i style="width: 50.7%"></i><u style="left: 50.7%; width: calc(89.5% - 50.7%)"></u><b style="left: 56.7%"></b></span><span class="st"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="#2e7d32"></circle><path d="M5 9.3l2.6 2.5L13 6.4" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>lasts, €15 spare</span></span></button><button class="env" type="button" data-i="3" aria-pressed="false"><span class="paper"><svg class="flap" viewBox="0 0 100 38" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 50 34 100 0" fill="#d6c4a3" stroke="#c9b48f" stroke-width="1" vector-effect="non-scaling-stroke"></path></svg><span class="ename">Fun</span><span class="left">€60 <small>left of €90</small></span><span class="bar" aria-hidden="true"><i style="width: 33.3%"></i><u style="left: 33.3%; width: calc(58.8% - 33.3%)"></u><b style="left: 56.7%"></b></span><span class="st"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="#2e7d32"></circle><path d="M5 9.3l2.6 2.5L13 6.4" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>lasts, €37 spare</span></span></button><button class="env" type="button" data-i="4" aria-pressed="false"><span class="paper"><svg class="flap" viewBox="0 0 100 38" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 50 34 100 0" fill="#d6c4a3" stroke="#c9b48f" stroke-width="1" vector-effect="non-scaling-stroke"></path></svg><span class="ename">Gifts</span><span class="left">€180 <small>left of €200</small></span><span class="bar" aria-hidden="true"><i style="width: 10.0%"></i><u style="left: 10.0%; width: calc(22.5% - 10.0%)"></u></span><span class="st"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="#2e7d32"></circle><path d="M5 9.3l2.6 2.5L13 6.4" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>€25 still to go out</span></span></button><button class="env" type="button" data-i="5" aria-pressed="false"><span class="paper"><svg class="flap" viewBox="0 0 100 38" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 50 34 100 0" fill="#d6c4a3" stroke="#c9b48f" stroke-width="1" vector-effect="non-scaling-stroke"></path></svg><span class="ename">Bills</span><span class="left">€78 <small>left of €260</small></span><span class="bar" aria-hidden="true"><i style="width: 70.0%"></i><u style="left: 70.0%; width: calc(96.2% - 70.0%)"></u></span><span class="st"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="#2e7d32"></circle><path d="M5 9.3l2.6 2.5L13 6.4" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>€68 still to go out</span></span></button><button class="env" type="button" data-i="6" aria-pressed="false"><span class="paper"><svg class="flap" viewBox="0 0 100 38" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 50 34 100 0" fill="#d6c4a3" stroke="#c9b48f" stroke-width="1" vector-effect="non-scaling-stroke"></path></svg><span class="ename">Rent</span><span class="left">€0 <small>left of €1,150</small></span><span class="bar" aria-hidden="true"><i style="width: 100.0%"></i></span><span class="st"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="#2e7d32"></circle><path d="M5 9.3l2.6 2.5L13 6.4" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>done for the month</span></span></button><button class="env" type="button" data-i="7" aria-pressed="false"><span class="paper"><svg class="flap" viewBox="0 0 100 38" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 50 34 100 0" fill="#d6c4a3" stroke="#c9b48f" stroke-width="1" vector-effect="non-scaling-stroke"></path></svg><span class="ename">Savings</span><span class="left">€300 <small>left of €300</small></span><span class="bar" aria-hidden="true"><i style="width: 0.0%"></i><u style="left: 0.0%; width: calc(100.0% - 0.0%)"></u></span><span class="st"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="#2e7d32"></circle><path d="M5 9.3l2.6 2.5L13 6.4" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>€300 still to go out</span></span></button><!--/bake:envs--></div>
+      <p class="ekey" aria-hidden="true"><span><i style="background: #3c3442"></i>spent</span><span><i style="background: repeating-linear-gradient(135deg, #f7f1e6 0 2px, #6e6273 2px 4px)"></i>will spend by the 30th at this pace</span><span><i style="background: repeating-linear-gradient(135deg, #f7f1e6 0 2px, #c9302c 2px 4px)"></i>more than is in it</span><span><svg width="6" height="16"><rect x="2" width="2" height="16" fill="#221d26"/></svg>where an even month would be today</span></p>
+    </div>
+  </div>
+
+  <div class="below">
+    <section id="pace" aria-labelledby="pace-h">
+      <h2 id="pace-h" data-bake="paceh"><!--bake:paceh-->Groceries, through November<!--/bake:paceh--></h2>
+      <p class="sub">Spent so far, and where this pace ends up. Choose another envelope above.</p>
+      <div class="plot"><svg id="pc" viewBox="0 0 760 300" aria-hidden="true" data-bake="pc"><!--bake:pc--><line x1="48" x2="633" y1="272" y2="272" stroke="#b8b0a6"></line><text x="42" y="276" text-anchor="end">€0</text><line x1="48" x2="633" y1="237.6" y2="237.6" stroke="#e6e1d8"></line><text x="42" y="241.6" text-anchor="end">€100</text><line x1="48" x2="633" y1="203.20000000000002" y2="203.20000000000002" stroke="#e6e1d8"></line><text x="42" y="207.20000000000002" text-anchor="end">€200</text><line x1="48" x2="633" y1="168.79999999999998" y2="168.79999999999998" stroke="#e6e1d8"></line><text x="42" y="172.79999999999998" text-anchor="end">€300</text><line x1="48" x2="633" y1="134.4" y2="134.4" stroke="#e6e1d8"></line><text x="42" y="138.4" text-anchor="end">€400</text><line x1="48" x2="633" y1="100.00000000000001" y2="100.00000000000001" stroke="#e6e1d8"></line><text x="42" y="104.00000000000001" text-anchor="end">€500</text><line x1="48" x2="633" y1="65.6" y2="65.6" stroke="#e6e1d8"></line><text x="42" y="69.6" text-anchor="end">€600</text><line x1="48" x2="633" y1="31.199999999999996" y2="31.199999999999996" stroke="#e6e1d8"></line><text x="42" y="35.199999999999996" text-anchor="end">€700</text><text x="67.5" y="292" text-anchor="middle">1 Nov</text><text x="204" y="292" text-anchor="middle">8 Nov</text><text x="340.5" y="292" text-anchor="middle">15 Nov</text><text x="477" y="292" text-anchor="middle">22 Nov</text><text x="633" y="292" text-anchor="end">30 Nov</text><line x1="48" y1="272" x2="633" y2="93.11999999999999" stroke="#221d26" stroke-width="1.5" stroke-dasharray="2 3"></line><line x1="48" x2="633" y1="93.11999999999999" y2="93.11999999999999" stroke="#221d26" stroke-width="1.5"></line><text class="lab" x="639" y="97.11999999999999">€520 in it</text><path d="M48 272.0H67.5V255.5H87.0V255.5H106.5V247.9H126.0V237.3H145.5V237.3H165.0V230.7H184.5V230.7H204.0V212.1H223.5V212.1H243.0V203.2H262.5V197.0H282.0V184.3H301.5V184.3H321.0V168.5H340.5V161.2H360.0V147.8H379.5V147.8" fill="none" stroke="#5e2766" stroke-width="2.5" stroke-linejoin="round"></path><path d="M379.5 147.81599999999997L399.0 140.5L418.5 133.2L438.0 125.9L457.5 118.6L477.0 111.3L496.5 104.0L516.0 96.7L535.5 89.4L555.0 82.1L574.5 74.8L594.0 67.5L613.5 60.2L633.0 52.9" fill="none" stroke="#5e2766" stroke-width="2" stroke-dasharray="5 4"></path><line x1="379.5" x2="379.5" y1="14" y2="272" stroke="#b8b0a6"></line><text x="384.5" y="24">today</text><circle cx="535.5" cy="93.11999999999999" r="6" fill="#c9302c" stroke="#fff" stroke-width="2"></circle><text class="lab" x="535.5" y="81.11999999999999" text-anchor="middle">dry on the 25th</text><text class="lab" x="639" y="56.8517647058823" text-anchor="start">€637 by the 30th</text><line id="cross" y1="14" y2="272" stroke="#221d26" opacity="0"></line><rect id="hit" x="48" y="14" width="585" height="258" fill="transparent"></rect><!--/bake:pc--></svg><div class="tip" id="tip"></div></div>
+      <p class="legend" aria-hidden="true"><span><svg width="24" height="10"><path d="M1 5h22" stroke="#5e2766" stroke-width="2.5"/></svg>spent</span><span><svg width="24" height="10"><path d="M1 5h22" stroke="#5e2766" stroke-width="2" stroke-dasharray="5 4"/></svg>at this pace</span><span><svg width="24" height="10"><path d="M1 5h22" stroke="#221d26" stroke-width="1.5" stroke-dasharray="2 3"/></svg>an even month</span><span><svg width="24" height="10"><path d="M1 5h22" stroke="#221d26" stroke-width="1.5"/></svg>what is in the envelope</span></p>
+      <details><summary>Day by day, as a table</summary><table><thead><tr><th scope="col">Day</th><th scope="col">Spent by then</th></tr></thead><tbody id="ptbl" data-bake="ptbl"><!--bake:ptbl--><tr><td>1 Nov</td><td>€48</td></tr><tr><td>2 Nov</td><td>€48</td></tr><tr><td>3 Nov</td><td>€70</td></tr><tr><td>4 Nov</td><td>€101</td></tr><tr><td>5 Nov</td><td>€101</td></tr><tr><td>6 Nov</td><td>€120</td></tr><tr><td>7 Nov</td><td>€120</td></tr><tr><td>8 Nov</td><td>€174</td></tr><tr><td>9 Nov</td><td>€174</td></tr><tr><td>10 Nov</td><td>€200</td></tr><tr><td>11 Nov</td><td>€218</td></tr><tr><td>12 Nov</td><td>€255</td></tr><tr><td>13 Nov</td><td>€255</td></tr><tr><td>14 Nov</td><td>€301</td></tr><tr><td>15 Nov</td><td>€322</td></tr><tr><td>16 Nov</td><td>€361</td></tr><tr><td>17 Nov</td><td>€361</td></tr><tr><td>18 Nov at this pace</td><td>€382</td></tr><tr><td>19 Nov at this pace</td><td>€403</td></tr><tr><td>20 Nov at this pace</td><td>€425</td></tr><tr><td>21 Nov at this pace</td><td>€446</td></tr><tr><td>22 Nov at this pace</td><td>€467</td></tr><tr><td>23 Nov at this pace</td><td>€488</td></tr><tr><td>24 Nov at this pace</td><td>€510</td></tr><tr><td>25 Nov at this pace</td><td>€531</td></tr><tr><td>26 Nov at this pace</td><td>€552</td></tr><tr><td>27 Nov at this pace</td><td>€573</td></tr><tr><td>28 Nov at this pace</td><td>€595</td></tr><tr><td>29 Nov at this pace</td><td>€616</td></tr><tr><td>30 Nov at this pace</td><td>€637</td></tr><!--/bake:ptbl--></tbody></table></details>
+    </section>
+    <section class="log" id="log" aria-labelledby="log-h">
+      <h2 id="log-h" data-bake="logh"><!--bake:logh-->Groceries: where it went<!--/bake:logh--></h2>
+      <ol id="items" data-bake="items"><!--bake:items--><li><span>16 Nov</span><span>Supermarket</span><b>€39</b></li><li><span>15 Nov</span><span>Bakery</span><b>€21</b></li><li><span>14 Nov</span><span>Supermarket, the big shop</span><b>€46</b></li><li><span>12 Nov</span><span>Supermarket</span><b>€37</b></li><li><span>11 Nov</span><span>Market stall</span><b>€18</b></li><li><span>10 Nov</span><span>Corner shop</span><b>€26</b></li><li><span>8 Nov</span><span>Supermarket, the big shop</span><b>€54</b></li><li><span>6 Nov</span><span>Bakery and butcher</span><b>€19</b></li><li><span>4 Nov</span><span>Supermarket</span><b>€31</b></li><li><span>3 Nov</span><span>Market stall</span><b>€22</b></li><li><span>1 Nov</span><span>Supermarket, the big shop</span><b>€48</b></li><!--/bake:items--></ol>
+    </section>
+  </div>
+</main>
+<footer>Pocketful and this household do not exist. Made as a design for the skill; every amount and shop is invented.</footer>
+<script type="module">
+const $ = (s) => document.querySelector(s);
+const TODAY = 17, DAYS = 30;
+// envelopes: budget, what was spent on which day, and what is already planned for later in the month
+const E = [
+  { k: 'groceries', n: 'Groceries', b: 520, pace: true, log: [[1, 48, 'Supermarket, the big shop'], [3, 22, 'Market stall'], [4, 31, 'Supermarket'], [6, 19, 'Bakery and butcher'], [8, 54, 'Supermarket, the big shop'], [10, 26, 'Corner shop'], [11, 18, 'Market stall'], [12, 37, 'Supermarket'], [14, 46, 'Supermarket, the big shop'], [15, 21, 'Bakery'], [16, 39, 'Supermarket']] },
+  { k: 'eating', n: 'Eating out', b: 120, pace: true, log: [[2, 14, 'Coffee and cake'], [7, 31, 'Pizza on Friday'], [9, 9, 'Lunch at work'], [13, 28, 'Noodle bar'], [16, 14, 'Chips by the sea']] },
+  { k: 'transport', n: 'Transport', b: 140, pace: true, log: [[1, 40, 'Monthly bus pass, half'], [9, 21, 'Train to see Gran'], [15, 10, 'Bike repair']] },
+  { k: 'fun', n: 'Fun', b: 90, pace: true, log: [[5, 12, 'Cinema'], [12, 18, 'Swimming, four of us']] },
+  { k: 'gifts', n: 'Gifts', b: 200, pace: false, plan: [[24, 25, 'Birthday present']], log: [[10, 20, 'Card and wrapping']] },
+  { k: 'bills', n: 'Bills', b: 260, pace: false, plan: [[20, 46, 'Energy'], [25, 22, 'Phone']], log: [[1, 92, 'Water and council tax'], [5, 48, 'Internet'], [12, 42, 'Insurance']] },
+  { k: 'rent', n: 'Rent', b: 1150, pace: false, log: [[1, 1150, 'Rent']] },
+  { k: 'savings', n: 'Savings', b: 300, pace: false, plan: [[28, 300, 'Into the holiday pot']], log: [] }
+];
+const extra = Object.fromEntries(E.map((e) => [e.k, 0]));
+let moves = [], sel = 0;
+const eur = (v) => `€${Math.round(v).toLocaleString('en-GB')}`;
+const nth = (d) => `${d}${d % 10 === 1 && d !== 11 ? 'st' : d % 10 === 2 && d !== 12 ? 'nd' : d % 10 === 3 && d !== 13 ? 'rd' : 'th'}`;
+function calc(e) {
+  const budget = e.b + extra[e.k], spent = e.log.reduce((a, l) => a + l[1], 0), planned = (e.plan || []).reduce((a, l) => a + l[1], 0);
+  const rate = e.pace ? spent / TODAY : 0, rest = e.pace ? rate * (DAYS - TODAY) : planned, end = spent + rest, left = budget - spent;
+  // the day it runs dry: walk the days ahead
+  let dry = null, run = spent;
+  for (let d = TODAY + 1; d <= DAYS; d++) { run += e.pace ? rate : (e.plan || []).filter((p) => p[0] === d).reduce((a, p) => a + p[1], 0); if (run > budget + .5 && dry == null) dry = d; }
+  const st = dry ? 'dry' : end > budget * .95 && e.pace ? 'risk' : 'ok';
+  return { budget, spent, rest, end, left, dry, st, spare: budget - end, rate };
+}
+const ICON = {
+  ok: '<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="#2e7d32"/><path d="M5 9.3l2.6 2.5L13 6.4" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  risk: '<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="#a86500"/><path d="M9 4.6V9l3 2" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>',
+  dry: '<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 1l8.2 15H.8z" fill="#c9302c" stroke="#c9302c" stroke-linejoin="round"/><path d="M9 6.2v4.6" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><circle cx="9" cy="13.4" r="1.3" fill="#fff"/></svg>'
+};
+function envs() {
+  $('#envs').innerHTML = E.map((e, i) => {
+    const c = calc(e), scale = Math.max(c.budget, c.end), p = (v) => `${(Math.max(0, v) / scale * 100).toFixed(1)}%`;
+    const over = c.end > c.budget, word = c.dry ? `runs dry on the ${nth(c.dry)}` : c.st === 'risk' ? `only just lasts, ${eur(c.spare)} spare` : e.pace ? `lasts, ${eur(c.spare)} spare` : c.rest ? `${eur(c.rest)} still to go out` : 'done for the month';
+    const even = e.pace ? `<b style="left: ${p(c.budget * TODAY / DAYS)}"></b>` : '';
+    return `<button class="env" type="button" data-i="${i}" aria-pressed="${i === sel}"><span class="paper"><svg class="flap" viewBox="0 0 100 38" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 50 34 100 0" fill="#d6c4a3" stroke="#c9b48f" stroke-width="1" vector-effect="non-scaling-stroke"/></svg><span class="ename">${e.n}</span><span class="left">${eur(c.left)} <small>left of ${eur(c.budget)}</small></span><span class="bar" aria-hidden="true"><i style="width: ${p(c.spent)}"></i>${c.rest ? `<u style="left: ${p(c.spent)}; width: calc(${p(Math.min(c.end, c.budget))} - ${p(c.spent)})"></u>` : ''}${over ? `<s style="left: ${p(c.budget)}; width: calc(${p(c.end)} - ${p(c.budget)})"></s>` : ''}${even}</span><span class="st">${ICON[c.st]}${word}</span></span></button>`;
+  }).join('');
+}
+function head() {
+  const C = E.map((e) => ({ e, c: calc(e) })), dry = C.filter((q) => q.c.dry).sort((a, b) => a.c.dry - b.c.dry), spare = C.filter((q) => !q.c.dry).reduce((a, q) => a + Math.max(0, q.c.spare), 0);
+  $('[data-bake=h1]').textContent = dry.length === 1 ? `${dry[0].e.n} runs dry on the ${nth(dry[0].c.dry)}` : dry.length === 2 ? `${dry[0].e.n} runs dry on the ${nth(dry[0].c.dry)}, ${dry[1].e.n.toLowerCase()} on the ${nth(dry[1].c.dry)}` : dry.length ? `${dry.length} envelopes run dry before the 30th` : 'Every envelope lasts to the 30th';
+  const short = dry.reduce((a, q) => a + (q.c.end - q.c.budget), 0), gifts = C.find((q) => q.e.k === 'gifts').c;
+  $('[data-bake=lede]').textContent = dry.length ? `At this pace you are ${eur(short)} short by the end of the month. Gifts has ${eur(gifts.spare)} that will not go out until December: move some of it.` : `${moves.length ? 'With the money moved, ' : ''}November ends with about ${eur(spare)} spare across the envelopes.`;
+  const opts = (skip) => E.map((e, i) => `<option value="${i}"${i === skip ? ' selected' : ''}>${e.n}, ${eur(calc(e).left)} left</option>`).join('');
+  const f = +($('#from').value || 4), t = +($('#to').value || 0);
+  $('#from').innerHTML = opts(f); $('#to').innerHTML = opts(t);
+}
+let PG;
+function pace() {
+  const e = E[sel], c = calc(e), svg = $('#pc'), W = Math.max(330, Math.min(760, svg.parentNode.clientWidth || 760)), H = 300, L = 48, R = W < 520 ? 12 : 120, T = 14, B = 28;
+  const max = Math.ceil(Math.max(c.budget, c.end) * 1.1 / 50) * 50, step = max > 1000 ? 250 : max > 400 ? 100 : 50, x = (d) => L + (W - L - R) * d / DAYS, y = (v) => T + (H - T - B) * (1 - v / max);
+  const cum = []; let run = 0; for (let d = 0; d <= TODAY; d++) { run += e.log.filter((l) => l[0] === d).reduce((a, l) => a + l[1], 0); cum.push(run); }
+  const fut = [cum[TODAY]]; let r2 = cum[TODAY]; for (let d = TODAY + 1; d <= DAYS; d++) { r2 += e.pace ? c.rate : (e.plan || []).filter((p) => p[0] === d).reduce((a, p) => a + p[1], 0); fut.push(r2); }
+  PG = { W, L, R, x, cum, fut };
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  let g = '';
+  for (let v = 0; v <= max; v += step) g += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="${v ? '#e6e1d8' : '#b8b0a6'}"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${eur(v)}</text>`;
+  for (const d of [1, 8, 15, 22, 30]) g += `<text x="${x(d)}" y="${H - 8}" text-anchor="${d === 30 && W < 760 ? 'end' : 'middle'}">${d} Nov</text>`;
+  if (e.pace) g += `<line x1="${x(0)}" y1="${y(0)}" x2="${x(DAYS)}" y2="${y(c.budget)}" stroke="#221d26" stroke-width="1.5" stroke-dasharray="2 3"/>`;
+  g += `<line x1="${L}" x2="${W - R}" y1="${y(c.budget)}" y2="${y(c.budget)}" stroke="#221d26" stroke-width="1.5"/><text class="lab" x="${W < 520 ? L + 4 : W - R + 6}" y="${y(c.budget) + (W < 520 ? -6 : 4)}">${eur(c.budget)} in it</text>`;
+  g += `<path d="${cum.map((v, d) => `${d ? 'H' + x(d).toFixed(1) + 'V' : `M${x(0)} `}${y(v).toFixed(1)}`).join('')}" fill="none" stroke="#5e2766" stroke-width="2.5" stroke-linejoin="round"/>`;
+  g += `<path d="M${x(TODAY)} ${y(fut[0])}${fut.slice(1).map((v, k) => e.pace ? `L${x(TODAY + k + 1).toFixed(1)} ${y(v).toFixed(1)}` : `H${x(TODAY + k + 1).toFixed(1)}V${y(v).toFixed(1)}`).join('')}" fill="none" stroke="#5e2766" stroke-width="2" stroke-dasharray="5 4"/>`;
+  g += `<line x1="${x(TODAY)}" x2="${x(TODAY)}" y1="${T}" y2="${H - B}" stroke="#b8b0a6"/><text x="${x(TODAY) + 5}" y="${T + 10}">today</text>`;
+  if (c.dry) g += `<circle cx="${x(c.dry)}" cy="${y(c.budget)}" r="6" fill="#c9302c" stroke="#fff" stroke-width="2"/><text class="lab" x="${W < 520 ? x(c.dry) - 10 : x(c.dry)}" y="${y(c.budget) - 12}" text-anchor="${W < 520 ? 'end' : 'middle'}">dry on the ${nth(c.dry)}</text>`;
+  g += `<text class="lab" x="${W < 520 ? x(DAYS) - 4 : x(DAYS) + 6}" y="${y(fut.at(-1)) + (W < 520 ? -12 : 4)}" text-anchor="${W < 520 ? 'end' : 'start'}">${eur(fut.at(-1))} by the 30th</text>`;
+  g += `<line id="cross" y1="${T}" y2="${H - B}" stroke="#221d26" opacity="0"/><rect id="hit" x="${L}" y="${T}" width="${W - L - R}" height="${H - T - B}" fill="transparent"/>`;
+  svg.innerHTML = g;
+  $('[data-bake=paceh]').textContent = `${e.n}, through November`;
+  $('#ptbl').innerHTML = [...cum.map((v, d) => [d, v, '']), ...fut.slice(1).map((v, k) => [TODAY + k + 1, v, ' at this pace'])].filter(([d]) => d >= 1).map(([d, v, f]) => `<tr><td>${d} Nov${f}</td><td>${eur(v)}</td></tr>`).join('');
+  $('[data-bake=logh]').textContent = `${e.n}: where it went`;
+  $('#items').innerHTML = [...e.log].reverse().map(([d, v, w]) => `<li><span>${d} Nov</span><span>${w}</span><b>${eur(v)}</b></li>`).join('') + (e.plan || []).map(([d, v, w]) => `<li><span>${d} Nov</span><span>${w}<small>planned</small></span><b>${eur(v)}</b></li>`).join('') || '<li><span></span><span>Nothing yet.</span><b></b></li>';
+}
+function list() { $('#moves').innerHTML = moves.map((m, k) => `<li><span>Moved ${eur(m.a)} from ${E[m.f].n.toLowerCase()} to ${E[m.t].n.toLowerCase()}</span><button type="button" data-k="${k}">Undo</button></li>`).join(''); }
+function button() { const a = +$('#amt').value, f = +$('#from').value, t = +$('#to').value, ok = f !== t && calc(E[f]).left >= a; $('#go').disabled = !ok; $('#go').textContent = f === t ? 'Choose two envelopes' : ok ? `Move ${eur(a)}` : `${E[f].n} has only ${eur(calc(E[f]).left)}`; $('#amtout').textContent = eur(a); $('#amt').setAttribute('aria-valuetext', `${a} euros`); }
+function draw() { envs(); head(); pace(); list(); button(); }
+draw();
+$('#envs').addEventListener('click', (e) => { const b = e.target.closest('.env'); if (!b) return; sel = +b.dataset.i; envs(); pace(); $(`#envs .env[data-i="${sel}"]`).focus(); });
+['#amt', '#from', '#to'].forEach((s) => $(s).addEventListener('input', button));
+$('#mover').addEventListener('submit', (ev) => { ev.preventDefault(); const a = +$('#amt').value, f = +$('#from').value, t = +$('#to').value; if (f === t || calc(E[f]).left < a) return; extra[E[f].k] -= a; extra[E[t].k] += a; moves.push({ a, f, t }); draw(); });
+$('#moves').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const m = moves.splice(+b.dataset.k, 1)[0]; extra[E[m.f].k] += m.a; extra[E[m.t].k] -= m.a; draw(); $('#go').focus(); });
+const svg = $('#pc'), tip = $('#tip');
+svg.addEventListener('pointermove', (e) => { const b = svg.getBoundingClientRect(), f = b.width / PG.W, d = Math.max(1, Math.min(DAYS, Math.round(((e.clientX - b.left) / f - PG.L) / (PG.W - PG.L - PG.R) * DAYS))), cr = $('#cross'), v = d <= TODAY ? PG.cum[d] : PG.fut[d - TODAY]; cr.setAttribute('x1', PG.x(d)); cr.setAttribute('x2', PG.x(d)); cr.setAttribute('opacity', 1); tip.innerHTML = `<b>${d} November</b><br>${d <= TODAY ? 'spent by then' : 'at this pace'}: ${eur(v)}`; tip.style.left = `${Math.min(b.width - 80, Math.max(80, PG.x(d) * f))}px`; tip.style.top = `${e.clientY - b.top}px`; tip.classList.add('on'); });
+svg.addEventListener('pointerleave', () => { tip.classList.remove('on'); $('#cross')?.setAttribute('opacity', 0); });
+let rs; addEventListener('resize', () => { clearTimeout(rs); rs = setTimeout(pace, 120); });
+</script>
+</body>
+</html>
