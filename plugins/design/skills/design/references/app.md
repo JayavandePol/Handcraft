@@ -45,7 +45,7 @@ It is still there, but it is the job of the screen, said in one sentence at the 
 The sentence or title, then the range or date control, then search (with its shortcut written out, such as Ctrl K), then the one main action. Secondary actions go in a menu with three dots and a name for screen readers.
 
 ### Phones
-The sidebar becomes a drawer behind a menu button, with the focus kept inside, Escape to close, and the work area inert while it is open. Never a squeezed rail at 390px: icons without words on a phone are guesses. When there are four or five places and nothing else, a bottom tab bar is the better choice.
+The sidebar becomes a drawer behind a menu button, with the focus kept inside, Escape to close, and the work area inert while it is open. Never a squeezed rail at 390px: icons without words on a phone are guesses. Choosing a place closes the drawer (links do this already; give buttons `data-shell-go`), choosing a filter keeps it open. When there are four or five places and nothing else, a bottom tab bar is the better choice.
 
 ## The work area
 
@@ -64,6 +64,7 @@ Columns with a name, a count and an add button at the end. Cards show only what 
 
 ### Detail drawer
 - Slides in from the right over the work, 420 to 520px wide, full screen on phones. A native `<dialog>` with `showModal()` gives the focus trap and Escape for free; return focus to the card that opened it.
+- On wide screens it can dock beside the work instead: the same `<dialog>` opened with `show()`, the work area padded by its width, Escape handled by you. Below that width, `showModal()` again (brief does both).
 - Title, then the properties as a definition list: priority, status, dates, progress, people. Each property can be changed in place.
 - Then the description, attachments, and tabs for subtasks, comments and activity, each with a count.
 - Changes show at once in the work behind it: tick a subtask and the card's progress moves.
