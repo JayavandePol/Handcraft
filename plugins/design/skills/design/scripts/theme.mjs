@@ -9,7 +9,7 @@
  *       three themes and two palettes. --lead: photo, person, type, drawing, tool, data, 3d
  *   node theme.mjs list [palettes]
  *   node theme.mjs show <name>                               the design book, picture and code
- *   node theme.mjs add <name> <dir> [--kit motion,3d|none]   write tokens.css and copy the kit
+ *   node theme.mjs add <name> <dir> [--kit motion,3d,shell|none]   write tokens.css and copy the kit
  *   node theme.mjs sheet <palette,palette|family|all> out.html   compare palettes by eye
  *   node theme.mjs check <tokens.css>                        contrast of an edited token file
  *
@@ -190,9 +190,10 @@ const commands = {
     writeFileSync(join(dir, 'tokens.css'), d ? designTokens(d) : tokens(t)); console.log('wrote   tokens.css');
     put('base.css', 'base.css');
     if (kit.includes('motion')) { put('motion.css', 'motion.css'); put('motion.js', 'motion.js'); }
+    if (kit.includes('shell')) { put('shell.css', 'shell.css'); put('shell.js', 'shell.js'); }
     if (kit.includes('3d')) { for (const f of ['stage.js', 'light.js', 'objects.js']) put(f, f); for (const f of readdirSync(join(root, 'kit/scenes'))) put(`scenes/${f}`, `scenes/${f}`); }
     writeLog(t.slug);
-    console.log(`\nIn <head>:\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n<link rel="stylesheet" href="${fonts.replace(/&/g, '&amp;')}">\n<link rel="stylesheet" href="tokens.css">\n<link rel="stylesheet" href="base.css">${kit.includes('motion') ? '\n<link rel="stylesheet" href="motion.css">' : ''}`);
+    console.log(`\nIn <head>:\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n<link rel="stylesheet" href="${fonts.replace(/&/g, '&amp;')}">\n<link rel="stylesheet" href="tokens.css">\n<link rel="stylesheet" href="base.css">${kit.includes('motion') ? '\n<link rel="stylesheet" href="motion.css">' : ''}${kit.includes('shell') ? '\n<link rel="stylesheet" href="shell.css">\n<script type="module" src="shell.js"></script>' : ''}`);
     if (kit.includes('3d')) console.log(`<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>\n\nDelete the scenes the page does not import.`);
   },
   check() {
