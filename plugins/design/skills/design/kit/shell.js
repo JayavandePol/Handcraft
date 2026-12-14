@@ -126,8 +126,7 @@ document.addEventListener('keydown', (e) => {
   if (tab) {
     const list = tab.closest('[role="tablist"]'), tabs = [...list.querySelectorAll('[role="tab"]')], i = tabs.indexOf(tab), v = list.getAttribute('aria-orientation') === 'vertical';
     const n = tabs.length, j = e.key === (v ? 'ArrowDown' : 'ArrowRight') ? (i + 1) % n : e.key === (v ? 'ArrowUp' : 'ArrowLeft') ? (i - 1 + n) % n : e.key === 'Home' ? 0 : e.key === 'End' ? n - 1 : -1;
-    if (j >= 0) { e.preventDefault(); selectTab(tabs[j], true); }
-    return;
+    if (j >= 0) { e.preventDefault(); selectTab(tabs[j], true); return; }
   }
   const it = e.target.closest?.('[data-shell-tree] [role="treeitem"]');
   if (it && e.target === it) {
@@ -138,7 +137,7 @@ document.addEventListener('keydown', (e) => {
     else if (e.key === 'ArrowRight') { e.preventDefault(); if (open === 'false') it.setAttribute('aria-expanded', 'true'); else if (open === 'true') go(it.querySelector('[role="treeitem"]')); }
     else if (e.key === 'ArrowLeft') { e.preventDefault(); if (open === 'true') it.setAttribute('aria-expanded', 'false'); else go(up); }
     else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(it); }
-    return;
+    if (e.defaultPrevented) return; // other keys, Escape and Tab among them, go on to the drawer below
   }
   if (openPop) {
     const list = focusables(openPop), i = list.indexOf(document.activeElement);

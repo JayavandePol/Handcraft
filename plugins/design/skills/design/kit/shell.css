@@ -76,7 +76,7 @@
 @media (pointer: coarse), (max-width: 700px) { .shell-tabs.is-sub [role="tab"] { min-height: 44px; } }
 
 /* a tree of pages or folders: every level indents, closed branches hide their group */
-.shell-tree, .shell-tree [role="group"] { display: grid; gap: 1px; margin: 0; padding: 0; list-style: none; }
+.shell-tree, .shell-tree [role="group"] { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1px; margin: 0; padding: 0; list-style: none; }
 .shell-tree [role="group"] { margin-left: 15px; padding-left: 8px; border-left: 1px solid var(--side-line); }
 .shell-tree [role="treeitem"][aria-expanded="false"] > [role="group"] { display: none; }
 .shell-tree [role="treeitem"]:focus-visible { outline: 2px solid transparent; }
