@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Docket: tasks for a small studio</title>
+<meta name="description" content="A dark task manager for a small web studio: a sidebar that folds to an icon rail, a project switcher that flies out, status filters with shapes and counts, a task list, a week view and an inbox. A design from the skill; the studio and its clients do not exist.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="../../kit/base.css">
+<link rel="stylesheet" href="../../kit/shell.css">
+<style>
+:root {
+  --paper: #131418; --surface: #0d0e11; --card: #1a1c21; --raised: #23262c; --ink: #e9ebef; --muted: #a2a8b3; --accent: #e9ebef; --on-accent: #131418; --focus: #8fb4ff;
+  --font-display: "Be Vietnam Pro", system-ui, sans-serif; --font-body: "Be Vietnam Pro", system-ui, sans-serif;
+  --display-weight: 600; --display-tracking: -.02em; --display-leading: 1.15; --text-body: .9375rem;
+  --prog: #4cc2ff; --wait: #b9a3ff; --bug: #ff7a6e; --done: #f2d24b; --late: #ff9a8f;
+}
+body { background: var(--paper); color: var(--ink); color-scheme: dark; }
+:root { --side-bg: var(--surface); --side-ink: var(--ink); --side-muted: #9299a5; }
+.shell-brand { font-size: 1.25rem; letter-spacing: -.02em; }
+.mark { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--raised); }
+.switch { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 52px; padding: 6px 10px; border: 0; border-radius: 12px; background: var(--card); color: var(--ink); text-align: left; cursor: pointer; }
+.switch:hover { background: var(--raised); }
+.switch .shell-lbl b { display: block; font-weight: 600; } .switch .shell-lbl small { display: block; color: var(--muted); font-size: .8125rem; }
+.logo { flex: none; display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 9px; font-weight: 700; font-size: .875rem; color: #0d0e11; }
+.shell[data-collapsed] .switch { justify-content: center; padding: 0; }
+.pop-h { padding: 8px 12px 6px; font-size: .8125rem; color: var(--muted); }
+.proj { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; padding: 6px 10px; border: 0; border-radius: 10px; background: transparent; color: var(--ink); text-align: left; cursor: pointer; }
+.proj:hover, .proj[aria-checked="true"] { background: var(--raised); }
+.proj b { display: block; font-weight: 600; } .proj small { display: block; color: var(--muted); font-size: .8125rem; }
+.proj .logo { width: 38px; height: 38px; border-radius: 50%; }
+.dotk { flex: none; } .shell-sub .shell-item[aria-pressed="true"] { background: var(--raised); }
+.you { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 12px; }
+.ini { flex: none; display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; font-size: .75rem; font-weight: 700; color: #0d0e11; }
+.shell[data-collapsed] .you { justify-content: center; padding: 0; }
+.shell-bar { background: var(--paper); gap: 16px; flex-wrap: wrap; }
+.shell-bar h1 { font-size: clamp(1.125rem, .9rem + .7vw, 1.5rem); flex: 1 1 18rem; min-width: 0; }
+.shell-bar h1 span { color: var(--muted); font-weight: 500; }
+.search { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px; border-radius: 10px; background: var(--card); color: var(--muted); }
+.search input { width: 13rem; min-width: 0; border: 0; background: transparent; color: var(--ink); font-size: .9375rem; min-height: 44px; }
+.search input:focus-visible { outline: 0; } .search:focus-within { outline: 2px solid var(--focus); }
+.btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 0; border-radius: 10px; background: var(--accent); color: var(--on-accent); font-weight: 600; cursor: pointer; white-space: nowrap; }
+.btn:hover { background: #fff; }
+.work { display: grid; grid-template-columns: minmax(0, 1fr) 19rem; gap: 20px; align-items: start; }
+.panel { background: var(--card); border-radius: 16px; }
+.add { display: flex; gap: 10px; padding: 12px; border-bottom: 1px solid #2a2d34; }
+.add input { flex: 1; min-width: 0; min-height: 44px; padding: 0 12px; border: 1px solid #343842; border-radius: 10px; background: var(--paper); color: var(--ink); }
+.add select { min-height: 44px; padding: 0 10px; border: 1px solid #343842; border-radius: 10px; background: var(--paper); color: var(--ink); }
+.grp h2 { display: flex; align-items: center; gap: 10px; padding: 16px 18px 8px; font-size: .9375rem; font-weight: 600; letter-spacing: 0; }
+.grp h2 span { color: var(--muted); font-weight: 500; }
+.rows { list-style: none; margin: 0; padding: 0 8px 8px; }
+.row { display: grid; grid-template-columns: 44px 14px minmax(0, 1fr) auto 7.5rem 4.25rem 44px; gap: 10px; align-items: center; min-height: 52px; padding: 0 6px; border-radius: 10px; }
+.row:hover { background: #20232a; }
+.row + .row { box-shadow: 0 -1px 0 #24272e; }
+.row label { display: grid; place-items: center; width: 44px; height: 44px; cursor: pointer; }
+.row input[type=checkbox] { width: 24px; height: 24px; accent-color: var(--done); cursor: pointer; }
+.row .t { min-width: 0; } .row .t b { font-weight: 500; } .row.done .t b { color: var(--muted); text-decoration: line-through; }
+.tag { font-size: .8125rem; color: var(--muted); padding: 2px 8px; border-radius: 6px; background: #262930; white-space: nowrap; }
+.due { font-size: .875rem; color: var(--muted); display: inline-flex; gap: 6px; align-items: center; white-space: nowrap; }
+.due.late { color: var(--late); font-weight: 600; } .due.today { color: var(--ink); font-weight: 600; }
+.more { display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 10px; background: transparent; color: var(--muted); cursor: pointer; }
+.more:hover, .more[aria-expanded="true"] { background: var(--raised); color: var(--ink); }
+.who { display: flex; } .who .ini + .ini { margin-left: -6px; box-shadow: 0 0 0 2px var(--card); }
+.none { padding: 28px 18px; color: var(--muted); }
+.side2 { display: grid; gap: 16px; }
+.side2 .panel { padding: 16px 18px; }
+.side2 h2 { font-size: 1rem; letter-spacing: 0; font-weight: 600; }
+.load { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 8px; }
+.load li { display: grid; grid-template-columns: 2.6rem minmax(0, 1fr) 1.5rem; gap: 10px; align-items: center; font-size: .875rem; }
+.load i { display: flex; gap: 3px; height: 14px; } .load i b { flex: none; width: 10px; border-radius: 3px; }
+.load span:last-child { text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; }
+.load li.now span:first-child { font-weight: 700; }
+.key { display: grid; gap: 6px; margin-top: 12px; font-size: .875rem; color: var(--muted); } .key span { display: flex; gap: 8px; align-items: center; }
+.week { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; padding: 12px; }
+.day h2 { padding: 6px 4px 8px; font-size: .875rem; font-weight: 600; letter-spacing: 0; } .day h2 span { color: var(--muted); font-weight: 500; }
+.day.now h2 { color: var(--focus); }
+.chip { display: flex; gap: 8px; align-items: flex-start; padding: 10px; margin-bottom: 8px; border-radius: 10px; background: var(--raised); font-size: .875rem; }
+.chip svg { margin-top: 3px; flex: none; }
+.inbox { list-style: none; margin: 0; padding: 8px; }
+.msg { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 12px; align-items: start; padding: 12px 10px; border-radius: 10px; }
+.msg + .msg { box-shadow: 0 -1px 0 #24272e; }
+.msg.new { background: #1f222a; } .msg.new p b::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--focus); margin-right: 8px; vertical-align: 1px; }
+.msg p { max-width: none; } .msg small { color: var(--muted); display: block; font-size: .8125rem; }
+.msg button { min-height: 40px; padding: 0 12px; border: 1px solid #3a3e48; border-radius: 8px; background: transparent; color: var(--ink); font-size: .875rem; cursor: pointer; white-space: nowrap; }
+.mpop .shell-item { min-height: 44px; }
+.note { margin-top: 18px; color: var(--muted); font-size: .8125rem; }
+@media (max-width: 1180px) { .work { grid-template-columns: minmax(0, 1fr); } .side2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 900px) { .search input { width: 9rem; } }
+@media (max-width: 700px) {
+  .row { grid-template-columns: 44px minmax(0, 1fr) 44px; row-gap: 0; padding-bottom: 8px; }
+  .row > svg { display: none; } .row .t { grid-column: 2; } .row .tag, .row .due, .row .who { grid-column: 2; justify-self: start; }
+  .row .more { grid-column: 3; grid-row: 1; }
+  .row .meta { grid-column: 2; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .side2 { grid-template-columns: 1fr; } .week { grid-template-columns: 1fr; } .search { flex: 1; } .search input { width: 100%; }
+}
+@media (min-width: 701px) { .row .meta { display: contents; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the tasks</a>
+<div class="shell" data-shell="docket">
+  <aside class="shell-side" id="side" aria-label="Sidebar">
+    <div class="shell-head">
+      <a class="shell-brand" href="#main"><span class="mark"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M4 5h14M4 11h10M4 17h6" stroke="#e9ebef" stroke-width="2.6" stroke-linecap="round"/><circle cx="17" cy="16" r="3" fill="#f2d24b"/></svg></span><span class="shell-lbl">Docket</span></a>
+      <button class="shell-fold" type="button" data-shell-fold aria-controls="side" aria-expanded="true"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="3.5" width="15" height="13" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 4v12M13.5 8l-2 2 2 2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Fold the sidebar to icons</span></button>
+    </div>
+    <button class="switch shell-item" type="button" data-shell-menu aria-controls="projects" aria-expanded="false" aria-haspopup="true" data-bake="switch"><!--bake:switch--><span class="logo" style="background: #ffb38a" aria-hidden="true">O</span><span class="shell-lbl"><b>Okra Kitchen</b> <small>Restaurant app, iOS and web</small></span><span class="sr-only">, switch project</span><svg class="shell-chev shell-wide" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 6l3-3 3 3M5 10l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg><!--/bake:switch--></button>
+    <nav class="shell-nav" aria-label="Places" data-bake="nav"><!--bake:nav--><button class="shell-item" type="button" data-view="inbox"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 11l2-6h10l2 6v4H3zM3 11h4l1 2h4l1-2h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path></svg><span class="shell-lbl">Inbox</span><span class="shell-count">3</span></button><button class="shell-item" type="button" data-view="tasks" aria-current="page"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="3" width="6" height="6" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"></rect><rect x="11" y="3" width="6" height="6" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"></rect><rect x="3" y="11" width="6" height="6" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"></rect><rect x="11" y="11" width="6" height="6" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"></rect></svg><span class="shell-lbl">Tasks</span><span class="shell-count">10</span></button><button class="shell-item" type="button" data-view="week"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="4" width="14" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"></rect><path d="M3 8h14M7 2.5v3M13 2.5v3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg><span class="shell-lbl">This week</span></button><!--/bake:nav--></nav>
+    <nav class="shell-nav" aria-label="Filter by status">
+      <button class="shell-item" type="button" data-shell-group aria-controls="statuses" aria-expanded="true"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 5h1M8 5h8M4 10h1M8 10h8M4 15h1M8 15h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="shell-lbl">Status</span><span class="sr-only"> filters</span><svg class="shell-chev" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+      <ul class="shell-sub" id="statuses" data-bake="status"><!--bake:status--><li><button class="shell-item" type="button" data-filter="prog" aria-pressed="false"><svg class="dotk" width="14" height="14" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="5" fill="var(--prog)"></circle></svg><span class="shell-lbl">In progress</span></button></li><li><button class="shell-item" type="button" data-filter="wait" aria-pressed="false"><svg class="dotk" width="14" height="14" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1l5.5 10H.5z" fill="var(--wait)"></path></svg><span class="shell-lbl">Waiting</span></button></li><li><button class="shell-item" type="button" data-filter="bug" aria-pressed="false"><svg class="dotk" width="14" height="14" viewBox="0 0 12 12" aria-hidden="true"><rect x="1" y="1" width="10" height="10" rx="2" fill="var(--bug)"></rect></svg><span class="shell-lbl">Bugs</span><span class="shell-count">5</span></button></li><li><button class="shell-item" type="button" data-filter="done" aria-pressed="false"><svg class="dotk" width="14" height="14" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 .5l1.6 3.4 3.7.4-2.8 2.5.8 3.7L6 8.6 2.7 10.5l.8-3.7L.7 4.3l3.7-.4z" fill="var(--done)"></path></svg><span class="shell-lbl">Done</span></button></li><!--/bake:status--></ul>
+    </nav>
+    <div class="shell-foot">
+      <a class="shell-item" href="#main"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 2.5v2.2M10 15.3v2.2M2.5 10h2.2M15.3 10h2.2M4.7 4.7l1.6 1.6M13.7 13.7l1.6 1.6M4.7 15.3l1.6-1.6M13.7 6.3l1.6-1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span class="shell-lbl">Settings</span></a>
+      <div class="you"><span class="ini" style="background: #9fd7b5">YO</span><span class="shell-lbl">You, at Pinemoor</span></div>
+    </div>
+  </aside>
+  <div class="shell-scrim" data-shell-close hidden></div>
+  <div class="shell-work">
+    <header class="shell-bar">
+      <button class="shell-menu" type="button" data-shell-open aria-controls="side" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M4 6h14M4 11h14M4 16h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="sr-only">Open the sidebar</span></button>
+      <h1 data-bake="h1"><!--bake:h1-->Okra Kitchen<span>: 5 bugs, 3 due today or late</span><!--/bake:h1--></h1>
+      <label class="search"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="8" cy="8" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12.2 12.2L16 16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="sr-only">Search tasks</span><input id="q" type="search" placeholder="Search tasks" autocomplete="off"></label>
+      <button class="btn" type="button" id="new"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v12M2 8h12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>New task</button>
+    </header>
+    <main class="shell-main" id="main">
+      <div class="work">
+        <div class="panel" data-bake="view"><!--bake:view--><section class="grp" aria-labelledby="g-bug"><h2 id="g-bug"><svg class="dotk" width="14" height="14" viewBox="0 0 12 12" aria-hidden="true"><rect x="1" y="1" width="10" height="10" rx="2" fill="var(--bug)"></rect></svg>Bugs <span>5</span></h2><ul class="rows"><li class="row"><label><input type="checkbox" data-done="okra0"><span class="sr-only">Done: Table booking fails on 31 December</span></label><svg class="dotk" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><rect x="1" y="1" width="10" height="10" rx="2" fill="var(--bug)"></rect></svg><span class="t"><b>Table booking fails on 31 December</b><span class="sr-only">, a bug</span></span><span class="meta"><span class="tag">Booking</span><span class="due late"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1l5.5 10H.5z" fill="currentColor"></path></svg>1 day late</span><span class="who"><span class="ini" style="background: #9ad1ff" aria-hidden="true">JM</span><span class="sr-only">JM</span></span></span><button class="more" type="button" data-shell-menu="" aria-controls="move" aria-expanded="false" aria-haspopup="true" data-move="okra0"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="4" cy="9" r="1.6" fill="currentColor"></circle><circle cx="9" cy="9" r="1.6" fill="currentColor"></circle><circle cx="14" cy="9" r="1.6" fill="currentColor"></circle></svg><span class="sr-only">Change the status of Table booking fails on 31 December</span></button></li><li class="row"><label><input type="checkbox" data-done="okra1"><span class="sr-only">Done: Menu photos load twice on Android</span></label><svg class="dotk" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><rect x="1" y="1" width="10" height="10" rx="2" fill="var(--bug)"></rect></svg><span class="t"><b>Menu photos load twice on Android</b><span class="sr-only">, a bug</span></span><span class="meta"><span class="tag">Menu</span><span class="due today">Today</span><span class="who"><span class="ini" style="background: #c8b6ff" aria-hidden="true">RS</span><span class="sr-only">RS</span></span></span><button class="more" type="button" data-shell-menu="" aria-controls="move" aria-expanded="false" aria-haspopup="true" data-move="okra1"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="4" cy="9" r="1.6" fill="currentColor"></circle><circle cx="9" cy="9" r="1.6" fill="currentColor"></circle><circle cx="14" cy="9" r="1.6" fill="currentColor"></circle></svg><span class="sr-only">Change the status of Menu photos load twice on Android</span></button></li><li class="row"><label><input type="checkbox" data-done="okra2"><span class="sr-only">Done: Allergen filter resets after back</span></label><svg class="dotk" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><rect x="1" y="1" width="10" height="10" rx="2" fill="var(--bug)"></rect></svg><span class="t"><b>Allergen filter resets after back</b><span class="sr-only">, a bug</span></span><span class="meta"><span class="tag">Menu</span><span class="due today">Today</span><span class="who"><span class="ini" style="background: #9ad1ff" aria-hidden="true">JM</span><span class="ini" style="background: #c8b6ff" aria-hidden="true">RS</span><span class="sr-only">JM and RS</span></span></span><button class="more" type="button" data-shell-menu="" aria-controls="move" aria-expanded="false" aria-haspopup="true" data-move="okra2"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="4" cy="9" r="1.6" fill="currentColor"></circle><circle cx="9" cy="9" r="1.6" fill="currentColor"></circle><circle cx="14" cy="9" r="1.6" fill="currentColor"></circle></svg><span class="sr-only">Change the status of Allergen filter resets after back</span></button></li><li class="row"><label><input type="checkbox" data-done="okra3"><span class="sr-only">Done: Gift card balance shows cents wrong</span></label><svg class="dotk" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><rect x="1" y="1" width="10" height="10" rx="2" fill="var(--bug)"></rect></svg><span class="t"><b>Gift card balance shows cents wrong</b><span class="sr-only">, a bug</span></span><span class="meta"><span class="tag">Payments</span><span class="due ">Wed 16</span><span class="who"><span class="ini" style="background: #ffb38a" aria-hidden="true">AK</span><span class="sr-only">AK</span></span></span><button class="more" type="button" data-shell-menu="" aria-controls="move" aria-expanded="false" aria-haspopup="true" data-move="okra3"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="4" cy="9" r="1.6" fill="currentColor"></circle><circle cx="9" cy="9" r="1.6" fill="currentColor"></circle><circle cx="14" cy="9" r="1.6" fill="currentColor"></circle></svg><span class="sr-only">Change the status of Gift card balance shows cents wrong</span></button></li><li class="row"><label><input type="checkbox" data-done="okra9"><span class="sr-only">Done: Dark mode colours for the menu</span></label><svg class="dotk" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><rect x="1" y="1" width="10" height="10" rx="2" fill="var(--bug)"></rect></svg><span class="t"><b>Dark mode colours for the menu</b><span class="sr-only">, a bug</span></span><span class="meta"><span class="tag">Menu</span><span class="due ">Thu 17</span><span class="who"><span class="ini" style="background: #c8b6ff" aria-hidden="true">RS</span><span class="sr-only">RS</span></span></span><button class="more" type="button" data-shell-menu="" aria-controls="move" aria-expanded="false" aria-haspopup="true" data-move="okra9"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="4" cy="9" r="1.6" fill="currentColor"></circle><circle cx="9" cy="9" r="1.6" fill="currentColor"></circle><circle cx="14" cy="9" r="1.6" fill="currentColor"></circle></svg><span class="sr-only">Change the status of Dark mode colours for the menu</span></button></li></ul></section><section class="grp" aria-labelledby="g-prog"><h2 id="g-prog"><svg class="dotk" width="14" height="14" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="5" fill="var(--prog)"></circle></svg>In progress <span>3</span></h2><ul class="rows"><li class="row"><label><input type="checkbox" data-done="okra4"><span class="sr-only">Done: Push note for ready orders</span></label><svg class="dotk" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="5" fill="var(--prog)"></circle></svg><span class="t"><b>Push note for ready orders</b><span class="sr-only">, in progress</span></span><span class="meta"><span class="tag">Orders</span><span class="due ">Tomorrow</span><span class="who"><span class="ini" style="background: #ffb38a" aria-hidden="true">AK</span><span class="sr-only">AK</span></span></span><button class="more" type="button" data-shell-menu="" aria-controls="move" aria-expanded="false" aria-haspopup="true" data-move="okra4"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="4" cy="9" r="1.6" fill="currentColor"></circle><circle cx="9" cy="9" r="1.6" fill="currentColor"></circle><circle cx="14" cy="9" r="1.6" fill="currentColor"></circle></svg><span class="sr-only">Change the status of Push note for ready orders</span></button></li><li class="row"><label><input type="checkbox" data-done="okra5"><span class="sr-only">Done: Opening hours from the shop system</span></label><svg class="dotk" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="5" fill="var(--prog)"></circle></svg><span class="t"><b>Opening hours from the shop system</b><span class="sr-only">, in progress</span></span><span class="meta"><span class="tag">Settings</span><span class="due ">Thu 17</span><span class="who"><span class="ini" style="background: #a6e3a1" aria-hidden="true">LT</span><span class="sr-only">LT</span></span></span><button class="more" type="button" data-shell-menu="" aria-controls="move" aria-expanded="false" aria-haspopup="true" data-move="okra5"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="4" cy="9" r="1.6" fill="currentColor"></circle><circle cx="9" cy="9" r="1.6" fill="currentColor"></circle><circle cx="14" cy="9" r="1.6" fill="currentColor"></circle></svg><span class="sr-only">Change the status of Opening hours from the shop system</span></button></li><li class="row"><label><input type="checkbox" data-done="okra6"><span class="sr-only">Done: Loyalty stamps screen</span></label><svg class="dotk" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="5" fill="var(--prog)"></circle></svg><span class="t"><b>Loyalty stamps screen</b><span class="sr-only">, in progress</span></span><span class="meta"><span class="tag">Loyalty</span><span class="due ">Fri 18</span><span class="who"><span class="ini" style="background: #c8b6ff" aria-hidden="true">RS</span><span class="ini" style="background: #a6e3a1" aria-hidden="true">LT</span><span class="sr-only">RS and LT</span></span></span><button class="more" type="button" data-shell-menu="" aria-controls="move" aria-expanded="false" aria-haspopup="true" data-move="okra6"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="4" cy="9" r="1.6" fill="currentColor"></circle><circle cx="9" cy="9" r="1.6" fill="currentColor"></circle><circle cx="14" cy="9" r="1.6" fill="currentColor"></circle></svg><span class="sr-only">Change the status of Loyalty stamps screen</span></button></li></ul></section><section class="grp" aria-labelledby="g-wait"><h2 id="g-wait"><svg class="dotk" width="14" height="14" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1l5.5 10H.5z" fill="var(--wait)"></path></svg>Waiting <span>2</span></h2><ul class="rows"><li class="row"><label><input type="checkbox" data-done="okra7"><span class="sr-only">Done: Copy for the empty basket</span></label><svg class="dotk" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1l5.5 10H.5z" fill="var(--wait)"></path></svg><span class="t"><b>Copy for the empty basket</b><span class="sr-only">, waiting</span></span><span class="meta"><span class="tag">Orders</span><span class="due ">Wed 16</span><span class="who"><span class="ini" style="background: #a6e3a1" aria-hidden="true">LT</span><span class="sr-only">LT</span></span></span><button class="more" type="button" data-shell-menu="" aria-controls="move" aria-expanded="false" aria-haspopup="true" data-move="okra7"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="4" cy="9" r="1.6" fill="currentColor"></circle><circle cx="9" cy="9" r="1.6" fill="currentColor"></circle><circle cx="14" cy="9" r="1.6" fill="currentColor"></circle></svg><span class="sr-only">Change the status of Copy for the empty basket</span></button></li><li class="row"><label><input type="checkbox" data-done="okra8"><span class="sr-only">Done: Card terminal test kit</span></label><svg class="dotk" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1l5.5 10H.5z" fill="var(--wait)"></path></svg><span class="t"><b>Card terminal test kit</b><span class="sr-only">, waiting</span></span><span class="meta"><span class="tag">Payments</span><span class="due ">Fri 18</span><span class="who"><span class="ini" style="background: #ffb38a" aria-hidden="true">AK</span><span class="sr-only">AK</span></span></span><button class="more" type="button" data-shell-menu="" aria-controls="move" aria-expanded="false" aria-haspopup="true" data-move="okra8"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="4" cy="9" r="1.6" fill="currentColor"></circle><circle cx="9" cy="9" r="1.6" fill="currentColor"></circle><circle cx="14" cy="9" r="1.6" fill="currentColor"></circle></svg><span class="sr-only">Change the status of Card terminal test kit</span></button></li></ul></section><section class="grp" aria-labelledby="g-done"><h2 id="g-done"><svg class="dotk" width="14" height="14" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 .5l1.6 3.4 3.7.4-2.8 2.5.8 3.7L6 8.6 2.7 10.5l.8-3.7L.7 4.3l3.7-.4z" fill="var(--done)"></path></svg>Done <span>2</span></h2><ul class="rows"><li class="row done"><label><input type="checkbox" data-done="okra10" checked=""><span class="sr-only">Done: App icon in three sizes</span></label><svg class="dotk" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 .5l1.6 3.4 3.7.4-2.8 2.5.8 3.7L6 8.6 2.7 10.5l.8-3.7L.7 4.3l3.7-.4z" fill="var(--done)"></path></svg><span class="t"><b>App icon in three sizes</b><span class="sr-only">, done</span></span><span class="meta"><span class="tag">Brand</span><span class="due ">Done</span><span class="who"><span class="ini" style="background: #a6e3a1" aria-hidden="true">LT</span><span class="sr-only">LT</span></span></span><button class="more" type="button" data-shell-menu="" aria-controls="move" aria-expanded="false" aria-haspopup="true" data-move="okra10"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="4" cy="9" r="1.6" fill="currentColor"></circle><circle cx="9" cy="9" r="1.6" fill="currentColor"></circle><circle cx="14" cy="9" r="1.6" fill="currentColor"></circle></svg><span class="sr-only">Change the status of App icon in three sizes</span></button></li><li class="row done"><label><input type="checkbox" data-done="okra11" checked=""><span class="sr-only">Done: Sign in with an email link</span></label><svg class="dotk" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 .5l1.6 3.4 3.7.4-2.8 2.5.8 3.7L6 8.6 2.7 10.5l.8-3.7L.7 4.3l3.7-.4z" fill="var(--done)"></path></svg><span class="t"><b>Sign in with an email link</b><span class="sr-only">, done</span></span><span class="meta"><span class="tag">Accounts</span><span class="due ">Done</span><span class="who"><span class="ini" style="background: #9ad1ff" aria-hidden="true">JM</span><span class="sr-only">JM</span></span></span><button class="more" type="button" data-shell-menu="" aria-controls="move" aria-expanded="false" aria-haspopup="true" data-move="okra11"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="4" cy="9" r="1.6" fill="currentColor"></circle><circle cx="9" cy="9" r="1.6" fill="currentColor"></circle><circle cx="14" cy="9" r="1.6" fill="currentColor"></circle></svg><span class="sr-only">Change the status of Sign in with an email link</span></button></li></ul></section><!--/bake:view--></div>
+        <div class="side2">
+          <section class="panel" aria-labelledby="l-h"><h2 id="l-h">Open tasks due, this week</h2><ol class="load" data-bake="load"><!--bake:load--><li class="now"><span>Mon</span><i aria-hidden="true"><b style="background: var(--bug)"></b><b style="background: var(--bug)"></b><b style="background: var(--bug)"></b></i><span><span class="sr-only">3 tasks: a bug, a bug, a bug</span><span aria-hidden="true">3</span></span></li><li class=""><span>Tue</span><i aria-hidden="true"><b style="background: var(--prog)"></b></i><span><span class="sr-only">1 tasks: in progress</span><span aria-hidden="true">1</span></span></li><li class=""><span>Wed</span><i aria-hidden="true"><b style="background: var(--bug)"></b><b style="background: var(--wait)"></b></i><span><span class="sr-only">2 tasks: a bug, waiting</span><span aria-hidden="true">2</span></span></li><li class=""><span>Thu</span><i aria-hidden="true"><b style="background: var(--prog)"></b><b style="background: var(--bug)"></b></i><span><span class="sr-only">2 tasks: in progress, a bug</span><span aria-hidden="true">2</span></span></li><li class=""><span>Fri</span><i aria-hidden="true"><b style="background: var(--prog)"></b><b style="background: var(--wait)"></b></i><span><span class="sr-only">2 tasks: in progress, waiting</span><span aria-hidden="true">2</span></span></li><!--/bake:load--></ol>
+            <div class="key" data-bake="key"><!--bake:key--><span><svg class="dotk" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><rect x="1" y="1" width="10" height="10" rx="2" fill="var(--bug)"></rect></svg>Bugs</span><span><svg class="dotk" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="5" fill="var(--prog)"></circle></svg>In progress</span><span><svg class="dotk" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1l5.5 10H.5z" fill="var(--wait)"></path></svg>Waiting</span><span>Late tasks count on Monday.</span><!--/bake:key--></div></section>
+        </div>
+      </div>
+      <p class="note">Docket, Pinemoor and these clients do not exist. Made as a design for the skill; everything here happens in your browser.</p>
+    </main>
+  </div>
+</div>
+<div class="shell-pop" id="projects" hidden data-bake="projects"><!--bake:projects--><p class="pop-h">Projects at Pinemoor</p><button class="proj" type="button" role="menuitemradio" aria-checked="true" data-proj="okra"><span class="logo" style="background: #ffb38a" aria-hidden="true">O</span><span><b>Okra Kitchen</b><small>Restaurant app, iOS and web</small></span></button><button class="proj" type="button" role="menuitemradio" aria-checked="false" data-proj="harbour"><span class="logo" style="background: #9ad1ff" aria-hidden="true">H</span><span><b>Harbour Ferries</b><small>Timetable website</small></span></button><button class="proj" type="button" role="menuitemradio" aria-checked="false" data-proj="field"><span class="logo" style="background: #a6e3a1" aria-hidden="true">F</span><span><b>Fieldnote</b><small>Brand for a seed library</small></span></button><button class="proj" type="button" role="menuitemradio" aria-checked="false" data-proj="tallow"><span class="logo" style="background: #f2d24b" aria-hidden="true">T</span><span><b>Tallow &amp; Wick</b><small>Candle shop, online</small></span></button><!--/bake:projects--></div>
+<div class="shell-pop mpop" id="move" hidden data-bake="move"><!--bake:move--><!--/bake:move--></div>
+<script type="module">
+import '../../kit/shell.js';
+const $ = (s, r = document) => r.querySelector(s);
+const S = { prog: ['In progress', 'var(--prog)'], wait: ['Waiting', 'var(--wait)'], bug: ['Bugs', 'var(--bug)'], done: ['Done', 'var(--done)'] };
+const ONE = { prog: 'in progress', wait: 'waiting', bug: 'a bug', done: 'done' };
+function shape(k, n = 12) {
+  const c = S[k][1];
+  if (k === 'prog') return `<svg class="dotk" width="${n}" height="${n}" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="5" fill="${c}"/></svg>`;
+  if (k === 'wait') return `<svg class="dotk" width="${n}" height="${n}" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1l5.5 10H.5z" fill="${c}"/></svg>`;
+  if (k === 'bug') return `<svg class="dotk" width="${n}" height="${n}" viewBox="0 0 12 12" aria-hidden="true"><rect x="1" y="1" width="10" height="10" rx="2" fill="${c}"/></svg>`;
+  return `<svg class="dotk" width="${n}" height="${n}" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 .5l1.6 3.4 3.7.4-2.8 2.5.8 3.7L6 8.6 2.7 10.5l.8-3.7L.7 4.3l3.7-.4z" fill="${c}"/></svg>`;
+}
+const PEOPLE = { AK: '#ffb38a', JM: '#9ad1ff', RS: '#c8b6ff', LT: '#a6e3a1' };
+const PROJ = [
+  { id: 'okra', name: 'Okra Kitchen', kind: 'Restaurant app, iOS and web', c: '#ffb38a', tasks: [
+    ['Table booking fails on 31 December', 'bug', 'Booking', ['JM'], -1], ['Menu photos load twice on Android', 'bug', 'Menu', ['RS'], 0], ['Allergen filter resets after back', 'bug', 'Menu', ['JM', 'RS'], 0],
+    ['Gift card balance shows cents wrong', 'bug', 'Payments', ['AK'], 2], ['Push note for ready orders', 'prog', 'Orders', ['AK'], 1], ['Opening hours from the shop system', 'prog', 'Settings', ['LT'], 3],
+    ['Loyalty stamps screen', 'prog', 'Loyalty', ['RS', 'LT'], 4], ['Copy for the empty basket', 'wait', 'Orders', ['LT'], 2], ['Card terminal test kit', 'wait', 'Payments', ['AK'], 4],
+    ['Dark mode colours for the menu', 'bug', 'Menu', ['RS'], 3], ['App icon in three sizes', 'done', 'Brand', ['LT'], -3], ['Sign in with an email link', 'done', 'Accounts', ['JM'], -2]] },
+  { id: 'harbour', name: 'Harbour Ferries', kind: 'Timetable website', c: '#9ad1ff', tasks: [
+    ['Winter timetable from the 4th', 'prog', 'Timetable', ['AK'], 1], ['Delay banner can not be closed', 'bug', 'Notices', ['JM'], 0], ['Car deck prices in a table', 'prog', 'Prices', ['LT'], 3],
+    ['Map of the two piers', 'wait', 'Map', ['RS'], 4], ['Print view of the timetable', 'done', 'Timetable', ['AK'], -4], ['Wheelchair notes per boat', 'prog', 'Access', ['LT', 'JM'], 2]] },
+  { id: 'field', name: 'Fieldnote', kind: 'Brand for a seed library', c: '#a6e3a1', tasks: [
+    ['Logo in one colour', 'done', 'Logo', ['RS'], -1], ['Seed packet template', 'prog', 'Print', ['RS', 'LT'], 2], ['Label sizes from the printer', 'wait', 'Print', ['AK'], 1],
+    ['Typeface licence for the web', 'wait', 'Type', ['LT'], 3], ['Sign for the library door', 'prog', 'Signs', ['RS'], 4]] },
+  { id: 'tallow', name: 'Tallow & Wick', kind: 'Candle shop, online', c: '#f2d24b', tasks: [
+    ['Scent filter shows sold out scents', 'bug', 'Shop', ['JM'], 1], ['Gift wrap option at checkout', 'prog', 'Checkout', ['AK'], 2], ['Product photos for winter', 'wait', 'Photos', ['LT'], 3],
+    ['Shipping to Belgium', 'done', 'Checkout', ['JM'], -2], ['Refill pouches page', 'prog', 'Shop', ['RS'], 4], ['Reviews show the wrong date', 'bug', 'Shop', ['JM'], -2]] }];
+PROJ.forEach((p) => { p.tasks = p.tasks.map(([t, s, tag, who, due], i) => ({ id: `${p.id}${i}`, t, s, tag, who, due, was: s })); });
+const DAYS = ['Mon 14', 'Tue 15', 'Wed 16', 'Thu 17', 'Fri 18'];
+let P = PROJ[0], filter = null, view = 'tasks', q = '', moving = null, adding = false;
+const INBOX = [
+  { id: 1, who: 'JM', text: 'moved <b>Table booking fails on 31 December</b> to Bugs', when: '09:12', new: true },
+  { id: 2, who: 'LT', text: 'is waiting for copy on <b>Copy for the empty basket</b>', when: '08:40', new: true },
+  { id: 3, who: 'RS', text: 'commented on <b>Loyalty stamps screen</b>: the stamp needs a sound', when: 'Fri', new: true },
+  { id: 4, who: 'AK', text: 'finished <b>App icon in three sizes</b>', when: 'Thu', new: false }];
+const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const ini = (w) => `<span class="ini" style="background: ${PEOPLE[w]}" aria-hidden="true">${w}</span>`;
+const dueTxt = (d) => (d < 0 ? `${-d} ${d === -1 ? 'day' : 'days'} late` : d === 0 ? 'Today' : d === 1 ? 'Tomorrow' : DAYS[d] ?? `in ${d} days`);
+const open = () => P.tasks.filter((t) => t.s !== 'done');
+function sentence() {
+  const bugs = open().filter((t) => t.s === 'bug').length, today = open().filter((t) => t.due <= 0).length;
+  const parts = [bugs ? `${bugs} ${bugs === 1 ? 'bug' : 'bugs'}` : 'no bugs', today ? `${today} due today or late` : 'nothing due today'];
+  return `${esc(P.name)}<span>: ${parts.join(', ')}</span>`;
+}
+function rowHtml(t) {
+  const d = t.due < 0 ? 'late' : t.due === 0 ? 'today' : '';
+  return `<li class="row${t.s === 'done' ? ' done' : ''}"><label><input type="checkbox" data-done="${t.id}"${t.s === 'done' ? ' checked' : ''}><span class="sr-only">Done: ${esc(t.t)}</span></label>${shape(t.s)}<span class="t"><b>${esc(t.t)}</b><span class="sr-only">, ${ONE[t.s]}</span></span><span class="meta"><span class="tag">${esc(t.tag)}</span><span class="due ${t.s === 'done' ? '' : d}">${t.s !== 'done' && t.due < 0 ? '<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1l5.5 10H.5z" fill="currentColor"/></svg>' : ''}${t.s === 'done' ? 'Done' : dueTxt(t.due)}</span><span class="who">${t.who.map(ini).join('')}<span class="sr-only">${t.who.join(' and ')}</span></span></span><button class="more" type="button" data-shell-menu aria-controls="move" aria-expanded="false" aria-haspopup="true" data-move="${t.id}"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="4" cy="9" r="1.6" fill="currentColor"/><circle cx="9" cy="9" r="1.6" fill="currentColor"/><circle cx="14" cy="9" r="1.6" fill="currentColor"/></svg><span class="sr-only">Change the status of ${esc(t.t)}</span></button></li>`;
+}
+function draw() {
+  const unread = INBOX.filter((m) => m.new).length;
+  $('[data-bake=switch]').innerHTML = `<span class="logo" style="background: ${P.c}" aria-hidden="true">${P.name[0]}</span><span class="shell-lbl"><b>${esc(P.name)}</b> <small>${esc(P.kind)}</small></span><span class="sr-only">, switch project</span><svg class="shell-chev shell-wide" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 6l3-3 3 3M5 10l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>`;
+  const ic = { inbox: '<path d="M3 11l2-6h10l2 6v4H3zM3 11h4l1 2h4l1-2h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>', tasks: '<rect x="3" y="3" width="6" height="6" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="11" y="3" width="6" height="6" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="3" y="11" width="6" height="6" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="11" y="11" width="6" height="6" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/>', week: '<rect x="3" y="4" width="14" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 8h14M7 2.5v3M13 2.5v3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>' };
+  $('[data-bake=nav]').innerHTML = [['inbox', 'Inbox', unread], ['tasks', 'Tasks', open().length], ['week', 'This week', 0]].map(([k, l, n]) => `<button class="shell-item" type="button" data-view="${k}"${view === k ? ' aria-current="page"' : ''}><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">${ic[k]}</svg><span class="shell-lbl">${l}</span>${n ? `<span class="shell-count">${n}</span>` : ''}</button>`).join('');
+  $('[data-bake=status]').innerHTML = Object.entries(S).map(([k, [l]]) => { const n = P.tasks.filter((t) => t.s === k).length; return `<li><button class="shell-item" type="button" data-filter="${k}" aria-pressed="${filter === k}">${shape(k, 14)}<span class="shell-lbl">${l}</span>${k === 'bug' && n ? `<span class="shell-count">${n}</span>` : ''}</button></li>`; }).join('');
+  $('[data-bake=projects]').innerHTML = `<p class="pop-h">Projects at Pinemoor</p>` + PROJ.map((p) => `<button class="proj" type="button" role="menuitemradio" aria-checked="${p === P}" data-proj="${p.id}"><span class="logo" style="background: ${p.c}" aria-hidden="true">${p.name[0]}</span><span><b>${esc(p.name)}</b><small>${esc(p.kind)}</small></span></button>`).join('');
+  $('#projects').setAttribute('role', 'menu'); $('#projects').setAttribute('aria-label', 'Projects');
+  $('[data-bake=h1]').innerHTML = sentence();
+  const V = $('[data-bake=view]');
+  if (view === 'tasks') {
+    const list = P.tasks.filter((t) => (!filter || t.s === filter) && (!q || t.t.toLowerCase().includes(q)));
+    const order = filter ? [filter] : ['bug', 'prog', 'wait', 'done'];
+    V.innerHTML = (adding ? `<form class="add" id="addf"><label class="sr-only" for="nt">New task</label><input id="nt" placeholder="What needs doing?" required><label class="sr-only" for="ns">Status</label><select id="ns">${Object.entries(S).filter(([k]) => k !== 'done').map(([k, [l]]) => `<option value="${k}"${(filter || 'prog') === k ? ' selected' : ''}>${l}</option>`).join('')}</select><button class="btn" type="submit">Add</button></form>` : '')
+      + (list.length ? order.map((k) => { const l = list.filter((t) => t.s === k).sort((a, b) => a.due - b.due); return l.length ? `<section class="grp" aria-labelledby="g-${k}"><h2 id="g-${k}">${shape(k, 14)}${S[k][0]} <span>${l.length}</span></h2><ul class="rows">${l.map(rowHtml).join('')}</ul></section>` : ''; }).join('') : `<p class="none">No task ${q ? `matches “${esc(q)}”` : `is ${ONE[filter]}`} in ${esc(P.name)}.</p>`);
+  } else if (view === 'week') {
+    V.innerHTML = `<div class="week">${DAYS.map((d, i) => { const l = open().filter((t) => Math.max(0, t.due) === i); return `<section class="day${i === 0 ? ' now' : ''}" aria-labelledby="d-${i}"><h2 id="d-${i}">${i === 0 ? 'Today' : d.split(' ')[0]} <span>${d.split(' ')[1]} Dec</span></h2>${l.length ? l.map((t) => `<div class="chip">${shape(t.s)}<span>${esc(t.t)}<span class="sr-only">, ${ONE[t.s]}</span></span></div>`).join('') : '<p class="none" style="padding: 6px 4px">Nothing due</p>'}</section>`; }).join('')}</div>`;
+  } else {
+    V.innerHTML = `<ul class="inbox">${INBOX.map((m) => `<li class="msg${m.new ? ' new' : ''}">${ini(m.who)}<p><b>${m.who}</b> ${m.text}<small>${m.when}</small></p>${m.new ? `<button type="button" data-read="${m.id}">Mark read</button>` : '<span class="sr-only">Read</span>'}</li>`).join('')}</ul>`;
+  }
+  const per = DAYS.map((_, i) => open().filter((t) => Math.max(0, t.due) === i));
+  $('[data-bake=load]').innerHTML = per.map((l, i) => `<li class="${i === 0 ? 'now' : ''}"><span>${DAYS[i].split(' ')[0]}</span><i aria-hidden="true">${l.map((t) => `<b style="background: ${S[t.s][1]}"></b>`).join('')}</i><span><span class="sr-only">${l.length} tasks: ${l.map((t) => ONE[t.s]).join(', ') || 'none'}</span><span aria-hidden="true">${l.length}</span></span></li>`).join('');
+  $('[data-bake=key]').innerHTML = ['bug', 'prog', 'wait'].map((k) => `<span>${shape(k)}${S[k][0]}</span>`).join('') + '<span>Late tasks count on Monday.</span>';
+  const t = P.tasks.find((x) => x.id === moving);
+  $('[data-bake=move]').innerHTML = t ? `<p class="pop-h">Move “${esc(t.t)}”</p>` + Object.entries(S).map(([k, [l]]) => `<button class="shell-item" type="button" role="menuitemradio" aria-checked="${t.s === k}" data-to="${k}">${shape(k, 14)}<span class="shell-lbl">${l}</span></button>`).join('') : '';
+  $('#move').setAttribute('role', 'menu'); $('#move').setAttribute('aria-label', 'Status');
+}
+draw();
+document.addEventListener('click', (e) => {
+  const v = e.target.closest('[data-view]'), f = e.target.closest('[data-filter]'), p = e.target.closest('[data-proj]'), m = e.target.closest('[data-move]'), to = e.target.closest('[data-to]'), r = e.target.closest('[data-read]');
+  if (m) { moving = m.dataset.move; draw(); return; }
+  if (v) { view = v.dataset.view; draw(); $(`[data-view="${view}"]`).focus(); }
+  if (f) { filter = filter === f.dataset.filter ? null : f.dataset.filter; view = 'tasks'; draw(); $(`[data-filter="${f.dataset.filter}"]`).focus(); }
+  if (p) { P = PROJ.find((x) => x.id === p.dataset.proj); filter = null; q = ''; $('#q').value = ''; draw(); $('.switch').focus(); }
+  if (to) { const t = P.tasks.find((x) => x.id === moving); if (t) { t.s = to.dataset.to; if (t.s !== 'done') t.was = t.s; } draw(); $(`[data-move="${moving}"]`)?.focus(); }
+  if (r) { INBOX.find((x) => x.id === +r.dataset.read).new = false; draw(); ($('[data-read]') || $('[data-view="inbox"]')).focus(); }
+});
+document.addEventListener('change', (e) => {
+  const c = e.target.closest('[data-done]');
+  if (!c) return;
+  const t = P.tasks.find((x) => x.id === c.dataset.done); t.s = c.checked ? 'done' : t.was; draw(); $(`[data-done="${t.id}"]`)?.focus();
+});
+$('#q').addEventListener('input', (e) => { q = e.target.value.trim().toLowerCase(); view = 'tasks'; draw(); });
+$('#new').addEventListener('click', () => { adding = true; view = 'tasks'; draw(); $('#nt').focus(); });
+document.addEventListener('submit', (e) => {
+  if (e.target.id !== 'addf') return;
+  e.preventDefault(); const t = $('#nt').value.trim(); if (!t) return;
+  const s = $('#ns').value; P.tasks.unshift({ id: `${P.id}n${P.tasks.length}`, t, s, tag: 'New', who: ['AK'], due: 4, was: s }); adding = false; draw(); $('#new').focus();
+});
+</script>
+</body>
+</html>
