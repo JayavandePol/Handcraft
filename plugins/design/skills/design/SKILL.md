@@ -13,7 +13,7 @@ Make one page that could only belong to this subject, and build it so well that 
 - **71 themes** in `designs/`. Each is a complete, working page for an invented business, with `design.md` (what it is for, what to take, what never to do) and `preview.webp`. 33 are led by photos, five of them with a person as the picture. 16 are led by data: dashboards and a status page. Others are led by type, by drawing, by a working tool such as a bot, an API or an app, or by 3D. They set the quality bar and give parts worth taking. They are not templates: never hand back a theme with the names changed.
 - **86 palettes** in `palettes/`: colour and type only, for a theme of your own.
 - **Checks**: `check.mjs` reads the code, `look.mjs` opens the page in Chrome and photographs it.
-- **Kit**: tokens and `base.css`, motion, a print press for pictures, and a three.js stage. Take only what the page uses.
+- **Kit**: tokens and `base.css`, motion, an app shell (sidebar, icon rail, flyout menus, phone drawer), a print press for pictures, and a three.js stage. Take only what the page uses.
 
 ## Which job
 
@@ -63,7 +63,7 @@ Write the real text before the layout: `references/craft.md`, Words. One idea pe
 
 ### 5. Build
 ```bash
-node "${CLAUDE_SKILL_DIR}/scripts/theme.mjs" add <name> <dir> --kit motion       # or --kit none, or --kit motion,3d
+node "${CLAUDE_SKILL_DIR}/scripts/theme.mjs" add <name> <dir> --kit motion       # or --kit none, motion,3d, or shell for an app
 ```
 This writes `tokens.css` and copies `base.css` and what you name in `--kit`. In an existing project you take over the values and only the parts you need.
 
@@ -74,6 +74,7 @@ Read what you need, when you need it:
 - Motion 1 or more: `references/motion.md`
 - Depth 1 or more: `references/depth.md`; Depth 2 or more: also `references/three.md`
 - A shop: `references/commerce.md`
+- An app screen, dashboard with navigation, back office or admin: `references/app.md`, and `--kit shell` for the sidebar, rail, menus and phone drawer
 
 ### 6. Check
 ```bash

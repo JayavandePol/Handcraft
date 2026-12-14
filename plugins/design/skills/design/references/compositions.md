@@ -43,6 +43,12 @@ Sizes are a start, not a law. `D` is the least Depth that makes it work.
 - **page** (D0) Running text in a good column, starting at once. Margin notes, a drop cap or a figure make it designed. For essays, letters, manifestos, docs.
 - **column** (D0) One narrow column, off centre, the rest is empty or holds one tall picture. For quiet subjects.
 
+### App screens
+For what people use after they sign in. The frame, the rail and the drawer: `references/app.md` and `kit/shell.*`.
+- **shell** (D0) Sidebar of places on the left, the work on the right, the screen's job as one sentence at the top of the work. The sidebar folds to an icon rail and is a drawer on phones (`docket`).
+- **bento** (D0) Cards of unequal size about one subject, the widest one holding the evidence for the sentence. One card header pattern for all (`crew`).
+- **board-and-drawer** (D0) Columns of cards; a card opens in a drawer from the right where every property can be changed, and the board follows (`brief`).
+
 ### Many things
 - **grid-wall** (D0) Ten or more items at once, hung like a gallery wall or a kiosk: unequal sizes, one shared baseline, no captions until you point or tap. Captions are always visible on touch screens.
 - **stack** (D1) A pile of cards, tickets, covers or sheets. The top one is readable, the rest shows its edges. Scroll or drag deals the next.
@@ -84,6 +90,8 @@ Pick per question. The same form may appear twice on a page, never twice in a ro
 ## Menus
 
 A bar with logo left, five links and a pill on the right is the default and often right for shops and tools. Others: the name at the top left and everything else in one labelled button · links in the corners of the screen · a list down the side with the current chapter marked · a bottom bar near the thumb on phones · a tab that sticks out like an index card · the menu as a real object (key rack, record divider, departure board) with ordinary links in it.
+
+**Inside an app** the menu is a sidebar of places with a switcher on top, folding to an icon rail with tooltips; on phones it is a drawer or a bottom tab bar (`references/app.md`).
 
 Always: links in the HTML, the current page marked with `aria-current`, the menu reachable with a keyboard, the shop's search, account and cart visible as icons with names. A menu hidden behind a button on a wide screen needs a reason.
 
