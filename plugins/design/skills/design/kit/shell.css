@@ -73,7 +73,7 @@
 .shell-tabs.is-sub [role="tab"][aria-selected="true"] { background: var(--side-active); }
 .shell-tabs.is-sub [role="tab"][aria-selected="true"]::after { content: none; }
 .shell-tabs[aria-orientation="vertical"] { flex-direction: column; border: 0; }
-@media (pointer: coarse) { .shell-tabs.is-sub [role="tab"] { min-height: 44px; } }
+@media (pointer: coarse), (max-width: 700px) { .shell-tabs.is-sub [role="tab"] { min-height: 44px; } }
 
 /* a tree of pages or folders: every level indents, closed branches hide their group */
 .shell-tree, .shell-tree [role="group"] { display: grid; gap: 1px; margin: 0; padding: 0; list-style: none; }
@@ -89,7 +89,7 @@
 [aria-expanded="true"] > .shell-node > .shell-twist::before { transform: rotate(45deg); }
 [role="treeitem"]:not([aria-expanded]) > .shell-node > .shell-twist::before { content: none; }
 .shell-twist:hover { background: var(--side-hover); }
-@media (pointer: coarse) { .shell-node { min-height: 44px; } .shell-twist { width: 32px; height: 32px; } }
+@media (pointer: coarse), (max-width: 700px) { .shell-node { min-height: 44px; } .shell-twist { width: 32px; height: 32px; } }
 
 /* phones: the sidebar becomes a drawer behind a menu button, never a squeezed rail */
 .shell-scrim { position: fixed; inset: 0; z-index: 25; background: rgb(0 0 0 / .45); }

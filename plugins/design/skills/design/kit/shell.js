@@ -78,12 +78,12 @@ export function closeMenu(refocus = true) {
   openPop = opener = null;
 }
 
+// several tabs may share one panel (subtabs that filter one list): a panel shows when the chosen tab controls it
+const panelsOf = (list) => [...new Set([...list.querySelectorAll('[role="tab"]')].map((t) => t.getAttribute('aria-controls')))].map((id) => document.getElementById(id)).filter(Boolean);
 function selectTab(tab, focus) {
   const list = tab.closest('[role="tablist"]');
-  list.querySelectorAll('[role="tab"]').forEach((t) => {
-    const on = t === tab, panel = document.getElementById(t.getAttribute('aria-controls'));
-    t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; if (panel) panel.hidden = !on;
-  });
+  list.querySelectorAll('[role="tab"]').forEach((t) => { const on = t === tab; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; });
+  panelsOf(list).forEach((p) => { p.hidden = p.id !== tab.getAttribute('aria-controls'); });
   if (focus) tab.focus();
   list.dispatchEvent(new CustomEvent('shell:tab', { bubbles: true, detail: { tab: tab.id, panel: tab.getAttribute('aria-controls') } }));
 }
@@ -96,7 +96,7 @@ function pick(it) {
   tree.dispatchEvent(new CustomEvent('shell:pick', { bubbles: true, detail: { item: it } }));
 }
 export function tidy(root = document) {
-  root.querySelectorAll('[data-shell-tabs]').forEach((l) => { const tabs = [...l.querySelectorAll('[role="tab"]')], on = tabs.find((t) => t.getAttribute('aria-selected') === 'true') || tabs[0]; tabs.forEach((t) => { t.tabIndex = t === on ? 0 : -1; const p = document.getElementById(t.getAttribute('aria-controls')); if (p) p.hidden = t !== on; }); });
+  root.querySelectorAll('[data-shell-tabs]').forEach((l) => { const tabs = [...l.querySelectorAll('[role="tab"]')], on = tabs.find((t) => t.getAttribute('aria-selected') === 'true') || tabs[0]; tabs.forEach((t) => { t.tabIndex = t === on ? 0 : -1; }); if (on) panelsOf(l).forEach((p) => { p.hidden = p.id !== on.getAttribute('aria-controls'); }); });
   root.querySelectorAll('[data-shell-tree]').forEach((tr) => { const its = [...tr.querySelectorAll('[role="treeitem"]')], on = its.find((x) => x.getAttribute('aria-selected') === 'true') || its[0]; its.forEach((x) => { x.tabIndex = x === on ? 0 : -1; }); });
 }
 
