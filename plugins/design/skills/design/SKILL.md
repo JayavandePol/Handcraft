@@ -1,6 +1,6 @@
 ---
 name: design
-description: Designs and builds websites, landing pages, shops, product pages, portfolios, dashboards and app screens that look made by a studio. Starts from 71 complete designs (photo-led, type-led, drawn, data dashboards, working tools and real-time 3D) plus 86 palettes, and checks the result against generated-looking design. Use when the user asks to design, build, restyle, redesign or review the look of a page, dashboard, component, web app or online shop (also Shopify, WooCommerce and PrestaShop), or asks for photos used well, animation, 3D, a theme, or something that does not look like AI made it. Not for backend work or for visual changes of one line.
+description: Designs and builds websites, landing pages, shops, product pages, portfolios, dashboards and app screens that look made by a studio. Starts from 74 complete designs (photo-led, type-led, drawn, data dashboards, working tools, app screens with sidebars and real-time 3D) plus 86 palettes, and checks the result against generated-looking design. Use when the user asks to design, build, restyle, redesign or review the look of a page, dashboard, component, web app or online shop (also Shopify, WooCommerce and PrestaShop), or asks for photos used well, animation, 3D, a theme, or something that does not look like AI made it. Not for backend work or for visual changes of one line.
 argument-hint: "[what to design, optionally with links or screenshots | review <path> | redesign <path> | themes <words>]"
 ---
 
@@ -10,7 +10,7 @@ Make one page that could only belong to this subject, and build it so well that 
 
 ## What is in here
 
-- **71 themes** in `designs/`. Each is a complete, working page for an invented business, with `design.md` (what it is for, what to take, what never to do) and `preview.webp`. 33 are led by photos, five of them with a person as the picture. 16 are led by data: dashboards and a status page. Others are led by type, by drawing, by a working tool such as a bot, an API or an app, or by 3D. They set the quality bar and give parts worth taking. They are not templates: never hand back a theme with the names changed.
+- **74 themes** in `designs/`. Each is a complete, working page for an invented business, with `design.md` (what it is for, what to take, what never to do) and `preview.webp`. 33 are led by photos, five of them with a person as the picture. 17 are led by data: dashboards, a status page and a team's week in cards. Others are led by type, by drawing, by a working tool such as a bot, an API, an app or an app screen with a sidebar, or by 3D. They set the quality bar and give parts worth taking. They are not templates: never hand back a theme with the names changed.
 - **86 palettes** in `palettes/`: colour and type only, for a theme of your own.
 - **Checks**: `check.mjs` reads the code, `look.mjs` opens the page in Chrome and photographs it.
 - **Kit**: tokens and `base.css`, motion, an app shell (sidebar, icon rail, flyout menus, phone drawer), a print press for pictures, and a three.js stage. Take only what the page uses.
