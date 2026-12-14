@@ -10,6 +10,8 @@
  *
  * Menus: arrow keys move, Escape closes and returns focus, a click outside closes.
  * Items with [data-keep] leave their menu open. Events: "shell:fold" and "shell:menu" on the shell.
+ * On phones, links in the sidebar and buttons with [data-shell-go] close the drawer; filters stay.
+ * The shell sets data-open and data-collapsed on itself: give your own hooks other names.
  */
 const phone = () => matchMedia('(max-width: 900px)').matches;
 const store = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* private mode */ } } };
@@ -77,7 +79,7 @@ document.addEventListener('click', (e) => {
   const s = e.target.closest('.shell');
   if (openPop && !e.target.closest('.shell-pop') && t !== opener) closeMenu(false);
   if (openPop && e.target.closest('.shell-pop') && e.target.closest('a, button') && !e.target.closest('[data-keep]')) { const keep = opener; closeMenu(false); keep?.focus(); }
-  if (!t) { if (s?.hasAttribute('data-open') && e.target.closest('.shell-side a[href]')) setOpen(s, false); return; }
+  if (!t) { if (s?.hasAttribute('data-open') && e.target.closest('.shell-side a[href], .shell-side [data-shell-go]')) setOpen(s, false); return; }
   if (t.hasAttribute('data-shell-fold')) setFold(s, !s.hasAttribute('data-collapsed'));
   else if (t.hasAttribute('data-shell-open')) setOpen(s, true);
   else if (t.hasAttribute('data-shell-close')) setOpen(s, false);

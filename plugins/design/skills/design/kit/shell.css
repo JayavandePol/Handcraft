@@ -22,7 +22,7 @@
 .shell-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 48px; padding: 0 2px 6px; }
 .shell-brand { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; min-width: 0; color: inherit; text-decoration: none; font-weight: 700; }
 .shell-brand svg { flex: none; }
-.shell-nav { display: grid; gap: 2px; }
+.shell-nav { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; }
 .shell-nav + .shell-nav { margin-top: 10px; padding-top: 12px; border-top: 1px solid var(--side-line); }
 .shell-title { padding: 6px 12px 4px; font-size: .8125rem; color: var(--side-muted); }
 .shell-item { position: relative; display: flex; align-items: center; gap: 12px; width: 100%; min-height: 44px; padding: 0 12px; border: 0; border-radius: 10px; background: transparent; color: inherit; font: inherit; text-align: left; text-decoration: none; cursor: pointer; }
@@ -33,7 +33,7 @@
 .shell-count { margin-left: auto; font-size: .8125rem; font-variant-numeric: tabular-nums; color: var(--side-muted); }
 .shell-chev { margin-left: auto; transition: transform .15s; }
 [aria-expanded="false"] > .shell-chev { transform: rotate(-90deg); }
-.shell-sub { display: grid; gap: 2px; margin: 2px 0 4px 21px; padding-left: 10px; border-left: 1px solid var(--side-line); list-style: none; }
+.shell-sub { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; margin: 2px 0 4px 21px; padding-left: 10px; border-left: 1px solid var(--side-line); list-style: none; }
 .shell-sub .shell-item { min-height: 40px; }
 .shell-foot { margin-top: auto; display: grid; gap: 2px; padding-top: 12px; border-top: 1px solid var(--side-line); }
 .shell-fold { flex: none; display: inline-grid; place-items: center; width: 40px; height: 40px; border: 0; border-radius: 10px; background: transparent; color: var(--side-muted); cursor: pointer; }
