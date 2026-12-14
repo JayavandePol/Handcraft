@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rapport: the customer book of an oven seller</title>
+<meta name="description" content="A light CRM for a small company that sells ovens to bakeries: a sidebar with groups and sub-items and starred customers, a company record with a stage path, page tabs and subtabs, an activity timeline you log calls to, properties you change in place, and lists of companies and deals. A design from the skill; the companies and people do not exist.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="../../kit/base.css">
+<link rel="stylesheet" href="../../kit/shell.css">
+<style>
+:root {
+  --paper: #f7f8f6; --surface: #ffffff; --card: #ffffff; --raised: #eef1ee; --ink: #17201c; --muted: #5d6762; --line: #dfe4e0;
+  --accent: #17694f; --on-accent: #ffffff; --focus: #17694f; --warm: #b8580f; --star: #c98a00;
+  --font-display: "Geologica", system-ui, sans-serif; --font-body: "Geologica", system-ui, sans-serif;
+  --display-weight: 600; --display-tracking: -.02em; --display-leading: 1.15; --text-body: .9375rem;
+  --side-w: 256px; --side-bg: #f0f3f0; --side-muted: #56605b; --side-active: #ffffff;
+  --email: #2f62c4; --call: #17694f; --note: #8a6400; --meet: #8b3fb3;
+}
+body { background: var(--paper); color: var(--ink); }
+.shell-brand { font-size: 1.1875rem; letter-spacing: -.02em; }
+.mark { flex: none; display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--accent); }
+.shell-item[aria-current="page"] { box-shadow: 0 0 0 1px var(--line); color: var(--accent); }
+.shell-title { display: flex; align-items: center; gap: 6px; }
+.lg { flex: none; display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 7px; font-size: .75rem; font-weight: 700; color: #17201c; }
+.you { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 12px; font-size: .875rem; }
+.shell[data-collapsed] .you { justify-content: center; padding: 0; }
+.ini { flex: none; display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; font-size: .75rem; font-weight: 600; color: #17201c; }
+.star-empty { padding: 4px 12px 8px; font-size: .8125rem; color: var(--side-muted); }
+
+.shell-bar { gap: 10px 16px; flex-wrap: wrap; }
+.crumbs { flex: 1; display: flex; align-items: center; gap: 6px; font-size: .875rem; color: var(--muted); min-width: 0; }
+.crumbs a { color: var(--muted); text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; } .crumbs a:hover { color: var(--ink); text-decoration: underline; }
+.crumbs span[aria-current] { color: var(--ink); font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; padding: 0 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--ink); font-weight: 500; font-size: .875rem; cursor: pointer; text-decoration: none; }
+.btn:hover { border-color: #b9c2bd; }
+.btn.go { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+
+.rec { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 28px; align-items: start; }
+.head { display: flex; gap: 16px; align-items: flex-start; flex-wrap: wrap; }
+.logo { flex: none; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 14px; font-size: 1.25rem; font-weight: 700; color: #17201c; }
+.head h1 { font-size: clamp(1.5rem, 1.2rem + 1vw, 2.125rem); }
+.head .sub { color: var(--muted); }
+.head .tools { margin-left: auto; display: flex; gap: 8px; }
+.starb[aria-pressed="true"] svg path { fill: var(--star); stroke: var(--star); }
+.now { margin-top: 16px; padding: 14px 16px; border-radius: 12px; background: #fff4e6; border: 1px solid #f2d6b3; font-size: 1rem; max-width: none; }
+.now b { color: #8a3f06; font-weight: 600; }
+.path { display: flex; margin: 20px 0 6px; list-style: none; padding: 0; }
+.path li { flex: 1; min-width: 0; }
+.path button { position: relative; display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; min-height: 44px; padding: 0 18px 0 22px; border: 0; background: var(--raised); color: var(--muted); font-size: .8125rem; font-weight: 500; cursor: pointer; clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 0 100%, 12px 50%); white-space: nowrap; }
+.path li:first-child button { clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 0 100%); border-radius: 10px 0 0 10px; padding-left: 14px; }
+.path li:last-child button { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 12px 50%); border-radius: 0 10px 10px 0; }
+.path li + li { margin-left: -8px; }
+.path .past button { background: #d5e7de; color: #0f4c38; }
+.path [aria-current="step"] { background: var(--accent); color: #fff; font-weight: 600; }
+.path button:hover:not([aria-current]) { background: #dfe6e2; }
+.path button:focus-visible { outline-offset: -4px; outline-color: #fff; }
+.pathnote { font-size: .8125rem; color: var(--muted); min-height: 1.4em; }
+.tabsbox { margin-top: 18px; }
+.shell-tabs [role="tab"] .c { min-width: 22px; padding: 1px 7px; border-radius: 999px; background: var(--raised); font-size: .75rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.panel { padding-top: 18px; }
+.shell-tabs.is-sub { margin-bottom: 14px; }
+.shell-tabs.is-sub [role="tab"] { border: 1px solid var(--line); background: var(--card); }
+.shell-tabs.is-sub [role="tab"][aria-selected="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+.shell-tabs.is-sub [role="tab"][aria-selected="true"] .c { background: #ffffff2e; color: #fff; }
+.log { display: grid; gap: 10px; padding: 14px; border-radius: 14px; background: var(--card); border: 1px solid var(--line); margin-bottom: 20px; }
+.kinds { display: flex; gap: 6px; flex-wrap: wrap; border: 0; padding: 0; margin: 0; }
+.kinds label { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line); font-size: .875rem; cursor: pointer; }
+.kinds input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.kinds label:has(input:checked) { border-color: var(--accent); background: #e6f1ec; color: #0f4c38; font-weight: 500; }
+.kinds label:has(input:focus-visible) { outline: 2px solid var(--focus); outline-offset: 2px; }
+.log textarea { width: 100%; min-height: 64px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); font: inherit; resize: vertical; }
+.log .row { display: flex; gap: 8px; justify-content: flex-end; align-items: center; } .log .row small { margin-right: auto; color: var(--muted); font-size: .8125rem; }
+.tl { list-style: none; margin: 0; padding: 0; display: grid; }
+.tl li { display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 12px; padding-bottom: 18px; position: relative; }
+.tl li:not(:last-child)::before { content: ""; position: absolute; left: 17px; top: 38px; bottom: 2px; width: 2px; background: var(--line); }
+.tl .k { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--card); border: 1px solid var(--line); color: var(--kc); }
+.tl .meta { font-size: .8125rem; color: var(--muted); } .tl .meta b { color: var(--ink); font-weight: 500; }
+.tl p { margin-top: 2px; max-width: 62ch; }
+.tl li.new .k { box-shadow: 0 0 0 3px #17694f33; }
+.none { padding: 18px; border: 1.5px dashed var(--line); border-radius: 12px; color: var(--muted); }
+.cards2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.box { padding: 16px; border-radius: 14px; background: var(--card); border: 1px solid var(--line); }
+.box h2 { font-size: .9375rem; font-weight: 600; letter-spacing: 0; margin-bottom: 8px; }
+.big { font-size: 1.75rem; font-weight: 500; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.box p, .box li { font-size: .9375rem; } .box small { color: var(--muted); font-size: .8125rem; }
+.box ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+table { width: 100%; border-collapse: collapse; font-size: .9375rem; }
+th { text-align: left; font-weight: 500; color: var(--muted); font-size: .8125rem; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+td { padding: 0 10px; height: 52px; border-bottom: 1px solid var(--line); }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+.tbl { background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; overflow-x: auto; }
+.tbl tr:last-child td { border-bottom: 0; }
+.cell { display: flex; align-items: center; gap: 10px; }
+.lnk { border: 0; background: none; padding: 0; min-height: 44px; color: var(--ink); font: inherit; font-weight: 500; text-align: left; cursor: pointer; text-decoration: underline; text-decoration-color: #b9c2bd; text-underline-offset: 3px; }
+.lnk:hover { text-decoration-color: currentColor; }
+.stg { display: inline-flex; align-items: center; gap: 6px; font-size: .875rem; white-space: nowrap; }
+.people { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; list-style: none; padding: 0; margin: 0; }
+.people li { display: flex; gap: 12px; align-items: flex-start; padding: 14px; border-radius: 14px; background: var(--card); border: 1px solid var(--line); }
+.people small { display: block; color: var(--muted); }
+.files { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.files li { display: flex; gap: 12px; align-items: center; padding: 12px; border-radius: 12px; background: var(--card); border: 1px solid var(--line); }
+.files small { display: block; color: var(--muted); font-size: .8125rem; }
+
+.props { position: sticky; top: 84px; padding: 16px; border-radius: 16px; background: var(--card); border: 1px solid var(--line); }
+.props h2 { font-size: .9375rem; font-weight: 600; letter-spacing: 0; }
+.props dl { display: grid; gap: 2px; margin-top: 10px; }
+.props dl > div { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: 8px; align-items: center; min-height: 44px; border-bottom: 1px solid #eef1ee; }
+.props dt { color: var(--muted); font-size: .8125rem; }
+.props dd { font-size: .875rem; overflow-wrap: anywhere; }
+.props select, .props input { width: 100%; min-height: 36px; padding: 0 8px; border: 1px solid transparent; border-radius: 8px; background: transparent; font: inherit; color: var(--ink); }
+.props select:hover, .props input:hover { border-color: var(--line); }
+.props select:focus, .props input:focus { border-color: var(--accent); background: var(--paper); }
+.saved { font-size: .8125rem; color: var(--accent); min-height: 1.3em; margin-top: 8px; }
+.list-h { display: flex; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; }
+.list-h h1 { font-size: clamp(1.375rem, 1.1rem + .9vw, 1.875rem); flex: 1 1 22rem; }
+.list-h h1 span { color: var(--muted); font-weight: 400; }
+.filters { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+.filters button { min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font-size: .875rem; cursor: pointer; }
+.filters button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+.foot { margin-top: 28px; color: var(--muted); font-size: .8125rem; }
+.mob-props { display: none; }
+@media (max-width: 1180px) { .rec { grid-template-columns: minmax(0, 1fr); } .props { display: none; } .mob-props { display: block; margin-top: 14px; } .mob-props .props { display: block; position: static; } .mob-props summary { min-height: 44px; display: flex; align-items: center; font-weight: 500; cursor: pointer; } }
+@media (max-width: 700px) {
+  .head .tools { margin-left: 0; width: 100%; } .head .tools .btn { flex: 1; min-height: 44px; }
+  .path { overflow-x: auto; scrollbar-width: none; } .path li { flex: none; } .path button { min-width: 7.5rem; }
+  .cards2, .people { grid-template-columns: minmax(0, 1fr); }
+  .tbl .hide { display: none; }
+  .kinds label, .filters button { min-height: 44px; }
+  .btn, .props select, .props input { min-height: 44px; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the record</a>
+<div class="shell" data-shell="rapport">
+  <aside class="shell-side" id="side" aria-label="Sidebar">
+    <div class="shell-head">
+      <a class="shell-brand" href="#main"><span class="mark"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="6.5" cy="9" r="4" fill="none" stroke="#fff" stroke-width="2"/><circle cx="11.5" cy="9" r="4" fill="none" stroke="#f7c58a" stroke-width="2"/></svg></span><span class="shell-lbl">Rapport</span></a>
+      <button class="shell-fold" type="button" data-shell-fold aria-controls="side" aria-expanded="true"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="3.5" width="15" height="13" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 4v12M13.5 8l-2 2 2 2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Fold the sidebar to icons</span></button>
+    </div>
+    <nav class="shell-nav" aria-label="Records" data-bake="nav"><!--bake:nav--><button class="shell-item" type="button" data-shell-group="" aria-controls="g-co" aria-expanded="true"><svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="4" width="11" height="9.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"></rect><path d="M5.5 4V2.5h5V4M2.5 8h11" stroke="currentColor" stroke-width="1.4" fill="none"></path></svg><span class="shell-lbl">Companies</span><span class="shell-chev"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg></span></button>
+    <ul class="shell-sub" id="g-co"><li><button class="shell-item" type="button" data-shell-go="" data-list="all"><span class="shell-lbl">All companies</span><span class="shell-count">6</span></button></li><li><button class="shell-item" type="button" data-shell-go="" data-list="mine"><span class="shell-lbl">Mine</span><span class="shell-count">3</span></button></li><li><button class="shell-item" type="button" data-shell-go="" data-list="call"><span class="shell-lbl">Need a call</span><span class="shell-count">1</span></button></li></ul>
+    <button class="shell-item" type="button" data-shell-group="" aria-controls="g-de" aria-expanded="true"><svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 12.5l3.5-4 3 2.5L14 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path><path d="M10.5 4H14v3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg><span class="shell-lbl">Deals</span><span class="shell-chev"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg></span></button>
+    <ul class="shell-sub" id="g-de"><li><button class="shell-item" type="button" data-shell-go="" data-deals="open"><span class="shell-lbl">Open deals</span><span class="shell-count">5</span></button></li><li><button class="shell-item" type="button" data-shell-go="" data-deals="won"><span class="shell-lbl">Won this quarter</span><span class="shell-count">1</span></button></li></ul><!--/bake:nav--></nav>
+    <nav class="shell-nav" aria-label="Starred companies">
+      <p class="shell-title"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.8l1.9 3.9 4.3.6-3.1 3 .7 4.3L8 11.6l-3.8 2 .7-4.3-3.1-3 4.3-.6z" fill="var(--star)"/></svg>Starred</p>
+      <div data-bake="starred"><!--bake:starred--><ul class="shell-sub" style="margin: 0; padding: 0; border: 0"><li><button class="shell-item" type="button" data-shell-go="" data-co="hollow" aria-current="page"><span class="lg" style="background: #f2c98f" aria-hidden="true">HB</span><span class="shell-lbl">Hollow Bakehouse</span></button></li><li><button class="shell-item" type="button" data-shell-go="" data-co="kiln"><span class="lg" style="background: #f3a99a" aria-hidden="true">KS</span><span class="shell-lbl">Kiln Street Pizza</span></button></li></ul><!--/bake:starred--></div>
+    </nav>
+    <div class="shell-foot">
+      <a class="shell-item" href="#main"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 2.5v2.2M10 15.3v2.2M2.5 10h2.2M15.3 10h2.2M4.7 4.7l1.6 1.6M13.7 13.7l1.6 1.6M4.7 15.3l1.6-1.6M13.7 6.3l1.6-1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span class="shell-lbl">Settings</span></a>
+      <div class="you"><span class="ini" style="background: #f4c9a3">NA</span><span class="shell-lbl">Noor A, sales</span></div>
+    </div>
+  </aside>
+  <div class="shell-scrim" data-shell-close hidden></div>
+  <div class="shell-work">
+    <header class="shell-bar">
+      <button class="shell-menu" type="button" data-shell-open aria-controls="side" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M4 6h14M4 11h14M4 16h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="sr-only">Open the sidebar</span></button>
+      <nav class="crumbs" aria-label="Breadcrumb" data-bake="crumbs"><!--bake:crumbs--><a href="#main" data-list="all">Companies</a><span aria-hidden="true">/</span><span aria-current="page">Hollow Bakehouse</span><!--/bake:crumbs--></nav>
+    </header>
+    <main class="shell-main" id="main" data-bake="main"><!--bake:main--><div class="rec"><div>
+    <div class="head"><span class="logo" style="background: #f2c98f" aria-hidden="true">HB</span><div><h1 tabindex="-1">Hollow Bakehouse</h1><p class="sub">Bakery, three shops in Leiden</p></div><div class="tools"><button class="btn starb" type="button" data-star="" aria-pressed="true"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.8l1.9 3.9 4.3.6-3.1 3 .7 4.3L8 11.6l-3.8 2 .7-4.3-3.1-3 4.3-.6z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"></path></svg>Starred</button><button class="btn go" type="button" data-logcall=""><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.2 2.5l2 .3.8 2.6-1.4 1.2a7 7 0 003.8 3.8l1.2-1.4 2.6.8.3 2c-.1.7-.7 1.2-1.4 1.2A9.6 9.6 0 013 3.9c0-.7.5-1.3 1.2-1.4z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"></path></svg>Log a call</button></div></div>
+    <p class="now" data-now=""><b>The lease on their deck oven ends in 12 days.</b> Last contact 3 days ago: Fenna de Wit, email.</p>
+    <ol class="path" aria-label="Stage"><li class="past"><button type="button" data-step="lead"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.2l3 3 6-6.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>New lead<span class="sr-only">, done</span></button></li><li class="past"><button type="button" data-step="talking"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.2l3 3 6-6.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>Talking<span class="sr-only">, done</span></button></li><li class=""><button type="button" data-step="proposal" aria-current="step">Proposal sent</button></li><li class=""><button type="button" data-step="nego">Negotiating</button></li><li class=""><button type="button" data-step="won">Won</button></li></ol>
+    <p class="pathnote" role="status" data-pathnote=""></p>
+    <details class="mob-props"><summary>Details: owner, stage, phone</summary><section class="props" aria-labelledby="dm"><h2 id="dm">Details</h2><dl>
+    <div><dt><label for="dm-o">Owner</label></dt><dd><select id="dm-o" data-prop="owner"><option value="NA" selected="">Noor A (you)</option><option value="SV">Sam V</option><option value="MK">Mila K</option></select></dd></div>
+    <div><dt><label for="dm-s">Stage</label></dt><dd><select id="dm-s" data-prop="stage"><option value="lead">New lead</option><option value="talking">Talking</option><option value="proposal" selected="">Proposal sent</option><option value="nego">Negotiating</option><option value="won">Won</option></select></dd></div>
+    <div><dt><label for="dm-p">Phone</label></dt><dd><input id="dm-p" data-prop="phone" value="071 555 0142" inputmode="tel" autocomplete="off"></dd></div>
+    <div><dt>Size</dt><dd>3 shops, 31 staff</dd></div>
+    <div><dt>Website</dt><dd>hollowbakehouse.<wbr>example</dd></div>
+    <div><dt>Customer since</dt><dd>Not yet</dd></div>
+  </dl><p class="saved" role="status"></p></section></details>
+    <div class="tabsbox"><div class="shell-tabs" role="tablist" data-shell-tabs="" aria-label="About Hollow Bakehouse"><button type="button" role="tab" id="t-ov" aria-controls="p-ov" aria-selected="false" tabindex="-1">Overview</button><button type="button" role="tab" id="t-act" aria-controls="p-act" aria-selected="true" tabindex="0">Activity <span class="c">6</span></button><button type="button" role="tab" id="t-deals" aria-controls="p-deals" aria-selected="false" tabindex="-1">Deals <span class="c">2</span></button><button type="button" role="tab" id="t-people" aria-controls="p-people" aria-selected="false" tabindex="-1">People <span class="c">4</span></button><button type="button" role="tab" id="t-files" aria-controls="p-files" aria-selected="false" tabindex="-1">Files <span class="c">3</span></button></div><div class="panel" id="p-ov" role="tabpanel" aria-labelledby="t-ov" hidden=""><div class="cards2"><section class="box"><h2>Open deals</h2><p class="big">€41,300</p><small>2 deals, the first closes Thu 31 Dec</small></section><section class="box"><h2>Next step</h2><p>Call before the end of the week.</p><small>Owner: Noor A (you)</small></section><section class="box"><h2>What they have now</h2><ul><li>Deck oven, two decks<br><small>since 2012, 6 repairs this year</small></li><li>Proofer<br><small>since 2019</small></li></ul></section><section class="box"><h2>Who decides</h2><ul><li>Ilse Hollander<br><small>Owner, decides</small></li><li>Bram Kok<br><small>Head baker, uses it every night</small></li></ul></section></div></div><div class="panel" id="p-act" role="tabpanel" aria-labelledby="t-act"><form class="log" data-log=""><fieldset class="kinds"><legend class="sr-only">What happened</legend><label><input type="radio" name="kind" value="call" checked=""><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" style="color: var(--call)"><path d="M4.2 2.5l2 .3.8 2.6-1.4 1.2a7 7 0 003.8 3.8l1.2-1.4 2.6.8.3 2c-.1.7-.7 1.2-1.4 1.2A9.6 9.6 0 013 3.9c0-.7.5-1.3 1.2-1.4z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"></path></svg>Call</label><label><input type="radio" name="kind" value="email"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" style="color: var(--email)"><rect x="2" y="3.5" width="12" height="9" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.5"></rect><path d="M2.5 4.5L8 9l5.5-4.5" fill="none" stroke="currentColor" stroke-width="1.5"></path></svg>Email</label><label><input type="radio" name="kind" value="note"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" style="color: var(--note)"><path d="M3 2.5h10v8l-3 3H3z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path><path d="M10 13.5v-3h3M5.5 6h5M5.5 8.5h3" stroke="currentColor" stroke-width="1.4" fill="none"></path></svg>Note</label><label><input type="radio" name="kind" value="meet"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" style="color: var(--meet)"><rect x="2" y="3" width="12" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"></rect><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg>Meeting</label></fieldset>
+    <label class="sr-only" for="lt">What was said or done</label><textarea id="lt" required="" placeholder="What was said, what happens next"></textarea><div class="row"><small>Logged as you, Today.</small><button class="btn go" type="submit">Log it</button></div></form>
+    <div class="shell-tabs is-sub" role="tablist" data-shell-tabs="" aria-label="Kind of activity"><button type="button" role="tab" id="s-all" aria-controls="sp" aria-selected="true" tabindex="0">All <span class="c">6</span></button><button type="button" role="tab" id="s-email" aria-controls="sp" aria-selected="false" tabindex="-1">Emails <span class="c">2</span></button><button type="button" role="tab" id="s-call" aria-controls="sp" aria-selected="false" tabindex="-1">Calls <span class="c">2</span></button><button type="button" role="tab" id="s-note" aria-controls="sp" aria-selected="false" tabindex="-1">Notes <span class="c">1</span></button><button type="button" role="tab" id="s-meet" aria-controls="sp" aria-selected="false" tabindex="-1">Meetings <span class="c">1</span></button></div>
+    <div id="sp" role="tabpanel" aria-labelledby="s-all"><ol class="tl"><li><span class="k" style="--kc: var(--email)"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3.5" width="12" height="9" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.5"></rect><path d="M2.5 4.5L8 9l5.5-4.5" fill="none" stroke="currentColor" stroke-width="1.5"></path></svg></span><div><p class="meta"><b>Fenna de Wit</b>, email, Fri 11 Dec</p><p>Asked for the price of buying out the old lease, in writing.</p></div></li><li><span class="k" style="--kc: var(--meet)"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"></rect><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg></span><div><p class="meta"><b>Noor A</b>, meeting, Thu 3 Dec</p><p>Demo at the Breestraat shop. Bram liked the steam on the third deck. Ilse asked about delivery before February.</p></div></li><li><span class="k" style="--kc: var(--call)"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.2 2.5l2 .3.8 2.6-1.4 1.2a7 7 0 003.8 3.8l1.2-1.4 2.6.8.3 2c-.1.7-.7 1.2-1.4 1.2A9.6 9.6 0 013 3.9c0-.7.5-1.3 1.2-1.4z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"></path></svg></span><div><p class="meta"><b>Noor A</b>, call, Wed 2 Dec</p><p>Ilse wants to decide before the lease ends. The budget is there if delivery is before February.</p></div></li><li><span class="k" style="--kc: var(--email)"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3.5" width="12" height="9" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.5"></rect><path d="M2.5 4.5L8 9l5.5-4.5" fill="none" stroke="currentColor" stroke-width="1.5"></path></svg></span><div><p class="meta"><b>Noor A</b>, email, Mon 30 Nov</p><p>Sent the proposal for three decks with installation.</p></div></li><li><span class="k" style="--kc: var(--note)"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2.5h10v8l-3 3H3z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path><path d="M10 13.5v-3h3M5.5 6h5M5.5 8.5h3" stroke="currentColor" stroke-width="1.4" fill="none"></path></svg></span><div><p class="meta"><b>Sam V</b>, note, Mon 30 Nov</p><p>Their oven is fourteen years old. Six service calls this year, two on a Saturday.</p></div></li><li><span class="k" style="--kc: var(--call)"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.2 2.5l2 .3.8 2.6-1.4 1.2a7 7 0 003.8 3.8l1.2-1.4 2.6.8.3 2c-.1.7-.7 1.2-1.4 1.2A9.6 9.6 0 013 3.9c0-.7.5-1.3 1.2-1.4z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"></path></svg></span><div><p class="meta"><b>Sam V</b>, call, Wed 18 Nov</p><p>First call. They came from the trade fair list.</p></div></li></ol></div></div><div class="panel" id="p-deals" role="tabpanel" aria-labelledby="t-deals" hidden=""><div class="tbl"><table><thead><tr><th>Deal</th><th>Stage</th><th class="n">Value</th><th class="hide">Closes</th></tr></thead><tbody><tr><td>Deck oven, three decks, installed</td><td><span class="stg" style="color: var(--ink)"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6"></circle><path d="M8 2.5a5.5 5.5 0 010 11z" fill="currentColor"></path></svg>Proposal sent</span></td><td class="n">€38,400</td><td class="hide">Thu 31 Dec</td></tr><tr><td>Service plan, two years</td><td><span class="stg" style="color: var(--ink)"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6"></circle><path d="M8 2.5a5.5 5.5 0 010 11z" fill="currentColor" opacity=".35"></path></svg>Talking</span></td><td class="n">€2,900</td><td class="hide">Wed 13 Jan</td></tr></tbody></table></div></div><div class="panel" id="p-people" role="tabpanel" aria-labelledby="t-people" hidden=""><ul class="people"><li><span class="ini" style="background: #f2c98f">IH</span><span><b>Ilse Hollander</b><small>Owner, decides</small><small>ilse@hollowbakehouse.example</small></span></li><li><span class="ini" style="background: #f2c98f">BK</span><span><b>Bram Kok</b><small>Head baker, uses it every night</small><small>bram@hollowbakehouse.example</small></span></li><li><span class="ini" style="background: #f2c98f">FW</span><span><b>Fenna de Wit</b><small>Finance</small><small>fenna@hollowbakehouse.example</small></span></li><li><span class="ini" style="background: #f2c98f">JB</span><span><b>Joris Bakker</b><small>Manager, Breestraat shop</small><small>joris@hollowbakehouse.example</small></span></li></ul></div><div class="panel" id="p-files" role="tabpanel" aria-labelledby="t-files" hidden=""><ul class="files"><li><svg width="22" height="22" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L12.5 4.5v10h-8.5z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"></path><path d="M9.5 1.5v3h3" fill="none" stroke="currentColor" stroke-width="1.4"></path></svg><span><b>proposal-hollow-v2.pdf</b><small>1.2 MB, Mon 30 Nov</small></span></li><li><svg width="22" height="22" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L12.5 4.5v10h-8.5z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"></path><path d="M9.5 1.5v3h3" fill="none" stroke="currentColor" stroke-width="1.4"></path></svg><span><b>floorplan-breestraat.jpg</b><small>840 kB, Thu 3 Dec</small></span></li><li><svg width="22" height="22" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L12.5 4.5v10h-8.5z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"></path><path d="M9.5 1.5v3h3" fill="none" stroke="currentColor" stroke-width="1.4"></path></svg><span><b>lease-2021.pdf</b><small>220 kB, Wed 18 Nov</small></span></li></ul></div></div>
+  </div><section class="props" aria-labelledby="dw"><h2 id="dw">Details</h2><dl>
+    <div><dt><label for="dw-o">Owner</label></dt><dd><select id="dw-o" data-prop="owner"><option value="NA" selected="">Noor A (you)</option><option value="SV">Sam V</option><option value="MK">Mila K</option></select></dd></div>
+    <div><dt><label for="dw-s">Stage</label></dt><dd><select id="dw-s" data-prop="stage"><option value="lead">New lead</option><option value="talking">Talking</option><option value="proposal" selected="">Proposal sent</option><option value="nego">Negotiating</option><option value="won">Won</option></select></dd></div>
+    <div><dt><label for="dw-p">Phone</label></dt><dd><input id="dw-p" data-prop="phone" value="071 555 0142" inputmode="tel" autocomplete="off"></dd></div>
+    <div><dt>Size</dt><dd>3 shops, 31 staff</dd></div>
+    <div><dt>Website</dt><dd>hollowbakehouse.<wbr>example</dd></div>
+    <div><dt>Customer since</dt><dd>Not yet</dd></div>
+  </dl><p class="saved" role="status"></p></section></div><p class="foot">Rapport, the oven seller and every company here are made up. A design for the skill; what you log stays in your browser.</p><!--/bake:main--></main>
+  </div>
+</div>
+<script type="module">
+import { tidy } from '../../kit/shell.js';
+const $ = (s, r = document) => r.querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const ic = (d, w = 18, extra = '') => `<svg width="${w}" height="${w}" viewBox="0 0 16 16" aria-hidden="true"${extra}>${d}</svg>`;
+const STAGES = [['lead', 'New lead'], ['talking', 'Talking'], ['proposal', 'Proposal sent'], ['nego', 'Negotiating'], ['won', 'Won']];
+const SN = Object.fromEntries(STAGES);
+const ST_IC = { lead: '<circle cx="8" cy="8" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="2.6 2"/>', talking: '<circle cx="8" cy="8" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 2.5a5.5 5.5 0 010 11z" fill="currentColor" opacity=".35"/>', proposal: '<circle cx="8" cy="8" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 2.5a5.5 5.5 0 010 11z" fill="currentColor"/>', nego: '<circle cx="8" cy="8" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 2.5A5.5 5.5 0 113.24 10.75L8 8z" fill="currentColor"/>', won: '<circle cx="8" cy="8" r="6.5" fill="currentColor"/><path d="M5 8.2l2 2 4-4.2" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>' };
+const KIND = { email: ['Email', 'var(--email)', '<rect x="2" y="3.5" width="12" height="9" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M2.5 4.5L8 9l5.5-4.5" fill="none" stroke="currentColor" stroke-width="1.5"/>'], call: ['Call', 'var(--call)', '<path d="M4.2 2.5l2 .3.8 2.6-1.4 1.2a7 7 0 003.8 3.8l1.2-1.4 2.6.8.3 2c-.1.7-.7 1.2-1.4 1.2A9.6 9.6 0 013 3.9c0-.7.5-1.3 1.2-1.4z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>'], note: ['Note', 'var(--note)', '<path d="M3 2.5h10v8l-3 3H3z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M10 13.5v-3h3M5.5 6h5M5.5 8.5h3" stroke="currentColor" stroke-width="1.4" fill="none"/>'], meet: ['Meeting', 'var(--meet)', '<rect x="2" y="3" width="12" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>'] };
+const TEAM = { NA: ['Noor A', '#f4c9a3'], SV: ['Sam V', '#bfe0cf'], MK: ['Mila K', '#cdd5f5'] };
+const ME = 'NA';
+const DN = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+const when = (o, t) => { if (o === 0) return `Today${t ? ' ' + t : ''}`; if (o === -1) return 'Yesterday'; const d = new Date(2026, 11, 14 + o); return `${DN[d.getDay()]} ${d.getDate()} ${d.toLocaleString('en-GB', { month: 'short' })}`; };
+const ago = (o) => o === 0 ? 'today' : o === -1 ? 'yesterday' : `${-o} days ago`;
+const eur = (n) => '€' + n.toLocaleString('en-GB');
+const A = (k, who, d, t, x) => ({ k, who, d, t, x });
+const C = [
+  { id: 'hollow', name: 'Hollow Bakehouse', what: 'Bakery, three shops in Leiden', c: '#f2c98f', stage: 'proposal', owner: 'NA', size: '3 shops, 31 staff', site: 'hollowbakehouse.example', phone: '071 555 0142', renew: 12, fact: 'The lease on their deck oven ends in 12 days.', star: true,
+    deals: [['Deck oven, three decks, installed', 38400, 'proposal', 17], ['Service plan, two years', 2900, 'talking', 30]],
+    people: [['Ilse Hollander', 'Owner, decides', 'IH'], ['Bram Kok', 'Head baker, uses it every night', 'BK'], ['Fenna de Wit', 'Finance', 'FW'], ['Joris Bakker', 'Manager, Breestraat shop', 'JB']],
+    files: [['proposal-hollow-v2.pdf', '1.2 MB, Mon 30 Nov'], ['floorplan-breestraat.jpg', '840 kB, Thu 3 Dec'], ['lease-2021.pdf', '220 kB, Wed 18 Nov']],
+    have: [['Deck oven, two decks', 'since 2012, 6 repairs this year'], ['Proofer', 'since 2019']],
+    act: [A('email', 'Fenna de Wit', -3, 'Asked for the price of buying out the old lease, in writing.'), A('meet', 'Noor A', -11, 'Demo at the Breestraat shop. Bram liked the steam on the third deck. Ilse asked about delivery before February.'), A('call', 'Noor A', -12, 'Ilse wants to decide before the lease ends. The budget is there if delivery is before February.'), A('email', 'Noor A', -14, 'Sent the proposal for three decks with installation.'), A('note', 'Sam V', -14, 'Their oven is fourteen years old. Six service calls this year, two on a Saturday.'), A('call', 'Sam V', -26, 'First call. They came from the trade fair list.')] },
+  { id: 'kiln', name: 'Kiln Street Pizza', what: 'Pizzeria, two places in Haarlem', c: '#f3a99a', stage: 'nego', owner: 'NA', size: '2 places, 18 staff', site: 'kilnstreet.example', phone: '023 555 0187', renew: 0, fact: 'They want 5% off if they buy both ovens before Christmas.', star: true,
+    deals: [['Two stone ovens', 24600, 'nego', 9]], people: [['Dario Kiln', 'Owner', 'DK'], ['Sanne Vos', 'Manager', 'SV']], files: [['quote-kiln-2-ovens.pdf', '640 kB, Tue 8 Dec']], have: [],
+    act: [A('call', 'Noor A', -1, 'Dario asked for 5% off for both ovens. I said I would ask by Wednesday.'), A('email', 'Noor A', -6, 'Sent the quote for two stone ovens.')] },
+  { id: 'marigold', name: 'Marigold Café', what: 'Café, Utrecht', c: '#f6dc8b', stage: 'talking', owner: 'SV', size: '1 café, 9 staff', site: 'marigoldcafe.example', phone: '030 555 0119', renew: 0, fact: 'They bake croissants on a home oven and want to stop.', star: false,
+    deals: [['Small convection oven', 6800, 'talking', 40]], people: [['Esra Demir', 'Owner', 'ED']], files: [], have: [],
+    act: [A('meet', 'Sam V', -8, 'Visited at the café. Space for an oven of 60 cm wide at most.')] },
+  { id: 'oat', name: 'Oat & Ember', what: 'Bakery café, Delft', c: '#c7e2b1', stage: 'won', owner: 'NA', size: '1 shop, 12 staff', site: 'oatandember.example', phone: '015 555 0163', renew: 0, fact: 'Installed on 4 December. The first service visit is in March.', star: false,
+    deals: [['Deck oven, two decks', 27900, 'won', -10]], people: [['Lot Ember', 'Owner', 'LE']], files: [['delivery-note-oat.pdf', '90 kB, Fri 4 Dec']], have: [['Deck oven, two decks', 'since 4 December']],
+    act: [A('note', 'Noor A', -10, 'Installed. Lot sent a photo of the first loaves.')] },
+  { id: 'tafel', name: 'De Lange Tafel', what: 'Canteen for 400, Rotterdam', c: '#c9d6f4', stage: 'lead', owner: 'SV', size: '1 kitchen, 22 staff', site: 'langetafel.example', phone: '010 555 0131', renew: 0, fact: 'Nobody has talked to them yet. They asked for a call through the website.', star: false,
+    deals: [], people: [['Karin Smit', 'Head of kitchen', 'KS']], files: [], have: [], act: [A('note', 'Website', -2, 'Asked for a call about a combi oven for 400 lunches.')] },
+  { id: 'fennel', name: 'Fennel Rooms', what: 'Restaurant, The Hague', c: '#e2c6ee', stage: 'proposal', owner: 'MK', size: '1 restaurant, 14 staff', site: 'fennelrooms.example', phone: '070 555 0174', renew: 0, fact: 'They read the proposal and asked for a second visit in January.', star: false,
+    deals: [['Combi oven', 14200, 'proposal', 45]], people: [['Yusuf Aydin', 'Chef and owner', 'YA']], files: [['proposal-fennel.pdf', '1.0 MB, Wed 2 Dec']], have: [],
+    act: [A('email', 'Mila K', -5, 'Yusuf read the proposal and wants a second visit in January.')] }];
+let view = 'rec', cur = C[0], tab = 'act', sub = 'all', filter = 'all', dfilter = 'open', kind = 'call', note = '', saved = '', mobOpen = false;
+const byId = (id) => C.find((c) => c.id === id);
+const lastAct = (c) => c.act.reduce((m, a) => Math.max(m, a.d), -99);
+const needCall = (c) => c.stage !== 'won' && lastAct(c) <= -7;
+const logo = (c, cls = 'lg') => `<span class="${cls}" style="background: ${c.c}" aria-hidden="true">${c.name.split(' ').filter((w) => /^[A-Z]/.test(w)).slice(0, 2).map((w) => w[0]).join('')}</span>`;
+const stg = (k) => `<span class="stg" style="color: ${k === 'won' ? 'var(--accent)' : 'var(--ink)'}">${ic(ST_IC[k], 16)}${SN[k]}</span>`;
+const item = (lbl, svg, count, attrs, on) => `<button class="shell-item" type="button" data-shell-go ${attrs}${on ? ' aria-current="page"' : ''}>${svg}<span class="shell-lbl">${lbl}</span>${count != null ? `<span class="shell-count">${count}</span>` : ''}</button>`;
+function drawSide() {
+  const open = C.flatMap((c) => c.deals).filter((d) => d[2] !== 'won');
+  $('[data-bake=nav]').innerHTML = `<button class="shell-item" type="button" data-shell-group aria-controls="g-co" aria-expanded="true">${ic('<rect x="2.5" y="4" width="11" height="9.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5.5 4V2.5h5V4M2.5 8h11" stroke="currentColor" stroke-width="1.4" fill="none"/>', 20)}<span class="shell-lbl">Companies</span><span class="shell-chev"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></button>
+    <ul class="shell-sub" id="g-co">${[['all', 'All companies', C.length], ['mine', 'Mine', C.filter((c) => c.owner === ME).length], ['call', 'Need a call', C.filter(needCall).length]].map(([k, l, n]) => `<li>${item(l, '', n, `data-list="${k}"`, view === 'list' && filter === k)}</li>`).join('')}</ul>
+    <button class="shell-item" type="button" data-shell-group aria-controls="g-de" aria-expanded="true">${ic('<path d="M2 12.5l3.5-4 3 2.5L14 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M10.5 4H14v3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>', 20)}<span class="shell-lbl">Deals</span><span class="shell-chev"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></button>
+    <ul class="shell-sub" id="g-de">${[['open', 'Open deals', open.length], ['won', 'Won this quarter', C.flatMap((c) => c.deals).filter((d) => d[2] === 'won').length]].map(([k, l, n]) => `<li>${item(l, '', n, `data-deals="${k}"`, view === 'deals' && dfilter === k)}</li>`).join('')}</ul>`;
+  const st = C.filter((c) => c.star);
+  $('[data-bake=starred]').innerHTML = st.length ? `<ul class="shell-sub" style="margin: 0; padding: 0; border: 0">${st.map((c) => `<li>${item(esc(c.name), logo(c), null, `data-co="${c.id}"`, view === 'rec' && cur === c)}</li>`).join('')}</ul>` : '<p class="star-empty shell-lbl">Star a company to keep it here.</p>';
+}
+function crumbs() {
+  const a = (t, attr) => `<a href="#main" ${attr}>${t}</a><span aria-hidden="true">/</span>`;
+  $('[data-bake=crumbs]').innerHTML = view === 'rec' ? `${a('Companies', 'data-list="all"')}<span aria-current="page">${esc(cur.name)}</span>` : view === 'list' ? `${a('Companies', 'data-list="all"')}<span aria-current="page">${{ all: 'All companies', mine: 'Mine', call: 'Need a call' }[filter]}</span>` : `${a('Deals', 'data-deals="open"')}<span aria-current="page">${dfilter === 'open' ? 'Open deals' : 'Won this quarter'}</span>`;
+}
+function headline(c) { const l = c.act.filter((a) => a.d === lastAct(c))[0]; return `<b>${esc(c.fact)}</b> ${l ? `Last contact ${ago(l.d)}: ${esc(l.who)}, ${KIND[l.k][0].toLowerCase()}.` : 'No contact yet.'}`; }
+function tabsH() {
+  const c = cur, T = [['ov', 'Overview'], ['act', 'Activity', c.act.length], ['deals', 'Deals', c.deals.length], ['people', 'People', c.people.length], ['files', 'Files', c.files.length]];
+  return `<div class="shell-tabs" role="tablist" data-shell-tabs aria-label="About ${esc(c.name)}">${T.map(([k, l, n]) => `<button type="button" role="tab" id="t-${k}" aria-controls="p-${k}" aria-selected="${k === tab}" tabindex="${k === tab ? 0 : -1}">${l}${n != null ? ` <span class="c">${n}</span>` : ''}</button>`).join('')}</div>`;
+}
+function actH() {
+  const c = cur, list = c.act.filter((a) => sub === 'all' || a.k === sub).sort((a, b) => b.d - a.d);
+  const S = [['all', 'All', c.act.length], ...Object.entries(KIND).map(([k, v]) => [k, v[0] + 's', c.act.filter((a) => a.k === k).length])];
+  return `<form class="log" data-log><fieldset class="kinds"><legend class="sr-only">What happened</legend>${['call', 'email', 'note', 'meet'].map((k) => `<label><input type="radio" name="kind" value="${k}"${k === kind ? ' checked' : ''}>${ic(KIND[k][2], 16, ` style="color: ${KIND[k][1]}"`)}${KIND[k][0]}</label>`).join('')}</fieldset>
+    <label class="sr-only" for="lt">What was said or done</label><textarea id="lt" required placeholder="What was said, what happens next">${esc(note)}</textarea><div class="row"><small>Logged as you, ${when(0)}.</small><button class="btn go" type="submit">Log it</button></div></form>
+    <div class="shell-tabs is-sub" role="tablist" data-shell-tabs aria-label="Kind of activity">${S.map(([k, l, n]) => `<button type="button" role="tab" id="s-${k}" aria-controls="sp" aria-selected="${k === sub}" tabindex="${k === sub ? 0 : -1}">${l} <span class="c">${n}</span></button>`).join('')}</div>
+    <div id="sp" role="tabpanel" aria-labelledby="s-${sub}">${list.length ? `<ol class="tl">${list.map((a) => `<li${a.x ? ' class="new"' : ''}><span class="k" style="--kc: ${KIND[a.k][1]}">${ic(KIND[a.k][2])}</span><div><p class="meta"><b>${esc(a.who)}</b>, ${KIND[a.k][0].toLowerCase()}, ${when(a.d, a.tm)}</p><p>${esc(a.t)}</p></div></li>`).join('')}</ol>` : `<p class="none">No ${KIND[sub][0].toLowerCase()}s with ${esc(c.name)} yet.</p>`}</div>`;
+}
+function panels() {
+  const c = cur, open = c.deals.filter((d) => d[2] !== 'won'), sum = open.reduce((s, d) => s + d[1], 0);
+  const P = {
+    ov: `<div class="cards2"><section class="box"><h2>Open deals</h2><p class="big">${eur(sum)}</p><small>${open.length ? `${open.length} deal${open.length > 1 ? 's' : ''}, the first closes ${when(Math.min(...open.map((d) => d[3])))}` : 'Nothing open'}</small></section><section class="box"><h2>Next step</h2><p>${c.stage === 'won' ? 'Book the first service visit.' : c.stage === 'lead' ? 'Call them and find out what they bake.' : 'Call before the end of the week.'}</p><small>Owner: ${TEAM[c.owner][0]}${c.owner === ME ? ' (you)' : ''}</small></section><section class="box"><h2>What they have now</h2>${c.have.length ? `<ul>${c.have.map(([a, b]) => `<li>${esc(a)}<br><small>${esc(b)}</small></li>`).join('')}</ul>` : '<p><small>Nothing from us yet.</small></p>'}</section><section class="box"><h2>Who decides</h2><ul>${c.people.slice(0, 2).map(([n, r]) => `<li>${esc(n)}<br><small>${esc(r)}</small></li>`).join('')}</ul></section></div>`,
+    act: actH(),
+    deals: c.deals.length ? `<div class="tbl"><table><thead><tr><th>Deal</th><th>Stage</th><th class="n">Value</th><th class="hide">Closes</th></tr></thead><tbody>${c.deals.map(([n, v, s, d]) => `<tr><td>${esc(n)}</td><td>${stg(s)}</td><td class="n">${eur(v)}</td><td class="hide">${s === 'won' ? 'Closed ' : ''}${when(d)}</td></tr>`).join('')}</tbody></table></div>` : '<p class="none">No deals yet. They become one when they ask for a price.</p>',
+    people: `<ul class="people">${c.people.map(([n, r, i]) => `<li><span class="ini" style="background: ${c.c}">${i}</span><span><b>${esc(n)}</b><small>${esc(r)}</small><small>${esc(n.split(' ')[0].toLowerCase())}@${esc(c.site)}</small></span></li>`).join('')}</ul>`,
+    files: c.files.length ? `<ul class="files">${c.files.map(([n, m]) => `<li>${ic('<path d="M4 1.5h5.5L12.5 4.5v10h-8.5z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M9.5 1.5v3h3" fill="none" stroke="currentColor" stroke-width="1.4"/>', 22)}<span><b>${esc(n)}</b><small>${esc(m)}</small></span></li>`).join('')}</ul>` : '<p class="none">No files yet.</p>' };
+  return Object.entries(P).map(([k, h]) => `<div class="panel" id="p-${k}" role="tabpanel" aria-labelledby="t-${k}"${k === tab ? '' : ' hidden'}>${h}</div>`).join('');
+}
+function propsH(id) {
+  const c = cur;
+  return `<section class="props" aria-labelledby="${id}"><h2 id="${id}">Details</h2><dl>
+    <div><dt><label for="${id}-o">Owner</label></dt><dd><select id="${id}-o" data-prop="owner">${Object.entries(TEAM).map(([k, v]) => `<option value="${k}"${k === c.owner ? ' selected' : ''}>${v[0]}${k === ME ? ' (you)' : ''}</option>`).join('')}</select></dd></div>
+    <div><dt><label for="${id}-s">Stage</label></dt><dd><select id="${id}-s" data-prop="stage">${STAGES.map(([k, l]) => `<option value="${k}"${k === c.stage ? ' selected' : ''}>${l}</option>`).join('')}</select></dd></div>
+    <div><dt><label for="${id}-p">Phone</label></dt><dd><input id="${id}-p" data-prop="phone" value="${esc(c.phone)}" inputmode="tel" autocomplete="off"></dd></div>
+    <div><dt>Size</dt><dd>${esc(c.size)}</dd></div>
+    <div><dt>Website</dt><dd>${esc(c.site).replace(".", ".<wbr>")}</dd></div>
+    <div><dt>Customer since</dt><dd>${c.stage === 'won' ? 'December 2026' : 'Not yet'}</dd></div>
+  </dl><p class="saved" role="status">${saved}</p></section>`;
+}
+function rec() {
+  const c = cur, si = STAGES.findIndex(([k]) => k === c.stage);
+  return `<div class="rec"><div>
+    <div class="head">${logo(c, 'logo')}<div><h1 tabindex="-1">${esc(c.name)}</h1><p class="sub">${esc(c.what)}</p></div><div class="tools"><button class="btn starb" type="button" data-star aria-pressed="${c.star}">${ic('<path d="M8 1.8l1.9 3.9 4.3.6-3.1 3 .7 4.3L8 11.6l-3.8 2 .7-4.3-3.1-3 4.3-.6z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>')}${c.star ? 'Starred' : 'Star'}</button><button class="btn go" type="button" data-logcall>${ic(KIND.call[2])}Log a call</button></div></div>
+    <p class="now" data-now>${headline(c)}</p>
+    <ol class="path" aria-label="Stage">${STAGES.map(([k, l], i) => `<li class="${i < si ? 'past' : ''}"><button type="button" data-step="${k}"${i === si ? ' aria-current="step"' : ''}>${i < si ? ic('<path d="M3.5 8.2l3 3 6-6.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>', 14) : ''}${l}${i < si ? '<span class="sr-only">, done</span>' : ''}</button></li>`).join('')}</ol>
+    <p class="pathnote" role="status" data-pathnote></p>
+    <details class="mob-props"${mobOpen ? ' open' : ''}><summary>Details: owner, stage, phone</summary>${propsH('dm')}</details>
+    <div class="tabsbox">${tabsH()}${panels()}</div>
+  </div>${propsH('dw')}</div>`;
+}
+function list() {
+  const L = C.filter((c) => filter === 'all' || (filter === 'mine' ? c.owner === ME : needCall(c)));
+  return `<div class="list-h"><h1 tabindex="-1">Companies<span>: ${C.filter(needCall).length} need a call this week</span></h1></div>
+    <div class="filters" role="group" aria-label="Show">${[['all', 'All'], ['mine', 'Mine'], ['call', 'Need a call']].map(([k, l]) => `<button type="button" data-list="${k}" aria-pressed="${k === filter}">${l}</button>`).join('')}</div>
+    <div class="tbl"><table><thead><tr><th>Company</th><th>Stage</th><th class="hide">Owner</th><th class="hide">Last contact</th></tr></thead><tbody>${L.map((c) => `<tr><td><span class="cell">${logo(c)}<button class="lnk" type="button" data-co="${c.id}">${esc(c.name)}</button></span></td><td>${stg(c.stage)}</td><td class="hide">${TEAM[c.owner][0]}</td><td class="hide">${needCall(c) ? '<b style="color: var(--warm)">' : ''}${ago(lastAct(c))}${needCall(c) ? '</b>' : ''}</td></tr>`).join('')}</tbody></table></div>`;
+}
+function deals() {
+  const D = C.flatMap((c) => c.deals.map((d) => [c, ...d])).filter((d) => (dfilter === 'won') === (d[3] === 'won')).sort((a, b) => a[4] - b[4]);
+  const sum = D.reduce((s, d) => s + d[2], 0);
+  return `<div class="list-h"><h1 tabindex="-1">${dfilter === 'won' ? 'Won this quarter' : 'Open deals'}<span>: ${eur(sum)} in ${D.length}</span></h1></div>
+    <div class="tbl"><table><thead><tr><th>Deal</th><th>Stage</th><th class="n">Value</th><th class="hide">Closes</th></tr></thead><tbody>${D.map(([c, n, v, s, d]) => `<tr><td><span class="cell">${logo(c)}<span><button class="lnk" type="button" data-co="${c.id}">${esc(c.name)}</button><br><small style="color: var(--muted)">${esc(n)}</small></span></span></td><td>${stg(s)}</td><td class="n">${eur(v)}</td><td class="hide">${when(d)}</td></tr>`).join('')}</tbody></table></div>`;
+}
+function draw(focus) {
+  drawSide(); crumbs();
+  $('[data-bake=main]').innerHTML = (view === 'rec' ? rec() : view === 'list' ? list() : deals()) + '<p class="foot">Rapport, the oven seller and every company here are made up. A design for the skill; what you log stays in your browser.</p>';
+  if (focus) $(focus)?.focus();
+}
+const go = (v, f) => { view = v; draw(f); scrollTo(0, 0); };
+document.addEventListener('click', (e) => {
+  const co = e.target.closest('[data-co]'), li = e.target.closest('[data-list]'), de = e.target.closest('[data-deals]'), stb = e.target.closest('[data-step]');
+  if (co) { cur = byId(co.dataset.co); tab = 'act'; sub = 'all'; saved = ''; go('rec', 'h1'); }
+  if (li) { e.preventDefault(); filter = li.dataset.list; go('list', li.closest('.filters') ? `.filters [data-list="${filter}"]` : 'h1'); }
+  if (de) { e.preventDefault(); dfilter = de.dataset.deals; go('deals', 'h1'); }
+  if (e.target.closest('[data-star]')) { cur.star = !cur.star; draw('[data-star]'); }
+  if (e.target.closest('[data-logcall]')) { tab = 'act'; kind = 'call'; draw('#lt'); }
+  if (stb && stb.dataset.step !== cur.stage) { const from = cur.stage; cur.stage = stb.dataset.step; cur.act.push(A('note', 'You', 0, `Moved from ${SN[from]} to ${SN[cur.stage]}.`, 1)); draw(`[data-step="${cur.stage}"]`); $('[data-pathnote]').textContent = `Moved to ${SN[cur.stage]}. It is in the activity.`; }
+});
+document.addEventListener('shell:tab', (e) => { const id = e.detail.tab; if (id.startsWith('t-')) tab = id.slice(2); if (id.startsWith('s-')) { sub = id.slice(2); note = $('#lt')?.value || note; draw(`#${id}`); } });
+document.addEventListener('change', (e) => {
+  if (e.target.name === 'kind') kind = e.target.value;
+  const p = e.target.dataset.prop; if (!p) return;
+  const old = cur[p]; cur[p] = e.target.value;
+  saved = `Saved: ${{ owner: 'owner', stage: 'stage', phone: 'phone' }[p]} ${p === 'owner' ? `is now ${TEAM[cur[p]][0]}` : p === 'stage' ? `is now ${SN[cur[p]]}` : 'changed'}.`;
+  if (p === 'stage' && old !== cur.stage) cur.act.push(A('note', 'You', 0, `Moved from ${SN[old]} to ${SN[cur.stage]}.`, 1));
+  draw(`#${e.target.id}`);
+});
+document.addEventListener('toggle', (e) => { if (e.target.matches?.('.mob-props')) mobOpen = e.target.open; }, true);
+document.addEventListener('input', (e) => { if (e.target.id === 'lt') note = e.target.value; });
+document.addEventListener('submit', (e) => {
+  if (!e.target.matches('[data-log]')) return; e.preventDefault();
+  const t = $('#lt').value.trim(); if (!t) return;
+  cur.act.push(A(kind, 'You', 0, t, 1)); note = ''; sub = 'all';
+  const now = new Date(); cur.act[cur.act.length - 1].tm = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+  draw('#lt');
+});
+draw();
+tidy();
+</script>
+</body>
+</html>
