@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fieldset: the settings of a rowing club app</title>
+<meta name="description" content="The settings of a club app: an icon rail, a second navigation grouped into yours and the club's, a search that jumps to any setting, ticks and switches that save at once, text fields that wait in an unsaved-changes bar, members with roles and invites on subtabs, API keys you show, copy and revoke, a danger zone that asks you to type the name, and on phones a list that opens each section as a page. A design from the skill; the club and its members do not exist.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Radio+Canada+Big:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="../../kit/base.css">
+<link rel="stylesheet" href="../../kit/shell.css">
+<style>
+:root {
+  --paper: #eef1f6; --card: #ffffff; --raised: #f4f6fa; --ink: #16213a; --muted: #55607a; --line: #dbe1eb;
+  --accent: #2348c9; --on-accent: #fff; --focus: #2348c9; --bad: #b42318; --ok: #17704a; --club: #e0673a;
+  --rail: #14213d; --rail-ink: #eef2fa; --rail-muted: #aab6cf;
+  --font-display: "Radio Canada Big", system-ui, sans-serif; --font-body: "Radio Canada Big", system-ui, sans-serif;
+  --display-weight: 600; --display-tracking: -.015em; --display-leading: 1.15; --text-body: .9375rem;
+  --side-bg: var(--rail); --side-ink: var(--rail-ink); --side-muted: var(--rail-muted); --side-hover: #ffffff14; --side-active: #ffffff24; --side-line: #ffffff1f; --rail-w: 76px; --side-w: 232px;
+}
+body { background: var(--paper); color: var(--ink); }
+.shell-side .shell-item:focus-visible, .shell-side .shell-fold:focus-visible { outline-color: #ffd479; }
+.mark { flex: none; display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 11px; background: var(--club); color: #fff; font-size: .75rem; font-weight: 700; letter-spacing: .02em; }
+.club { font-weight: 600; font-size: .9375rem; }
+.me { flex: none; display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--mecol, #f3c9a5); color: #16213a; font-size: .75rem; font-weight: 700; }
+
+.shell-bar { background: var(--card); border-bottom-color: var(--line); gap: 10px; }
+.where { display: flex; align-items: center; gap: 8px; min-width: 0; font-size: .9375rem; color: var(--muted); }
+.where b { color: var(--ink); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.back { display: none; align-items: center; gap: 4px; min-height: 44px; padding: 0 10px 0 4px; border: 0; border-radius: 10px; background: none; color: var(--accent); font-weight: 600; }
+.back:hover { background: var(--raised); }
+
+.set { display: grid; grid-template-columns: 252px minmax(0, 1fr); flex: 1; }
+.setnav { position: sticky; top: var(--bar-h); align-self: start; height: calc(100svh - var(--bar-h)); overflow-y: auto; padding: 18px 14px 24px; border-right: 1px solid var(--line); background: var(--card); }
+.setnav > h2 { padding: 0 8px 12px; font-size: 1.25rem; }
+.find { position: relative; margin-bottom: 14px; }
+.find svg { position: absolute; left: 12px; top: 50%; translate: 0 -50%; color: var(--muted); pointer-events: none; }
+.find input { width: 100%; min-height: 42px; padding: 0 12px 0 36px; border: 1px solid var(--line); border-radius: 10px; background: var(--raised); font-size: .9375rem; }
+.find input:focus { outline: 2px solid var(--focus); outline-offset: 1px; background: var(--card); }
+.sg { padding: 12px 10px 6px; font-size: .8125rem; font-weight: 600; color: var(--muted); }
+.sn { display: flex; align-items: center; gap: 11px; min-height: 42px; padding: 0 10px; border-radius: 10px; color: var(--ink); text-decoration: none; font-weight: 500; }
+.sn:hover { background: var(--raised); }
+.sn[aria-current="page"] { background: #e4eafb; color: #1a3699; font-weight: 600; }
+.sn > svg { flex: none; color: var(--muted); } .sn[aria-current="page"] > svg { color: currentColor; }
+.sn > span:not(.chev) { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.sn small { display: none; color: var(--muted); font-weight: 400; font-size: .8125rem; }
+.sn .chev { display: none; margin-left: auto; color: var(--muted); }
+.sn.bad, .sn.bad > svg { color: var(--bad); }
+.sn.bad[aria-current="page"] { background: #fbe9e7; }
+.res .sn small { display: block; }
+.res mark { background: #ffe28a; color: inherit; border-radius: 3px; }
+.none { padding: 10px; color: var(--muted); font-size: .9375rem; }
+
+.setmain { min-width: 0; padding: 30px clamp(16px, 3.4vw, 48px) 40px; }
+.col { max-width: 820px; }
+.sh h1 { font-size: 1.75rem; } .sh h1:focus { outline: none; }
+.sh p { margin-top: 4px; color: var(--muted); }
+.say { margin: 22px 0 26px; font-family: var(--font-display); font-size: clamp(1.75rem, 3.4vw, 2.625rem); line-height: 1.15; letter-spacing: -.02em; font-weight: 500; max-width: 24ch; }
+.say b { font-weight: 700; color: var(--accent); }
+.pre { display: flex; flex-wrap: wrap; gap: 8px; margin: -8px 0 6px; }
+.pre .btn[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+.say small { display: block; margin-top: 12px; font-size: 1rem; font-weight: 400; letter-spacing: 0; color: var(--muted); max-width: 52ch; }
+.gone { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: 18px 0 0; padding: 12px 14px; border: 1px solid #f0b6ae; border-radius: 12px; background: #fdf0ee; color: #7a1c12; max-width: none; }
+.grp { margin-top: 22px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
+.gh { padding: 16px 20px 14px; border-bottom: 1px solid var(--line); }
+.gh h2 { font-size: 1.0625rem; } .gh p { margin-top: 2px; color: var(--muted); font-size: .875rem; }
+.row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 20rem); gap: 8px 28px; align-items: center; padding: 14px 20px; }
+.row + .row { border-top: 1px solid var(--line); }
+.row .lbl { font-weight: 500; } .row .hint { display: block; color: var(--muted); font-size: .875rem; font-weight: 400; }
+.row.wide { grid-template-columns: minmax(0, 1fr) auto; }
+.row.top, .row.wide:has(.quiet:not([hidden]), .url) { align-items: start; }
+.flash { animation: flash 1.6s ease-out; }
+@keyframes flash { 0%, 40% { background: #fff3c4; } 100% { background: transparent; } }
+.inp { width: 100%; min-height: 44px; padding: 8px 12px; border: 1px solid #c5cedd; border-radius: 10px; background: var(--card); }
+textarea.inp { min-height: 96px; resize: vertical; line-height: 1.45; }
+.inp:focus { outline: 2px solid var(--focus); outline-offset: 1px; border-color: var(--focus); }
+.inp[aria-invalid="true"] { border-color: var(--bad); }
+.err { margin-top: 6px; color: var(--bad); font-size: .875rem; }
+.inl { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.inl .inp { width: auto; }
+.num { width: 5.5rem !important; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; padding: 0 14px; border: 1px solid #c5cedd; border-radius: 10px; background: var(--card); color: var(--ink); font-weight: 500; font-size: .9375rem; white-space: nowrap; }
+.btn:hover { background: var(--raised); }
+.btn.go { background: var(--accent); border-color: var(--accent); color: #fff; } .btn.go:hover { background: #1b3aa6; }
+.btn.bad { background: var(--bad); border-color: var(--bad); color: #fff; } .btn.bad:hover { background: #911b12; }
+.btn.line-bad { color: var(--bad); border-color: #e7a59c; }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.lnk { min-height: 40px; padding: 0 8px; border: 0; border-radius: 8px; background: none; color: var(--accent); font-weight: 600; font-size: .9375rem; }
+.lnk:hover { background: var(--raised); }
+
+.sw { flex: none; position: relative; width: 56px; height: 44px; padding: 0; border: 0; background: none; justify-self: end; }
+.sw::before { content: ""; position: absolute; left: 6px; top: 9px; width: 44px; height: 26px; border-radius: 13px; background: #b8c1d1; transition: background .15s; }
+.sw i { position: absolute; left: 9px; top: 12px; width: 20px; height: 20px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgb(0 0 0 / .25); transition: translate .15s; }
+.sw[aria-checked="true"]::before { background: var(--accent); }
+.sw[aria-checked="true"] i { translate: 18px 0; }
+.sw:focus-visible { outline-offset: -2px; border-radius: 14px; }
+
+.mxw { overflow-x: auto; }
+.mx, .mt, .it { font-variant-numeric: normal; }
+.mx { width: 100%; }
+.mx th, .mx td { padding: 4px 10px; border-top: 1px solid var(--line); text-align: center; }
+.mx thead th { border-top: 0; padding: 12px 10px 8px; font-size: .8125rem; font-weight: 600; color: var(--muted); }
+.mx th[scope="row"] { text-align: left; padding: 10px 10px 10px 20px; font-weight: 500; }
+.mx th[scope="row"] small { display: block; color: var(--muted); font-weight: 400; font-size: .8125rem; }
+.mx .n { text-align: right; padding-right: 20px; color: var(--muted); font-size: .875rem; white-space: nowrap; }
+.mx thead .n { color: var(--muted); }
+.ck { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 10px; cursor: pointer; }
+.ck:hover { background: var(--raised); }
+.ck input { width: 24px; height: 24px; margin: 0; accent-color: var(--accent); cursor: pointer; }
+.inapp { color: var(--muted); } .inapp svg { margin: 0 auto; }
+.quiet { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 10px; font-size: .9375rem; }
+.quiet select { width: auto; min-height: 40px; }
+
+.who { display: flex; align-items: center; gap: 16px; padding: 16px 20px; border-bottom: 1px solid var(--line); }
+.big { display: inline-grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: var(--mecol, #f3c9a5); font-size: 1.375rem; font-weight: 700; color: #16213a; }
+.swat { display: flex; flex-wrap: wrap; gap: 4px; border: 0; padding: 0; margin: 0; }
+.swat label { position: relative; display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; cursor: pointer; }
+.swat label i { width: 30px; height: 30px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgb(0 0 0 / .12); }
+.swat input { position: absolute; opacity: 0; width: 44px; height: 44px; margin: 0; cursor: pointer; }
+.swat input:checked + i { box-shadow: 0 0 0 2px var(--card), 0 0 0 4px var(--ink); }
+.swat input:focus-visible + i { outline: 3px solid var(--focus); outline-offset: 5px; }
+.seg { justify-self: start; width: max-content; display: inline-flex; gap: 2px; padding: 3px; margin: 0; border: 1px solid #c5cedd; border-radius: 12px; background: var(--raised); }
+.seg label { position: relative; display: inline-grid; place-items: center; min-height: 38px; padding: 0 14px; border-radius: 9px; font-size: .9375rem; font-weight: 500; cursor: pointer; }
+.seg input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.seg label:has(input:checked) { background: var(--card); box-shadow: 0 1px 3px rgb(22 33 58 / .18); font-weight: 600; }
+.seg label:has(input:focus-visible) { outline: 3px solid var(--focus); outline-offset: 1px; }
+
+.devs li { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 12px 20px; }
+.devs li + li { border-top: 1px solid var(--line); }
+.devs .ico { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; background: var(--raised); color: var(--muted); }
+.devs small { display: block; color: var(--muted); font-size: .875rem; }
+.here { display: inline-flex; align-items: center; gap: 6px; color: var(--ok); font-size: .875rem; font-weight: 600; }
+.here::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.gf { display: flex; justify-content: flex-end; padding: 12px 20px; border-top: 1px solid var(--line); }
+
+.invite { display: grid; grid-template-columns: minmax(0, 1fr) 10rem auto; gap: 10px; padding: 16px 20px; border-bottom: 1px solid var(--line); }
+.invite .err { grid-column: 1 / -1; margin: 0; }
+.tabsrow { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 12px 20px 0; }
+.tabsrow .find { margin: 0 0 0 auto; width: min(16rem, 100%); }
+.shell-tabs.is-sub [role="tab"] { color: var(--muted); }
+.shell-tabs.is-sub [role="tab"][aria-selected="true"] { background: #e4eafb; color: #1a3699; }
+.shell-tabs .c { min-width: 22px; padding: 0 7px; border-radius: 999px; background: #ffffffb3; font-size: .75rem; }
+.roles { padding: 8px 20px 0; color: var(--muted); font-size: .875rem; }
+.mt { width: 100%; margin-top: 8px; }
+.mt th { padding: 8px 10px; font-size: .8125rem; font-weight: 600; color: var(--muted); text-align: left; }
+.mt th:first-child, .mt td:first-child { padding-left: 20px; } .mt th:last-child, .mt td:last-child { padding-right: 20px; text-align: right; }
+.mt td { padding: 8px 10px; border-top: 1px solid var(--line); }
+.nm { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.nm .me { width: 34px; height: 34px; }
+.nm small { display: block; color: var(--muted); font-size: .8125rem; overflow: hidden; text-overflow: ellipsis; }
+.mt select { min-height: 40px; width: 8.5rem; }
+.own { color: var(--muted); font-size: .875rem; }
+.seen { color: var(--muted); font-size: .875rem; white-space: nowrap; }
+.empty { padding: 18px 20px; color: var(--muted); }
+
+.plan { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 18px; padding: 20px; border-bottom: 1px solid var(--line); }
+.plan h3 { font-size: 1.375rem; } .plan .price { font-size: 1.375rem; font-weight: 600; text-align: right; } .plan .price small { display: block; font-size: .875rem; color: var(--muted); font-weight: 400; }
+.seats { grid-column: 1 / -1; }
+.bar { height: 10px; margin-top: 8px; border-radius: 5px; background: var(--raised); box-shadow: inset 0 0 0 1px var(--line); overflow: hidden; }
+.bar i { display: block; height: 100%; border-radius: 5px; background: var(--accent); }
+.it { width: 100%; }
+.it td, .it th { padding: 10px; border-top: 1px solid var(--line); text-align: left; }
+.it th { border-top: 0; font-size: .8125rem; font-weight: 600; color: var(--muted); }
+.it td:first-child, .it th:first-child { padding-left: 20px; } .it .n { text-align: right; padding-right: 20px; }
+.paid { display: inline-flex; align-items: center; gap: 6px; color: var(--ok); font-size: .875rem; font-weight: 600; }
+
+.url { display: flex; gap: 8px; }
+.url .inp { font-size: .875rem; color: var(--muted); background: var(--raised); }
+.keys li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 16px; align-items: center; padding: 14px 20px; }
+.keys li + li { border-top: 1px solid var(--line); }
+.keys code { display: block; margin-top: 2px; font: 500 .875rem/1.4 ui-monospace, "SF Mono", Menlo, Consolas, monospace; word-break: break-all; }
+.keys small { display: block; color: var(--muted); font-size: .8125rem; }
+.keys .acts { display: flex; gap: 6px; }
+.fresh { margin: 0 20px 16px; padding: 14px 16px; border-radius: 12px; background: #e9f6ef; border: 1px solid #a7d8bd; }
+.fresh p { font-size: .9375rem; } .fresh .url { margin-top: 8px; } .fresh .inp { color: var(--ink); background: #fff; font: 500 .875rem ui-monospace, Menlo, Consolas, monospace; }
+.mk { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; padding: 16px 20px; border-top: 1px solid var(--line); }
+.mk .err, .mk .lbl { grid-column: 1 / -1; margin: 0; }
+
+.grp.danger { border-color: #e7a59c; }
+.grp.danger .gh { border-bottom-color: #f3cfca; } .grp.danger .gh h2 { color: var(--bad); }
+.grp.danger .row + .row { border-top-color: #f3cfca; }
+
+.unsaved { position: sticky; bottom: 14px; z-index: 15; display: flex; align-items: center; gap: 10px; margin-top: 22px; padding: 10px 10px 10px 18px; border-radius: 14px; background: var(--rail); color: var(--rail-ink); box-shadow: 0 14px 34px -14px rgb(20 33 61 / .6); }
+.unsaved p { flex: 1; min-width: 0; font-size: .9375rem; } .unsaved p span { display: block; color: var(--rail-muted); font-size: .8125rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.unsaved .btn { border-color: #ffffff38; background: transparent; color: #fff; }
+.unsaved .btn:hover { background: #ffffff1a; }
+.unsaved .btn.go { background: #fff; color: var(--rail); border-color: #fff; }
+.unsaved :focus-visible { outline-color: #ffd479; }
+.toast { position: fixed; left: 50%; bottom: 22px; z-index: 60; display: flex; align-items: center; gap: 10px; max-width: min(34rem, calc(100vw - 24px)); padding: 10px 12px 10px 16px; border-radius: 12px; background: #0d1629; color: #fff; font-size: .9375rem; translate: -50% 0; box-shadow: 0 12px 30px -12px rgb(0 0 0 / .5); }
+.toast:not(.on) { visibility: hidden; }
+.toast svg { flex: none; color: #8fe0b5; }
+.toast button { min-height: 36px; padding: 0 10px; border: 0; border-radius: 8px; background: #ffffff1f; color: #fff; font-weight: 600; }
+.toast button:focus-visible { outline-color: #ffd479; }
+body:has(.unsaved:not([hidden])) .toast { bottom: 96px; }
+
+dialog { width: min(30rem, calc(100vw - 24px)); padding: 22px; border: 0; border-radius: 16px; background: var(--card); color: var(--ink); box-shadow: 0 30px 60px -20px rgb(0 0 0 / .5); }
+dialog::backdrop { background: rgb(13 22 41 / .55); }
+dialog h2 { font-size: 1.25rem; } dialog p { margin-top: 8px; color: var(--muted); }
+dialog ul { margin-top: 10px; padding-left: 1.1em; list-style: disc; color: var(--ink); } dialog li + li { margin-top: 4px; }
+dialog label { display: block; margin-top: 16px; font-weight: 500; }
+dialog .inp { margin-top: 6px; }
+.dacts { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; margin-top: 20px; }
+
+.foot { padding: 18px clamp(16px, 3.4vw, 48px) 26px; color: var(--muted); font-size: .8125rem; border-top: 1px solid var(--line); max-width: none; }
+
+@media (max-width: 1080px) { .row { grid-template-columns: minmax(0, 1fr); } .row .sw { justify-self: start; } .row.wide { grid-template-columns: minmax(0, 1fr) auto; } .row.wide .sw { justify-self: end; } }
+@media (max-width: 900px) {
+  :root { --side-w: 260px; }
+  .shell-side .club { display: inline; }
+  .set { grid-template-columns: 220px minmax(0, 1fr); }
+}
+@media (max-width: 760px) {
+  .set { grid-template-columns: minmax(0, 1fr); }
+  .setnav { position: static; height: auto; border-right: 0; background: transparent; padding: 18px 14px 8px; }
+  .setnav > h2 { font-size: 1.75rem; padding: 0 6px 14px; }
+  .set[data-at="list"] .setmain, .set[data-at="page"] .setnav { display: none; }
+  .set[data-at="page"] ~ .foot { display: none; }
+  .shell-bar:has(~ .set[data-at="page"]) .back { display: inline-flex; }
+  .shell-bar:has(~ .set[data-at="list"]) .where :is(i, b) { display: none; }
+  .shell-bar:has(~ .set[data-at="page"]) .where span, .shell-bar:has(~ .set[data-at="page"]) .where i { display: none; }
+  .sg { padding: 16px 8px 8px; }
+  .navl ul { border: 1px solid var(--line); border-radius: 14px; background: var(--card); overflow: hidden; }
+  .navl li + li { border-top: 1px solid var(--line); }
+  .sn { min-height: 60px; padding: 8px 14px; border-radius: 0; }
+  .sn[aria-current="page"] { background: transparent; color: var(--ink); font-weight: 500; }
+  .sn[aria-current="page"] > svg { color: var(--muted); }
+  .sn small, .sn .chev { display: block; }
+  .setmain { padding: 20px 14px 32px; }
+  .say { margin: 16px 0 20px; }
+  .gh, .row, .who, .devs li, .keys li, .invite, .plan, .mk, .gf { padding-inline: 14px; }
+  .mx th[scope="row"] { padding-left: 14px; } .mx .n { padding-right: 14px; } .mx .inapp, .mx .ia { display: none; }
+  .mx th, .mx td { padding-inline: 2px; }
+  .invite { grid-template-columns: minmax(0, 1fr) auto; } .invite #inv-mail { grid-column: 1 / -1; } .invite select { width: 100%; }
+  .tabsrow { padding-inline: 14px; } .tabsrow .find { margin: 0; width: 100%; }
+  .mt thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .mt tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "name rm" "role seen"; gap: 8px; padding: 12px 14px; border-top: 1px solid var(--line); }
+  .mt.inv tr { grid-template-areas: "name name" "role seen" "rm rm"; }
+  .mt td:nth-child(1) { grid-area: name; } .mt td:nth-child(2) { grid-area: role; } .mt td:nth-child(3) { grid-area: seen; } .mt td:nth-child(4) { grid-area: rm; align-self: start; }
+  .mt.inv td:nth-child(4) { margin-left: -8px; }
+  .mt td { padding: 0 !important; border: 0; text-align: left !important; }
+  .mt .seen { align-self: center; }
+  .mt select { width: 100%; min-height: 44px; }
+  .keys li, .mk { grid-template-columns: minmax(0, 1fr); } .keys .acts { flex-wrap: wrap; }
+  .fresh { margin-inline: 14px; }
+  .btn, .lnk, .find input { min-height: 44px; }
+  .unsaved { bottom: 10px; flex-wrap: wrap; } .unsaved p { flex-basis: 100%; } .unsaved .btn { flex: 1; }
+  .it .hide { display: none; }
+  .foot { padding-inline: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { .sw::before, .sw i { transition: none; } .flash { animation: none; outline: 2px solid #f2c94c; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the settings</a>
+<div class="shell" data-shell="fieldset" data-collapsed>
+  <aside class="shell-side" id="side" aria-label="Fieldset">
+    <div class="shell-head">
+      <span class="mark" aria-hidden="true" data-bake="mark"><!--bake:mark-->KRC<!--/bake:mark--></span><span class="shell-lbl club" data-bake="clubname"><!--bake:clubname-->Keelbrook Rowing Club<!--/bake:clubname--></span>
+      <button class="shell-fold" type="button" data-shell-fold aria-controls="side" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="3.5" width="15" height="13" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 4v12M13.5 8l-2 2 2 2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Show the labels</span></button>
+    </div>
+    <nav class="shell-nav" aria-label="Fieldset">
+      <button class="shell-item" type="button" data-elsewhere><svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 7L8 2.5 13.5 7v6.5h-4v-4h-3v4h-4z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg><span class="shell-lbl">Today</span></button>
+      <button class="shell-item" type="button" data-elsewhere><svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><span class="shell-lbl">Sessions</span></button>
+      <button class="shell-item" type="button" data-elsewhere><svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 9.5c2 2.5 11 2.5 13 0M3 9.5L8 4l5 5.5M8 4v5.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="shell-lbl">Boats</span></button>
+      <button class="shell-item" type="button" data-elsewhere><svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><circle cx="6" cy="5.5" r="2.3" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="11.5" cy="6.5" r="1.8" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M1.8 13.5c.5-2.5 2.1-3.7 4.2-3.7s3.7 1.2 4.2 3.7M10.5 10c1.8-.2 3.2.9 3.7 3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><span class="shell-lbl">Crews</span></button>
+      <button class="shell-item" type="button" data-elsewhere><svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.5h11v7.5h-6l-3 2.5V11h-2z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg><span class="shell-lbl">Messages</span></button>
+    </nav>
+    <div class="shell-foot">
+      <a class="shell-item" href="./" aria-current="page" data-home><svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="2.2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 1.5v2M8 12.5v2M1.5 8h2M12.5 8h2M3.4 3.4l1.4 1.4M11.2 11.2l1.4 1.4M3.4 12.6l1.4-1.4M11.2 4.8l1.4-1.4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><span class="shell-lbl">Settings</span></a>
+      <button class="shell-item" type="button" data-go-sec="profile"><span class="me" aria-hidden="true" data-bake="ini"><!--bake:ini-->MV<!--/bake:ini--></span><span class="shell-lbl">Your profile</span></button>
+    </div>
+  </aside>
+  <div class="shell-scrim" data-shell-close hidden></div>
+  <div class="shell-work">
+    <header class="shell-bar">
+      <button class="shell-menu" type="button" data-shell-open aria-controls="side" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M4 6h14M4 11h14M4 16h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="sr-only">Open the club menu</span></button>
+      <button class="back" type="button" data-back><svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5L5.5 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>All settings</button>
+      <p class="where" data-bake="where"><!--bake:where--><span>Settings</span><i aria-hidden="true">/</i><b>Notifications</b><!--/bake:where--></p>
+    </header>
+    <div class="set" data-at="list">
+      <nav class="setnav" aria-labelledby="sn-h">
+        <h2 id="sn-h">Settings</h2>
+        <div class="find"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><label class="sr-only" for="find">Find a setting</label><input id="find" type="search" placeholder="Find a setting" autocomplete="off" aria-controls="navl"></div>
+        <div class="navl" id="navl" data-bake="nav"><!--bake:nav--><p class="sg" id="sg-you">You</p><ul aria-labelledby="sg-you"><li><a class="sn" href="#profile" data-sec="profile"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5.5" r="2.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></circle><path d="M2.5 14c.7-3 2.8-4.5 5.5-4.5s4.8 1.5 5.5 4.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>Profile<small>Mara Veldkamp, club secretary</small></span><span class="chev" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></a></li><li><a class="sn" href="#notifications" data-sec="notifications" aria-current="page"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 11V7a4 4 0 018 0v4l1.5 1.5h-11zM6.5 14h3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>Notifications<small>About 4 emails and 27 phone alerts a week</small></span><span class="chev" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></a></li><li><a class="sn" href="#security" data-sec="security"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></rect><path d="M5.5 7V5a2.5 2.5 0 015 0v2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>Security<small>Two-step sign-in on, 4 devices</small></span><span class="chev" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></a></li></ul><p class="sg" id="sg-club">Keelbrook Rowing Club</p><ul aria-labelledby="sg-club"><li><a class="sn" href="#general" data-sec="general"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13.5V3l4 1.5L11 3l2 .8v10.4M3 8.5l4 1.5 4-1.5 2 .8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>General<small>Amsterdam (CET), weeks start on Monday</small></span><span class="chev" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></a></li><li><a class="sn" href="#members" data-sec="members"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><circle cx="6" cy="5.5" r="2.3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></circle><circle cx="11.5" cy="6.5" r="1.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></circle><path d="M1.8 13.5c.5-2.5 2.1-3.7 4.2-3.7s3.7 1.2 4.2 3.7M10.5 10c1.8-.2 3.2.9 3.7 3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>Members<small>10 members, 2 invites open</small></span><span class="chev" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></a></li><li><a class="sn" href="#billing" data-sec="billing"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.8" y="3.5" width="12.4" height="9" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></rect><path d="M1.8 6.5h12.4M4.5 10h2.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>Billing<small>Club plan, €24 a month</small></span><span class="chev" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></a></li><li><a class="sn" href="#keys" data-sec="keys"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><circle cx="5" cy="10.5" r="2.7" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></circle><path d="M7 8.5L13 2.5M11 4.5l1.5 1.5M9.5 6l1.2 1.2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>Integrations<small>2 API keys, calendar feed on</small></span><span class="chev" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></a></li><li><a class="sn bad" href="#danger" data-sec="danger"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.8l6.3 11.4H1.7z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M8 6.2v3.2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="8" cy="11.4" r=".5" fill="currentColor"></circle></svg><span>Danger zone<small>Export, or delete the club</small></span><span class="chev" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></a></li></ul><!--/bake:nav--></div>
+      </nav>
+      <main class="setmain" id="main" tabindex="-1"><div class="col"><div data-bake="main"><!--bake:main--><div class="sh"><h1 id="h1" tabindex="-1">Notifications</h1><p>What reaches you, and how. Everything also shows in the app.</p></div><p class="say" id="say">About <b>4 emails</b> and <b>27 phone alerts</b> a week.<small>Crew messages make 20 of the 27 alerts; between 22:00 and 07:00 they wait until morning.</small></p><div class="pre" role="group" aria-label="Start from"><button class="btn" type="button" data-pre="urgent" aria-pressed="false">Only what is urgent</button><button class="btn" type="button" data-pre="usual" aria-pressed="true">The usual</button><button class="btn" type="button" data-pre="all" aria-pressed="false">Everything</button></div><section class="grp" aria-labelledby="g-mx"><div class="gh"><h2 id="g-mx">By email and on your phone</h2><p>Ticks save as you go. The last column says how often it happens in an ordinary week.</p></div><div class="mxw"><table class="mx" id="mx" tabindex="-1"><thead><tr><th scope="col"><span class="sr-only">When</span></th><th scope="col">Email</th><th scope="col">Phone</th><th scope="col" class="ia">In the app</th><th scope="col" class="n">A week</th></tr></thead><tbody><tr><th scope="row">A session I signed up for changes<small>Never held back for the digest</small></th><td><label class="ck"><input type="checkbox" data-n="sess.email" checked=""><span class="sr-only">Email: a session i signed up for changes</span></label></td><td><label class="ck"><input type="checkbox" data-n="sess.phone" checked=""><span class="sr-only">Phone: a session i signed up for changes</span></label></td><td class="inapp"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.2l3 3 6-6.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="sr-only">Always</span></td><td class="n">2</td></tr><tr><th scope="row">Someone books a boat I look after</th><td><label class="ck"><input type="checkbox" data-n="boat.email"><span class="sr-only">Email: someone books a boat i look after</span></label></td><td><label class="ck"><input type="checkbox" data-n="boat.phone" checked=""><span class="sr-only">Phone: someone books a boat i look after</span></label></td><td class="inapp"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.2l3 3 6-6.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="sr-only">Always</span></td><td class="n">5</td></tr><tr><th scope="row">New messages in my crews</th><td><label class="ck"><input type="checkbox" data-n="crew.email"><span class="sr-only">Email: new messages in my crews</span></label></td><td><label class="ck"><input type="checkbox" data-n="crew.phone" checked=""><span class="sr-only">Phone: new messages in my crews</span></label></td><td class="inapp"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.2l3 3 6-6.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="sr-only">Always</span></td><td class="n">20</td></tr><tr><th scope="row">A new member joins</th><td><label class="ck"><input type="checkbox" data-n="join.email" checked=""><span class="sr-only">Email: a new member joins</span></label></td><td><label class="ck"><input type="checkbox" data-n="join.phone"><span class="sr-only">Phone: a new member joins</span></label></td><td class="inapp"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.2l3 3 6-6.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="sr-only">Always</span></td><td class="n">1</td></tr><tr><th scope="row">Race results are in</th><td><label class="ck"><input type="checkbox" data-n="res.email" checked=""><span class="sr-only">Email: race results are in</span></label></td><td><label class="ck"><input type="checkbox" data-n="res.phone"><span class="sr-only">Phone: race results are in</span></label></td><td class="inapp"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.2l3 3 6-6.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="sr-only">Always</span></td><td class="n">every 2 weeks</td></tr><tr><th scope="row">An invoice is due<small>Never held back for the digest</small></th><td><label class="ck"><input type="checkbox" data-n="inv.email" checked=""><span class="sr-only">Email: an invoice is due</span></label></td><td><label class="ck"><input type="checkbox" data-n="inv.phone"><span class="sr-only">Phone: an invoice is due</span></label></td><td class="inapp"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.2l3 3 6-6.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="sr-only">Always</span></td><td class="n">monthly</td></tr></tbody></table></div></section><section class="grp" aria-labelledby="g-when"><div class="gh"><h2 id="g-when">When they come</h2></div><div class="row wide"><div><span class="lbl" id="l-quiet">Hold phone alerts at night</span><span class="hint" id="d-quiet">They arrive together in the morning.</span><div class="quiet"><label for="q-from">From</label><select class="inp" id="q-from" data-q="from"><option>20:00</option><option>21:00</option><option selected="">22:00</option><option>23:00</option></select><label for="q-to">until</label><select class="inp" id="q-to" data-q="to"><option>06:00</option><option selected="">07:00</option><option>08:00</option><option>09:00</option></select></div></div><button class="sw" type="button" role="switch" data-sw="quiet" aria-checked="true" aria-labelledby="l-quiet" aria-describedby="d-quiet"><i></i></button></div><div class="row wide"><div><span class="lbl" id="l-digest">Put the rest in one email on Monday</span><span class="hint" id="d-digest">Session changes and invoices still come at once.</span></div><button class="sw" type="button" role="switch" data-sw="digest" aria-checked="false" aria-labelledby="l-digest" aria-describedby="d-digest"><i></i></button></div></section><!--/bake:main--></div>
+        <div class="unsaved" id="unsaved" role="region" aria-label="Unsaved changes" hidden><p><b id="ucount"></b><span id="ulist"></span></p><button class="btn" type="button" data-discard>Discard</button><button class="btn go" type="button" data-save>Save changes</button></div>
+      </div></main>
+    </div>
+    <p class="foot">Fieldset, Keelbrook Rowing Club and its members are made up. A design for the skill; what you change stays in this tab.</p>
+  </div>
+</div>
+<div class="toast" role="status"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.2l3 3 6-6.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="tmsg"></span><button type="button" id="tundo" hidden>Undo</button></div>
+<dialog id="leave" aria-labelledby="lv-h">
+  <h2 id="lv-h">Leave with unsaved changes?</h2>
+  <p id="lv-p">Your changes are not saved yet.</p>
+  <div class="dacts"><button class="btn" type="button" data-lv="stay" autofocus>Keep editing</button><button class="btn" type="button" data-lv="drop">Discard them</button><button class="btn go" type="button" data-lv="save">Save and go</button></div>
+</dialog>
+<dialog id="del" aria-labelledby="del-h">
+  <form method="dialog">
+    <h2 id="del-h">Delete Keelbrook Rowing Club?</h2>
+    <p>After 14 days this is gone for good:</p>
+    <ul id="del-what"><li>10 members lose access to Fieldset</li><li>412 boat bookings and 38 race results</li><li>2 API keys stop working at once</li></ul>
+    <p>Invoices stay with us for seven years, because the law asks for it.</p>
+    <label for="del-in">Type <b>keelbrook</b> to confirm</label>
+    <input class="inp" id="del-in" autocomplete="off" spellcheck="false" aria-describedby="del-h">
+    <div class="dacts"><button class="btn" value="keep" autofocus>Keep the club</button><button class="btn bad" id="del-go" value="del" disabled>Delete the club</button></div>
+  </form>
+</dialog>
+<script type="module">
+import { tidy } from '../../kit/shell.js';
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const ic = (d, w = 20) => `<svg width="${w}" height="${w}" viewBox="0 0 16 16" aria-hidden="true">${d}</svg>`;
+const S = 'fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"';
+const TICK = ic(`<path d="M3.5 8.2l3 3 6-6.4" ${S.replace('1.4', '1.8')}/>`, 18);
+const CHEV = ic(`<path d="M6 3.5L10.5 8 6 12.5" ${S}/>`, 18);
+const SECS = [
+  { id: 'profile', g: 'you', t: 'Profile', ic: `<circle cx="8" cy="5.5" r="2.8" ${S}/><path d="M2.5 14c.7-3 2.8-4.5 5.5-4.5s4.8 1.5 5.5 4.5" ${S}/>`, lead: 'How the club sees you.' },
+  { id: 'notifications', g: 'you', t: 'Notifications', ic: `<path d="M4 11V7a4 4 0 018 0v4l1.5 1.5h-11zM6.5 14h3" ${S}/>`, lead: 'What reaches you, and how. Everything also shows in the app.' },
+  { id: 'security', g: 'you', t: 'Security', ic: `<rect x="3" y="7" width="10" height="7" rx="1.6" ${S}/><path d="M5.5 7V5a2.5 2.5 0 015 0v2" ${S}/>`, lead: 'How you sign in, and where you are signed in now.' },
+  { id: 'general', g: 'club', t: 'General', ic: `<path d="M3 13.5V3l4 1.5L11 3l2 .8v10.4M3 8.5l4 1.5 4-1.5 2 .8" ${S}/>`, lead: 'The club’s name, clock and colour, for every member.' },
+  { id: 'members', g: 'club', t: 'Members', ic: `<circle cx="6" cy="5.5" r="2.3" ${S}/><circle cx="11.5" cy="6.5" r="1.8" ${S}/><path d="M1.8 13.5c.5-2.5 2.1-3.7 4.2-3.7s3.7 1.2 4.2 3.7M10.5 10c1.8-.2 3.2.9 3.7 3.5" ${S}/>`, lead: 'Who is in the club and what they may change.' },
+  { id: 'billing', g: 'club', t: 'Billing', ic: `<rect x="1.8" y="3.5" width="12.4" height="9" rx="1.6" ${S}/><path d="M1.8 6.5h12.4M4.5 10h2.5" ${S}/>`, lead: 'The plan, the seats and what the club has paid.' },
+  { id: 'keys', g: 'club', t: 'Integrations', ic: `<circle cx="5" cy="10.5" r="2.7" ${S}/><path d="M7 8.5L13 2.5M11 4.5l1.5 1.5M9.5 6l1.2 1.2" ${S}/>`, lead: 'The calendar feed and the API keys other tools use.' },
+  { id: 'danger', g: 'club', t: 'Danger zone', ic: `<path d="M8 1.8l6.3 11.4H1.7z" ${S}/><path d="M8 6.2v3.2" ${S}/><circle cx="8" cy="11.4" r=".5" fill="currentColor"/>`, lead: 'Take everything with you, or close the club down.', bad: true }];
+const sec = (id) => SECS.find((s) => s.id === id);
+
+// notifications: how often each thing happens in an ordinary week
+const EV = [
+  { k: 'sess', t: 'A session I signed up for changes', s: 'session changes', n: 2, now: true },
+  { k: 'boat', t: 'Someone books a boat I look after', s: 'boat bookings', n: 5 },
+  { k: 'crew', t: 'New messages in my crews', s: 'crew messages', n: 20 },
+  { k: 'join', t: 'A new member joins', s: 'new members', n: 1 },
+  { k: 'res', t: 'Race results are in', s: 'race results', n: .5 },
+  { k: 'inv', t: 'An invoice is due', s: 'invoices', n: .25, now: true }];
+const PRE = { urgent: ['Only what is urgent', { sess: [1, 1], boat: [0, 0], crew: [0, 0], join: [0, 0], res: [1, 0], inv: [1, 0] }, true], usual: ['The usual', { sess: [1, 1], boat: [0, 1], crew: [0, 1], join: [1, 0], res: [1, 0], inv: [1, 0] }, false], all: ['Everything', { sess: [1, 1], boat: [1, 1], crew: [1, 1], join: [1, 1], res: [1, 1], inv: [1, 1] }, false] };
+const preOn = (k) => PRE[k][2] === SW.digest && EV.every((e) => N[e.k].email === PRE[k][1][e.k][0] && N[e.k].phone === PRE[k][1][e.k][1]);
+const preHtml = () => Object.entries(PRE).map(([k, [l]]) => `<button class="btn" type="button" data-pre="${k}" aria-pressed="${preOn(k)}">${l}</button>`).join('');
+const N = { sess: { email: 1, phone: 1 }, boat: { email: 0, phone: 1 }, crew: { email: 0, phone: 1 }, join: { email: 1, phone: 0 }, res: { email: 1, phone: 0 }, inv: { email: 1, phone: 0 } };
+const SW = { quiet: true, digest: false, twostep: true, feed: true };
+let qFrom = '22:00', qTo = '07:00';
+const emails = () => { const on = EV.filter((e) => N[e.k].email); return SW.digest ? on.filter((e) => e.now).reduce((a, e) => a + e.n, 0) + (on.some((e) => !e.now) ? 1 : 0) : on.reduce((a, e) => a + e.n, 0); };
+const alerts = () => EV.filter((e) => N[e.k].phone).reduce((a, e) => a + e.n, 0);
+const per = (n) => n >= 1 ? String(n) : n === .5 ? 'every 2 weeks' : 'monthly';
+
+// the fields that wait for Save, and their labels
+const saved = { name: 'Mara Veldkamp', short: 'Mara', email: 'mara@keelbrook.example', phone: '+31 6 1234 5678', title: 'Club secretary', bio: 'Rowing since 2009. Ask me about memberships, keys to the boathouse and the spring regatta.', club: 'Keelbrook Rowing Club', abbr: 'KRC', window: '7', billmail: 'treasurer@keelbrook.example' };
+const draft = { ...saved };
+const FIELDS = { profile: ['name', 'short', 'email', 'phone', 'title', 'bio'], general: ['club', 'abbr', 'window'], billing: ['billmail'] };
+const LABEL = { name: 'Full name', short: 'Name in the club', email: 'Email', phone: 'Phone', title: 'Role in the club', bio: 'About you', club: 'Club name', abbr: 'Short name', window: 'Booking window', billmail: 'Billing email' };
+let errs = {};
+const ME_COL = [['Peach', '#f3c9a5'], ['Mint', '#b9e4cf'], ['Sky', '#c3d6fb'], ['Lilac', '#dccbf5'], ['Butter', '#f6e19a']];
+const CLUB_COL = [['Orange', '#e0673a'], ['River blue', '#2a6fdb'], ['Green', '#2e8b57'], ['Plum', '#8a3f8f'], ['Graphite', '#45506a']];
+let meCol = '#f3c9a5', clubCol = '#e0673a', tz = 'Europe/Amsterdam', wk = 'mon', cyc = 'month';
+const TZ = [['Europe/London', 'London (GMT)'], ['Europe/Amsterdam', 'Amsterdam (CET)'], ['Europe/Helsinki', 'Helsinki (EET)']];
+let DEV = [
+  { k: 'lap', t: 'This laptop', w: 'Browser in Keelbrook', when: 'Signed in now', here: true, ico: `<rect x="2.5" y="3.5" width="11" height="7" rx="1" ${S}/><path d="M1 12.5h14" ${S}/>` },
+  { k: 'ph', t: 'Mara’s phone', w: 'Fieldset app in Keelbrook', when: 'Active 2 hours ago', ico: `<rect x="4.5" y="1.5" width="7" height="13" rx="1.6" ${S}/><path d="M7 12.5h2" ${S}/>` },
+  { k: 'boat', t: 'Boathouse computer', w: 'Browser in Keelbrook', when: 'Active Sat 12 Dec, 09:40', ico: `<rect x="2" y="2.5" width="12" height="8.5" rx="1" ${S}/><path d="M6 14h4M8 11v3" ${S}/>` },
+  { k: 'tab', t: 'Tablet', w: 'Browser in Utrecht', when: 'Active Sun 4 Oct', ico: `<rect x="3" y="1.5" width="10" height="13" rx="1.6" ${S}/><path d="M7.2 12.5h1.6" ${S}/>` }];
+const M = [
+  { n: 'Mara Veldkamp', m: 'mara', r: 'Owner', seen: 'Now', c: '#f3c9a5', me: true }, { n: 'Jonas Okafor', m: 'jonas', r: 'Admin', seen: 'Today', c: '#c3d6fb' },
+  { n: 'Pieter de Ruijter', m: 'pieter', r: 'Coach', seen: 'Today', c: '#b9e4cf' }, { n: 'Selin Aydın', m: 'selin', r: 'Coach', seen: 'Yesterday', c: '#f6e19a' },
+  { n: 'Femke Brandsma', m: 'femke', r: 'Member', seen: 'Today', c: '#dccbf5' }, { n: 'Tomasz Wiśniewski', m: 'tomasz', r: 'Member', seen: 'Sat 12 Dec', c: '#f3c9a5' },
+  { n: 'Anouk Smit', m: 'anouk', r: 'Member', seen: 'Fri 11 Dec', c: '#c3d6fb' }, { n: 'Kwame Mensah', m: 'kwame', r: 'Member', seen: 'Thu 10 Dec', c: '#b9e4cf' },
+  { n: 'Lotte Hendriks', m: 'lotte', r: 'Member', seen: '3 weeks ago', c: '#f6e19a' }, { n: 'Ravi Prasad', m: 'ravi', r: 'Member', seen: '2 months ago', c: '#dccbf5' }];
+let INV = [{ m: 'noor@keelbrook.example', r: 'Member', when: 'Sent 3 days ago' }, { m: 'daan@keelbrook.example', r: 'Coach', when: 'Sent last week' }];
+const ROLES = ['Admin', 'Coach', 'Member'];
+let KEYS = [{ n: 'Results screen in the boathouse', k: 'fs_live_9QmT2vXw8LhR4nZp3f9a', made: 'Made 2 Mar 2026', used: 'used today' }, { n: 'Regatta entries sync', k: 'fs_live_Bc7Ke1YuW0sJ5dGq71c2', made: 'Made 18 Aug 2026', used: 'used 3 days ago' }];
+let shown = new Set(), fresh = null, deleting = false, mtab = 'mem', mq = '', q = '', cur = 'notifications', undo = null, pend = null;
+const ini = (n) => n.split(' ').filter(Boolean).map((w) => w[0]).slice(0, 2).join('').toUpperCase();
+const first = (n) => n.split(' ')[0];
+const IDX = [
+  ['Full name', 'profile', '[data-f=name]'], ['Name in the club', 'profile', '[data-f=short]', 'nickname display'], ['Email address', 'profile', '[data-f=email]', 'mail'], ['Phone number', 'profile', '[data-f=phone]', 'mobile'], ['Your colour', 'profile', '[name=mecol]', 'avatar photo picture'],
+  ['Email and phone alerts', 'notifications', '#mx', 'push mail notify'], ['Quiet hours', 'notifications', '[data-sw=quiet]', 'night sleep do not disturb'], ['Weekly digest', 'notifications', '[data-sw=digest]', 'summary monday'],
+  ['Two-step sign-in', 'security', '[data-sw=twostep]', '2fa code authenticator login password'], ['Signed-in devices', 'security', '#devs', 'sessions log out sign out'],
+  ['Club name', 'general', '[data-f=club]'], ['Short name', 'general', '[data-f=abbr]', 'abbreviation logo'], ['Booking window', 'general', '[data-f=window]', 'boats days ahead'], ['Time zone', 'general', '#tz', 'clock'], ['Week starts on', 'general', '[name=wk]', 'monday sunday calendar'], ['Club colour', 'general', '[name=col]', 'brand logo'],
+  ['Invite a member', 'members', '#inv-mail', 'add people'], ['Roles', 'members', '#t-mem', 'admin coach permissions'], ['Pending invites', 'members', '#t-inv'],
+  ['Plan and seats', 'billing', '#plan', 'price subscription'], ['Pay yearly', 'billing', '[name=cyc]', 'annual monthly'], ['Billing email', 'billing', '[data-f=billmail]', 'invoice mail'], ['Invoices', 'billing', '#invs', 'receipts'],
+  ['Calendar feed', 'keys', '[data-sw=feed]', 'ical subscribe'], ['API keys', 'keys', '#keys-h', 'token developer'], ['Make an API key', 'keys', '#kname', 'token new create'],
+  ['Export the club data', 'danger', '[data-export]', 'download backup'], ['Delete the club', 'danger', '[data-del]', 'remove close']];
+
+const summary = {
+  profile: () => `${saved.name}, ${saved.title.toLowerCase()}`,
+  notifications: () => `About ${Math.round(emails())} emails and ${Math.round(alerts())} phone alerts a week`,
+  security: () => `Two-step sign-in ${SW.twostep ? 'on' : 'off'}, ${DEV.length} ${DEV.length === 1 ? 'device' : 'devices'}`,
+  general: () => `${TZ.find((t) => t[0] === tz)[1]}, weeks start on ${wk === 'mon' ? 'Monday' : 'Sunday'}`,
+  members: () => `${M.length} members, ${INV.length} ${INV.length === 1 ? 'invite' : 'invites'} open`,
+  billing: () => `Club plan, ${cyc === 'month' ? '€24 a month' : '€240 a year'}`,
+  keys: () => `${KEYS.length} API ${KEYS.length === 1 ? 'key' : 'keys'}, calendar feed ${SW.feed ? 'on' : 'off'}`,
+  danger: () => deleting ? 'Closing on 28 December' : 'Export, or delete the club' };
+function drawNav() {
+  const nav = $('[data-bake=nav]');
+  if (q) {
+    const rx = new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i');
+    const hits = IDX.map((x, i) => [x, i]).filter(([x]) => rx.test(x[0]) || rx.test(x[3] || '') || rx.test(sec(x[1]).t));
+    nav.innerHTML = hits.length ? `<ul class="res" aria-label="Settings found">${hits.map(([x, i]) => `<li><button class="sn" type="button" data-hit="${i}">${ic(sec(x[1]).ic, 18)}<span>${esc(x[0]).replace(rx, (m) => `<mark>${m}</mark>`)}<small>${sec(x[1]).t}</small></span></button></li>`).join('')}</ul>` : `<p class="none">No setting called “${esc(q)}”. Try “password”, “invite” or “colour”.</p>`;
+    return;
+  }
+  const grp = (g, title) => `<p class="sg" id="sg-${g}">${esc(title)}</p><ul aria-labelledby="sg-${g}">${SECS.filter((s) => s.g === g).map((s) => `<li><a class="sn${s.bad ? ' bad' : ''}" href="#${s.id}" data-sec="${s.id}"${s.id === cur ? ' aria-current="page"' : ''}>${ic(s.ic, 18)}<span>${s.t}<small>${esc(summary[s.id]())}</small></span><span class="chev" aria-hidden="true">${CHEV}</span></a></li>`).join('')}</ul>`;
+  nav.innerHTML = grp('you', 'You') + grp('club', saved.club);
+}
+
+const head = (s) => `<div class="sh"><h1 id="h1" tabindex="-1">${s.t}</h1><p>${s.lead}</p></div>${deleting ? `<p class="gone"><b>${esc(saved.club)} closes on Monday 28 December.</b> Until then everything works and you can change your mind.<button class="btn" type="button" data-keepclub>Keep the club</button></p>` : ''}`;
+const fld = (k, hint = '', o = {}) => `<div class="row${o.top ? ' top' : ''}"><label for="f-${k}"><span class="lbl">${LABEL[k]}</span>${hint ? `<span class="hint" id="h-${k}">${hint}</span>` : ''}</label><div>${o.area ? `<textarea class="inp" id="f-${k}" data-f="${k}"${hint ? ` aria-describedby="h-${k}${errs[k] ? ` e-${k}` : ''}"` : errs[k] ? ` aria-describedby="e-${k}"` : ''}${errs[k] ? ' aria-invalid="true"' : ''} rows="3">${esc(draft[k])}</textarea>` : `<input class="inp${o.num ? ' num' : ''}" id="f-${k}" data-f="${k}" type="${o.type || 'text'}" value="${esc(draft[k])}"${o.attr || ''}${hint || errs[k] ? ` aria-describedby="${[hint ? `h-${k}` : '', errs[k] ? `e-${k}` : ''].filter(Boolean).join(' ')}"` : ''}${errs[k] ? ' aria-invalid="true"' : ''}>${o.after || ''}`}${errs[k] ? `<p class="err" id="e-${k}">${errs[k]}</p>` : ''}</div></div>`;
+const sw = (k, label, hint, extra = '') => `<div class="row wide"><div><span class="lbl" id="l-${k}">${label}</span><span class="hint" id="d-${k}">${hint}</span>${extra}</div><button class="sw" type="button" role="switch" data-sw="${k}" aria-checked="${SW[k]}" aria-labelledby="l-${k}" aria-describedby="d-${k}"><i></i></button></div>`;
+const grp = (id, title, desc, body, cls = '') => `<section class="grp${cls}" aria-labelledby="g-${id}"><div class="gh"><h2 id="g-${id}">${title}</h2>${desc ? `<p>${desc}</p>` : ''}</div>${body}</section>`;
+const sayHtml = () => {
+  const e = Math.round(emails()), p = alerts();
+  if (!e && !p) return 'Nothing by email or phone. <b>Everything waits in the app.</b><small>Open Fieldset to see what happened.</small>';
+  const top = EV.filter((x) => N[x.k].phone).sort((a, b) => b.n - a.n)[0];
+  const one = EV.filter((x) => N[x.k].phone).length === 1;
+  const why = p ? `${one ? `Only ${top.s} reach your phone` : `${top.s[0].toUpperCase() + top.s.slice(1)} make ${top.n} of the ${p} alerts`}${SW.quiet ? `; between ${qFrom} and ${qTo} they wait until morning` : ''}.` : 'Your phone stays quiet; the rest comes by email.';
+  return `About <b>${e} ${e === 1 ? 'email' : 'emails'}</b> and <b>${p} phone ${p === 1 ? 'alert' : 'alerts'}</b> a week.<small>${why}${SW.digest ? ' Most email comes together on Monday morning.' : ''}</small>`;
+};
+const hours = (from, list, k) => `<select class="inp" id="q-${k}" data-q="${k}">${list.map((h) => `<option${h === from ? ' selected' : ''}>${h}</option>`).join('')}</select>`;
+const memRows = () => {
+  const rx = mq.toLowerCase(), rows = M.filter((m) => !rx || m.n.toLowerCase().includes(rx) || m.r.toLowerCase().includes(rx));
+  if (!rows.length) return `<tr><td colspan="4" class="empty">No member called “${esc(mq)}”.</td></tr>`;
+  return rows.map((m) => { const i = M.indexOf(m); return `<tr><td><span class="nm"><span class="me" style="--mecol: ${m.c}" aria-hidden="true">${ini(m.n)}</span><span>${esc(m.n)}${m.me ? ' (you)' : ''}<small>${m.m}@keelbrook.example</small></span></span></td><td>${m.r === 'Owner' ? '<span class="own">Owner</span>' : `<label class="sr-only" for="r-${i}">Role of ${esc(m.n)}</label><select class="inp" id="r-${i}" data-role="${i}">${ROLES.map((r) => `<option${r === m.r ? ' selected' : ''}>${r}</option>`).join('')}</select>`}</td><td class="seen">${m.seen}</td><td>${m.me ? '' : `<button class="lnk" type="button" data-rm="${i}">Remove<span class="sr-only"> ${esc(m.n)}</span></button>`}</td></tr>`; }).join('');
+};
+const mask = (k) => `${k.slice(0, 8)}••••••••${k.slice(-4)}`;
+
+const DRAW = {
+  profile: () => head(sec('profile')) + grp('me', 'You in Fieldset', 'Crews see your name in the club and your colour; the rest is for the committee.', `<div class="who"><span class="big" aria-hidden="true">${ini(saved.name)}</span><fieldset class="swat"><legend class="sr-only">Your colour</legend>${ME_COL.map(([n, c]) => `<label><input type="radio" name="mecol" value="${c}"${c === meCol ? ' checked' : ''}><i style="background: ${c}"></i><span class="sr-only">${n}</span></label>`).join('')}</fieldset></div>${fld('name')}${fld('short', 'What crews call you.')}${fld('title')}${fld('bio', 'Two lines on the member list.', { area: true, top: true })}`) + grp('contact', 'How to reach you', 'Only admins see these.', `${fld('email', 'Where sign-in links and email alerts go.', { type: 'email', attr: ' autocomplete="email"' })}${fld('phone', 'For the safety boat list.', { type: 'tel', attr: ' autocomplete="tel"' })}`),
+  notifications: () => head(sec('notifications')) + `<p class="say" id="say">${sayHtml()}</p><div class="pre" role="group" aria-label="Start from">${preHtml()}</div>` + grp('mx', 'By email and on your phone', 'Ticks save as you go. The last column says how often it happens in an ordinary week.', `<div class="mxw"><table class="mx" id="mx" tabindex="-1"><thead><tr><th scope="col"><span class="sr-only">When</span></th><th scope="col">Email</th><th scope="col">Phone</th><th scope="col" class="ia">In the app</th><th scope="col" class="n">A week</th></tr></thead><tbody>${EV.map((e) => `<tr><th scope="row">${e.t}${e.now ? '<small>Never held back for the digest</small>' : ''}</th>${['email', 'phone'].map((c) => `<td><label class="ck"><input type="checkbox" data-n="${e.k}.${c}"${N[e.k][c] ? ' checked' : ''}><span class="sr-only">${c === 'email' ? 'Email' : 'Phone'}: ${e.t.toLowerCase()}</span></label></td>`).join('')}<td class="inapp">${TICK}<span class="sr-only">Always</span></td><td class="n">${per(e.n)}</td></tr>`).join('')}</tbody></table></div>`) + grp('when', 'When they come', '', sw('quiet', 'Hold phone alerts at night', 'They arrive together in the morning.', `<div class="quiet"${SW.quiet ? '' : ' hidden'}><label for="q-from">From</label>${hours(qFrom, ['20:00', '21:00', '22:00', '23:00'], 'from')}<label for="q-to">until</label>${hours(qTo, ['06:00', '07:00', '08:00', '09:00'], 'to')}</div>`) + sw('digest', 'Put the rest in one email on Monday', 'Session changes and invoices still come at once.')),
+  security: () => head(sec('security')) + grp('sign', 'Signing in', '', sw('twostep', 'Two-step sign-in', SW.twostep ? 'A new device asks for a code from your authenticator app.' : 'Off: anyone with your password can sign in.')) + grp('devs', 'Where you are signed in', `${DEV.length} ${DEV.length === 1 ? 'device' : 'devices'}. Sign out of any you do not know.`, `<ul class="devs" id="devs" tabindex="-1">${DEV.map((d) => `<li><span class="ico">${ic(d.ico)}</span><span>${d.t}<small>${d.w} · ${d.when}</small></span>${d.here ? '<span class="here">You are here</span>' : `<button class="btn" type="button" data-out="${d.k}">Sign out<span class="sr-only"> on ${d.t}</span></button>`}</li>`).join('')}</ul>${DEV.length > 1 ? '<div class="gf"><button class="btn line-bad" type="button" data-out-all>Sign out everywhere else</button></div>' : ''}`),
+  general: () => head(sec('general')) + grp('name', 'Name', 'On the sign-in page, in emails and on the rail.', `${fld('club')}${fld('abbr', 'Up to 4 letters, on the club mark.', { attr: ' maxlength="4"' })}`) + grp('clock', 'Calendar and bookings', 'Choices save at once; the booking window waits for Save.', `<div class="row"><label for="tz"><span class="lbl">Time zone</span><span class="hint">Sessions and quiet hours follow it.</span></label><select class="inp" id="tz">${TZ.map(([v, l]) => `<option value="${v}"${v === tz ? ' selected' : ''}>${l}</option>`).join('')}</select></div><div class="row"><span class="lbl" id="wk-l">Week starts on</span><fieldset class="seg" aria-labelledby="wk-l"><label><input type="radio" name="wk" value="mon"${wk === 'mon' ? ' checked' : ''}>Monday</label><label><input type="radio" name="wk" value="sun"${wk === 'sun' ? ' checked' : ''}>Sunday</label></fieldset></div>${fld('window', 'How far ahead members may book a boat.', { type: 'number', num: true, attr: ' min="1" max="60" inputmode="numeric"', after: '<span class="hint">days</span>' }).replace('<div><input', '<div class="inl"><input')}<div class="row"><span class="lbl" id="col-l">Club colour<span class="hint">The mark on the rail and the buttons in emails.</span></span><fieldset class="swat" aria-labelledby="col-l">${CLUB_COL.map(([n, c]) => `<label><input type="radio" name="col" value="${c}"${c === clubCol ? ' checked' : ''}><i style="background: ${c}"></i><span class="sr-only">${n}</span></label>`).join('')}</fieldset></div>`),
+  members: () => head(sec('members')) + grp('ppl', `${M.length} members`, 'Admins change settings and members. Coaches plan sessions and crews. Members book boats.', `<form class="invite" data-invite novalidate><label class="sr-only" for="inv-mail">Email of the new member</label><input class="inp" id="inv-mail" type="email" placeholder="name@example.com" autocomplete="off"${errs.inv ? ' aria-invalid="true" aria-describedby="e-inv"' : ''}><label class="sr-only" for="inv-role">Role</label><select class="inp" id="inv-role">${ROLES.map((r) => `<option${r === 'Member' ? ' selected' : ''}>${r}</option>`).join('')}</select><button class="btn go" type="submit">Invite</button>${errs.inv ? `<p class="err" id="e-inv">${errs.inv}</p>` : ''}</form><div class="tabsrow"><div class="shell-tabs is-sub" role="tablist" data-shell-tabs aria-label="Members and invites"><button type="button" role="tab" id="t-mem" aria-controls="p-mem" aria-selected="${mtab === 'mem'}" tabindex="${mtab === 'mem' ? 0 : -1}">Members <span class="c">${M.length}</span></button><button type="button" role="tab" id="t-inv" aria-controls="p-inv" aria-selected="${mtab === 'inv'}" tabindex="${mtab === 'inv' ? 0 : -1}">Invites <span class="c">${INV.length}</span></button></div>${mtab === 'mem' ? `<div class="find"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><label class="sr-only" for="mf">Find a member</label><input id="mf" type="search" placeholder="Find a member" value="${esc(mq)}" autocomplete="off"></div>` : ''}</div><div role="tabpanel" id="p-mem" aria-labelledby="t-mem"${mtab === 'mem' ? '' : ' hidden'}><table class="mt"><thead><tr><th>Name</th><th>Role</th><th>Last seen</th><th><span class="sr-only">Actions</span></th></tr></thead><tbody id="mrows">${memRows()}</tbody></table></div><div role="tabpanel" id="p-inv" aria-labelledby="t-inv"${mtab === 'inv' ? '' : ' hidden'}>${INV.length ? `<table class="mt inv"><thead><tr><th>Email</th><th>Role</th><th>Sent</th><th><span class="sr-only">Actions</span></th></tr></thead><tbody>${INV.map((v, i) => `<tr><td><span class="nm"><span class="me" style="--mecol: var(--raised)" aria-hidden="true">${ic(`<path d="M2 4h12v8H2zM2 4l6 4.5L14 4" ${S}/>`, 16)}</span><span>${esc(v.m)}<small>Not joined yet</small></span></span></td><td class="own">${v.r}</td><td class="seen">${v.when}</td><td><button class="lnk" type="button" data-resend="${i}">Send again<span class="sr-only"> to ${esc(v.m)}</span></button><button class="lnk" type="button" data-cancel="${i}">Cancel<span class="sr-only"> the invite for ${esc(v.m)}</span></button></td></tr>`).join('')}</tbody></table>` : '<p class="empty">No open invites. Invite someone above.</p>'}</div>`),
+  billing: () => head(sec('billing')) + grp('plan', 'Plan', '', `<div class="plan" id="plan" tabindex="-1"><div><h3>Club plan</h3><p class="hint" style="color: var(--muted)">Up to 30 members, every boat and session. Renews on 1 February 2027.</p></div><p class="price">${cyc === 'month' ? '€24' : '€240'}<small>${cyc === 'month' ? 'a month' : 'a year, two months free'}</small></p><div class="seats"><p>${M.length} of 30 seats used</p><div class="bar" aria-hidden="true"><i style="width: ${M.length / 30 * 100}%"></i></div></div></div><div class="row"><span class="lbl" id="cyc-l">Pay<span class="hint">${cyc === 'month' ? 'Yearly saves €48.' : 'Next payment: €240 on 1 February.'}</span></span><fieldset class="seg" aria-labelledby="cyc-l"><label><input type="radio" name="cyc" value="month"${cyc === 'month' ? ' checked' : ''}>Monthly</label><label><input type="radio" name="cyc" value="year"${cyc === 'year' ? ' checked' : ''}>Yearly</label></fieldset></div>${fld('billmail', 'Invoices and payment problems go here.', { type: 'email' })}<div class="row"><span class="lbl">Card<span class="hint">Ending in 0417, valid until August 2028.</span></span><span class="hint" style="color: var(--muted)">The treasurer changes the card.</span></div>`) + grp('invs', 'Invoices', 'Paid by card on the first of each month.', `<table class="it" id="invs" tabindex="-1"><thead><tr><th>Month</th><th class="hide">Number</th><th>Status</th><th class="n">Amount</th></tr></thead><tbody>${['December', 'November', 'October', 'September'].map((m, i) => `<tr><td>${m} 2026</td><td class="hide">KRC-${2612 - i}</td><td><span class="paid">${ic(`<path d="M3.5 8.2l3 3 6-6.4" ${S}/>`, 16)}Paid</span></td><td class="n">€24.00</td></tr>`).join('')}</tbody></table>`),
+  keys: () => head(sec('keys')) + grp('feed', 'Calendar feed', '', sw('feed', 'Share the session calendar as a feed', 'Members add it to their own calendar; it updates every hour.', SW.feed ? `<div class="url" style="margin-top: 10px"><label class="sr-only" for="feed-url">Feed address</label><input class="inp" id="feed-url" readonly value="https://fieldset.example/cal/krc-7Hq2Lx"><button class="btn" type="button" data-copy="https://fieldset.example/cal/krc-7Hq2Lx">Copy</button></div>` : '')) + `<section class="grp" aria-labelledby="keys-h"><div class="gh"><h2 id="keys-h" tabindex="-1">API keys</h2><p>For tools that read or change club data. Treat a key like a password.</p></div>${fresh ? `<div class="fresh"><p><b>Key made for “${esc(fresh.n)}”.</b> Copy it now: you will not see it again.</p><div class="url"><label class="sr-only" for="fresh-k">New key</label><input class="inp" id="fresh-k" readonly value="${fresh.k}"><button class="btn" type="button" data-copy="${fresh.k}">Copy</button></div></div>` : ''}${KEYS.length ? `<ul class="keys">${KEYS.map((k, i) => `<li><div>${esc(k.n)}<code>${shown.has(k.k) ? k.k : mask(k.k)}</code><small>${k.made}, ${k.used}</small></div><div class="acts"><button class="btn" type="button" data-show="${i}" aria-pressed="${shown.has(k.k)}">${shown.has(k.k) ? 'Hide' : 'Show'}<span class="sr-only"> the key for ${esc(k.n)}</span></button><button class="btn" type="button" data-copy="${k.k}">Copy<span class="sr-only"> the key for ${esc(k.n)}</span></button><button class="btn line-bad" type="button" data-revoke="${i}">Revoke<span class="sr-only"> the key for ${esc(k.n)}</span></button></div></li>`).join('')}</ul>` : '<p class="empty">No keys. Nothing outside Fieldset can read club data.</p>'}<form class="mk" data-make novalidate><label class="lbl" for="kname">A new key, for</label><input class="inp" id="kname" placeholder="For example: club website"${errs.key ? ' aria-invalid="true" aria-describedby="e-key"' : ''}><button class="btn go" type="submit">Make a key</button>${errs.key ? `<p class="err" id="e-key">${errs.key}</p>` : ''}</form></section>`,
+  danger: () => head(sec('danger')) + grp('dz', 'Export or close', 'Each of these asks before it does anything you cannot take back.', `<div class="row wide"><span><span class="lbl">Export everything</span><span class="hint">Members, bookings, results and invoices as one zip, emailed to ${esc(saved.email)}.</span></span><button class="btn" type="button" data-export>Export</button></div><div class="row wide"><span><span class="lbl">Delete the club</span><span class="hint">${M.length} members lose access. After 14 days it cannot be undone.</span></span>${deleting ? '<button class="btn" type="button" data-keepclub>Keep the club</button>' : '<button class="btn bad" type="button" data-del>Delete the club…</button>'}</div>`, ' danger') };
+
+function drawMain(focus) {
+  $('[data-bake=main]').innerHTML = DRAW[cur]();
+  $('[data-bake=where]').innerHTML = `<span>Settings</span><i aria-hidden="true">/</i><b>${sec(cur).t}</b>`;
+  tidy(); drawBar();
+  if (focus) $(focus)?.focus();
+}
+function drawSide() {
+  document.documentElement.style.setProperty('--club', clubCol); document.documentElement.style.setProperty('--mecol', meCol);
+  $('[data-bake=mark]').textContent = saved.abbr || ini(saved.club); $('[data-bake=clubname]').textContent = saved.club; $('[data-bake=ini]').textContent = ini(saved.name);
+  $('#del-h').textContent = `Delete ${saved.club}?`;
+}
+const dirty = (id = cur) => (FIELDS[id] || []).filter((k) => draft[k] !== saved[k]);
+function drawBar() {
+  const d = dirty(), bar = $('#unsaved');
+  bar.hidden = !d.length;
+  $('#ucount').textContent = `${d.length} unsaved ${d.length === 1 ? 'change' : 'changes'}`;
+  $('#ulist').textContent = d.map((k) => LABEL[k]).join(', ');
+}
+let tTimer;
+function toast(msg, u = null) {
+  undo = u; $('#tmsg').textContent = msg; $('#tundo').hidden = !u; $('.toast').classList.add('on');
+  clearTimeout(tTimer); tTimer = setTimeout(() => { if (!$('.toast').contains(document.activeElement)) { $('.toast').classList.remove('on'); $('#tmsg').textContent = ''; $('#tundo').hidden = true; undo = null; } }, u ? 8000 : 4000);
+}
+
+function check(keys) {
+  errs = {};
+  keys.forEach((k) => {
+    const v = draft[k].trim();
+    if (['name', 'club'].includes(k) && !v) errs[k] = `${LABEL[k]} cannot be empty.`;
+    if (['email', 'billmail'].includes(k) && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) errs[k] = 'This is not an email address yet: it needs an @ and a dot after it.';
+    if (k === 'window' && !(+v >= 1 && +v <= 60)) errs[k] = 'Pick a number from 1 to 60.';
+  });
+  return !Object.keys(errs).length;
+}
+function save() {
+  const d = dirty();
+  if (!check(d)) { drawMain(`#f-${Object.keys(errs)[0]}`); return false; }
+  d.forEach((k) => { saved[k] = draft[k].trim(); draft[k] = saved[k]; });
+  drawSide(); drawNav();
+  const f = document.activeElement?.id; drawMain(f ? `#${f}` : null);
+  toast(`Saved: ${d.map((k) => LABEL[k].toLowerCase()).join(', ')}.`);
+  return true;
+}
+function discard() { dirty().forEach((k) => { draft[k] = saved[k]; }); errs = {}; drawMain('#h1'); toast('Changes discarded.'); }
+
+const phone = () => matchMedia('(max-width: 760px)').matches;
+function setAt(at) { $('.set').dataset.at = at; }
+function go(id, target) {
+  if (id !== cur && dirty().length) { pend = { id, target }; $('#lv-h').textContent = `Leave ${sec(cur).t} with unsaved changes?`; $('#lv-p').textContent = `${dirty().map((k) => LABEL[k]).join(', ')} ${dirty().length === 1 ? 'is' : 'are'} not saved yet.`; $('#leave').showModal(); return; }
+  if (id === 'list') { setAt('list'); history.replaceState(null, '', location.pathname); drawNav(); $(`[data-sec="${cur}"]`)?.focus(); return; }
+  if (id !== cur) { errs = {}; fresh = null; shown.clear(); }
+  cur = id; setAt('page'); history.replaceState(null, '', `#${id}`); drawNav(); drawMain(target ? null : '#h1'); scrollTo(0, 0);
+  if (target) { const el = $(target); if (el) { const box = el.closest('.row, .grp, .plan, .find') || el; box.classList.remove('flash'); void box.offsetWidth; box.classList.add('flash'); el.focus(); el.scrollIntoView({ block: 'center' }); } }
+}
+$('#leave').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-lv]'); if (!b) return;
+  const p = pend; pend = null; $('#leave').close();
+  if (b.dataset.lv === 'stay') { $(`#f-${dirty()[0]}`)?.focus(); return; }
+  if (b.dataset.lv === 'drop') dirty().forEach((k) => { draft[k] = saved[k]; });
+  else if (!save()) return;
+  go(p.id, p.target);
+});
+$('#leave').addEventListener('cancel', () => { pend = null; setTimeout(() => $(`#f-${dirty()[0]}`)?.focus()); });
+addEventListener('beforeunload', (e) => { if (dirty().length) { e.preventDefault(); e.returnValue = ''; } });
+
+document.addEventListener('click', (e) => {
+  const t = e.target, c = (s) => t.closest(s);
+  const a = c('[data-sec]'); if (a) { e.preventDefault(); go(a.dataset.sec); return; }
+  if (c('[data-hit]')) { const x = IDX[+c('[data-hit]').dataset.hit]; go(x[1], x[2]); return; }
+  if (c('[data-go-sec]')) { if ($('.shell[data-open]')) $('[data-shell-close]').click(); go(c('[data-go-sec]').dataset.goSec); return; }
+  if (c('[data-home]')) { e.preventDefault(); if ($('.shell[data-open]')) $('[data-shell-close]').click(); phone() ? go('list') : $('#h1')?.focus(); return; }
+  if (c('[data-back]')) { go('list'); return; }
+  if (c('[data-elsewhere]')) { if ($('.shell[data-open]')) $('[data-shell-close]').click(); toast('This design builds the settings only; the rest of Fieldset is left out.'); return; }
+  if (c('[data-save]')) { save(); return; }
+  if (c('[data-discard]')) { discard(); return; }
+  if (c('#tundo')) { const u = undo; $('.toast').classList.remove('on'); $('#tundo').hidden = true; undo = null; u?.(); return; }
+  const s = c('[data-sw]');
+  if (s) {
+    const k = s.dataset.sw; SW[k] = !SW[k]; s.setAttribute('aria-checked', SW[k]);
+    if (k === 'quiet') { $('.quiet').hidden = !SW.quiet; }
+    if (k === 'twostep') $('#d-twostep').textContent = SW.twostep ? 'A new device asks for a code from your authenticator app.' : 'Off: anyone with your password can sign in.';
+    if (k === 'feed') { drawMain(`[data-sw="feed"]`); }
+    if ($('#say')) { $('#say').innerHTML = sayHtml(); $('.pre').innerHTML = preHtml(); }
+    drawNav();
+    toast({ quiet: SW.quiet ? `Saved. Phone alerts wait from ${qFrom} until ${qTo}.` : 'Saved. Phone alerts come day and night.', digest: SW.digest ? 'Saved. One email on Monday for the rest.' : 'Saved. Emails come as things happen.', twostep: SW.twostep ? 'Saved. Two-step sign-in is on.' : 'Saved. Two-step sign-in is off.', feed: SW.feed ? 'Saved. The calendar feed is on.' : 'Saved. The feed address stops working now.' }[k]);
+    return;
+  }
+  if (c('[data-out]')) {
+    const k = c('[data-out]').dataset.out, d = DEV.find((x) => x.k === k); DEV = DEV.filter((x) => x !== d); drawNav(); drawMain('#g-devs'); $('#g-devs').tabIndex = -1; $('#g-devs').focus();
+    toast(`Signed out on ${d.t}.`); return;
+  }
+  if (c('[data-out-all]')) { const n = DEV.length - 1; DEV = DEV.filter((x) => x.here); drawNav(); drawMain(); $('#g-devs').tabIndex = -1; $('#g-devs').focus(); toast(`Signed out on ${n} other ${n === 1 ? 'device' : 'devices'}.`); return; }
+  if (c('[data-rm]')) {
+    const i = +c('[data-rm]').dataset.rm, m = M[i]; M.splice(i, 1); drawNav(); drawMain('#mf');
+    toast(`${first(m.n)} is no longer a member.`, () => { M.splice(i, 0, m); drawNav(); drawMain('#mf'); toast(`${first(m.n)} is back.`); }); return;
+  }
+  if (c('[data-resend]')) { const v = INV[+c('[data-resend]').dataset.resend]; v.when = 'Sent again just now'; drawMain(); $(`[data-resend="${INV.indexOf(v)}"]`)?.focus(); toast(`Invite sent again to ${v.m}.`); return; }
+  if (c('[data-cancel]')) {
+    const i = +c('[data-cancel]').dataset.cancel, v = INV[i]; INV.splice(i, 1); drawNav(); drawMain('#t-inv');
+    toast(`Invite for ${v.m} cancelled.`, () => { INV.splice(i, 0, v); drawNav(); drawMain('#t-inv'); }); return;
+  }
+  if (c('[data-show]')) { const k = KEYS[+c('[data-show]').dataset.show]; shown.has(k.k) ? shown.delete(k.k) : shown.add(k.k); drawMain(`[data-show="${KEYS.indexOf(k)}"]`); return; }
+  if (c('[data-copy]')) { const v = c('[data-copy]').dataset.copy; (navigator.clipboard?.writeText(v) || Promise.reject()).then(() => toast('Copied.'), () => toast(`Copy it by hand: ${v}`)); return; }
+  if (c('[data-revoke]')) {
+    const i = +c('[data-revoke]').dataset.revoke, k = KEYS[i]; KEYS.splice(i, 1); shown.delete(k.k); drawNav(); drawMain('#keys-h');
+    toast(`Revoked “${k.n}”. Tools using it stop working now.`, () => { KEYS.splice(i, 0, k); drawNav(); drawMain('#keys-h'); toast('The key works again.'); }); return;
+  }
+  if (c('[data-pre]')) { const k = c('[data-pre]').dataset.pre; EV.forEach((e) => { N[e.k] = { email: PRE[k][1][e.k][0], phone: PRE[k][1][e.k][1] }; }); SW.digest = PRE[k][2]; drawNav(); drawMain(`[data-pre="${k}"]`); toast(`Saved. ${PRE[k][0]}: about ${Math.round(emails())} emails and ${alerts()} alerts a week.`); return; }
+  if (c('[data-export]')) { toast(`Export started. The zip goes to ${saved.email} within the hour.`); return; }
+  if (c('[data-del]')) { $('#del-in').value = ''; $('#del-go').disabled = true; $('#del').showModal(); return; }
+  if (c('[data-keepclub]')) { deleting = false; drawNav(); drawMain('#h1'); toast(`${saved.club} stays. Nothing was deleted.`); return; }
+});
+document.addEventListener('change', (e) => {
+  const t = e.target;
+  if (t.dataset.n) { const [k, ch] = t.dataset.n.split('.'); N[k][ch] = t.checked ? 1 : 0; $('#say').innerHTML = sayHtml(); $('.pre').innerHTML = preHtml(); drawNav(); const ev = EV.find((x) => x.k === k); toast(`Saved. ${ev.s[0].toUpperCase() + ev.s.slice(1)} ${t.checked ? 'now come' : 'no longer come'} by ${ch === 'email' ? 'email' : 'phone'}.`); }
+  if (t.dataset.q) { t.dataset.q === 'from' ? (qFrom = t.value) : (qTo = t.value); $('#say').innerHTML = sayHtml(); toast(`Saved. Phone alerts wait from ${qFrom} until ${qTo}.`); }
+  if (t.name === 'mecol') { meCol = t.value; drawSide(); toast('Saved. Crews see your new colour.'); }
+  if (t.name === 'col') { clubCol = t.value; drawSide(); toast('Saved. The club mark has its new colour.'); }
+  if (t.name === 'wk') { wk = t.value; drawNav(); toast(`Saved. Weeks start on ${wk === 'mon' ? 'Monday' : 'Sunday'}.`); }
+  if (t.name === 'cyc') { cyc = t.value; drawNav(); drawMain(`[name=cyc][value=${cyc}]`); toast(cyc === 'year' ? 'Saved. From 1 February the club pays €240 a year.' : 'Saved. From 1 February the club pays €24 a month.'); }
+  if (t.id === 'tz') { tz = t.value; drawNav(); toast(`Saved. The club clock is on ${TZ.find((x) => x[0] === tz)[1]}.`); }
+  if (t.dataset.role) { const m = M[+t.dataset.role]; m.r = t.value; toast(`Saved. ${first(m.n)} is now ${m.r === 'Admin' ? 'an' : 'a'} ${m.r.toLowerCase()}.`); }
+});
+document.addEventListener('input', (e) => {
+  const t = e.target;
+  if (t.dataset.f) { draft[t.dataset.f] = t.value; if (errs[t.dataset.f]) { delete errs[t.dataset.f]; t.removeAttribute('aria-invalid'); t.parentElement.querySelector('.err')?.remove(); } drawBar(); }
+  if (t.id === 'find') { q = t.value.trim(); drawNav(); }
+  if (t.id === 'mf') { mq = t.value.trim(); $('#mrows').innerHTML = memRows(); }
+  if (t.id === 'del-in') $('#del-go').disabled = t.value.trim().toLowerCase() !== 'keelbrook';
+});
+document.addEventListener('submit', (e) => {
+  const f = e.target;
+  if (f.matches('[data-invite]')) {
+    e.preventDefault(); const v = $('#inv-mail').value.trim().toLowerCase(); errs = {};
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) errs.inv = 'Type the email address of the person you are inviting.';
+    else if (M.some((m) => `${m.m}@keelbrook.example` === v)) errs.inv = 'That person is already a member.';
+    else if (INV.some((x) => x.m === v)) errs.inv = 'They have an invite already. Send it again from the Invites tab.';
+    if (errs.inv) { drawMain('#inv-mail'); $('#inv-mail').value = v; return; }
+    INV.unshift({ m: v, r: $('#inv-role').value, when: 'Sent just now' }); mtab = 'inv'; drawNav(); drawMain('#t-inv'); toast(`Invite sent to ${v}.`);
+  }
+  if (f.matches('[data-make]')) {
+    e.preventDefault(); const n = $('#kname').value.trim(); errs = {};
+    if (!n) { errs.key = 'Say what the key is for, so you know which one to revoke later.'; drawMain('#kname'); return; }
+    const k = 'fs_live_' + Array.from(crypto.getRandomValues(new Uint8Array(20)), (b) => 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789'[b % 56]).join('');
+    fresh = { n, k }; KEYS.push({ n, k, made: 'Made today', used: 'never used' }); drawNav(); drawMain('#fresh-k'); $('#fresh-k').select(); toast('Key made. Copy it now.');
+  }
+});
+document.addEventListener('shell:tab', (e) => { mtab = e.detail.tab.slice(2); if (mtab === 'mem' || mtab === 'inv') { const id = e.detail.tab; drawMain(`#${id}`); } });
+$('#del').addEventListener('close', () => { if ($('#del').returnValue === 'del') { deleting = true; drawNav(); drawMain('#h1'); toast(`${saved.club} closes on 28 December. You can keep it until then.`); } else $('[data-del]')?.focus(); });
+$('#find').addEventListener('keydown', (e) => { if (e.key === 'ArrowDown') { const f = $('[data-bake=nav] .sn'); if (f) { e.preventDefault(); f.focus(); } } if (e.key === 'Escape' && q) { q = ''; e.target.value = ''; drawNav(); } });
+document.addEventListener('keydown', (e) => { if ((e.ctrlKey || e.metaKey) && e.key === 's' && dirty().length) { e.preventDefault(); save(); } });
+
+addEventListener('hashchange', () => { const x = location.hash.slice(1); if (sec(x) && (x !== cur || $('.set').dataset.at === 'list')) go(x); });
+const h = location.hash.slice(1);
+if (sec(h)) { cur = h; setAt('page'); }
+drawSide(); drawNav(); drawMain(); tidy();
+</script>
+</body>
+</html>
