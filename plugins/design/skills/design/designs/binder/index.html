@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Binder: the handbook of a bike workshop</title>
+<meta name="description" content="A handbook app for a community bike workshop: two sidebars, a column of spaces and a tree of nested pages you move through with the keyboard and filter as you type, breadcrumbs, page tabs for the page, its history and comments, a list of sections that follows your reading, and pages you mark as still right. A design from the skill; the workshop and its people do not exist.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inclusive+Sans:ital@0;1&amp;family=Petrona:ital,wght@0,400;0,600;1,400&amp;display=swap">
+<link rel="stylesheet" href="../../kit/base.css">
+<link rel="stylesheet" href="../../kit/shell.css">
+<style>
+:root {
+  --paper: #fbfaf6; --card: #ffffff; --raised: #f1eee6; --ink: #1f2420; --muted: #5f655f; --line: #e3dfd4;
+  --accent: #a8432a; --on-accent: #fff; --focus: #a8432a; --ok: #2e6b46; --old: #a8432a;
+  --font-display: "Petrona", Georgia, serif; --font-body: "Inclusive Sans", system-ui, sans-serif;
+  --display-weight: 600; --display-tracking: -.01em; --display-leading: 1.15; --text-body: .9375rem;
+  --side-w: 340px; --rail-w: 80px; --side-bg: #f3f1ea; --side-muted: #5c625c; --side-active: #ffffff; --side-hover: #e9e6dc;
+  --sp: #20302a; --sp-ink: #e9efe9; --sp-muted: #a9b8b0;
+}
+body { background: var(--paper); color: var(--ink); }
+.shell-side { flex-direction: row; gap: 0; padding: 0; }
+.spaces { flex: none; display: flex; flex-direction: column; align-items: center; gap: 6px; width: 80px; padding: 14px 6px; background: var(--sp); color: var(--sp-ink); }
+.mark { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--accent); margin-bottom: 8px; }
+.spc { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 68px; min-height: 60px; padding: 6px 0; border: 0; border-radius: 12px; background: transparent; color: var(--sp-muted); font: inherit; font-size: .75rem; cursor: pointer; }
+.spc i { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; }
+.spc:hover i { background: #ffffff14; } .spc[aria-current="page"] { color: var(--sp-ink); } .spc[aria-current="page"] i { background: #ffffff24; box-shadow: inset 0 0 0 1.5px #ffffff4d; }
+.spc:focus-visible { outline-color: #f3b49f; }
+.spaces .shell-fold { margin-top: auto; color: var(--sp-muted); } .spaces .shell-fold:hover { background: #ffffff14; color: var(--sp-ink); }
+.pages { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 10px; padding: 16px 12px; overflow-y: auto; }
+.pages h2 { padding: 4px 8px 0; font-family: var(--font-body); font-size: 1.0625rem; font-weight: 400; letter-spacing: 0; }
+.pages h2 small { display: block; color: var(--side-muted); font-size: .8125rem; }
+.flt { display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--muted); }
+.flt input { flex: 1; min-width: 0; min-height: 38px; border: 0; background: transparent; font: inherit; outline: none; color: var(--ink); }
+.flt:focus-within { border-color: var(--accent); box-shadow: 0 0 0 2px #a8432a33; }
+.chk { display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 10px; border: 0; border-radius: 10px; background: transparent; color: var(--ink); font: inherit; font-size: .875rem; cursor: pointer; text-align: left; }
+.chk:hover { background: var(--side-hover); } .chk[aria-pressed="true"] { background: #f7e1d9; color: #7a2a17; }
+.chk b { margin-left: auto; font-weight: 400; color: var(--muted); }
+.shell-tree { font-size: .9375rem; }
+.shell-node .tt { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.shell-node mark { background: #ffe1a8; color: inherit; border-radius: 3px; }
+.olddot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--old); }
+.tempty { padding: 10px; font-size: .875rem; color: var(--muted); }
+.pages-foot { margin-top: auto; display: flex; align-items: center; gap: 10px; padding: 8px; font-size: .8125rem; color: var(--side-muted); }
+.ini { flex: none; display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; font-size: .75rem; font-weight: 700; color: #1f2420; }
+.shell[data-collapsed] .pages { display: none; }
+.shell[data-collapsed] .shell-side { padding: 0; }
+
+.shell-bar { background: var(--paper); gap: 12px; }
+.crumbs { flex: 1; min-width: 0; }
+.crumbs ol { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; list-style: none; margin: 0; padding: 0; font-size: .875rem; color: var(--muted); }
+.crumbs li + li::before { content: "›"; margin-right: 6px; color: #a7a397; }
+.crumbs button { min-height: 40px; padding: 0 2px; border: 0; background: none; color: var(--muted); font: inherit; cursor: pointer; text-decoration: underline; text-decoration-color: #cfcabd; text-underline-offset: 3px; }
+.crumbs button:hover { color: var(--ink); } .crumbs [aria-current] { color: var(--ink); }
+.icb { display: inline-grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--ink); cursor: pointer; }
+.read { display: grid; grid-template-columns: minmax(0, 42rem) 13rem; gap: 56px; justify-content: center; }
+.ah { margin: 8px 0 18px; }
+.ah h1 { font-size: clamp(1.875rem, 1.4rem + 1.6vw, 2.75rem); }
+.ah .lede { margin-top: 10px; font-family: Petrona, Georgia, serif; font-size: 1.25rem; line-height: 1.5; color: #3a403b; max-width: none; }
+.trust { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 14px; font-size: .875rem; color: var(--muted); }
+.trust > span:not(.badge) { display: inline-flex; align-items: center; gap: 6px; }
+.badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px 4px 8px; border-radius: 999px; font-weight: 500; }
+.badge.ok { background: #e2efe5; color: #1f5134; } .badge.old { background: #f7e1d9; color: #7a2a17; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 40px; padding: 0 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--ink); font: inherit; font-size: .875rem; cursor: pointer; }
+.btn.go { background: var(--accent); border-color: var(--accent); color: #fff; }
+.shell-tabs { margin-bottom: 24px; }
+.shell-tabs [role="tab"] .c { min-width: 22px; padding: 0 7px; border-radius: 999px; background: var(--raised); font-size: .75rem; }
+.art { font-family: Petrona, Georgia, serif; font-size: 1.125rem; line-height: 1.65; }
+.art h2 { margin: 34px 0 10px; font-size: 1.5rem; scroll-margin-top: 84px; }
+.art p, .art li { max-width: 64ch; } .art p + p { margin-top: 12px; }
+.art ol { padding-left: 0; list-style: none; counter-reset: s; display: grid; gap: 12px; }
+.art ol li { counter-increment: s; display: grid; grid-template-columns: 2rem minmax(0, 1fr); }
+.art ol li::before { content: counter(s); display: grid; place-items: center; width: 26px; height: 26px; margin-top: 3px; border-radius: 50%; background: var(--raised); font-family: var(--font-body); font-size: .8125rem; font-weight: 700; }
+.callout { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 10px; margin: 18px 0; padding: 14px 16px; border-radius: 12px; background: #fdf1d9; border: 1px solid #f0d49a; font-family: var(--font-body); font-size: 1rem; line-height: 1.5; }
+.art .tools { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; } .art .tools li { padding: 4px 12px; border-radius: 999px; background: var(--raised); font-family: var(--font-body); font-size: .875rem; }
+.stub { margin-top: 18px; padding: 16px; border: 1.5px dashed var(--line); border-radius: 12px; font-family: var(--font-body); font-size: .9375rem; color: var(--muted); }
+.toc { position: sticky; top: 92px; align-self: start; font-size: .875rem; }
+.toc h2 { font-family: var(--font-body); font-size: .8125rem; font-weight: 400; color: var(--muted); letter-spacing: 0; margin-bottom: 8px; }
+.toc ol { list-style: none; margin: 0; padding: 0 0 0 2px; border-left: 2px solid var(--line); display: grid; }
+.toc a { display: flex; align-items: center; min-height: 36px; padding: 0 12px; margin-left: -2px; border-left: 2px solid transparent; color: var(--muted); text-decoration: none; }
+.toc a:hover { color: var(--ink); } .toc a[aria-current="true"] { color: var(--ink); border-left-color: var(--accent); font-weight: 600; }
+.hist, .coms { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; font-size: .9375rem; }
+.hist li, .coms li { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 12px; }
+.hist small, .coms small { color: var(--muted); }
+.hist .ch { display: block; margin-top: 2px; } .hist ins { text-decoration: none; background: #e2efe5; border-radius: 3px; padding: 0 3px; } .hist del { color: #8f2c19; background: #f7e1d9; border-radius: 3px; padding: 0 3px; }
+.cf { display: grid; gap: 8px; margin-top: 18px; } .cf textarea { min-height: 80px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); font: inherit; resize: vertical; } .cf button { justify-self: end; }
+.shell-pop .mi { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; padding: 0 12px; border: 0; border-radius: 10px; background: transparent; color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+.shell-pop .mi:hover, .shell-pop .mi:focus-visible { background: var(--raised); }
+.mi .tick { width: 18px; } .mi[aria-checked="false"] .tick svg { visibility: hidden; }
+.said { min-height: 1.4em; font-size: .875rem; color: var(--ok); }
+.foot { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: .8125rem; }
+@media (max-width: 1200px) { .read { grid-template-columns: minmax(0, 42rem); } .toc { display: none; } }
+@media (max-width: 900px) {
+  .shell-side { flex-direction: column; width: min(340px, 90vw); }
+  .spaces { flex-direction: row; width: auto; padding: 10px; overflow-x: auto; gap: 4px; }
+  .spaces .mark, .spaces .shell-fold { display: none; }
+  .spc { flex-direction: row; width: auto; min-height: 44px; padding: 0 12px 0 4px; font-size: .875rem; white-space: nowrap; }
+  .spc i { width: 30px; height: 30px; }
+  .shell[data-collapsed] .pages { display: flex; }
+}
+@media (max-width: 700px) { .btn, .chk, .flt input { min-height: 44px; } .art { font-size: 1.0625rem; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<div class="shell" data-shell="binder">
+  <aside class="shell-side" id="side" aria-label="Handbook">
+    <div class="spaces">
+      <span class="mark" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 22 22"><circle cx="6" cy="14" r="4" fill="none" stroke="#fff" stroke-width="2"/><circle cx="16" cy="14" r="4" fill="none" stroke="#fff" stroke-width="2"/><path d="M6 14l4-7h5l1 7M10 7l2 7" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/></svg></span>
+      <nav aria-label="Spaces" data-bake="spaces" style="display: contents"><!--bake:spaces--><button class="spc" type="button" data-space="work" aria-current="page"><i><svg width="22" height="22" viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 2.5a3 3 0 00-2.9 3.8L2.8 11.1a1.4 1.4 0 002 2l4.8-4.8a3 3 0 003.8-2.9l-1.7 1-1.6-1.6z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"></path></svg></i>Workshop</button><button class="spc" type="button" data-space="shop"><i><svg width="22" height="22" viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="6" width="11" height="7.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"></rect><path d="M4.5 6V3.5h7V6M5 9.5h2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"></path></svg></i>Shop floor</button><button class="spc" type="button" data-space="vol"><i><svg width="22" height="22" viewBox="0 0 16 16" aria-hidden="true"><circle cx="6" cy="5.5" r="2.3" fill="none" stroke="currentColor" stroke-width="1.4"></circle><circle cx="11.5" cy="6.5" r="1.8" fill="none" stroke="currentColor" stroke-width="1.4"></circle><path d="M1.8 13.5c.5-2.5 2.1-3.7 4.2-3.7s3.7 1.2 4.2 3.7M10.5 10c1.8-.2 3.2.9 3.7 3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"></path></svg></i>Volunteers</button><button class="spc" type="button" data-space="books"><i><svg width="22" height="22" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2.5h8.5a1.5 1.5 0 011.5 1.5v9.5H4.5A1.5 1.5 0 013 12z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"></path><path d="M3 12a1.5 1.5 0 011.5-1.5H13M6 5.5h4" fill="none" stroke="currentColor" stroke-width="1.4"></path></svg></i>Books</button><!--/bake:spaces--></nav>
+      <button class="shell-fold" type="button" data-shell-fold aria-controls="side" aria-expanded="true"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="3.5" width="15" height="13" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 4v12M13.5 8l-2 2 2 2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Fold the sidebar to icons</span></button>
+    </div>
+    <div class="pages">
+      <h2 data-bake="spacename"><!--bake:spacename-->Workshop<small>Repairs, tools and the stands</small><!--/bake:spacename--></h2>
+      <label class="flt"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.6 10.6L14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span class="sr-only">Filter pages</span><input id="flt" type="search" placeholder="Filter pages" autocomplete="off"></label>
+      <div data-bake="chk"><!--bake:chk--><button class="chk" type="button" data-old="" aria-pressed="false"><span class="olddot" aria-hidden="true"></span>Needs a check<b>3</b></button><!--/bake:chk--></div>
+      <div data-bake="tree"><!--bake:tree--><ul class="shell-tree" role="tree" data-shell-tree="" aria-label="Pages in Workshop"><li role="treeitem" data-id="start" aria-labelledby="tt-start" aria-expanded="true" aria-selected="false" tabindex="-1"><span class="shell-node"><span class="shell-twist" aria-hidden="true"></span><span class="tt" id="tt-start">Getting started</span></span><ul role="group"><li role="treeitem" data-id="open" aria-labelledby="tt-open" aria-selected="false" tabindex="-1"><span class="shell-node"><span class="shell-twist" aria-hidden="true"></span><span class="tt" id="tt-open">Opening up</span></span></li><li role="treeitem" data-id="close" aria-labelledby="tt-close" aria-selected="false" tabindex="-1"><span class="shell-node"><span class="shell-twist" aria-hidden="true"></span><span class="tt" id="tt-close">Closing down</span></span></li><li role="treeitem" data-id="safe" aria-labelledby="tt-safe" aria-selected="false" tabindex="-1"><span class="shell-node"><span class="shell-twist" aria-hidden="true"></span><span class="tt" id="tt-safe">Safety rules<span class="sr-only">, needs a check</span></span><span class="olddot" aria-hidden="true"></span></span></li></ul></li><li role="treeitem" data-id="rep" aria-labelledby="tt-rep" aria-expanded="true" aria-selected="false" tabindex="-1"><span class="shell-node"><span class="shell-twist" aria-hidden="true"></span><span class="tt" id="tt-rep">Repairs</span></span><ul role="group"><li role="treeitem" data-id="brakes" aria-labelledby="tt-brakes" aria-expanded="true" aria-selected="false" tabindex="-1"><span class="shell-node"><span class="shell-twist" aria-hidden="true"></span><span class="tt" id="tt-brakes">Brakes</span></span><ul role="group"><li role="treeitem" data-id="rim" aria-labelledby="tt-rim" aria-selected="false" tabindex="-1"><span class="shell-node"><span class="shell-twist" aria-hidden="true"></span><span class="tt" id="tt-rim">Rim brakes</span></span></li><li role="treeitem" data-id="disc" aria-labelledby="tt-disc" aria-selected="false" tabindex="-1"><span class="shell-node"><span class="shell-twist" aria-hidden="true"></span><span class="tt" id="tt-disc">Disc brakes</span></span></li><li role="treeitem" data-id="bleed" aria-labelledby="tt-bleed" aria-selected="true" tabindex="0"><span class="shell-node"><span class="shell-twist" aria-hidden="true"></span><span class="tt" id="tt-bleed">Bleeding hydraulic brakes</span></span></li></ul></li><li role="treeitem" data-id="wheels" aria-labelledby="tt-wheels" aria-expanded="false" aria-selected="false" tabindex="-1"><span class="shell-node"><span class="shell-twist" aria-hidden="true"></span><span class="tt" id="tt-wheels">Wheels</span></span><ul role="group"><li role="treeitem" data-id="true" aria-labelledby="tt-true" aria-selected="false" tabindex="-1"><span class="shell-node"><span class="shell-twist" aria-hidden="true"></span><span class="tt" id="tt-true">Truing a wheel</span></span></li><li role="treeitem" data-id="spoke" aria-labelledby="tt-spoke" aria-selected="false" tabindex="-1"><span class="shell-node"><span class="shell-twist" aria-hidden="true"></span><span class="tt" id="tt-spoke">Spoke lengths<span class="sr-only">, needs a check</span></span><span class="olddot" aria-hidden="true"></span></span></li></ul></li><li role="treeitem" data-id="gears" aria-labelledby="tt-gears" aria-expanded="false" aria-selected="false" tabindex="-1"><span class="shell-node"><span class="shell-twist" aria-hidden="true"></span><span class="tt" id="tt-gears">Gears</span></span><ul role="group"><li role="treeitem" data-id="index" aria-labelledby="tt-index" aria-selected="false" tabindex="-1"><span class="shell-node"><span class="shell-twist" aria-hidden="true"></span><span class="tt" id="tt-index">Indexing a rear derailleur</span></span></li></ul></li></ul></li><li role="treeitem" data-id="tools" aria-labelledby="tt-tools" aria-expanded="false" aria-selected="false" tabindex="-1"><span class="shell-node"><span class="shell-twist" aria-hidden="true"></span><span class="tt" id="tt-tools">Tools</span></span><ul role="group"><li role="treeitem" data-id="where" aria-labelledby="tt-where" aria-selected="false" tabindex="-1"><span class="shell-node"><span class="shell-twist" aria-hidden="true"></span><span class="tt" id="tt-where">Where things live</span></span></li><li role="treeitem" data-id="borrow" aria-labelledby="tt-borrow" aria-selected="false" tabindex="-1"><span class="shell-node"><span class="shell-twist" aria-hidden="true"></span><span class="tt" id="tt-borrow">Borrowing tools<span class="sr-only">, needs a check</span></span><span class="olddot" aria-hidden="true"></span></span></li></ul></li><li role="treeitem" data-id="parts" aria-labelledby="tt-parts" aria-selected="false" tabindex="-1"><span class="shell-node"><span class="shell-twist" aria-hidden="true"></span><span class="tt" id="tt-parts">Parts and stock</span></span></li></ul><!--/bake:tree--></div>
+      <p class="pages-foot"><span class="ini" style="background: #f1c7a8">TJ</span>Teun J, volunteer on Tuesdays</p>
+    </div>
+  </aside>
+  <div class="shell-scrim" data-shell-close hidden></div>
+  <div class="shell-work">
+    <header class="shell-bar">
+      <button class="shell-menu" type="button" data-shell-open aria-controls="side" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M4 6h14M4 11h14M4 16h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="sr-only">Open the handbook pages</span></button>
+      <nav class="crumbs" aria-label="Breadcrumb" data-bake="crumbs"><!--bake:crumbs--><ol><li><button type="button" data-space="work">Workshop</button></li><li><button type="button" data-go="rep">Repairs</button></li><li><button type="button" data-go="brakes">Brakes</button></li><li><span aria-current="page">Bleeding hydraulic brakes</span></li></ol><!--/bake:crumbs--></nav>
+      <button class="icb" type="button" data-shell-menu aria-controls="acts" aria-expanded="false" aria-haspopup="true"><svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><circle cx="3.5" cy="8" r="1.4" fill="currentColor"/><circle cx="8" cy="8" r="1.4" fill="currentColor"/><circle cx="12.5" cy="8" r="1.4" fill="currentColor"/></svg><span class="sr-only">Page actions</span></button>
+    </header>
+    <main class="shell-main" id="main" data-bake="main"><!--bake:main--><div class="read"><article>
+    <header class="ah"><h1 tabindex="-1">Bleeding hydraulic brakes</h1><p class="lede">Air in a hydraulic brake makes the lever soft and spongy. Bleeding pushes fresh fluid through and the air out. Allow forty minutes the first time.</p>
+      <div class="trust"><span class="badge ok"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.2l3 3 6-6.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>Checked 12 days ago by Ines N</span><span><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.5"></circle><path d="M8 4.5V8l2.4 1.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg> 40 minutes</span><button class="btn" type="button" data-check="">Still right</button></div>
+      <p class="said" role="status"></p></header>
+    <div class="shell-tabs" role="tablist" data-shell-tabs="" aria-label="This page"><button type="button" role="tab" id="t-page" aria-controls="p-page" aria-selected="true" tabindex="0">Page</button><button type="button" role="tab" id="t-hist" aria-controls="p-hist" aria-selected="false" tabindex="-1">History <span class="c">3</span></button><button type="button" role="tab" id="t-com" aria-controls="p-com" aria-selected="false" tabindex="-1">Comments <span class="c">2</span></button></div>
+    <div id="p-page" role="tabpanel" aria-labelledby="t-page"><div class="art"><h2 id="s0">Before you start</h2><p>Find out which fluid the brake takes before anything else: it is written on the lever or the caliper. <b>Mineral oil and DOT fluid never mix</b>; the wrong one ruins the seals.</p><div class="callout"><svg width="22" height="22" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5l6.5 12h-13z" fill="#d79a25"></path><path d="M8 6v3.5" stroke="#fff" stroke-width="1.6" stroke-linecap="round"></path><circle cx="8" cy="11.6" r=".9" fill="#fff"></circle></svg><span>DOT fluid strips paint. Wear the nitrile gloves from the red box and keep a rag under the caliper.</span></div><ul class="tools"><li>Bleed kit, drawer 4</li><li>2.5 mm hex key</li><li>Bleed block</li><li>Rags</li><li>Gloves</li></ul><h2 id="s1">Bleed the lever</h2><ol><li>Take the wheel out and put the bleed block between the pads, so the pistons cannot pop out.</li><li>Turn the lever so the bleed port is the highest point of the brake. Air goes up.</li><li>Screw the funnel into the port and fill it halfway.</li><li>Pull the lever slowly a few times. Bubbles rise into the funnel. Stop when none come for a minute.</li></ol><h2 id="s2">Bleed the caliper</h2><ol><li>Fill a syringe with fluid, push out the air, and fix it to the caliper port.</li><li>Open the caliper port a quarter turn and push fluid up until the funnel shows no bubbles.</li><li>Close the port while still pressing the syringe. Then take it off.</li></ol><h2 id="s3">Check and clean up</h2><p>Close the lever port, wipe everything with isopropyl alcohol, and put the wheel back. Squeeze the lever twenty times: it should stop firmly, at the same point every time.</p><p>If it still sinks to the bar, there is a leak, not air. Write the bike on the board for Ines.</p></div></div>
+    <div id="p-hist" role="tabpanel" aria-labelledby="t-hist" hidden=""><ol class="hist"><li><span class="ini" style="background: #bfe0cf" aria-hidden="true">IN</span><span><b>Ines N</b> <small>Today, 12 days ago</small><span class="ch">Added that a sinking lever means a leak.</span><span class="ch" style="font-family: Petrona, serif"><ins>If it still sinks to the bar, there is a leak, not air.</ins></span></span></li><li><span class="ini" style="background: #f1c7a8" aria-hidden="true">TJ</span><span><b>Teun J</b> <small>Tue 3 Nov</small><span class="ch">Named the drawer for the bleed kit.</span><span class="ch" style="font-family: Petrona, serif">Bleed kit<del>, somewhere in the back</del><ins>, drawer 4</ins></span></span></li><li><span class="ini" style="background: #bfe0cf" aria-hidden="true">IN</span><span><b>Ines N</b> <small>Sat 12 Sep</small><span class="ch">Wrote the page.</span></span></li></ol></div>
+    <div id="p-com" role="tabpanel" aria-labelledby="t-com" hidden=""><ul class="coms"><li><span class="ini" style="background: #f1c7a8" aria-hidden="true">TJ</span><span><b>Teun J</b> <small>Sat 5 Dec</small><br>The funnel for the brakes with the round port is in the small bag, not the kit.</span></li><li><span class="ini" style="background: #efd98f" aria-hidden="true">DM</span><span><b>Dami M</b> <small>Sat 5 Dec</small><br>Added a photo of the bleed block to the drawer label.</span></li></ul>
+      <form class="cf" data-com=""><label class="sr-only" for="ct">Your comment</label><textarea id="ct" required="" placeholder="What is wrong or missing?"></textarea><button class="btn go" type="submit">Comment</button></form></div>
+    <p class="foot">Binder, the workshop and the people in it are made up. A design for the skill; what you change stays in your browser.</p>
+  </article><nav class="toc" aria-labelledby="toc-h"><h2 id="toc-h">On this page</h2><ol><li><a href="#s0" aria-current="true">Before you start</a></li><li><a href="#s1" aria-current="false">Bleed the lever</a></li><li><a href="#s2" aria-current="false">Bleed the caliper</a></li><li><a href="#s3" aria-current="false">Check and clean up</a></li></ol></nav></div><!--/bake:main--></main>
+  </div>
+</div>
+<div class="shell-pop" id="acts" role="menu" aria-label="Page actions" hidden data-bake="acts"><!--bake:acts--><button class="mi" type="button" role="menuitem" data-copy=""><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="8.5" height="8.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"></rect><path d="M3 10.5V3.5A1 1 0 014 2.5h6.5" fill="none" stroke="currentColor" stroke-width="1.4"></path></svg>Copy link to this page</button><button class="mi" type="button" role="menuitemcheckbox" aria-checked="true" data-watch="" data-keep=""><span class="tick"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.2l3 3 6-6.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></span>Tell me when it changes</button><button class="mi" type="button" role="menuitem" data-tab-go="hist"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8a5.5 5.5 0 101.6-3.9M2.5 2.5v2.5H5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"></path><path d="M8 5v3l2 1.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"></path></svg>See what changed</button><!--/bake:acts--></div>
+<script type="module">
+import { tidy } from '../../kit/shell.js';
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const ic = (d, w = 20) => `<svg width="${w}" height="${w}" viewBox="0 0 16 16" aria-hidden="true">${d}</svg>`;
+const PEOPLE = { IN: ['Ines N', '#bfe0cf'], TJ: ['Teun J', '#f1c7a8'], RO: ['Rosa O', '#cdd5f5'], DM: ['Dami M', '#efd98f'] };
+const pg = (id, t, kids, m = {}) => ({ id, t, kids, ...m });
+const SPACES = [
+  { id: 'work', name: 'Workshop', what: 'Repairs, tools and the stands', svg: '<path d="M10.5 2.5a3 3 0 00-2.9 3.8L2.8 11.1a1.4 1.4 0 002 2l4.8-4.8a3 3 0 003.8-2.9l-1.7 1-1.6-1.6z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>', tree: [
+    pg('start', 'Getting started', [pg('open', 'Opening up', null, { by: 'IN', d: 3 }), pg('close', 'Closing down', null, { by: 'IN', d: 3 }), pg('safe', 'Safety rules', null, { by: 'RO', d: 140 })]),
+    pg('rep', 'Repairs', [pg('brakes', 'Brakes', [pg('rim', 'Rim brakes', null, { by: 'TJ', d: 40 }), pg('disc', 'Disc brakes', null, { by: 'TJ', d: 21 }), pg('bleed', 'Bleeding hydraulic brakes', null, { by: 'IN', d: 12 })]), pg('wheels', 'Wheels', [pg('true', 'Truing a wheel', null, { by: 'DM', d: 30 }), pg('spoke', 'Spoke lengths', null, { by: 'DM', d: 200 })]), pg('gears', 'Gears', [pg('index', 'Indexing a rear derailleur', null, { by: 'TJ', d: 60 })])]),
+    pg('tools', 'Tools', [pg('where', 'Where things live', null, { by: 'RO', d: 9 }), pg('borrow', 'Borrowing tools', null, { by: 'RO', d: 120 })]),
+    pg('parts', 'Parts and stock', null, { by: 'DM', d: 15 })] },
+  { id: 'shop', name: 'Shop floor', what: 'The till, second-hand bikes, prices', svg: '<rect x="2.5" y="6" width="11" height="7.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M4.5 6V3.5h7V6M5 9.5h2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>', tree: [pg('till', 'The till', [pg('cash', 'Cashing up', null, { by: 'RO', d: 6 }), pg('card', 'Card machine', null, { by: 'RO', d: 95 })]), pg('second', 'Selling second-hand bikes', null, { by: 'DM', d: 20 }), pg('prices', 'Prices for repairs', null, { by: 'IN', d: 2 })] },
+  { id: 'vol', name: 'Volunteers', what: 'Rota, training, who to ask', svg: '<circle cx="6" cy="5.5" r="2.3" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="11.5" cy="6.5" r="1.8" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M1.8 13.5c.5-2.5 2.1-3.7 4.2-3.7s3.7 1.2 4.2 3.7M10.5 10c1.8-.2 3.2.9 3.7 3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>', tree: [pg('rota', 'The rota', null, { by: 'TJ', d: 1 }), pg('train', 'Training evenings', [pg('t1', 'First evening: brakes', null, { by: 'IN', d: 33 }), pg('t2', 'Second evening: wheels', null, { by: 'DM', d: 33 })]), pg('ask', 'Who to ask', null, { by: 'RO', d: 100 })] },
+  { id: 'books', name: 'Books', what: 'Money in, money out', svg: '<path d="M3 2.5h8.5a1.5 1.5 0 011.5 1.5v9.5H4.5A1.5 1.5 0 013 12z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M3 12a1.5 1.5 0 011.5-1.5H13M6 5.5h4" fill="none" stroke="currentColor" stroke-width="1.4"/>', tree: [pg('receipts', 'Receipts and costs', null, { by: 'RO', d: 25 }), pg('grants', 'The city grant', null, { by: 'RO', d: 180 })] }];
+const BODY = {
+  bleed: { lede: 'Air in a hydraulic brake makes the lever soft and spongy. Bleeding pushes fresh fluid through and the air out. Allow forty minutes the first time.', time: '40 minutes', sec: [
+    ['Before you start', `<p>Find out which fluid the brake takes before anything else: it is written on the lever or the caliper. <b>Mineral oil and DOT fluid never mix</b>; the wrong one ruins the seals.</p><div class="callout"><svg width="22" height="22" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5l6.5 12h-13z" fill="#d79a25"/><path d="M8 6v3.5" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><circle cx="8" cy="11.6" r=".9" fill="#fff"/></svg><span>DOT fluid strips paint. Wear the nitrile gloves from the red box and keep a rag under the caliper.</span></div><ul class="tools"><li>Bleed kit, drawer 4</li><li>2.5 mm hex key</li><li>Bleed block</li><li>Rags</li><li>Gloves</li></ul>`],
+    ['Bleed the lever', '<ol><li>Take the wheel out and put the bleed block between the pads, so the pistons cannot pop out.</li><li>Turn the lever so the bleed port is the highest point of the brake. Air goes up.</li><li>Screw the funnel into the port and fill it halfway.</li><li>Pull the lever slowly a few times. Bubbles rise into the funnel. Stop when none come for a minute.</li></ol>'],
+    ['Bleed the caliper', '<ol><li>Fill a syringe with fluid, push out the air, and fix it to the caliper port.</li><li>Open the caliper port a quarter turn and push fluid up until the funnel shows no bubbles.</li><li>Close the port while still pressing the syringe. Then take it off.</li></ol>'],
+    ['Check and clean up', '<p>Close the lever port, wipe everything with isopropyl alcohol, and put the wheel back. Squeeze the lever twenty times: it should stop firmly, at the same point every time.</p><p>If it still sinks to the bar, there is a leak, not air. Write the bike on the board for Ines.</p>']] },
+  open: { lede: 'The first person in on a Tuesday or Saturday opens up. It takes ten minutes.', time: '10 minutes', sec: [['The door', '<ol><li>The key is in the lockbox by the bike rack. Ines has the code.</li><li>Turn off the alarm within 30 seconds: the panel is behind the door, on the left.</li></ol>'], ['The workshop', '<ol><li>Lights, then the compressor. Wait for it to stop before you use it.</li><li>Roll the stands out from the wall. Three stands, one per volunteer.</li><li>Put the kettle on. This is not optional.</li></ol>']] },
+  true: { lede: 'A wheel that wobbles rubs the brake and wears unevenly. Truing it means small turns of the spokes, a quarter turn at a time.', time: '20 minutes', sec: [['Find the wobble', '<p>Put the wheel in the truing stand and spin it slowly. Bring the caliper in until it just touches the rim where it wobbles most, and mark that place with tape.</p>'], ['Pull it straight', '<ol><li>At the mark, tighten the spoke that goes to the other side a quarter turn, and loosen its neighbours an eighth.</li><li>Spin again. Repeat until the rim clears the caliper all round.</li><li>Squeeze pairs of spokes all round to settle them, and check once more.</li></ol>']] } };
+const HIST = { bleed: [['IN', 'Today, 12 days ago', 'Added that a sinking lever means a leak.', '<ins>If it still sinks to the bar, there is a leak, not air.</ins>'], ['TJ', 'Tue 3 Nov', 'Named the drawer for the bleed kit.', 'Bleed kit<del>, somewhere in the back</del><ins>, drawer 4</ins>'], ['IN', 'Sat 12 Sep', 'Wrote the page.', '']] };
+const COMS = { bleed: [['TJ', 'Sat 5 Dec', 'The funnel for the brakes with the round port is in the small bag, not the kit.'], ['DM', 'Sat 5 Dec', 'Added a photo of the bleed block to the drawer label.']] };
+const idx = {}; const walk = (list, path, sp) => list.forEach((p) => { idx[p.id] = { p, path, sp }; if (p.kids) walk(p.kids, [...path, p], sp); });
+SPACES.forEach((s) => walk(s.tree, [], s));
+const leaves = (list) => list.flatMap((p) => p.kids ? leaves(p.kids) : [p]);
+let space = SPACES[0], cur = 'bleed', tab = 'page', q = '', onlyOld = false, watching = new Set(['bleed']), said = '';
+let open = new Set(['rep', 'brakes', 'start']);
+try { const o = JSON.parse(localStorage.getItem('binder:open') || 'null'); if (Array.isArray(o)) open = new Set(o); } catch { /* none */ }
+const save = () => { try { localStorage.setItem('binder:open', JSON.stringify([...open])); } catch { /* private mode */ } };
+const isOld = (p) => p.d != null && (p.cd ?? p.d) > 90;
+const ago = (d) => d === 0 ? 'today' : d === 1 ? 'yesterday' : `${d} days ago`;
+const mark = (t) => { if (!q) return esc(t); const i = t.toLowerCase().indexOf(q.toLowerCase()); return i < 0 ? esc(t) : `${esc(t.slice(0, i))}<mark>${esc(t.slice(i, i + q.length))}</mark>${esc(t.slice(i + q.length))}`; };
+function syncOpen() { $$('[data-bake=tree] [role="treeitem"][aria-expanded]').forEach((it) => { it.getAttribute('aria-expanded') === 'true' ? open.add(it.dataset.id) : open.delete(it.dataset.id); }); save(); }
+function keep(p) { // does this branch show while filtering?
+  const self = (!q || p.t.toLowerCase().includes(q.toLowerCase())) && (!onlyOld || isOld(p));
+  return self || (p.kids || []).some(keep);
+}
+function node(p, filtering) {
+  if (filtering && !keep(p)) return '';
+  const kids = p.kids ? p.kids.map((k) => node(k, filtering)).join('') : '';
+  const ex = p.kids ? ` aria-expanded="${filtering ? !!kids : open.has(p.id)}"` : '';
+  return `<li role="treeitem" data-id="${p.id}" aria-labelledby="tt-${p.id}"${ex} aria-selected="${p.id === cur}" tabindex="${p.id === cur ? 0 : -1}"><span class="shell-node"><span class="shell-twist" aria-hidden="true"></span><span class="tt" id="tt-${p.id}">${mark(p.t)}${isOld(p) ? '<span class="sr-only">, needs a check</span>' : ''}</span>${isOld(p) ? '<span class="olddot" aria-hidden="true"></span>' : ''}</span>${p.kids ? `<ul role="group">${kids}</ul>` : ''}</li>`;
+}
+function drawSide() {
+  $('[data-bake=spaces]').innerHTML = SPACES.map((s) => `<button class="spc" type="button" data-space="${s.id}"${s === space ? ' aria-current="page"' : ''}><i>${ic(s.svg, 22)}</i>${s.name}</button>`).join('');
+  $('[data-bake=spacename]').innerHTML = `${space.name}<small>${space.what}</small>`;
+  const n = leaves(space.tree).filter(isOld).length;
+  $('[data-bake=chk]').innerHTML = `<button class="chk" type="button" data-old aria-pressed="${onlyOld}"><span class="olddot" aria-hidden="true"></span>Needs a check<b>${n}</b></button>`;
+  const filtering = !!q || onlyOld, html = space.tree.map((p) => node(p, filtering)).join('');
+  $('[data-bake=tree]').innerHTML = html ? `<ul class="shell-tree" role="tree" data-shell-tree aria-label="Pages in ${space.name}">${html}</ul>` : `<p class="tempty">No page in ${space.name} ${q ? `is called “${esc(q)}”` : 'needs a check'}.</p>`;
+  const tr = $('[data-bake=tree] [role="tree"]'); if (tr && !tr.querySelector('[tabindex="0"]')) tr.querySelector('[role="treeitem"]').tabIndex = 0;
+}
+function article(p) {
+  const b = BODY[p.id];
+  if (!b) return `<div class="art"><p class="stub">${esc(p.t)} has no steps written yet. ${PEOPLE[p.by][0]} started it ${ago(p.d)}; anyone on the rota can add to it.</p></div>`;
+  return `<div class="art">${b.sec.map(([h, x], i) => `<h2 id="s${i}">${h}</h2>${x}`).join('')}</div>`;
+}
+function drawMain(focus) {
+  const { p, path, sp } = idx[cur], h = [...(p.cd === 0 ? [['TJ', 'Today', 'Marked the page as still right.', '']] : []), ...(HIST[p.id] || [[p.by, ago(p.d), 'Wrote the page.', '']])], c = COMS[p.id] || [], b = BODY[p.id];
+  $('[data-bake=crumbs]').innerHTML = `<ol><li><button type="button" data-space="${sp.id}">${sp.name}</button></li>${path.map((x) => `<li><button type="button" data-go="${x.id}">${esc(x.t)}</button></li>`).join('')}<li><span aria-current="page">${esc(p.t)}</span></li></ol>`;
+  const T = [['page', 'Page'], ['hist', 'History', h.length], ['com', 'Comments', c.length]];
+  $('[data-bake=main]').innerHTML = `<div class="read"><article>
+    <header class="ah"><h1 tabindex="-1">${esc(p.t)}</h1>${b ? `<p class="lede">${esc(b.lede)}</p>` : ''}
+      <div class="trust">${isOld(p) ? `<span class="badge old">${ic('<path d="M8 1.5l6.5 12h-13z" fill="currentColor"/>', 14)}Last checked ${ago(p.d)}: needs a check</span>` : `<span class="badge ok">${ic('<path d="M3.5 8.2l3 3 6-6.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>', 14)}Checked ${p.cd === 0 ? 'today by you' : `${ago(p.d)} by ${PEOPLE[p.by][0]}`}</span>`}${b ? `<span>${ic('<circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 4.5V8l2.4 1.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>', 14)} ${b.time}</span>` : ''}${p.cd === 0 ? '' : '<button class="btn" type="button" data-check>Still right</button>'}</div>
+      <p class="said" role="status">${said}</p></header>
+    <div class="shell-tabs" role="tablist" data-shell-tabs aria-label="This page">${T.map(([k, l, n]) => `<button type="button" role="tab" id="t-${k}" aria-controls="p-${k}" aria-selected="${k === tab}" tabindex="${k === tab ? 0 : -1}">${l}${n != null ? ` <span class="c">${n}</span>` : ''}</button>`).join('')}</div>
+    <div id="p-page" role="tabpanel" aria-labelledby="t-page"${tab === 'page' ? '' : ' hidden'}>${article(p)}</div>
+    <div id="p-hist" role="tabpanel" aria-labelledby="t-hist"${tab === 'hist' ? '' : ' hidden'}><ol class="hist">${h.map(([w, when, what, diff]) => `<li><span class="ini" style="background: ${PEOPLE[w][1]}" aria-hidden="true">${w}</span><span><b>${PEOPLE[w][0]}</b> <small>${when}</small><span class="ch">${esc(what)}</span>${diff ? `<span class="ch" style="font-family: Petrona, serif">${diff}</span>` : ''}</span></li>`).join('')}</ol></div>
+    <div id="p-com" role="tabpanel" aria-labelledby="t-com"${tab === 'com' ? '' : ' hidden'}>${c.length ? `<ul class="coms">${c.map(([w, when, t]) => `<li><span class="ini" style="background: ${PEOPLE[w][1]}" aria-hidden="true">${w}</span><span><b>${PEOPLE[w][0]}</b> <small>${when}</small><br>${esc(t)}</span></li>`).join('')}</ul>` : '<p class="stub" style="margin-top: 0">No comments. Spotted something wrong? Say so here; the person who checked the page gets it.</p>'}
+      <form class="cf" data-com><label class="sr-only" for="ct">Your comment</label><textarea id="ct" required placeholder="What is wrong or missing?"></textarea><button class="btn go" type="submit">Comment</button></form></div>
+    <p class="foot">Binder, the workshop and the people in it are made up. A design for the skill; what you change stays in your browser.</p>
+  </article>${b ? `<nav class="toc" aria-labelledby="toc-h"><h2 id="toc-h">On this page</h2><ol>${b.sec.map(([x], i) => `<li><a href="#s${i}" aria-current="${i === 0}">${x}</a></li>`).join('')}</ol></nav>` : '<div></div>'}</div>`;
+  $('[data-bake=acts]').innerHTML = `<button class="mi" type="button" role="menuitem" data-copy>${ic('<rect x="5" y="5" width="8.5" height="8.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M3 10.5V3.5A1 1 0 014 2.5h6.5" fill="none" stroke="currentColor" stroke-width="1.4"/>', 18)}Copy link to this page</button><button class="mi" type="button" role="menuitemcheckbox" aria-checked="${watching.has(cur)}" data-watch data-keep><span class="tick">${ic('<path d="M3.5 8.2l3 3 6-6.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>', 18)}</span>Tell me when it changes</button><button class="mi" type="button" role="menuitem" data-tab-go="hist">${ic('<path d="M2.5 8a5.5 5.5 0 101.6-3.9M2.5 2.5v2.5H5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><path d="M8 5v3l2 1.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>', 18)}See what changed</button>`;
+  watchToc();
+  if (focus) $(focus)?.focus();
+}
+// the section whose heading has passed the upper third of the screen is the one being read
+function watchToc() {
+  const links = $$('.toc a'), hs = $$('.art h2'); if (!links.length) return;
+  let on = 0; hs.forEach((h, i) => { if (h.getBoundingClientRect().top < innerHeight * .35) on = i; });
+  if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) on = hs.length - 1;
+  links.forEach((a, i) => a.setAttribute('aria-current', String(i === on)));
+}
+let raf = 0; addEventListener('scroll', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(watchToc); }, { passive: true });
+function openPage(id, focus = 'h1') {
+  cur = id; tab = 'page'; said = '';
+  const { path, sp } = idx[id]; space = sp; path.forEach((x) => open.add(x.id)); save();
+  drawSide(); drawMain(focus); scrollTo(0, 0);
+  const s = document.querySelector('.shell[data-open]'); if (s) { $('[data-shell-close]').click(); $(focus)?.focus(); }
+}
+// a folder only opens and closes; a page opens in the reading area
+document.addEventListener('shell:pick', (e) => { const id = e.detail.item.dataset.id; if (idx[id].p.kids) { syncOpen(); if (!q && !onlyOld) drawSide(); $(`[data-id="${id}"]`)?.focus(); return; } syncOpen(); openPage(id); });
+function showFolder(id) { // breadcrumbs: show the folder in the tree
+  syncOpen(); if (id) open.add(id); q = ''; onlyOld = false; $('#flt').value = ''; drawSide();
+  if (matchMedia('(max-width: 900px)').matches) $('[data-shell-open]').click();
+  (id ? $(`[data-id="${id}"]`) : $('[data-bake=tree] [role="treeitem"]'))?.focus();
+}
+document.addEventListener('shell:tab', (e) => { tab = e.detail.tab.slice(2); });
+document.addEventListener('click', (e) => {
+  const sp = e.target.closest('[data-space]'), g = e.target.closest('[data-go]'), tg = e.target.closest('[data-tab-go]');
+  if (e.target.closest('[data-shell-tree] .shell-twist')) syncOpen();
+  if (sp && sp.closest('.crumbs')) showFolder(null);
+  else if (sp) { const s = SPACES.find((x) => x.id === sp.dataset.space); if (s !== space) { syncOpen(); space = s; q = ''; $('#flt').value = ''; drawSide(); $(`[data-space="${s.id}"]`).focus(); } }
+  if (g) showFolder(g.dataset.go);
+  if (e.target.closest('[data-old]')) { syncOpen(); onlyOld = !onlyOld; drawSide(); $('[data-old]').focus(); }
+  if (e.target.closest('[data-check]')) { const p = idx[cur].p; p.cd = 0; said = 'Marked as still right. Thank you; the dot is gone from the tree.'; drawSide(); drawMain('h1'); }
+  if (e.target.closest('[data-copy]')) { const u = location.href.split('#')[0] + '#' + cur; (navigator.clipboard?.writeText(u) || Promise.reject()).then(() => { said = 'Link copied.'; }, () => { said = `Copy this link: ${u}`; }).finally(() => { drawMain(); }); }
+  if (e.target.closest('[data-watch]')) { watching.has(cur) ? watching.delete(cur) : watching.add(cur); const w = $('[data-watch]'); w.setAttribute('aria-checked', String(watching.has(cur))); }
+  if (tg) { tab = tg.dataset.tabGo; drawMain('#t-hist'); }
+});
+document.addEventListener('submit', (e) => {
+  if (!e.target.matches('[data-com]')) return; e.preventDefault();
+  const v = $('#ct').value.trim(); if (!v) return;
+  (COMS[cur] ||= []).push(['TJ', 'Just now', v]); drawMain('#ct');
+});
+$('#flt').addEventListener('input', (e) => { if (!q) syncOpen(); q = e.target.value.trim(); drawSide(); });
+$('#flt').addEventListener('keydown', (e) => { if (e.key === 'ArrowDown') { const f = $('[data-bake=tree] [role="treeitem"]'); if (f) { e.preventDefault(); f.focus(); } } });
+const fromHash = location.hash.slice(1); if (idx[fromHash] && !idx[fromHash].p.kids) cur = fromHash;
+space = idx[cur].sp; drawSide(); drawMain(); tidy();
+</script>
+</body>
+</html>
