@@ -46,7 +46,8 @@
 .shell[data-collapsed] .shell-head { flex-direction: column; padding: 0 0 6px; }
 .shell[data-collapsed] .shell-lbl, .shell[data-collapsed] .shell-title, .shell[data-collapsed] .shell-chev, .shell[data-collapsed] .shell-wide { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .shell[data-collapsed] .shell-item { justify-content: center; padding: 0; }
-.shell[data-collapsed] .shell-count { position: absolute; top: 9px; right: 11px; width: 8px; height: 8px; margin: 0; overflow: hidden; border-radius: 50%; background: var(--accent); color: transparent; font-size: 0; }
+.shell[data-collapsed] .shell-count { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.shell[data-collapsed] .shell-item:has(.shell-count)::after { content: ""; position: absolute; top: 9px; right: 11px; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
 .shell[data-collapsed] .shell-sub { margin: 0; padding: 0; border: 0; }
 .shell-tip { position: fixed; z-index: 90; padding: 6px 10px; border-radius: 8px; background: var(--side-ink); color: var(--side-bg); font-size: .875rem; font-weight: 600; pointer-events: none; white-space: nowrap; }
 
@@ -70,7 +71,8 @@
   .shell[data-collapsed] .shell-lbl, .shell[data-collapsed] .shell-title, .shell[data-collapsed] .shell-chev, .shell[data-collapsed] .shell-wide { position: static; width: auto; height: auto; overflow: hidden; clip-path: none; }
   .shell[data-collapsed] .shell-item { justify-content: flex-start; padding: 0 12px; }
   .shell[data-collapsed] .shell-head { flex-direction: row; }
-  .shell[data-collapsed] .shell-count { position: static; width: auto; height: auto; background: none; color: var(--side-muted); font-size: .8125rem; border-radius: 0; }
+  .shell[data-collapsed] .shell-count { position: static; width: auto; height: auto; overflow: visible; clip-path: none; }
+  .shell[data-collapsed] .shell-item:has(.shell-count)::after { content: none; }
   .shell[data-collapsed] .shell-sub { margin: 2px 0 4px 21px; padding-left: 10px; border-left: 1px solid var(--side-line); }
   .shell-fold { display: none; }
   .shell-sub .shell-item { min-height: 44px; }
