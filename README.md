@@ -58,9 +58,9 @@ Ask for a page and you get one idea that belongs to your subject, instead of the
 
 ### What is in it
 
-- **74 complete designs.** Working pages, each with its own composition, type, copy and interaction, a design book that says what to take and what never to do, and a picture. The picker deals three that fit your brief, always led by different things, and skips the ones it used last.
+- **78 complete designs.** Working pages, each with its own composition, type, copy and interaction, a design book that says what to take and what never to do, and a picture. The picker deals three that fit your brief, always led by different things, and skips the ones it used last.
 - **Dashboards and software.** Seventeen dashboards that state their point as a sentence, with charts you can read without colour, a table behind every chart and controls that change the numbers. Ten pages for software, from bots and APIs to a command line tool and an app, where the first screen is the product working.
-- **App screens.** A sidebar that folds to an icon rail, a switcher that flies out of it, a drawer on phones and a card that opens beside the board, all in a small kit. Three designs show it: a task list, a team's week in cards and a project board.
+- **App screens.** A sidebar that folds to an icon rail, a switcher that flies out of it, a drawer on phones, tabs and subtabs, a tree of pages and menus from a top bar, all in a small kit. Seven designs show it: a task list, a team's week in cards, a project board, a CRM record, a shop back office with a command palette, a handbook with two sidebars and a settings page that saves the right way.
 - **Photos used well.** The whole first screen as a photo, a person cut out to stand in front of the name, a photo cropped to its own shape, text in the quiet part instead of under a dark veil, and never over a face.
 - **86 palettes.** Colour and type for when you make a design of your own.
 - **3D that belongs.** Cans, bottles, boxes, books, letters, cloth, landscapes and more, with studio light and real shadows. Your own models work too. Every 3D scene has a still picture behind it for slow phones.
@@ -121,7 +121,7 @@ Every design is a whole page for a business that does not exist. Open a folder f
 | [**gazette**](plugins/design/skills/design/designs/gazette) | a town paper as a front page | [**bluenote**](plugins/design/skills/design/designs/bluenote) | a jazz club in cut paper, with sound |
 | [**assay**](plugins/design/skills/design/designs/assay) | test results you can read |  | |
 
-**Led by a working tool** (15)
+**Led by a working tool** (19)
 
 | Design | Page | Design | Page |
 | :-- | :-- | :-- | :-- |
@@ -132,7 +132,9 @@ Every design is a whole page for a business that does not exist. Open a folder f
 | [**endpoint**](plugins/design/skills/design/designs/endpoint) | an API, build a request and send it | [**sweep**](plugins/design/skills/design/designs/sweep) | a command line tool in a terminal you type in |
 | [**calm**](plugins/design/skills/design/designs/calm) | a browser extension, drag across before and after | [**splice**](plugins/design/skills/design/designs/splice) | a diff library with a live playground |
 | [**sprout**](plugins/design/skills/design/designs/sprout) | a plant app, a phone that works | [**docket**](plugins/design/skills/design/designs/docket) | tasks in a sidebar that folds to a rail |
-| [**brief**](plugins/design/skills/design/designs/brief) | a project board, cards open in a drawer |  |  |
+| [**brief**](plugins/design/skills/design/designs/brief) | a project board, cards open in a drawer | [**rapport**](plugins/design/skills/design/designs/rapport) | a CRM, one customer with tabs and subtabs |
+| [**counter**](plugins/design/skills/design/designs/counter) | a shop back office with menus across the top | [**binder**](plugins/design/skills/design/designs/binder) | a handbook with two sidebars and a page tree |
+| [**fieldset**](plugins/design/skills/design/designs/fieldset) | settings that say what they add up to |  |  |
 
 <p align="center">
   <img src="assets/design/tech.webp" width="100%" alt="The 25 designs added in 0.5.0: fifteen dashboards for revenue, retention, an error budget, live readers, delivery vans, coffee stock, home energy, a greenhouse, a football match, chat moderation, a sprint, a household budget, air quality, a support queue and training runs, then pages for a moderation bot, a levels bot, a support assistant, sprint planning, an API, a command line tool, a browser extension, a diff library, a plant app and a status page">
@@ -156,6 +158,11 @@ Every design is a whole page for a business that does not exist. Open a folder f
 <p align="center">
   <img src="assets/design/apps.webp" width="100%" alt="The three app screens added in 0.6.0: docket, a dark task list with a sidebar and status filters; crew, a dark grid of cards about one kitchen's week with the kitchen switcher flown out of an icon rail; and brief, a light project board with a card open in a drawer beside it">
   <br><sub>New in 0.6.0: three app screens with a sidebar, a rail and a drawer.</sub>
+</p>
+
+<p align="center">
+  <img src="assets/design/screens.webp" width="100%" alt="The four app screens added in 0.7.0: rapport, a CRM record for a bakery with a stage path, page tabs and activity subtabs; counter, a tea shop back office with the products mega menu open from the top bar; binder, a bike workshop handbook with a column of spaces, a page tree and a table of contents; and fieldset, a rowing club's notification settings that start with how many emails and alerts they add up to">
+  <br><sub>New in 0.7.0: a CRM, top navigation, two sidebars with a tree, and settings.</sub>
 </p>
 
 **Led by 3D** (6)
@@ -205,7 +212,7 @@ handcraft
             └── design
                 ├── SKILL.md     the instructions Claude follows
                 ├── references   guides it opens when needed
-                ├── designs      74 complete pages, each with a design book
+                ├── designs      78 complete pages, each with a design book
                 ├── palettes     colour and type for a design of your own
                 ├── kit          styles, motion and 3D to build with
                 └── scripts      theme picker and checks
