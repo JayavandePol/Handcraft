@@ -61,6 +61,7 @@ function place(pop, btn) {
   pop.style.visibility = 'hidden'; pop.hidden = false;
   const w = pop.offsetWidth, h = pop.offsetHeight;
   let x = rail ? btn.closest('.shell-side').getBoundingClientRect().right + 8 : r.left, y = rail ? r.top : r.bottom + 6;
+  if (!rail && y + h > innerHeight - 12 && r.top - h - 6 >= 12) y = r.top - h - 6; // a bottom tab bar opens its menu upwards
   x = Math.max(12, Math.min(x, innerWidth - w - 12)); y = Math.max(12, Math.min(y, innerHeight - h - 12));
   Object.assign(pop.style, { left: `${x}px`, top: `${y}px`, visibility: '' });
 }
