@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brief: the board for a small design studio</title>
+<meta name="description" content="A light project board for a small design studio: a sidebar with sections and a rail toggle, four columns of cards, and a card that opens in a drawer with its properties, files, subtasks, comments and activity. A design from the skill; the studio and its clients do not exist.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="../../kit/base.css">
+<link rel="stylesheet" href="../../kit/shell.css">
+<style>
+:root {
+  --paper: #f6f5f1; --surface: #eeece6; --card: #ffffff; --raised: #f1efea; --ink: #1d1c1a; --muted: #66635c; --line: #e3e0d8;
+  --accent: #2d4fd6; --on-accent: #ffffff; --focus: #2d4fd6;
+  --font-display: "Mona Sans", system-ui, sans-serif; --font-body: "Mona Sans", system-ui, sans-serif;
+  --display-weight: 650; --display-tracking: -.02em; --display-leading: 1.15; --text-body: .9375rem;
+  --high: #c2381f; --med: #9a6a00; --low: #66635c; --late: #c2381f; --ok: #1f7a4d;
+  --det-w: 368px;
+  --side-w: 232px; --side-bg: var(--surface); --side-muted: #605d56; --side-active: #ffffff;
+}
+body { background: var(--paper); color: var(--ink); }
+.shell-brand { font-size: 1.1875rem; font-weight: 650; letter-spacing: -.02em; }
+.mark { flex: none; display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: var(--ink); }
+.shell-item[aria-current="page"] { box-shadow: 0 1px 2px #1d1c1a14, 0 0 0 1px var(--line); }
+.sq { flex: none; width: 14px; height: 14px; border-radius: 4px; }
+.shell[data-collapsed] .sq { width: 18px; height: 18px; border-radius: 5px; }
+.you { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 12px; font-size: .875rem; }
+.shell[data-collapsed] .you { justify-content: center; padding: 0; }
+.ini { flex: none; display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; font-size: .75rem; font-weight: 650; color: #1d1c1a; box-shadow: 0 0 0 2px var(--card); }
+
+.shell-bar { flex-wrap: wrap; gap: 6px 16px; }
+.crumb { flex: 1 1 100%; font-size: .8125rem; color: var(--muted); }
+.shell-bar h1 { flex: 1 1 20rem; min-width: 0; font-size: clamp(1.125rem, .95rem + .6vw, 1.5rem); }
+.shell-bar h1 span { color: var(--muted); font-weight: 500; }
+.mine { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--ink); font-size: .875rem; cursor: pointer; }
+.mine[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.shell-bar .shell-menu { display: none; }
+
+.board { display: grid; grid-template-columns: repeat(4, minmax(176px, 1fr)); gap: 10px; overflow-x: auto; padding-bottom: 8px; align-items: start; }
+.col { display: grid; gap: 8px; padding: 8px; border-radius: 16px; background: var(--surface); }
+.col > header { display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 2px 0 6px; }
+.col h2 { font-size: .9375rem; font-weight: 600; letter-spacing: 0; }
+.col .n { color: var(--muted); font-size: .875rem; font-variant-numeric: tabular-nums; }
+.add { margin-left: auto; display: inline-grid; place-items: center; width: 40px; height: 40px; border: 0; border-radius: 10px; background: transparent; color: var(--muted); cursor: pointer; }
+.add:hover { background: var(--card); color: var(--ink); }
+.cards { display: grid; gap: 8px; list-style: none; margin: 0; padding: 0; }
+.card { position: relative; display: grid; gap: 10px; width: 100%; padding: 12px 10px; border: 0; border-radius: 12px; background: var(--card); color: var(--ink); font: inherit; text-align: left; cursor: pointer; box-shadow: 0 1px 2px #1d1c1a12, 0 0 0 1px #1d1c1a0d; }
+.card > span { display: flex; }
+.card:hover { box-shadow: 0 4px 14px #1d1c1a14, 0 0 0 1px #1d1c1a1a; }
+.card.sel { box-shadow: 0 0 0 2px var(--accent); }
+.card.done .ct { color: var(--muted); }
+.ctop { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.tag { display: inline-flex; align-items: center; min-height: 24px; padding: 0 8px; border-radius: 6px; font-size: .75rem; font-weight: 600; background: var(--tb); color: var(--tc); }
+.prio { display: inline-flex; align-items: center; gap: 4px; font-size: .75rem; font-weight: 600; color: var(--pc); }
+.card .ct { display: block; font-size: .9375rem; font-weight: 550; line-height: 1.35; }
+.prog { display: flex; align-items: center; gap: 8px; font-size: .8125rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.pbar { flex: 1; height: 6px; border-radius: 3px; background: var(--raised); overflow: hidden; }
+.pbar i { display: block; height: 100%; border-radius: 3px; background: var(--accent); transform-origin: left; transition: transform .25s; }
+.pbar.full i { background: var(--ok); }
+.cfoot { display: flex; align-items: center; gap: 8px; white-space: nowrap; font-size: .8125rem; color: var(--muted); }
+.cfoot > span { display: inline-flex; align-items: center; gap: 4px; }
+.due.late { color: var(--late); font-weight: 600; } .due.soon { color: var(--ink); }
+.who { margin-left: auto; } .who .ini { width: 26px; height: 26px; } .who .ini + .ini { margin-left: -6px; }
+.addf { display: grid; gap: 8px; padding: 10px; border-radius: 12px; background: var(--card); }
+.addf input { min-height: 40px; padding: 0 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); }
+.addf div { display: flex; gap: 6px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 40px; padding: 0 14px; border: 0; border-radius: 10px; background: var(--accent); color: var(--on-accent); font-weight: 600; font-size: .875rem; cursor: pointer; }
+.btn.quiet { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+.ptabs { display: none; }
+.empty { padding: 16px 10px; border: 1.5px dashed #d6d2c8; border-radius: 12px; color: var(--muted); font-size: .875rem; text-align: center; }
+.note { margin-top: 20px; color: var(--muted); font-size: .8125rem; }
+
+/* the card drawer: docked beside the board on wide screens, a modal sheet below that */
+#det { position: fixed; inset: 0 0 0 auto; width: min(var(--det-w), 100%); height: 100svh; max-width: none; max-height: none; margin: 0 0 0 auto; padding: 0; border: 0; border-left: 1px solid var(--line); background: var(--card); color: var(--ink); overflow-y: auto; overscroll-behavior: contain; z-index: 40; }
+#det:modal { box-shadow: -20px 0 60px #1d1c1a2e; }
+#det::backdrop { background: #1d1c1a59; }
+#det[open] { animation: slide .22s ease-out; }
+@keyframes slide { from { transform: translateX(24px); opacity: 0; } }
+body.docked .shell-work { padding-right: var(--det-w); }
+.dhead { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 8px; min-height: 64px; padding: 10px 14px 10px 22px; background: var(--card); border-bottom: 1px solid var(--line); font-size: .8125rem; color: var(--muted); }
+.dhead span { flex: 1; min-width: 0; }
+.x { display: inline-grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 10px; background: transparent; color: var(--ink); cursor: pointer; }
+.x:hover { background: var(--raised); }
+.dbody { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; padding: 20px 22px 32px; }
+#d-t { font-size: 1.375rem; line-height: 1.2; }
+.props { display: grid; gap: 2px; }
+.props > div { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); align-items: center; gap: 10px; min-height: 44px; }
+.props dt { color: var(--muted); font-size: .875rem; }
+.props dd { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font-size: .875rem; }
+.props select { min-height: 40px; padding: 0 30px 0 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12'%3E%3Cpath d='M2 4l4 4 4-4' fill='none' stroke='%2366635c' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 10px center; appearance: none; font: inherit; color: var(--ink); }
+.props .pp { display: inline-flex; align-items: center; gap: 6px; }
+.props .prog { flex: 1 1 auto; white-space: nowrap; } .props .pbar { flex: 1 1 auto; max-width: 9rem; min-width: 4rem; }
+.desc { color: #3b3935; max-width: none; }
+.dbody h3 { font-size: .8125rem; font-weight: 600; color: var(--muted); letter-spacing: 0; }
+.files { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; list-style: none; margin: 8px 0 0; padding: 0; }
+.files li { display: flex; gap: 10px; align-items: center; padding: 10px; border-radius: 10px; background: var(--raised); font-size: .8125rem; min-width: 0; }
+.files b { display: block; font-weight: 550; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .files small { display: block; color: var(--muted); font-size: .75rem; }
+.files li > span:last-child { min-width: 0; }
+.tabs { display: flex; gap: 0; border-bottom: 1px solid var(--line); }
+.tabs button { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 10px; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; background: none; color: var(--muted); font-weight: 550; font-size: .875rem; cursor: pointer; }
+.tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--ink); }
+.tabs button span { min-width: 20px; padding: 0 6px; border-radius: 999px; background: var(--raised); font-size: .75rem; font-variant-numeric: tabular-nums; }
+.subs { list-style: none; margin: 0; padding: 0; }
+.subs label { display: flex; gap: 12px; align-items: center; min-height: 44px; padding: 0 4px; border-radius: 8px; cursor: pointer; font-size: .875rem; }
+.subs label:hover { background: var(--raised); }
+.subs input { width: 20px; height: 20px; accent-color: var(--accent); }
+.subs input:checked + span { color: var(--muted); text-decoration: line-through; }
+.inl { display: flex; gap: 8px; margin-top: 8px; }
+.inl input, .inl textarea { flex: 1; min-width: 0; min-height: 40px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); font: inherit; font-size: .875rem; resize: vertical; }
+.inl.col2 { flex-direction: column; align-items: flex-end; } .inl.col2 textarea { width: 100%; min-height: 72px; }
+.coms { display: grid; gap: 14px; list-style: none; margin: 4px 0 0; padding: 0; }
+.coms li { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 10px; font-size: .875rem; }
+.coms small { color: var(--muted); margin-left: 6px; }
+.coms p { margin-top: 2px; color: #3b3935; }
+.act { list-style: none; margin: 4px 0 0; padding: 0 0 0 14px; border-left: 2px solid var(--line); display: grid; gap: 12px; font-size: .875rem; }
+.act li { position: relative; } .act li::before { content: ""; position: absolute; left: -20px; top: 7px; width: 10px; height: 10px; border-radius: 50%; background: var(--card); box-shadow: inset 0 0 0 2px #c9c5bb; }
+.act li.new::before { box-shadow: inset 0 0 0 5px var(--accent); }
+.act small { display: block; color: var(--muted); }
+
+@media (max-width: 1279px) { body.docked .shell-work { padding-right: 0; } #det:not(:modal) { display: none; } }
+@media (max-width: 900px) { .shell-bar .shell-menu { display: inline-grid; } .crumb { flex: 1 1 0; } .shell-bar h1 { flex-basis: 100%; } }
+@media (max-width: 700px) {
+  .shell-bar { position: static; }
+  .ptabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-bottom: 14px; }
+  .ptabs button { position: relative; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--ink); font-size: .875rem; cursor: pointer; }
+  .ptabs button[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .board { grid-template-columns: minmax(0, 1fr); overflow: visible; }
+  .col:not(.on) { display: none; }
+  .col { background: transparent; padding: 0; }
+  .add { width: 44px; height: 44px; }
+  #det { width: 100%; border-left: 0; }
+  .files { grid-template-columns: minmax(0, 1fr); }
+  .mine { min-height: 44px; }
+}
+@media (pointer: coarse) { .btn, .props select, .inl input { min-height: 44px; } }
+@media (prefers-reduced-motion: reduce) { #det[open] { animation: none; } .pbar i { transition: none; } }
+</style>
+</head>
+<body class="docked">
+<a class="skip" href="#main">Skip to the board</a>
+<div class="shell" data-shell="brief">
+  <aside class="shell-side" id="side" aria-label="Sidebar">
+    <div class="shell-head">
+      <a class="shell-brand" href="#main"><span class="mark"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><rect x="2" y="2" width="5.5" height="14" rx="1.6" fill="#f6f5f1"/><rect x="10.5" y="2" width="5.5" height="8" rx="1.6" fill="#f0b64a"/></svg></span><span class="shell-lbl">Brief</span></a>
+      <button class="shell-fold" type="button" data-shell-fold aria-controls="side" aria-expanded="true"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="3.5" width="15" height="13" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 4v12M13.5 8l-2 2 2 2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Fold the sidebar to icons</span></button>
+    </div>
+    <nav class="shell-nav" aria-label="Workspace" data-bake="nav"><!--bake:nav--><a class="shell-item" href="#main" aria-current="page"><svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2.5" width="3.5" height="11" rx="1" fill="none" stroke="currentColor" stroke-width="1.4"></rect><rect x="6.3" y="2.5" width="3.5" height="7.5" rx="1" fill="none" stroke="currentColor" stroke-width="1.4"></rect><rect x="10.6" y="2.5" width="3.5" height="9" rx="1" fill="none" stroke="currentColor" stroke-width="1.4"></rect></svg><span class="shell-lbl">Board</span></a><button class="shell-item" type="button" data-mine="" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5.5" r="2.8" fill="none" stroke="currentColor" stroke-width="1.4"></circle><path d="M2.8 14c.6-3 2.6-4.4 5.2-4.4s4.6 1.4 5.2 4.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"></path></svg><span class="shell-lbl">My open cards</span><span class="shell-count">4</span></button><!--/bake:nav--></nav>
+    <nav class="shell-nav" aria-label="Projects">
+      <p class="shell-title">Projects at Wrenfold</p>
+      <ul class="shell-sub" style="margin: 0; padding: 0; border: 0" data-bake="projects"><!--bake:projects--><li><button class="shell-item" type="button" data-shell-go="" data-proj="ferro" aria-current="page"><span class="sq" style="background: #e8a33d" aria-hidden="true"></span><span class="shell-lbl">Ferro Bakery</span><span class="shell-count">10<span class="sr-only"> open</span></span></button></li><li><button class="shell-item" type="button" data-shell-go="" data-proj="tide"><span class="sq" style="background: #5aa9d6" aria-hidden="true"></span><span class="shell-lbl">Tidewater Swim School</span><span class="shell-count">4<span class="sr-only"> open</span></span></button></li><li><button class="shell-item" type="button" data-shell-go="" data-proj="lark"><span class="sq" style="background: #8f7ad8" aria-hidden="true"></span><span class="shell-lbl">Larkspur Books</span><span class="shell-count">3<span class="sr-only"> open</span></span></button></li><!--/bake:projects--></ul>
+    </nav>
+    <div class="shell-foot">
+      <a class="shell-item" href="#main"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 2.5v2.2M10 15.3v2.2M2.5 10h2.2M15.3 10h2.2M4.7 4.7l1.6 1.6M13.7 13.7l1.6 1.6M4.7 15.3l1.6-1.6M13.7 6.3l1.6-1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span class="shell-lbl">Studio settings</span></a>
+      <div class="you"><span class="ini" style="background: #f3c7a6">MR</span><span class="shell-lbl">Mira R, you</span></div>
+    </div>
+  </aside>
+  <div class="shell-scrim" data-shell-close hidden></div>
+  <div class="shell-work">
+    <header class="shell-bar">
+      <button class="shell-menu" type="button" data-shell-open aria-controls="side" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M4 6h14M4 11h14M4 16h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="sr-only">Open the sidebar</span></button>
+      <p class="crumb" data-bake="crumb"><!--bake:crumb-->Projects / Ferro Bakery, spring launch<!--/bake:crumb--></p>
+      <h1 data-bake="h1"><!--bake:h1-->Ferro Bakery<span>: 4 of 14 cards done, 3 with the client, 1 late</span><!--/bake:h1--></h1>
+      <button class="mine" type="button" id="mine" aria-pressed="false"><span class="ini" style="background: #f3c7a6; width: 26px; height: 26px; box-shadow: none">MR</span>Only my cards</button>
+    </header>
+    <main class="shell-main" id="main">
+      <div class="ptabs" data-bake="ptabs" aria-label="Columns" role="group"><!--bake:ptabs--><button type="button" data-pcol="todo" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="#8d8980" stroke-width="1.8" stroke-dasharray="3 2.2"></circle></svg>To do <span class="sr-only">,</span>4</button><button type="button" data-pcol="doing" aria-pressed="true"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="#2d4fd6" stroke-width="1.8"></circle><path d="M8 4a4 4 0 010 8z" fill="#2d4fd6"></path></svg>Doing <span class="sr-only">,</span>3</button><button type="button" data-pcol="client" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="#9a6a00" stroke-width="1.8"></circle><path d="M8 5v3.2l2.2 1.4" fill="none" stroke="#9a6a00" stroke-width="1.6" stroke-linecap="round"></path></svg>With the client <span class="sr-only">,</span>3</button><button type="button" data-pcol="done" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="#1f7a4d"></circle><path d="M5 8.2l2 2 4-4.2" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"></path></svg>Done <span class="sr-only">,</span>4</button><!--/bake:ptabs--></div>
+      <div class="board" data-bake="board"><!--bake:board--><section class="col" aria-labelledby="h-todo"><header><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="#8d8980" stroke-width="1.8" stroke-dasharray="3 2.2"></circle></svg><h2 id="h-todo">To do</h2><span class="n">4<span class="sr-only"> cards</span></span><button class="add" type="button" data-add="todo"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg><span class="sr-only">Add a card to To do</span></button></header>
+      
+      <ul class="cards"><li><button class="card" type="button" data-card="f8" aria-haspopup="dialog"><span class="ctop"><span class="tag" style="--tb: #fde9db; --tc: #93400f">Print</span><span class="prio" style="--pc: var(--high)"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 9l5-5 5 5M3 13l5-5 5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>High</span></span><span class="ct">Price labels for the counter</span><span class="prog"><span class="pbar" aria-hidden="true"><i style="transform: scaleX(0.000)"></i></span><span>0 of 2<span class="sr-only"> subtasks done</span></span></span><span class="cfoot"><span class="due soon"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"></rect><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"></path></svg>Tomorrow</span><span class="who"><span class="sr-only">Tom O</span><span class="ini" style="background: #c9d4f7" aria-hidden="true">TO</span></span></span></button></li><li><button class="card" type="button" data-card="f3" aria-haspopup="dialog"><span class="ctop"><span class="tag" style="--tb: #fde9db; --tc: #93400f">Print</span><span class="prio" style="--pc: var(--med)"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6h10M3 10h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg>Medium</span></span><span class="ct">Spring menu card</span><span class="prog"><span class="pbar" aria-hidden="true"><i style="transform: scaleX(0.000)"></i></span><span>0 of 4<span class="sr-only"> subtasks done</span></span></span><span class="cfoot"><span class="due "><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"></rect><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"></path></svg>Fri 18</span><span class="who"><span class="sr-only">Sade K</span><span class="ini" style="background: #bfe0cf" aria-hidden="true">SK</span></span></span></button></li><li><button class="card" type="button" data-card="f6" aria-haspopup="dialog"><span class="ctop"><span class="tag" style="--tb: #f6edc8; --tc: #6e5300">Words</span><span class="prio" style="--pc: var(--low)"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>Low</span></span><span class="ct">Write the story of the starter</span><span class="prog"><span class="pbar" aria-hidden="true"><i style="transform: scaleX(0.000)"></i></span><span>0 of 3<span class="sr-only"> subtasks done</span></span></span><span class="cfoot"><span class="due "><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"></rect><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"></path></svg>Mon 21</span><span class="who"><span class="sr-only">Mira R</span><span class="ini" style="background: #f3c7a6" aria-hidden="true">MR</span></span></span></button></li><li><button class="card" type="button" data-card="f14" aria-haspopup="dialog"><span class="ctop"><span class="tag" style="--tb: #fde9db; --tc: #93400f">Print</span><span class="prio" style="--pc: var(--med)"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6h10M3 10h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg>Medium</span></span><span class="ct">Window lettering</span><span class="prog"><span class="pbar" aria-hidden="true"><i style="transform: scaleX(0.000)"></i></span><span>0 of 3<span class="sr-only"> subtasks done</span></span></span><span class="cfoot"><span class="due "><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"></rect><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"></path></svg>Wed 23</span><span class="who"><span class="sr-only">Sade K</span><span class="ini" style="background: #bfe0cf" aria-hidden="true">SK</span></span></span></button></li></ul></section><section class="col on" aria-labelledby="h-doing"><header><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="#2d4fd6" stroke-width="1.8"></circle><path d="M8 4a4 4 0 010 8z" fill="#2d4fd6"></path></svg><h2 id="h-doing">Doing</h2><span class="n">3<span class="sr-only"> cards</span></span><button class="add" type="button" data-add="doing"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg><span class="sr-only">Add a card to Doing</span></button></header>
+      
+      <ul class="cards"><li><button class="card sel" type="button" data-card="f1" aria-haspopup="dialog"><span class="ctop"><span class="tag" style="--tb: #fde9db; --tc: #93400f">Print</span><span class="prio" style="--pc: var(--high)"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 9l5-5 5 5M3 13l5-5 5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>High</span></span><span class="ct">Shop window poster</span><span class="prog"><span class="pbar" aria-hidden="true"><i style="transform: scaleX(0.400)"></i></span><span>2 of 5<span class="sr-only"> subtasks done</span></span></span><span class="cfoot"><span class="due "><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"></rect><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"></path></svg>Wed 16</span><span><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.5h11v7h-6l-3 2.5v-2.5h-2z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"></path></svg>2<span class="sr-only"> comments</span></span><span class="who"><span class="sr-only">Mira R and Sade K</span><span class="ini" style="background: #f3c7a6" aria-hidden="true">MR</span><span class="ini" style="background: #bfe0cf" aria-hidden="true">SK</span></span></span></button></li><li><button class="card" type="button" data-card="f12" aria-haspopup="dialog"><span class="ctop"><span class="tag" style="--tb: #dff1ea; --tc: #1d6a49">Web</span><span class="prio" style="--pc: var(--high)"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 9l5-5 5 5M3 13l5-5 5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>High</span></span><span class="ct">Front page for the launch</span><span class="prog"><span class="pbar" aria-hidden="true"><i style="transform: scaleX(0.400)"></i></span><span>2 of 5<span class="sr-only"> subtasks done</span></span></span><span class="cfoot"><span class="due "><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"></rect><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"></path></svg>Wed 16</span><span class="who"><span class="sr-only">Bram W</span><span class="ini" style="background: #efd98f" aria-hidden="true">BW</span></span></span></button></li><li><button class="card" type="button" data-card="f5" aria-haspopup="dialog"><span class="ctop"><span class="tag" style="--tb: #e3eefb; --tc: #1f4f86">Photo</span><span class="prio" style="--pc: var(--med)"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6h10M3 10h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg>Medium</span></span><span class="ct">Photos for launch week</span><span class="prog"><span class="pbar" aria-hidden="true"><i style="transform: scaleX(0.167)"></i></span><span>1 of 6<span class="sr-only"> subtasks done</span></span></span><span class="cfoot"><span class="due "><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"></rect><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"></path></svg>Thu 17</span><span><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.5h11v7h-6l-3 2.5v-2.5h-2z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"></path></svg>1<span class="sr-only"> comments</span></span><span class="who"><span class="sr-only">Bram W and Mira R</span><span class="ini" style="background: #efd98f" aria-hidden="true">BW</span><span class="ini" style="background: #f3c7a6" aria-hidden="true">MR</span></span></span></button></li></ul></section><section class="col" aria-labelledby="h-client"><header><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="#9a6a00" stroke-width="1.8"></circle><path d="M8 5v3.2l2.2 1.4" fill="none" stroke="#9a6a00" stroke-width="1.6" stroke-linecap="round"></path></svg><h2 id="h-client">With the client</h2><span class="n">3<span class="sr-only"> cards</span></span><button class="add" type="button" data-add="client"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg><span class="sr-only">Add a card to With the client</span></button></header>
+      
+      <ul class="cards"><li><button class="card" type="button" data-card="f7" aria-haspopup="dialog"><span class="ctop"><span class="tag" style="--tb: #fde9db; --tc: #93400f">Print</span><span class="prio" style="--pc: var(--low)"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>Low</span></span><span class="ct">Loyalty stamp card</span><span class="prog"><span class="pbar" aria-hidden="true"><i style="transform: scaleX(0.750)"></i></span><span>3 of 4<span class="sr-only"> subtasks done</span></span></span><span class="cfoot"><span class="due late"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5l6.5 12h-13z" fill="currentColor"></path><path d="M8 6v3.5" stroke="#fff" stroke-width="1.6" stroke-linecap="round"></path><circle cx="8" cy="11.6" r=".9" fill="#fff"></circle></svg><span class="sr-only">Late, </span>Sat 12</span><span><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.5h11v7h-6l-3 2.5v-2.5h-2z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"></path></svg>1<span class="sr-only"> comments</span></span><span class="who"><span class="sr-only">Sade K</span><span class="ini" style="background: #bfe0cf" aria-hidden="true">SK</span></span></span></button></li><li><button class="card" type="button" data-card="f2" aria-haspopup="dialog"><span class="ctop"><span class="tag" style="--tb: #ece7ff; --tc: #4a3a9e">Brand</span><span class="prio" style="--pc: var(--med)"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6h10M3 10h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg>Medium</span></span><span class="ct">Logo on the paper bags</span><span class="prog"><span class="pbar full" aria-hidden="true"><i style="transform: scaleX(1.000)"></i></span><span>3 of 3<span class="sr-only"> subtasks done</span></span></span><span class="cfoot"><span class="due soon"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"></rect><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"></path></svg>Tomorrow</span><span><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.5h11v7h-6l-3 2.5v-2.5h-2z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"></path></svg>1<span class="sr-only"> comments</span></span><span class="who"><span class="sr-only">Tom O</span><span class="ini" style="background: #c9d4f7" aria-hidden="true">TO</span></span></span></button></li><li><button class="card" type="button" data-card="f11" aria-haspopup="dialog"><span class="ctop"><span class="tag" style="--tb: #f6edc8; --tc: #6e5300">Words</span><span class="prio" style="--pc: var(--med)"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6h10M3 10h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg>Medium</span></span><span class="ct">Letter to the old customers</span><span class="prog"><span class="pbar full" aria-hidden="true"><i style="transform: scaleX(1.000)"></i></span><span>2 of 2<span class="sr-only"> subtasks done</span></span></span><span class="cfoot"><span class="due "><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"></rect><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"></path></svg>Sat 19</span><span class="who"><span class="sr-only">Mira R</span><span class="ini" style="background: #f3c7a6" aria-hidden="true">MR</span></span></span></button></li></ul></section><section class="col" aria-labelledby="h-done"><header><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="#1f7a4d"></circle><path d="M5 8.2l2 2 4-4.2" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"></path></svg><h2 id="h-done">Done</h2><span class="n">4<span class="sr-only"> cards</span></span><button class="add" type="button" data-add="done"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg><span class="sr-only">Add a card to Done</span></button></header>
+      
+      <ul class="cards"><li><button class="card done" type="button" data-card="f4" aria-haspopup="dialog"><span class="ctop"><span class="tag" style="--tb: #dff1ea; --tc: #1d6a49">Web</span></span><span class="ct">Opening hours on the map and the site</span><span class="cfoot"><span class="due "><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"></rect><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"></path></svg>Done</span><span class="who"><span class="sr-only">Bram W</span><span class="ini" style="background: #efd98f" aria-hidden="true">BW</span></span></span></button></li><li><button class="card done" type="button" data-card="f10" aria-haspopup="dialog"><span class="ctop"><span class="tag" style="--tb: #ece7ff; --tc: #4a3a9e">Brand</span></span><span class="ct">Colour check on the bags</span><span class="cfoot"><span class="due "><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"></rect><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"></path></svg>Done</span><span class="who"><span class="sr-only">Tom O</span><span class="ini" style="background: #c9d4f7" aria-hidden="true">TO</span></span></span></button></li><li><button class="card done" type="button" data-card="f9" aria-haspopup="dialog"><span class="ctop"><span class="tag" style="--tb: #e3eefb; --tc: #1f4f86">Photo</span></span><span class="ct">Photo day at the bakery</span><span class="cfoot"><span class="due "><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"></rect><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"></path></svg>Done</span><span class="who"><span class="sr-only">Bram W</span><span class="ini" style="background: #efd98f" aria-hidden="true">BW</span></span></span></button></li><li><button class="card done" type="button" data-card="f13" aria-haspopup="dialog"><span class="ctop"><span class="tag" style="--tb: #ece7ff; --tc: #4a3a9e">Brand</span></span><span class="ct">Brand guide, two pages</span><span class="cfoot"><span class="due "><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"></rect><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"></path></svg>Done</span><span class="who"><span class="sr-only">Tom O and Mira R</span><span class="ini" style="background: #c9d4f7" aria-hidden="true">TO</span><span class="ini" style="background: #f3c7a6" aria-hidden="true">MR</span></span></span></button></li></ul></section><!--/bake:board--></div>
+      <p class="note">Brief, Wrenfold and its clients are made up. A design for the skill; every change stays in your browser.</p>
+    </main>
+  </div>
+</div>
+<dialog id="det" aria-labelledby="d-t" open>
+  <div class="dhead"><span data-bake="dcrumb"><!--bake:dcrumb-->Ferro Bakery / Doing<!--/bake:dcrumb--></span><button class="x" type="button" data-close><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="sr-only">Close the card</span></button></div>
+  <div class="dbody" data-bake="det"><!--bake:det--><h2 id="d-t" tabindex="-1">Shop window poster</h2>
+    <dl class="props">
+      <div><dt><label for="d-st">Status</label></dt><dd><select id="d-st"><option value="todo">To do</option><option value="doing" selected="">Doing</option><option value="client">With the client</option><option value="done">Done</option></select></dd></div>
+      <div><dt><label for="d-pr">Priority</label></dt><dd><select id="d-pr"><option value="high" selected="">High</option><option value="med">Medium</option><option value="low">Low</option></select></dd></div>
+      <div><dt>Due</dt><dd class="">Wednesday 16 December</dd></div>
+      <div><dt>People</dt><dd><span class="pp"><span class="ini" style="background: #f3c7a6" aria-hidden="true">MR</span>Mira R (you)</span><span class="pp"><span class="ini" style="background: #bfe0cf" aria-hidden="true">SK</span>Sade K</span></dd></div>
+      <div><dt>Tag</dt><dd><span class="tag" style="--tb: #fde9db; --tc: #93400f">Print</span></dd></div>
+      <div><dt>Progress</dt><dd><span class="prog"><span class="pbar" aria-hidden="true"><i style="transform: scaleX(0.400)"></i></span><span>2 of 5 subtasks</span></span></dd></div>
+    </dl>
+    <p class="desc">A2 poster for the window on Lindenstraat: two loaves, the opening hours and the new sourdough price. Ferro wants it up by Saturday morning, before the market crowd.</p>
+    <div><h3>Files</h3><ul class="files"><li><svg width="28" height="28" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="1.5" width="13" height="13" rx="2.5" fill="#fde9db"></rect><path d="M5 5h6M5 8h6M5 11h3.5" stroke="#93400f" stroke-width="1.4" stroke-linecap="round"></path></svg><span><b>poster-a2-v3.pdf</b><small>2.4 MB</small></span></li><li><svg width="28" height="28" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="1.5" width="13" height="13" rx="2.5" fill="#e3eefb"></rect><circle cx="5.5" cy="6" r="1.6" fill="#1f4f86"></circle><path d="M2 13l4-4 3 3 2-2 3 3" fill="none" stroke="#1f4f86" stroke-width="1.4"></path></svg><span><b>window-sizes.png</b><small>310 kB</small></span></li></ul></div>
+    <div>
+      <div class="tabs" role="tablist" aria-label="About this card"><button type="button" role="tab" id="tb-sub" aria-controls="tp-sub" aria-selected="true" tabindex="0" data-tab="sub">Subtasks <span>5</span></button><button type="button" role="tab" id="tb-com" aria-controls="tp-com" aria-selected="false" tabindex="-1" data-tab="com">Comments <span>2</span></button><button type="button" role="tab" id="tb-act" aria-controls="tp-act" aria-selected="false" tabindex="-1" data-tab="act">Activity <span>2</span></button></div>
+      <div role="tabpanel" id="tp-sub" aria-labelledby="tb-sub"><ul class="subs"><li><label><input type="checkbox" data-sub="0" checked=""><span>Pick the bread photo</span></label></li><li><label><input type="checkbox" data-sub="1" checked=""><span>Set the headline</span></label></li><li><label><input type="checkbox" data-sub="2"><span>Price list in two sizes</span></label></li><li><label><input type="checkbox" data-sub="3"><span>Proof to Ferro</span></label></li><li><label><input type="checkbox" data-sub="4"><span>Send to the printer</span></label></li></ul><form class="inl" data-subf=""><label class="sr-only" for="ns">New subtask</label><input id="ns" required="" placeholder="Add a subtask" autocomplete="off"><button class="btn quiet" type="submit">Add</button></form></div>
+      <div role="tabpanel" id="tp-com" aria-labelledby="tb-com" hidden=""><ul class="coms"><li><span class="ini" style="background: #bfe0cf" aria-hidden="true">SK</span><div><b>Sade K</b><small>Fri 16:20</small><p>The darker loaf reads better from the street. I swapped it in v3.</p></div></li><li><span class="ini" style="background: #f3c7a6" aria-hidden="true">MR</span><div><b>Mira R</b><small>Today 09:12</small><p>Agreed. Price list next, then the proof goes out tomorrow.</p></div></li></ul><form class="inl col2" data-comf=""><label class="sr-only" for="nc">Write a comment</label><textarea id="nc" required="" placeholder="Write a comment"></textarea><button class="btn" type="submit">Comment</button></form></div>
+      <div role="tabpanel" id="tp-act" aria-labelledby="tb-act" hidden=""><ol class="act"><li>Sade K uploaded poster-a2-v3.pdf<small>Fri 16:18</small></li><li>Mira R moved this to Doing<small>Thu 10:02</small></li></ol></div>
+    </div><!--/bake:det--></div>
+</dialog>
+<script type="module">
+import '../../kit/shell.js';
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const ic = (d, w = 16, extra = '') => `<svg width="${w}" height="${w}" viewBox="0 0 16 16" aria-hidden="true"${extra}>${d}</svg>`;
+const COLS = [
+  ['todo', 'To do', '<circle cx="8" cy="8" r="6" fill="none" stroke="#8d8980" stroke-width="1.8" stroke-dasharray="3 2.2"/>'],
+  ['doing', 'Doing', '<circle cx="8" cy="8" r="6" fill="none" stroke="#2d4fd6" stroke-width="1.8"/><path d="M8 4a4 4 0 010 8z" fill="#2d4fd6"/>'],
+  ['client', 'With the client', '<circle cx="8" cy="8" r="6" fill="none" stroke="#9a6a00" stroke-width="1.8"/><path d="M8 5v3.2l2.2 1.4" fill="none" stroke="#9a6a00" stroke-width="1.6" stroke-linecap="round"/>'],
+  ['done', 'Done', '<circle cx="8" cy="8" r="7" fill="#1f7a4d"/><path d="M5 8.2l2 2 4-4.2" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>']];
+const CN = Object.fromEntries(COLS.map(([k, n]) => [k, n]));
+const PRIO = {
+  high: ['High', 'var(--high)', '<path d="M3 9l5-5 5 5M3 13l5-5 5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>'],
+  med: ['Medium', 'var(--med)', '<path d="M3 6h10M3 10h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>'],
+  low: ['Low', 'var(--low)', '<path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>']};
+const TAGS = { brand: ['Brand', '#ece7ff', '#4a3a9e'], web: ['Web', '#dff1ea', '#1d6a49'], print: ['Print', '#fde9db', '#93400f'], words: ['Words', '#f6edc8', '#6e5300'], photo: ['Photo', '#e3eefb', '#1f4f86'] };
+const PEOPLE = { MR: ['Mira R', '#f3c7a6'], SK: ['Sade K', '#bfe0cf'], TO: ['Tom O', '#c9d4f7'], BW: ['Bram W', '#efd98f'] };
+const ME = 'MR';
+const DAYN = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], DAYL = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+const day = (o) => { const d = new Date(2026, 11, 14 + o); return [DAYN[(d.getDay() + 6) % 7], DAYL[(d.getDay() + 6) % 7], d.getDate(), d.toLocaleString('en-GB', { month: 'long' })]; };
+const dueShort = (c) => c.col === 'done' ? ['', 'Done'] : c.due < 0 ? ['late', `<span class="sr-only">Late, </span>${day(c.due)[0]} ${day(c.due)[2]}`] : c.due === 0 ? ['soon', 'Today'] : c.due === 1 ? ['soon', 'Tomorrow'] : ['', `${day(c.due)[0]} ${day(c.due)[2]}`];
+const dueLong = (c) => { const [, l, n, m] = day(c.due); return `${l} ${n} ${m}${c.col !== 'done' && c.due < 0 ? `, ${-c.due} day${c.due < -1 ? 's' : ''} late` : ''}`; };
+const S = (t, d = 0) => [t, !!d];
+const P = [
+  { id: 'ferro', name: 'Ferro Bakery', what: 'spring launch', c: '#e8a33d', cards: [
+    { id: 'f1', t: 'Shop window poster', col: 'doing', tag: 'print', pr: 'high', due: 2, who: ['MR', 'SK'], d: 'A2 poster for the window on Lindenstraat: two loaves, the opening hours and the new sourdough price. Ferro wants it up by Saturday morning, before the market crowd.', sub: [S('Pick the bread photo', 1), S('Set the headline', 1), S('Price list in two sizes'), S('Proof to Ferro'), S('Send to the printer')], com: [['SK', 'The darker loaf reads better from the street. I swapped it in v3.', 'Fri 16:20'], ['MR', 'Agreed. Price list next, then the proof goes out tomorrow.', 'Today 09:12']], files: [['poster-a2-v3.pdf', '2.4 MB', 'pdf'], ['window-sizes.png', '310 kB', 'img']], log: [['Sade K', 'uploaded poster-a2-v3.pdf', 'Fri 16:18'], ['Mira R', 'moved this to Doing', 'Thu 10:02']] },
+    { id: 'f2', t: 'Logo on the paper bags', col: 'client', tag: 'brand', pr: 'med', due: 1, who: ['TO'], d: 'The one-colour logo for brown paper bags, with the printer’s white space around it.', sub: [S('One-colour version', 1), S('Check on brown paper', 1), S('Send to Ferro', 1)], com: [['TO', 'Sent on Friday. Ferro reads email on Mondays.', 'Fri 11:40']], files: [['bag-logo.svg', '18 kB', 'img']], log: [['Tom O', 'moved this to With the client', 'Fri 11:41']] },
+    { id: 'f3', t: 'Spring menu card', col: 'todo', tag: 'print', pr: 'med', due: 4, who: ['SK'], d: 'A5 card for the counter with the six spring breads and what is in them.', sub: [S('Get the list from Ferro'), S('Allergens per bread'), S('Layout'), S('Proof')], com: [], files: [], log: [['Mira R', 'made this card', 'Wed']] },
+    { id: 'f4', t: 'Opening hours on the map and the site', col: 'done', tag: 'web', pr: 'low', due: -3, who: ['BW'], d: 'New hours from 1 March on the website and the map listing.', sub: [S('Website', 1), S('Map listing', 1)], com: [], files: [], log: [['Bram W', 'moved this to Done', 'Fri 15:00']] },
+    { id: 'f5', t: 'Photos for launch week', col: 'doing', tag: 'photo', pr: 'med', due: 3, who: ['BW', 'MR'], d: 'Six square photos from the photo day, one for each day of launch week.', sub: [S('Choose twelve', 1), S('Colour', 0), S('Crop square'), S('Captions'), S('Order the six'), S('Hand over to Ferro')], com: [['BW', 'Twelve picked. Colour tomorrow.', 'Fri 17:05']], files: [['contact-sheet.pdf', '8.1 MB', 'pdf']], log: [['Bram W', 'ticked Choose twelve', 'Fri 17:04']] },
+    { id: 'f6', t: 'Write the story of the starter', col: 'todo', tag: 'words', pr: 'low', due: 7, who: ['MR'], d: '150 words for the menu card and the website about the forty-year-old starter.', sub: [S('Call Ferro'), S('Draft'), S('Cut to 150')], com: [], files: [], log: [['Mira R', 'made this card', 'Wed']] },
+    { id: 'f7', t: 'Loyalty stamp card', col: 'client', tag: 'print', pr: 'low', due: -2, who: ['SK'], d: 'Ten stamps, the tenth loaf free. Waiting for Ferro to choose between the round and square stamp.', sub: [S('Two versions', 1), S('Stamp size test', 1), S('Send to Ferro', 1), S('Ferro chooses')], com: [['SK', 'Reminded Ferro on Saturday.', 'Sat 10:30']], files: [['stamp-card-round.pdf', '420 kB', 'pdf'], ['stamp-card-square.pdf', '416 kB', 'pdf']], log: [['Sade K', 'moved this to With the client', 'Thu 14:12']] },
+    { id: 'f8', t: 'Price labels for the counter', col: 'todo', tag: 'print', pr: 'high', due: 1, who: ['TO'], d: 'Chalk-style labels for twelve breads. Prices from the new list.', sub: [S('Template'), S('Fill in twelve')], com: [], files: [], log: [['Mira R', 'made this card', 'Thu']] },
+    { id: 'f9', t: 'Photo day at the bakery', col: 'done', tag: 'photo', pr: 'high', due: -5, who: ['BW'], d: 'Half a day at the bakery at five in the morning.', sub: [S('Shot list', 1), S('Shoot', 1), S('Back up', 1)], com: [], files: [], log: [['Bram W', 'moved this to Done', 'Wed 12:00']] },
+    { id: 'f10', t: 'Colour check on the bags', col: 'done', tag: 'brand', pr: 'med', due: -4, who: ['TO'], d: 'Print test of the orange on brown paper.', sub: [], com: [], files: [], log: [['Tom O', 'moved this to Done', 'Thu 09:30']] },
+    { id: 'f11', t: 'Letter to the old customers', col: 'client', tag: 'words', pr: 'med', due: 5, who: ['MR'], d: 'A short letter for the 400 people on Ferro’s list: what is new, and a free coffee in launch week.', sub: [S('Draft', 1), S('Send to Ferro', 1)], com: [], files: [['letter-draft.docx', '24 kB', 'doc']], log: [['Mira R', 'moved this to With the client', 'Today 08:55']] },
+    { id: 'f12', t: 'Front page for the launch', col: 'doing', tag: 'web', pr: 'high', due: 2, who: ['BW'], d: 'The first screen of the website during launch week, with the opening offer.', sub: [S('Layout', 1), S('Photo', 1), S('Copy from the letter'), S('Build'), S('Check on phones')], com: [], files: [], log: [['Bram W', 'ticked Photo', 'Fri 13:20']] },
+    { id: 'f13', t: 'Brand guide, two pages', col: 'done', tag: 'brand', pr: 'low', due: -7, who: ['TO', 'MR'], d: 'Logo, colours and type on two pages for Ferro’s staff.', sub: [], com: [], files: [], log: [['Tom O', 'moved this to Done', 'Mon']] },
+    { id: 'f14', t: 'Window lettering', col: 'todo', tag: 'print', pr: 'med', due: 9, who: ['SK'], d: 'Cut vinyl for the door: the name and the hours.', sub: [S('Measure the door'), S('Artwork'), S('Order')], com: [], files: [], log: [['Mira R', 'made this card', 'Thu']] }] },
+  { id: 'tide', name: 'Tidewater Swim School', what: 'new website', c: '#5aa9d6', cards: [
+    { id: 't1', t: 'Timetable page', col: 'doing', tag: 'web', pr: 'high', due: 1, who: ['BW'], d: 'Lessons by age and pool, readable on a phone at the poolside.', sub: [S('Data from the school', 1), S('Table'), S('Phone layout')], com: [], files: [], log: [['Bram W', 'moved this to Doing', 'Fri']] },
+    { id: 't2', t: 'Photos of the small pool', col: 'todo', tag: 'photo', pr: 'med', due: 6, who: ['BW'], d: 'No children’s faces. Hands, water and the lane ropes.', sub: [], com: [], files: [], log: [['Mira R', 'made this card', 'Thu']] },
+    { id: 't3', t: 'What to bring, for parents', col: 'client', tag: 'words', pr: 'low', due: 3, who: ['MR'], d: 'One page: towel, cap, the changing rooms, and where to wait.', sub: [S('Draft', 1)], com: [], files: [], log: [['Mira R', 'moved this to With the client', 'Fri']] },
+    { id: 't4', t: 'Logo cleanup', col: 'done', tag: 'brand', pr: 'med', due: -2, who: ['TO'], d: 'Redrawn wave, same shape.', sub: [], com: [], files: [], log: [['Tom O', 'moved this to Done', 'Sat']] },
+    { id: 't5', t: 'Booking form', col: 'todo', tag: 'web', pr: 'high', due: -1, who: ['BW', 'TO'], d: 'Trial lesson booking. Name, age, a time, and nothing more.', sub: [S('Fields'), S('Build'), S('Test')], com: [], files: [], log: [['Mira R', 'made this card', 'Tue']] }] },
+  { id: 'lark', name: 'Larkspur Books', what: 'shop signs', c: '#8f7ad8', cards: [
+    { id: 'l1', t: 'Shelf signs, 40 sections', col: 'doing', tag: 'print', pr: 'med', due: 4, who: ['SK'], d: 'From Atlases to Young Adult. Same size, one typeface.', sub: [S('List', 1), S('Template', 1), S('Fill in'), S('Proof')], com: [], files: [], log: [['Sade K', 'ticked Template', 'Fri']] },
+    { id: 'l2', t: 'Staff picks card', col: 'todo', tag: 'words', pr: 'low', due: 8, who: ['MR'], d: 'A small card that fits inside a book.', sub: [], com: [], files: [], log: [['Mira R', 'made this card', 'Thu']] },
+    { id: 'l3', t: 'Hanging sign over the door', col: 'client', tag: 'brand', pr: 'high', due: 2, who: ['TO'], d: 'Painted, both sides, 60 by 40.', sub: [S('Sketch', 1), S('Two versions', 1)], com: [], files: [], log: [['Tom O', 'moved this to With the client', 'Fri']] },
+    { id: 'l4', t: 'Measure the shop', col: 'done', tag: 'print', pr: 'low', due: -6, who: ['SK'], d: 'Every shelf end.', sub: [], com: [], files: [], log: [['Sade K', 'moved this to Done', 'Tue']] }] }];
+let proj = P[0], cur = null, onlyMine = false, tab = 'sub', phoneCol = 'doing', adding = null, skip = 0;
+const all = () => proj.cards, card = (id) => P.flatMap((p) => p.cards).find((c) => c.id === id);
+const shown = () => all().filter((c) => !onlyMine || c.who.includes(ME));
+const ini = (k, extra = '') => `<span class="ini" style="background: ${PEOPLE[k][1]}"${extra}>${k}</span>`;
+const tagH = (k) => `<span class="tag" style="--tb: ${TAGS[k][1]}; --tc: ${TAGS[k][2]}">${TAGS[k][0]}</span>`;
+const prioH = (k) => `<span class="prio" style="--pc: ${PRIO[k][1]}">${ic(PRIO[k][2], 14)}${PRIO[k][0]}</span>`;
+const progH = (c, long) => { const d = c.sub.filter((s) => s[1]).length, n = c.sub.length; return n ? `<span class="prog"><span class="pbar${d === n ? ' full' : ''}" aria-hidden="true"><i style="transform: scaleX(${(d / n).toFixed(3)})"></i></span><span>${d} of ${n}${long ? ' subtasks' : '<span class="sr-only"> subtasks done</span>'}</span></span>` : ''; };
+function headline() {
+  const cs = all(), done = cs.filter((c) => c.col === 'done').length, cl = cs.filter((c) => c.col === 'client').length, late = cs.filter((c) => c.col !== 'done' && c.due < 0).length;
+  return `${esc(proj.name)}<span>: ${done} of ${cs.length} cards done, ${cl} with the client${late ? `, ${late} late` : ''}</span>`;
+}
+function drawSide() {
+  const open = (p) => p.cards.filter((c) => c.col !== 'done').length;
+  const mine = all().filter((c) => c.col !== 'done' && c.who.includes(ME)).length;
+  $('[data-bake=nav]').innerHTML = `<a class="shell-item" href="#main" aria-current="page">${ic('<rect x="2" y="2.5" width="3.5" height="11" rx="1" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="6.3" y="2.5" width="3.5" height="7.5" rx="1" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="10.6" y="2.5" width="3.5" height="9" rx="1" fill="none" stroke="currentColor" stroke-width="1.4"/>', 20)}<span class="shell-lbl">Board</span></a><button class="shell-item" type="button" data-mine aria-pressed="${onlyMine}">${ic('<circle cx="8" cy="5.5" r="2.8" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M2.8 14c.6-3 2.6-4.4 5.2-4.4s4.6 1.4 5.2 4.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>', 20)}<span class="shell-lbl">My open cards</span><span class="shell-count">${mine}</span></button>`;
+  $('[data-bake=projects]').innerHTML = P.map((p) => `<li><button class="shell-item" type="button" data-shell-go data-proj="${p.id}"${p === proj ? ' aria-current="page"' : ''}><span class="sq" style="background: ${p.c}" aria-hidden="true"></span><span class="shell-lbl">${esc(p.name)}</span><span class="shell-count">${open(p)}<span class="sr-only"> open</span></span></button></li>`).join('');
+}
+function drawBoard() {
+  $('[data-bake=crumb]').innerHTML = `Projects / ${esc(proj.name)}, ${esc(proj.what)}`;
+  $('[data-bake=h1]').innerHTML = headline();
+  $('#mine').setAttribute('aria-pressed', onlyMine);
+  const cs = shown();
+  $('[data-bake=ptabs]').innerHTML = COLS.map(([k, n, s]) => `<button type="button" data-pcol="${k}" aria-pressed="${k === phoneCol}">${ic(s, 14)}${n} <span class="sr-only">,</span>${cs.filter((c) => c.col === k).length}</button>`).join('');
+  $('[data-bake=board]').innerHTML = COLS.map(([k, n, s]) => { const list = cs.filter((c) => c.col === k).sort((a, b) => (k === 'done' ? b.due - a.due : a.due - b.due));
+    return `<section class="col${k === phoneCol ? ' on' : ''}" aria-labelledby="h-${k}"><header>${ic(s)}<h2 id="h-${k}">${n}</h2><span class="n">${list.length}<span class="sr-only"> cards</span></span><button class="add" type="button" data-add="${k}">${ic('<path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>', 18)}<span class="sr-only">Add a card to ${n}</span></button></header>
+      ${adding === k ? `<form class="addf" data-addf="${k}"><label class="sr-only" for="nt">Title of the new card in ${n}</label><input id="nt" required placeholder="What needs doing?" autocomplete="off"><div><button class="btn" type="submit">Add card</button><button class="btn quiet" type="button" data-cancel>Cancel</button></div></form>` : ''}
+      ${list.length ? `<ul class="cards">${list.map((c) => { const [dc, dt] = dueShort(c);
+        return `<li><button class="card${c.id === cur ? ' sel' : ''}${k === 'done' ? ' done' : ''}" type="button" data-card="${c.id}" aria-haspopup="dialog"><span class="ctop">${tagH(c.tag)}${k === 'done' ? '' : prioH(c.pr)}</span><span class="ct">${esc(c.t)}</span>${k === 'done' ? '' : progH(c)}<span class="cfoot"><span class="due ${dc}">${dc === 'late' ? ic('<path d="M8 1.5l6.5 12h-13z" fill="currentColor"/><path d="M8 6v3.5" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><circle cx="8" cy="11.6" r=".9" fill="#fff"/>', 14) : ic('<rect x="2" y="3" width="12" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>', 14)}${dt}</span>${c.com.length ? `<span>${ic('<path d="M2.5 3.5h11v7h-6l-3 2.5v-2.5h-2z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>', 14)}${c.com.length}<span class="sr-only"> comments</span></span>` : ''}<span class="who"><span class="sr-only">${c.who.map((w) => PEOPLE[w][0]).join(' and ')}</span>${c.who.map((w) => ini(w, ' aria-hidden="true"')).join('')}</span></span></button></li>`; }).join('')}</ul>` : `<p class="empty">${onlyMine ? 'None of yours here.' : k === 'client' ? 'Nothing waiting on a client.' : 'No cards yet.'}</p>`}</section>`; }).join('');
+}
+function drawDet() {
+  const c = card(cur); if (!c) return;
+  const pj = P.find((p) => p.cards.includes(c));
+  $('[data-bake=dcrumb]').textContent = `${pj.name} / ${CN[c.col]}`;
+  const tabs = [['sub', 'Subtasks', c.sub.length], ['com', 'Comments', c.com.length], ['act', 'Activity', c.log.length]];
+  $('[data-bake=det]').innerHTML = `<h2 id="d-t" tabindex="-1">${esc(c.t)}</h2>
+    <dl class="props">
+      <div><dt><label for="d-st">Status</label></dt><dd><select id="d-st">${COLS.map(([k, n]) => `<option value="${k}"${k === c.col ? ' selected' : ''}>${n}</option>`).join('')}</select></dd></div>
+      <div><dt><label for="d-pr">Priority</label></dt><dd><select id="d-pr">${Object.entries(PRIO).map(([k, v]) => `<option value="${k}"${k === c.pr ? ' selected' : ''}>${v[0]}</option>`).join('')}</select></dd></div>
+      <div><dt>Due</dt><dd class="${c.col !== 'done' && c.due < 0 ? 'due late' : ''}">${dueLong(c)}</dd></div>
+      <div><dt>People</dt><dd>${c.who.map((w) => `<span class="pp">${ini(w, ' aria-hidden="true"')}${PEOPLE[w][0]}${w === ME ? ' (you)' : ''}</span>`).join('')}</dd></div>
+      <div><dt>Tag</dt><dd>${tagH(c.tag)}</dd></div>
+      ${c.sub.length ? `<div><dt>Progress</dt><dd>${progH(c, true)}</dd></div>` : ''}
+    </dl>
+    <p class="desc">${esc(c.d)}</p>
+    ${c.files.length ? `<div><h3>Files</h3><ul class="files">${c.files.map(([n, s, k]) => `<li>${ic(k === 'img' ? '<rect x="1.5" y="1.5" width="13" height="13" rx="2.5" fill="#e3eefb"/><circle cx="5.5" cy="6" r="1.6" fill="#1f4f86"/><path d="M2 13l4-4 3 3 2-2 3 3" fill="none" stroke="#1f4f86" stroke-width="1.4"/>' : k === 'pdf' ? '<rect x="1.5" y="1.5" width="13" height="13" rx="2.5" fill="#fde9db"/><path d="M5 5h6M5 8h6M5 11h3.5" stroke="#93400f" stroke-width="1.4" stroke-linecap="round"/>' : '<rect x="1.5" y="1.5" width="13" height="13" rx="2.5" fill="#dfe6fb"/><path d="M5 5h6M5 8h6M5 11h6" stroke="#2d4fd6" stroke-width="1.4" stroke-linecap="round"/>', 28)}<span><b>${esc(n)}</b><small>${s}</small></span></li>`).join('')}</ul></div>` : ''}
+    <div>
+      <div class="tabs" role="tablist" aria-label="About this card">${tabs.map(([k, n, x]) => `<button type="button" role="tab" id="tb-${k}" aria-controls="tp-${k}" aria-selected="${k === tab}" tabindex="${k === tab ? 0 : -1}" data-tab="${k}">${n} <span>${x}</span></button>`).join('')}</div>
+      <div role="tabpanel" id="tp-sub" aria-labelledby="tb-sub"${tab === 'sub' ? '' : ' hidden'}>${c.sub.length ? `<ul class="subs">${c.sub.map(([t, d], i) => `<li><label><input type="checkbox" data-sub="${i}"${d ? ' checked' : ''}><span>${esc(t)}</span></label></li>`).join('')}</ul>` : ''}<form class="inl" data-subf><label class="sr-only" for="ns">New subtask</label><input id="ns" required placeholder="Add a subtask" autocomplete="off"><button class="btn quiet" type="submit">Add</button></form></div>
+      <div role="tabpanel" id="tp-com" aria-labelledby="tb-com"${tab === 'com' ? '' : ' hidden'}>${c.com.length ? `<ul class="coms">${c.com.map(([w, t, when]) => `<li>${ini(w, ' aria-hidden="true"')}<div><b>${PEOPLE[w][0]}</b><small>${when}</small><p>${esc(t)}</p></div></li>`).join('')}</ul>` : '<p class="empty" style="margin-top: 8px">No comments yet. Ask a question, the people on this card get it.</p>'}<form class="inl col2" data-comf><label class="sr-only" for="nc">Write a comment</label><textarea id="nc" required placeholder="Write a comment"></textarea><button class="btn" type="submit">Comment</button></form></div>
+      <div role="tabpanel" id="tp-act" aria-labelledby="tb-act"${tab === 'act' ? '' : ' hidden'}><ol class="act">${c.log.map(([w, t, when, n]) => `<li${n ? ' class="new"' : ''}>${esc(w)} ${esc(t)}<small>${when}</small></li>`).join('')}</ol></div>
+    </div>`;
+}
+const wide = matchMedia('(min-width: 1280px)');
+const det = $('#det');
+function openCard(id, focus = true) {
+  cur = id; drawDet(); drawBoard();
+  if (det.open && det.matches(':modal') === wide.matches) { skip++; det.close(); } // the close event comes later: skip it
+  if (!det.open) wide.matches ? det.show() : det.showModal();
+  document.body.classList.toggle('docked', wide.matches);
+  if (focus) $('#d-t').focus();
+}
+det.addEventListener('close', () => { if (skip) { skip--; return; } document.body.classList.remove('docked'); const id = cur; cur = null; drawBoard(); setTimeout(() => $(`[data-card="${id}"]`)?.focus()); });
+det.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && !det.matches(':modal')) { e.preventDefault(); det.close(); }
+  const t = e.target.closest('[role=tab]'); if (!t) return;
+  const ks = ['sub', 'com', 'act'], i = ks.indexOf(t.dataset.tab);
+  const j = e.key === 'ArrowRight' ? (i + 1) % 3 : e.key === 'ArrowLeft' ? (i + 2) % 3 : e.key === 'Home' ? 0 : e.key === 'End' ? 2 : -1;
+  if (j >= 0) { e.preventDefault(); tab = ks[j]; drawDet(); $(`#tb-${tab}`).focus(); }
+});
+wide.addEventListener('change', () => { if (det.open && cur) openCard(cur, false); });
+const log = (c, t) => c.log.unshift(['You', t, 'Just now', 1]);
+const keep = (sel) => { drawDet(); drawBoard(); drawSide(); $(sel)?.focus(); };
+det.addEventListener('change', (e) => {
+  const c = card(cur); if (!c) return;
+  if (e.target.id === 'd-st') { c.col = e.target.value; if (c.col === 'done') c.sub.forEach((s) => { s[1] = true; }); log(c, `moved this to ${CN[c.col]}`); phoneCol = c.col; keep('#d-st'); }
+  if (e.target.id === 'd-pr') { c.pr = e.target.value; log(c, `set the priority to ${PRIO[c.pr][0].toLowerCase()}`); keep('#d-pr'); }
+  if (e.target.dataset.sub) { const s = c.sub[+e.target.dataset.sub]; s[1] = e.target.checked; log(c, `${s[1] ? 'ticked' : 'unticked'} ${s[0]}`); keep(`[data-sub="${e.target.dataset.sub}"]`); }
+});
+det.addEventListener('submit', (e) => {
+  e.preventDefault(); const c = card(cur);
+  if (e.target.matches('[data-subf]')) { const v = $('#ns').value.trim(); if (!v) return; c.sub.push(S(v)); log(c, `added the subtask ${v}`); keep('#ns'); }
+  if (e.target.matches('[data-comf]')) { const v = $('#nc').value.trim(); if (!v) return; c.com.push([ME, v, 'Just now']); log(c, 'commented'); keep('#nc'); }
+});
+document.addEventListener('submit', (e) => {
+  const f = e.target.closest('[data-addf]'); if (!f) return; e.preventDefault();
+  const v = $('#nt').value.trim(); if (!v) return;
+  const c = { id: proj.id[0] + Date.now(), t: v, col: f.dataset.addf, tag: 'words', pr: 'med', due: 7, who: [ME], d: 'A new card. Add what it is for and who it is for.', sub: [], com: [], files: [], log: [['You', 'made this card', 'Just now', 1]] };
+  proj.cards.push(c); adding = null; drawBoard(); drawSide();
+  setTimeout(() => $(`[data-card="${c.id}"]`)?.focus()); // after the Enter key is done, so it does not open the new card
+});
+document.addEventListener('click', (e) => {
+  const o = e.target.closest('[data-card]'), a = e.target.closest('[data-add]'), pc = e.target.closest('[data-pcol]'), pj = e.target.closest('[data-proj]'), tb = e.target.closest('[data-tab]');
+  if (o) openCard(o.dataset.card);
+  if (e.target.closest('[data-close]')) det.close();
+  if (a) { adding = a.dataset.add; drawBoard(); $('#nt').focus(); }
+  if (e.target.closest('[data-cancel]')) { const k = adding; adding = null; drawBoard(); $(`[data-add="${k}"]`).focus(); }
+  if (pc) { phoneCol = pc.dataset.pcol; drawBoard(); $(`[data-pcol="${phoneCol}"]`).focus(); }
+  if (e.target.closest('#mine, [data-mine]')) { onlyMine = !onlyMine; const back = e.target.closest('[data-mine]') ? '[data-mine]' : '#mine'; drawBoard(); drawSide(); $(back).focus(); }
+  if (pj && pj.dataset.proj !== proj.id) { proj = P.find((p) => p.id === pj.dataset.proj); if (det.open) det.close(); drawBoard(); drawSide(); $(`[data-proj="${proj.id}"]`).focus(); }
+  if (tb) { tab = tb.dataset.tab; drawDet(); $(`#tb-${tab}`).focus(); }
+});
+drawSide(); drawBoard();
+if (wide.matches) openCard('f1', false); else { skip++; det.close(); document.body.classList.remove('docked'); drawBoard(); } // the page is baked with the drawer docked; below 1280px it waits for a card
+</script>
+</body>
+</html>
