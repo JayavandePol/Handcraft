@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Counter: the back office of a small tea shop</title>
+<meta name="description" content="A shop back office with navigation across the top: menus and a mega menu, a command palette on Ctrl K, notifications, breadcrumbs, page tabs with subtabs, an orders table you pack in bulk, stock you reorder, discount codes you switch, and a bottom tab bar on phones. A design from the skill; the shop and its customers do not exist.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Parkinsans:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="../../kit/base.css">
+<link rel="stylesheet" href="../../kit/shell.css">
+<style>
+:root {
+  --paper: #f8f6f1; --card: #ffffff; --raised: #f0ede6; --ink: #221b29; --muted: #645d69; --line: #e4dfd6;
+  --bar: #2a1f33; --bar-ink: #f6efe4; --bar-muted: #c9bfd0; --accent: #5b2d7a; --on-accent: #fff; --saffron: #f2b134; --focus: #5b2d7a;
+  --font-display: "Parkinsans", system-ui, sans-serif; --font-body: "Parkinsans", system-ui, sans-serif;
+  --display-weight: 600; --display-tracking: -.02em; --display-leading: 1.15; --text-body: .9375rem;
+  --side-bg: #ffffff; --side-ink: var(--ink); --side-muted: var(--muted); --side-active: #f1e9f6;
+  --ok: #1f7a4d; --warn: #9a5b00; --bad: #b3261e;
+}
+body { background: var(--paper); color: var(--ink); padding-bottom: env(safe-area-inset-bottom); }
+.top { position: sticky; top: 0; z-index: 40; display: flex; align-items: center; gap: 6px; min-height: 64px; padding: 0 clamp(12px, 2vw, 24px); background: var(--bar); color: var(--bar-ink); }
+.brand { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; margin-right: 18px; color: inherit; text-decoration: none; font-weight: 600; font-size: 1.125rem; }
+.brand i { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 9px; background: var(--saffron); }
+.menubar { display: flex; gap: 2px; list-style: none; margin: 0; padding: 0; }
+.nb { position: relative; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 12px; border: 0; border-radius: 10px; background: transparent; color: var(--bar-muted); font: inherit; font-weight: 500; cursor: pointer; text-decoration: none; }
+.nb:hover, .nb[aria-expanded="true"] { background: #ffffff14; color: var(--bar-ink); }
+.nb[aria-current="page"] { color: var(--bar-ink); }
+.nb[aria-current="page"]::after { content: ""; position: absolute; left: 12px; right: 12px; bottom: 4px; height: 2px; border-radius: 2px; background: var(--saffron); }
+.nb svg { transition: transform .15s; } .nb[aria-expanded="true"] svg.chev { transform: rotate(180deg); }
+.nb:focus-visible, .icb:focus-visible, .find:focus-visible { outline-color: var(--saffron); }
+.right { margin-left: auto; display: flex; align-items: center; gap: 6px; }
+.find { display: inline-flex; align-items: center; gap: 10px; min-height: 40px; min-width: 15rem; padding: 0 8px 0 12px; border: 1px solid #ffffff2b; border-radius: 10px; background: #ffffff12; color: var(--bar-muted); font: inherit; font-size: .875rem; cursor: pointer; }
+.find kbd { margin-left: auto; padding: 2px 6px; border-radius: 6px; background: #ffffff1f; font: inherit; font-size: .75rem; color: var(--bar-ink); }
+.icb { position: relative; display: inline-grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 10px; background: transparent; color: var(--bar-ink); cursor: pointer; }
+.icb:hover { background: #ffffff14; }
+.dot { position: absolute; top: 6px; right: 6px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: var(--saffron); color: #221b29; font-size: .6875rem; font-weight: 700; display: grid; place-items: center; }
+.me { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: #e7c9a6; color: #221b29; font-size: .75rem; font-weight: 700; margin-left: 4px; }
+
+.shell-pop { padding: 8px; }
+.shell-pop .mi { display: flex; flex-direction: column; justify-content: center; width: 100%; min-height: 44px; padding: 6px 12px; border: 0; border-radius: 10px; background: transparent; color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+.shell-pop .mi:hover, .shell-pop .mi:focus-visible { background: var(--side-active); }
+.shell-pop .mi small { color: var(--muted); font-size: .8125rem; }
+.shell-pop .mi .n { margin-left: auto; }
+.mi.row { flex-direction: row; align-items: center; gap: 10px; }
+.mega { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 14px; width: min(560px, calc(100vw - 24px)); max-width: none; }
+.mega h2 { padding: 8px 12px 2px; font-size: .75rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+.mega .tip { grid-column: 1 / -1; display: flex; gap: 10px; align-items: center; margin-top: 4px; padding: 10px 12px; border-radius: 10px; background: var(--raised); font-size: .8125rem; color: var(--muted); }
+.notes { width: 340px; }
+.notes .h { display: flex; align-items: center; justify-content: space-between; padding: 4px 4px 8px 12px; font-weight: 600; }
+.notes .h button { min-height: 40px; padding: 0 10px; border: 0; border-radius: 8px; background: none; color: var(--accent); font: inherit; font-size: .875rem; cursor: pointer; }
+.note { display: grid; grid-template-columns: 10px minmax(0, 1fr); gap: 10px; padding: 10px 12px; border-radius: 10px; font-size: .875rem; }
+.note i { width: 8px; height: 8px; margin-top: 7px; border-radius: 50%; background: transparent; }
+.note.new i { background: var(--accent); } .note small { display: block; color: var(--muted); }
+
+.page { max-width: 1240px; margin: 0 auto; padding: 18px clamp(14px, 2.4vw, 28px) 40px; }
+.crumbs ol { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; list-style: none; padding: 0; margin: 0; font-size: .875rem; color: var(--muted); }
+.crumbs li + li::before { content: "/"; margin-right: 6px; color: #b9b1bd; }
+.crumbs a { color: var(--muted); display: inline-flex; min-height: 44px; align-items: center; } .crumbs [aria-current] { color: var(--ink); font-weight: 500; }
+.ph { display: flex; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin: 6px 0 18px; }
+.ph h1 { flex: 1 1 24rem; font-size: clamp(1.5rem, 1.1rem + 1.3vw, 2.375rem); }
+.ph h1 span { color: var(--muted); font-weight: 400; }
+.clock { display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 999px; background: #fff3d6; color: #6b4300; font-size: .875rem; font-weight: 500; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; padding: 0 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--ink); font: inherit; font-size: .875rem; font-weight: 500; cursor: pointer; }
+.btn.go { background: var(--accent); border-color: var(--accent); color: #fff; }
+.shell-tabs [role="tab"] .c { min-width: 22px; padding: 1px 7px; border-radius: 999px; background: var(--raised); font-size: .75rem; font-variant-numeric: tabular-nums; }
+.shell-tabs [role="tab"][aria-selected="true"] .c { background: var(--accent); color: #fff; }
+.subrow { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 14px 0 12px; }
+.shell-tabs.is-sub [role="tab"] { border: 1px solid var(--line); background: var(--card); }
+.shell-tabs.is-sub [role="tab"][aria-selected="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+.subrow .shell-tabs { flex: 1; }
+.bulk { position: sticky; top: 72px; z-index: 5; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; padding: 8px 8px 8px 14px; border-radius: 12px; background: var(--ink); color: #fff; }
+.bulk[hidden] { display: none; }
+.bulk b { margin-right: auto; font-weight: 500; }
+.bulk .btn { background: #ffffff1a; border-color: #ffffff33; color: #fff; }
+.bulk .btn.go { background: var(--saffron); border-color: var(--saffron); color: #221b29; }
+.said { min-height: 1.4em; margin-bottom: 8px; font-size: .875rem; color: var(--ok); }
+.tbl { background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: .9375rem; }
+th { text-align: left; font-weight: 500; color: var(--muted); font-size: .8125rem; padding: 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+td { padding: 0 10px; height: 56px; border-bottom: 1px solid #efebe4; }
+tr:last-child td { border-bottom: 0; }
+tr.hl td { background: #fff3d6; }
+tr:has(input:checked) td { background: #f6f0fa; }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ck { display: inline-grid; place-items: center; width: 44px; height: 44px; margin: 0 -10px; cursor: pointer; }
+.ck input { width: 24px; height: 24px; accent-color: var(--accent); }
+.who small, .prod small { display: block; color: var(--muted); font-size: .8125rem; }
+.st { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px 3px 8px; border-radius: 999px; font-size: .8125rem; font-weight: 500; white-space: nowrap; background: var(--sb); color: var(--sc); }
+.none { padding: 28px; text-align: center; color: var(--muted); }
+.stock { display: flex; align-items: center; gap: 10px; min-width: 9rem; }
+.stock .bar { flex: 1; height: 8px; border-radius: 4px; background: var(--raised); overflow: hidden; }
+.stock .bar i { display: block; height: 100%; border-radius: 4px; background: var(--ok); transform-origin: left; }
+.stock .bar i.low { background: var(--bad); }
+.cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.coll { padding: 16px; border-radius: 14px; background: var(--card); border: 1px solid var(--line); }
+.coll b { display: block; font-size: 1.0625rem; font-weight: 600; } .coll small { color: var(--muted); }
+.coll .sw { display: flex; gap: 4px; margin-bottom: 12px; } .coll .sw i { width: 28px; height: 28px; border-radius: 50%; }
+.sw2 { position: relative; display: inline-flex; width: 52px; height: 30px; border: 0; border-radius: 15px; background: #cfc8d4; cursor: pointer; padding: 0; vertical-align: middle; }
+.sw2::after { content: ""; position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px #0003; transition: transform .15s; }
+.sw2[aria-checked="true"] { background: var(--ok); } .sw2[aria-checked="true"]::after { transform: translateX(22px); }
+.swl { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; }
+.foot { margin-top: 28px; color: var(--muted); font-size: .8125rem; }
+
+#pal { width: min(620px, calc(100vw - 24px)); max-height: min(560px, 80svh); margin: 12svh auto auto; padding: 0; border: 0; border-radius: 16px; background: var(--card); color: var(--ink); box-shadow: 0 30px 80px #1b102259; overflow: hidden; }
+#pal::backdrop { background: #1b102259; }
+#pal[open] { display: flex; flex-direction: column; }
+.ps { display: flex; align-items: center; gap: 10px; padding: 0 16px; border-bottom: 1px solid var(--line); }
+.ps input { flex: 1; min-height: 56px; border: 0; background: transparent; font: inherit; font-size: 1.0625rem; outline: none; }
+.ps kbd { padding: 2px 6px; border-radius: 6px; background: var(--raised); font: inherit; font-size: .75rem; color: var(--muted); }
+.pr { overflow-y: auto; padding: 6px; }
+.pr h2 { padding: 10px 12px 4px; font-size: .75rem; font-weight: 600; color: var(--muted); letter-spacing: .04em; text-transform: uppercase; }
+.pr ul { list-style: none; margin: 0; padding: 0; }
+.opt { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 12px; border-radius: 10px; cursor: pointer; }
+.opt small { margin-left: auto; color: var(--muted); font-size: .8125rem; }
+.opt[aria-selected="true"] { background: var(--side-active); box-shadow: inset 3px 0 0 var(--accent); }
+.opt mark { background: #ffe2a3; color: inherit; border-radius: 3px; }
+.pempty { padding: 26px 16px; color: var(--muted); text-align: center; }
+.pf { display: flex; gap: 16px; padding: 10px 16px; border-top: 1px solid var(--line); font-size: .8125rem; color: var(--muted); }
+#keys { width: min(420px, calc(100vw - 24px)); padding: 20px; border: 0; border-radius: 16px; background: var(--card); color: var(--ink); }
+#keys::backdrop { background: #1b102259; }
+#keys dl { display: grid; grid-template-columns: auto 1fr; gap: 10px 16px; margin: 14px 0; align-items: center; } #keys dt kbd { padding: 3px 8px; border-radius: 6px; background: var(--raised); font: inherit; font-size: .8125rem; }
+
+.tabbar { display: none; }
+@media (max-width: 960px) {
+  .menubar, .find, .me { display: none; }
+  .brand { margin-right: 0; }
+  .tabbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 4px 6px calc(4px + env(safe-area-inset-bottom)); background: var(--card); border-top: 1px solid var(--line); }
+  .tabbar button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-height: 56px; border: 0; border-radius: 12px; background: none; color: var(--muted); font: inherit; font-size: .75rem; font-weight: 500; cursor: pointer; }
+  .tabbar [aria-current="page"] { color: var(--accent); background: var(--side-active); }
+  .page { padding-bottom: 96px; }
+  .cols { grid-template-columns: minmax(0, 1fr); }
+  .hide { display: none; }
+  .bulk { top: 70px; }
+}
+@media (min-width: 961px) { .sfind, .who .hide-s { display: none; } }
+@media (max-width: 700px) {
+  .btn { min-height: 44px; } .ph h1 { flex-basis: 100%; }
+  .otbl, .otbl tbody { display: block; } .otbl thead tr { display: flex; padding: 0 10px; } .otbl thead th { border: 0; padding: 6px 0; } .otbl thead th:not(:first-child) { display: none; }
+  .otbl tbody tr { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; grid-template-areas: "ck no tot" "ck who st"; column-gap: 10px; row-gap: 2px; align-items: center; padding: 10px; border-top: 1px solid #efebe4; }
+  .otbl td { height: auto; padding: 0; border: 0; } .otbl td:nth-child(1) { grid-area: ck; } .otbl td:nth-child(2) { grid-area: no; } .otbl td:nth-child(3) { grid-area: who; } .otbl td:nth-child(5) { grid-area: st; justify-self: end; } .otbl td:nth-child(6) { grid-area: tot; }
+  .otbl td:nth-child(2) small { display: inline !important; margin-left: 6px; }
+  .ck { margin: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .sw2::after, .nb svg { transition: none; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the orders</a>
+<header class="top">
+  <a class="brand" href="#main"><i aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M3 7h10v3.5A4.5 4.5 0 018.5 15h-1A4.5 4.5 0 013 10.5z" fill="#2a1f33"/><path d="M13 8.2h1.2a1.8 1.8 0 010 3.6H13" fill="none" stroke="#2a1f33" stroke-width="1.6"/><path d="M6.5 2.5c-.8 1 .8 1.6 0 2.8M9.5 2.5c-.8 1 .8 1.6 0 2.8" fill="none" stroke="#2a1f33" stroke-width="1.3" stroke-linecap="round"/></svg></i>Counter</a>
+  <nav aria-label="Main"><ul class="menubar" data-bake="menubar"><!--bake:menubar--><li><button class="nb" type="button" data-shell-menu="" aria-controls="m-orders" aria-expanded="false" aria-haspopup="true" aria-current="page">Orders<svg class="chev" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg></button></li><li><button class="nb" type="button" data-shell-menu="" aria-controls="m-products" aria-expanded="false" aria-haspopup="true">Products<svg class="chev" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg></button></li><li><a class="nb" href="#main" data-go="discounts">Discounts</a></li><li><a class="nb" href="#main" data-go="customers">Customers</a></li><!--/bake:menubar--></ul></nav>
+  <div class="right">
+    <button class="find" type="button" data-pal><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.6 10.6L14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Search or jump to<kbd data-k>Ctrl K</kbd></button>
+    <button class="icb sfind" type="button" data-pal><svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.6 10.6L14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span class="sr-only">Search or jump to</span></button>
+    <button class="icb" type="button" data-shell-menu aria-controls="notes" aria-expanded="false" aria-haspopup="true" data-bake="bell"><!--bake:bell--><svg width="22" height="22" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 11.5V7a4 4 0 018 0v4.5l1.2 1.5H2.8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path><path d="M6.5 14.2a1.6 1.6 0 003 0" fill="none" stroke="currentColor" stroke-width="1.5"></path></svg><span class="dot" aria-hidden="true">2</span><span class="sr-only">Notifications, 2 new</span><!--/bake:bell--></button>
+    <span class="me" aria-hidden="true">IV</span>
+  </div>
+</header>
+<main class="page" id="main" data-bake="main"><!--bake:main--><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="#main" data-go="orders" data-tab="all">Orders</a></li><li><span aria-current="page">To pack</span></li></ol></nav>
+    <div class="ph"><h1 tabindex="-1">8 orders to pack<span> before the 16:00 pickup</span></h1><span class="clock"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.6"></circle><path d="M8 4.5V8l2.4 1.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>Pickup today 16:00</span></div>
+    <div class="shell-tabs" role="tablist" data-shell-tabs="" aria-label="Orders by status"><button type="button" role="tab" id="ot-all" aria-controls="ot-panel" aria-selected="false" tabindex="-1">All <span class="c">18</span></button><button type="button" role="tab" id="ot-unpaid" aria-controls="ot-panel" aria-selected="false" tabindex="-1">Unpaid <span class="c">2</span></button><button type="button" role="tab" id="ot-topack" aria-controls="ot-panel" aria-selected="true" tabindex="0">To pack <span class="c">8</span></button><button type="button" role="tab" id="ot-shipped" aria-controls="ot-panel" aria-selected="false" tabindex="-1">Packed and shipped <span class="c">7</span></button><button type="button" role="tab" id="ot-ret" aria-controls="ot-panel" aria-selected="false" tabindex="-1">Returns <span class="c">1</span></button></div>
+    <div class="subrow"><div class="shell-tabs is-sub" role="tablist" data-shell-tabs="" aria-label="Placed"><button type="button" role="tab" id="w-all" aria-controls="ot-panel" aria-selected="true" tabindex="0">Any day</button><button type="button" role="tab" id="w-0" aria-controls="ot-panel" aria-selected="false" tabindex="-1">Today</button><button type="button" role="tab" id="w-1" aria-controls="ot-panel" aria-selected="false" tabindex="-1">Yesterday</button><button type="button" role="tab" id="w-old" aria-controls="ot-panel" aria-selected="false" tabindex="-1">Earlier</button></div></div>
+    <div id="ot-panel" role="tabpanel" aria-labelledby="ot-topack">
+      <div class="bulk" data-bulk="" hidden=""><b>0 selected</b><button class="btn" type="button" data-slips="">Print packing slips</button><button class="btn go" type="button" data-pack="">Mark as packed</button><button class="btn" type="button" data-clear="">Clear</button></div>
+      <p class="said" role="status"></p>
+      <div class="tbl"><table class="otbl"><thead><tr><th><label class="ck"><input type="checkbox" data-all=""><span class="sr-only">Select all 8 orders shown</span></label></th><th>Order</th><th>Customer</th><th class="hide">Items</th><th>Status</th><th class="n">Total</th></tr></thead><tbody><tr id="o1061"><td><label class="ck"><input type="checkbox" data-sel="1061"><span class="sr-only">Select order 1061</span></label></td><td><b>1061</b><small style="display: block; color: var(--muted); font-size: .8125rem">Today</small></td><td class="who">Ana Ribeiro<small class="hide-s">Smoky lapsang 100 g, Mint …</small></td><td class="hide">Smoky lapsang 100 g, Mint 50 g</td><td><span class="st" style="--sb: #fff1d1; --sc: #6b4300"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="4.5" width="11" height="8.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"></rect><path d="M2.5 7h11M6.5 4.5V2.5h3v2" fill="none" stroke="currentColor" stroke-width="1.5"></path></svg>To pack</span></td><td class="n">€18.40</td></tr><tr id="o1060"><td><label class="ck"><input type="checkbox" data-sel="1060"><span class="sr-only">Select order 1060</span></label></td><td><b>1060</b><small style="display: block; color: var(--muted); font-size: .8125rem">Today</small></td><td class="who">Tomás Hale<small class="hide-s">Advent box</small></td><td class="hide">Advent box</td><td><span class="st" style="--sb: #fff1d1; --sc: #6b4300"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="4.5" width="11" height="8.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"></rect><path d="M2.5 7h11M6.5 4.5V2.5h3v2" fill="none" stroke="currentColor" stroke-width="1.5"></path></svg>To pack</span></td><td class="n">€34.00</td></tr><tr id="o1058"><td><label class="ck"><input type="checkbox" data-sel="1058"><span class="sr-only">Select order 1058</span></label></td><td><b>1058</b><small style="display: block; color: var(--muted); font-size: .8125rem">Today</small></td><td class="who">Mei Lin<small class="hide-s">Rooibos vanilla 250 g</small></td><td class="hide">Rooibos vanilla 250 g</td><td><span class="st" style="--sb: #fff1d1; --sc: #6b4300"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="4.5" width="11" height="8.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"></rect><path d="M2.5 7h11M6.5 4.5V2.5h3v2" fill="none" stroke="currentColor" stroke-width="1.5"></path></svg>To pack</span></td><td class="n">€16.90</td></tr><tr id="o1057"><td><label class="ck"><input type="checkbox" data-sel="1057"><span class="sr-only">Select order 1057</span></label></td><td><b>1057</b><small style="display: block; color: var(--muted); font-size: .8125rem">Today</small></td><td class="who">Ruth Abara<small class="hide-s">Gyokuro 50 g, Tea for one …</small></td><td class="hide">Gyokuro 50 g, Tea for one pot</td><td><span class="st" style="--sb: #fff1d1; --sc: #6b4300"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="4.5" width="11" height="8.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"></rect><path d="M2.5 7h11M6.5 4.5V2.5h3v2" fill="none" stroke="currentColor" stroke-width="1.5"></path></svg>To pack</span></td><td class="n">€41.80</td></tr><tr id="o1056"><td><label class="ck"><input type="checkbox" data-sel="1056"><span class="sr-only">Select order 1056</span></label></td><td><b>1056</b><small style="display: block; color: var(--muted); font-size: .8125rem">Today</small></td><td class="who">Jonas Veld<small class="hide-s">Breakfast blend 500 g</small></td><td class="hide">Breakfast blend 500 g</td><td><span class="st" style="--sb: #fff1d1; --sc: #6b4300"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="4.5" width="11" height="8.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"></rect><path d="M2.5 7h11M6.5 4.5V2.5h3v2" fill="none" stroke="currentColor" stroke-width="1.5"></path></svg>To pack</span></td><td class="n">€21.00</td></tr><tr id="o1055"><td><label class="ck"><input type="checkbox" data-sel="1055"><span class="sr-only">Select order 1055</span></label></td><td><b>1055</b><small style="display: block; color: var(--muted); font-size: .8125rem">Today</small></td><td class="who">Priya Nair<small class="hide-s">Chai 250 g x 2</small></td><td class="hide">Chai 250 g x 2</td><td><span class="st" style="--sb: #fff1d1; --sc: #6b4300"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="4.5" width="11" height="8.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"></rect><path d="M2.5 7h11M6.5 4.5V2.5h3v2" fill="none" stroke="currentColor" stroke-width="1.5"></path></svg>To pack</span></td><td class="n">€27.60</td></tr><tr id="o1054"><td><label class="ck"><input type="checkbox" data-sel="1054"><span class="sr-only">Select order 1054</span></label></td><td><b>1054</b><small style="display: block; color: var(--muted); font-size: .8125rem">Today</small></td><td class="who">Odile Marchetti<small class="hide-s">Advent box, Gift card €20</small></td><td class="hide">Advent box, Gift card €20</td><td><span class="st" style="--sb: #fff1d1; --sc: #6b4300"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="4.5" width="11" height="8.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"></rect><path d="M2.5 7h11M6.5 4.5V2.5h3v2" fill="none" stroke="currentColor" stroke-width="1.5"></path></svg>To pack</span></td><td class="n">€54.00</td></tr><tr id="o1052"><td><label class="ck"><input type="checkbox" data-sel="1052"><span class="sr-only">Select order 1052</span></label></td><td><b>1052</b><small style="display: block; color: var(--muted); font-size: .8125rem">Yesterday</small></td><td class="who">Lotte Brand<small class="hide-s">Earl grey 100 g</small></td><td class="hide">Earl grey 100 g</td><td><span class="st" style="--sb: #fff1d1; --sc: #6b4300"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="4.5" width="11" height="8.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"></rect><path d="M2.5 7h11M6.5 4.5V2.5h3v2" fill="none" stroke="currentColor" stroke-width="1.5"></path></svg>To pack</span></td><td class="n">€9.90</td></tr></tbody></table></div>
+    </div><p class="foot">Counter, the tea shop and its customers are made up. A design for the skill; everything you change stays in your browser.</p><!--/bake:main--></main>
+<nav class="tabbar" aria-label="Main" data-bake="tabbar"><!--bake:tabbar--><button type="button" data-go="orders" aria-current="page"><svg width="22" height="22" viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="4.5" width="11" height="8.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"></rect><path d="M2.5 7h11M6.5 4.5V2.5h3v2" fill="none" stroke="currentColor" stroke-width="1.5"></path></svg>Orders</button><button type="button" data-go="products"><svg width="22" height="22" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6h8v3.5A3.5 3.5 0 017.5 13h-1A3.5 3.5 0 013 9.5z" fill="none" stroke="currentColor" stroke-width="1.6"></path><path d="M11 7h1a1.5 1.5 0 010 3h-1" fill="none" stroke="currentColor" stroke-width="1.5"></path></svg>Teas</button><button type="button" data-go="customers"><svg width="22" height="22" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5.5" r="2.8" fill="none" stroke="currentColor" stroke-width="1.5"></circle><path d="M2.8 14c.6-3 2.6-4.4 5.2-4.4s4.6 1.4 5.2 4.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg>Customers</button><button type="button" data-shell-menu="" aria-controls="m-more" aria-expanded="false" aria-haspopup="true"><svg width="22" height="22" viewBox="0 0 16 16" aria-hidden="true"><circle cx="3.5" cy="8" r="1.4" fill="currentColor"></circle><circle cx="8" cy="8" r="1.4" fill="currentColor"></circle><circle cx="12.5" cy="8" r="1.4" fill="currentColor"></circle></svg>More</button><!--/bake:tabbar--></nav>
+
+<div class="shell-pop" id="m-orders" role="menu" aria-label="Orders" hidden data-bake="m-orders"><!--bake:m-orders--><button class="mi row" type="button" role="menuitem" data-go="orders" data-tab="all">All<span class="n">18</span></button><button class="mi row" type="button" role="menuitem" data-go="orders" data-tab="unpaid">Unpaid<span class="n">2</span></button><button class="mi row" type="button" role="menuitem" data-go="orders" data-tab="topack">To pack<span class="n">8</span></button><button class="mi row" type="button" role="menuitem" data-go="orders" data-tab="shipped">Packed and shipped<span class="n">7</span></button><button class="mi row" type="button" role="menuitem" data-go="orders" data-tab="ret">Returns<span class="n">1</span></button><!--/bake:m-orders--></div>
+<div class="shell-pop mega" id="m-products" role="menu" aria-label="Products" hidden data-bake="m-products"><!--bake:m-products--><div><h2>Catalogue</h2><button class="mi" type="button" role="menuitem" data-go="products" data-tab="all">All teas<small>10 teas, with stock and weekly sales</small></button><button class="mi" type="button" role="menuitem" data-go="products" data-tab="low">Low stock<small>2 teas run out within a week</small></button><button class="mi" type="button" role="menuitem" data-go="products" data-tab="coll">Collections<small>How the shop groups its teas</small></button></div><div><h2>Selling</h2><button class="mi" type="button" role="menuitem" data-go="discounts">Discounts<small>3 codes are on</small></button><button class="mi" type="button" role="menuitem" data-go="customers">Customers<small>Who bought what</small></button><button class="mi" type="button" role="menuitem" data-keys="">Keyboard shortcuts<small>Every page in two keys</small></button></div><p class="tip"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.8" fill="none" stroke="currentColor" stroke-width="1.6"></circle><path d="M10.6 10.6L14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>Quicker: Ctrl K and type a few letters of a tea.</p><!--/bake:m-products--></div>
+<div class="shell-pop" id="m-more" role="menu" aria-label="More" hidden data-bake="m-more"><!--bake:m-more--><button class="mi" type="button" role="menuitem" data-go="discounts">Discounts<small>3 codes are on</small></button><button class="mi" type="button" role="menuitem" data-go="products" data-tab="coll">Collections<small>How the shop groups its teas</small></button><button class="mi" type="button" role="menuitem" data-keys="">Keyboard shortcuts</button><!--/bake:m-more--></div>
+<div class="shell-pop notes" id="notes" role="dialog" aria-label="Notifications" hidden data-bake="notes"><!--bake:notes--><p class="h">Notifications<button type="button" data-read="" data-keep="">Mark all as read</button></p><button class="mi note new" type="button" data-note="0"><i aria-hidden="true"></i><span><span class="sr-only">New: </span>Order 1049 asks for a return: the glass teapot broke in transit.<small>2 days ago</small></span></button><button class="mi note new" type="button" data-note="1"><i aria-hidden="true"></i><span><span class="sr-only">New: </span>Advent box: 7 left, about two days of sales.<small>Today 08:10</small></span></button><button class="mi note" type="button" data-note="2"><i aria-hidden="true"></i><span>Gyokuro is down to 6 tins.<small>Yesterday</small></span></button><!--/bake:notes--></div>
+<dialog id="pal" aria-label="Search or jump to">
+  <div class="ps"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.6 10.6L14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><label class="sr-only" for="pq">Search pages, orders, teas and actions</label><input id="pq" role="combobox" aria-expanded="true" aria-controls="plist" aria-autocomplete="list" autocomplete="off" placeholder="Search pages, orders, teas"><kbd>Esc</kbd></div>
+  <div class="pr" id="plist" role="listbox" aria-label="Results"></div>
+  <p class="pf"><span>↑ ↓ to move</span><span>Enter to go</span><span>Esc to close</span></p>
+</dialog>
+<dialog id="keys" aria-labelledby="keys-h">
+  <h2 id="keys-h">Keyboard shortcuts</h2>
+  <dl><dt><kbd data-k>Ctrl K</kbd></dt><dd>Search or jump anywhere</dd><dt><kbd>G</kbd> then <kbd>O</kbd></dt><dd>Orders</dd><dt><kbd>G</kbd> then <kbd>P</kbd></dt><dd>Teas and stock</dd><dt><kbd>?</kbd></dt><dd>This list</dd></dl>
+  <form method="dialog"><button class="btn go" type="submit">Close</button></form>
+</dialog>
+<script type="module">
+import { closeMenu } from '../../kit/shell.js';
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const ic = (d, w = 18) => `<svg width="${w}" height="${w}" viewBox="0 0 16 16" aria-hidden="true">${d}</svg>`;
+const mac = /Mac|iPhone|iPad/.test(navigator.platform); if (mac) $$('[data-k]').forEach((k) => { k.textContent = '⌘ K'; });
+const CHEV = '<svg class="chev" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+const ST = { unpaid: ['Unpaid', '#fdeceb', '#8f1d17', '<circle cx="8" cy="8" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 5v3.5M8 10.6v.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>'], topack: ['To pack', '#fff1d1', '#6b4300', '<rect x="2.5" y="4.5" width="11" height="8.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M2.5 7h11M6.5 4.5V2.5h3v2" fill="none" stroke="currentColor" stroke-width="1.5"/>'], packed: ['Packed, pickup 16:00', '#ebe3f2', '#4a2266', '<path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>'], shipped: ['Shipped', '#e2f1e8', '#17603b', '<path d="M1.5 4.5h8v6h-8zM9.5 7h3l2 2v1.5h-5z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><circle cx="4.5" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/>'], ret: ['Return', '#eceaf0', '#4d4656', '<path d="M5.5 4L2.5 7l3 3M2.5 7h7a4 4 0 010 8H8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>'] };
+const NAMES = ['Ana Ribeiro', 'Tomás Hale', 'Wren Okafor', 'Mei Lin', 'Ruth Abara', 'Jonas Veld', 'Priya Nair', 'Odile Marchetti', 'Sam Kearney', 'Lotte Brand', 'Yusuf Demir', 'Clara Holm', 'Felix Oyelaran', 'Hana Sato', 'Iris Duval', 'Bea Lindqvist', 'Kofi Mensah', 'Nell Archer'];
+const O = [
+  [1061, 0, 'topack', 'Smoky lapsang 100 g, Mint 50 g', 18.4, 0], [1060, 1, 'topack', 'Advent box', 34.0, 0], [1059, 2, 'unpaid', 'First flush darjeeling 100 g', 22.5, 0], [1058, 3, 'topack', 'Rooibos vanilla 250 g', 16.9, 0], [1057, 4, 'topack', 'Gyokuro 50 g, Tea for one pot', 41.8, 0], [1056, 5, 'topack', 'Breakfast blend 500 g', 21.0, 0],
+  [1055, 6, 'topack', 'Chai 250 g x 2', 27.6, 0], [1054, 7, 'topack', 'Advent box, Gift card €20', 54.0, 0], [1053, 8, 'shipped', 'Oolong sampler', 24.5, 1], [1052, 9, 'topack', 'Earl grey 100 g', 9.9, 1], [1051, 10, 'unpaid', 'Matcha 30 g, Bamboo whisk', 38.0, 1], [1050, 11, 'shipped', 'Breakfast blend 250 g', 11.5, 1],
+  [1049, 12, 'ret', 'Glass teapot, broken in transit', 32.0, 2], [1048, 13, 'shipped', 'Advent box x 2', 68.0, 2], [1047, 14, 'shipped', 'Jasmine pearls 50 g', 14.2, 3], [1046, 15, 'shipped', 'Chai 250 g', 13.8, 4], [1045, 16, 'shipped', 'Mint 100 g', 8.5, 5], [1044, 17, 'shipped', 'Gift card €50', 50.0, 6]].map(([n, c, s, i, t, d]) => ({ n, who: NAMES[c], s, items: i, tot: t, d }));
+const P = [['Breakfast blend', 'Black, Assam and Ceylon', 84, 41, 'Daily'], ['Earl grey', 'Black, bergamot', 22, 19, 'Daily'], ['Smoky lapsang', 'Black, pine smoked', 9, 6, 'Black'], ['First flush darjeeling', 'Black, spring 2026', 31, 4, 'Black'], ['Gyokuro', 'Green, shaded', 6, 3, 'Green'], ['Matcha', 'Green, ceremonial', 14, 9, 'Green'], ['Jasmine pearls', 'Green, jasmine', 27, 7, 'Green'], ['Rooibos vanilla', 'Caffeine free', 40, 12, 'Caffeine free'], ['Chai', 'Black, spices', 11, 15, 'Daily'], ['Advent box', '24 teas, until 24 December', 7, 22, 'Gifts']].map(([name, what, stock, week, col]) => ({ name, what, stock, week, col, re: false }));
+const D = [{ code: 'FIRSTPOT', what: '10% off a first order', uses: 118, on: true }, { code: 'ADVENT5', what: '€5 off the Advent box, until 24 December', uses: 41, on: true }, { code: 'FREESHIP40', what: 'Free shipping over €40', uses: 302, on: true }, { code: 'SUMMERICE', what: '15% off cold brew teas', uses: 77, on: false }];
+const N = [{ t: 'Order 1049 asks for a return: the glass teapot broke in transit.', w: '2 days ago', go: ['orders', 'ret'], new: true }, { t: 'Advent box: 7 left, about two days of sales.', w: 'Today 08:10', go: ['products', 'low'], new: true }, { t: 'Gyokuro is down to 6 tins.', w: 'Yesterday', go: ['products', 'low'], new: false }];
+let view = 'orders', otab = 'topack', when = 'all', ptab = 'all', sel = new Set(), said = '', hl = null;
+const daysLeft = (p) => Math.floor(p.stock / (p.week / 7));
+const low = (p) => daysLeft(p) < 7 && !p.re;
+const cnt = (k) => O.filter((o) => k === 'all' || o.s === k || (k === 'shipped' && o.s === 'packed')).length;
+const OT = [['all', 'All'], ['unpaid', 'Unpaid'], ['topack', 'To pack'], ['shipped', 'Packed and shipped'], ['ret', 'Returns']];
+const PT = [['all', 'All teas'], ['low', 'Low stock'], ['coll', 'Collections']];
+const VIEWS = { orders: 'Orders', products: 'Teas and stock', discounts: 'Discounts', customers: 'Customers' };
+const st = (k) => `<span class="st" style="--sb: ${ST[k][1]}; --sc: ${ST[k][2]}">${ic(ST[k][3], 14)}${ST[k][0]}</span>`;
+function drawNav() {
+  const cur = (v) => view === v ? ' aria-current="page"' : '';
+  $('[data-bake=menubar]').innerHTML = `<li><button class="nb" type="button" data-shell-menu aria-controls="m-orders" aria-expanded="false" aria-haspopup="true"${cur('orders')}>Orders${CHEV}</button></li><li><button class="nb" type="button" data-shell-menu aria-controls="m-products" aria-expanded="false" aria-haspopup="true"${cur('products')}>Products${CHEV}</button></li><li><a class="nb" href="#main" data-go="discounts"${cur('discounts')}>Discounts</a></li><li><a class="nb" href="#main" data-go="customers"${cur('customers')}>Customers</a></li>`;
+  $('[data-bake=m-orders]').innerHTML = OT.map(([k, l]) => `<button class="mi row" type="button" role="menuitem" data-go="orders" data-tab="${k}">${l}<span class="n">${cnt(k)}</span></button>`).join('');
+  $('[data-bake=m-products]').innerHTML = `<div><h2>Catalogue</h2><button class="mi" type="button" role="menuitem" data-go="products" data-tab="all">All teas<small>${P.length} teas, with stock and weekly sales</small></button><button class="mi" type="button" role="menuitem" data-go="products" data-tab="low">Low stock<small>${P.filter(low).length} teas run out within a week</small></button><button class="mi" type="button" role="menuitem" data-go="products" data-tab="coll">Collections<small>How the shop groups its teas</small></button></div><div><h2>Selling</h2><button class="mi" type="button" role="menuitem" data-go="discounts">Discounts<small>${D.filter((d) => d.on).length} codes are on</small></button><button class="mi" type="button" role="menuitem" data-go="customers">Customers<small>Who bought what</small></button><button class="mi" type="button" role="menuitem" data-keys>Keyboard shortcuts<small>Every page in two keys</small></button></div><p class="tip">${ic('<circle cx="7" cy="7" r="4.8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.6 10.6L14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>', 16)}Quicker: ${mac ? '⌘' : 'Ctrl'} K and type a few letters of a tea.</p>`;
+  $('[data-bake=m-more]').innerHTML = `<button class="mi" type="button" role="menuitem" data-go="discounts">Discounts<small>${D.filter((d) => d.on).length} codes are on</small></button><button class="mi" type="button" role="menuitem" data-go="products" data-tab="coll">Collections<small>How the shop groups its teas</small></button><button class="mi" type="button" role="menuitem" data-keys>Keyboard shortcuts</button>`;
+  const nn = N.filter((n) => n.new).length;
+  $('[data-bake=bell]').innerHTML = `${ic('<path d="M4 11.5V7a4 4 0 018 0v4.5l1.2 1.5H2.8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M6.5 14.2a1.6 1.6 0 003 0" fill="none" stroke="currentColor" stroke-width="1.5"/>', 22)}${nn ? `<span class="dot" aria-hidden="true">${nn}</span>` : ''}<span class="sr-only">Notifications${nn ? `, ${nn} new` : ''}</span>`;
+  $('[data-bake=notes]').innerHTML = `<p class="h">Notifications<button type="button" data-read data-keep${nn ? '' : ' hidden'}>Mark all as read</button></p>${N.map((n, i) => `<button class="mi note${n.new ? ' new' : ''}" type="button" data-note="${i}"><i aria-hidden="true"></i><span>${n.new ? '<span class="sr-only">New: </span>' : ''}${esc(n.t)}<small>${n.w}</small></span></button>`).join('')}`;
+  const T = [['orders', 'Orders', '<rect x="2.5" y="4.5" width="11" height="8.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M2.5 7h11M6.5 4.5V2.5h3v2" fill="none" stroke="currentColor" stroke-width="1.5"/>'], ['products', 'Teas', '<path d="M3 6h8v3.5A3.5 3.5 0 017.5 13h-1A3.5 3.5 0 013 9.5z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M11 7h1a1.5 1.5 0 010 3h-1" fill="none" stroke="currentColor" stroke-width="1.5"/>'], ['customers', 'Customers', '<circle cx="8" cy="5.5" r="2.8" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M2.8 14c.6-3 2.6-4.4 5.2-4.4s4.6 1.4 5.2 4.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>']];
+  $('[data-bake=tabbar]').innerHTML = T.map(([k, l, s]) => `<button type="button" data-go="${k}"${cur(k)}>${ic(s, 22)}${l}</button>`).join('') + `<button type="button" data-shell-menu aria-controls="m-more" aria-expanded="false" aria-haspopup="true"${view === 'discounts' ? ' aria-current="page"' : ''}>${ic('<circle cx="3.5" cy="8" r="1.4" fill="currentColor"/><circle cx="8" cy="8" r="1.4" fill="currentColor"/><circle cx="12.5" cy="8" r="1.4" fill="currentColor"/>', 22)}More</button>`;
+}
+const crumbs = (...p) => `<nav class="crumbs" aria-label="Breadcrumb"><ol>${p.map((x, i) => i === p.length - 1 ? `<li><span aria-current="page">${x[0]}</span></li>` : `<li><a href="#main" ${x[1]}>${x[0]}</a></li>`).join('')}</ol></nav>`;
+const tabs = (T, on, pre, label, counts) => `<div class="shell-tabs" role="tablist" data-shell-tabs aria-label="${label}">${T.map(([k, l]) => `<button type="button" role="tab" id="${pre}-${k}" aria-controls="${pre}-panel" aria-selected="${k === on}" tabindex="${k === on ? 0 : -1}">${l}${counts ? ` <span class="c">${counts(k)}</span>` : ''}</button>`).join('')}</div>`;
+function orders() {
+  const W = [['all', 'Any day'], ['0', 'Today'], ['1', 'Yesterday'], ['old', 'Earlier']];
+  const L = O.filter((o) => (otab === 'all' || o.s === otab || (otab === 'shipped' && o.s === 'packed')) && (when === 'all' || (when === 'old' ? o.d > 1 : o.d === +when)));
+  const tp = O.filter((o) => o.s === 'topack').length;
+  const allOn = L.length && L.every((o) => sel.has(o.n));
+  return `${crumbs(['Orders', 'data-go="orders" data-tab="all"'], [OT.find(([k]) => k === otab)[1]])}
+    <div class="ph"><h1 tabindex="-1">${tp ? `${tp} order${tp > 1 ? 's' : ''} to pack<span> before the 16:00 pickup</span>` : 'Everything is packed<span> for the 16:00 pickup</span>'}</h1><span class="clock">${ic('<circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 4.5V8l2.4 1.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>', 16)}Pickup today 16:00</span></div>
+    ${tabs(OT, otab, 'ot', 'Orders by status', cnt)}
+    <div class="subrow"><div class="shell-tabs is-sub" role="tablist" data-shell-tabs aria-label="Placed">${W.map(([k, l]) => `<button type="button" role="tab" id="w-${k}" aria-controls="ot-panel" aria-selected="${k === when}" tabindex="${k === when ? 0 : -1}">${l}</button>`).join('')}</div></div>
+    <div id="ot-panel" role="tabpanel" aria-labelledby="ot-${otab}">
+      <div class="bulk" data-bulk${sel.size ? '' : ' hidden'}><b>${sel.size} selected</b><button class="btn" type="button" data-slips>Print packing slips</button><button class="btn go" type="button" data-pack>Mark as packed</button><button class="btn" type="button" data-clear>Clear</button></div>
+      <p class="said" role="status">${said}</p>
+      <div class="tbl">${L.length ? `<table class="otbl"><thead><tr><th><label class="ck"><input type="checkbox" data-all${allOn ? ' checked' : ''}><span class="sr-only">Select all ${L.length} orders shown</span></label></th><th>Order</th><th>Customer</th><th class="hide">Items</th><th>Status</th><th class="n">Total</th></tr></thead><tbody>${L.map((o) => `<tr id="o${o.n}"${hl === 'o' + o.n ? ' class="hl"' : ''}><td><label class="ck"><input type="checkbox" data-sel="${o.n}"${sel.has(o.n) ? ' checked' : ''}><span class="sr-only">Select order ${o.n}</span></label></td><td><b>${o.n}</b><small style="display: block; color: var(--muted); font-size: .8125rem">${o.d === 0 ? 'Today' : o.d === 1 ? 'Yesterday' : `${o.d} days ago`}</small></td><td class="who">${esc(o.who)}<small class="hide-s">${o.items.length > 26 ? esc(o.items.slice(0, 26)) + '…' : esc(o.items)}</small></td><td class="hide">${esc(o.items)}</td><td>${st(o.s)}</td><td class="n">€${o.tot.toFixed(2)}</td></tr>`).join('')}</tbody></table>` : `<p class="none">No orders here${when !== 'all' ? ' for that day' : ''}.</p>`}</div>
+    </div>`;
+}
+function products() {
+  const L = ptab === 'low' ? P.filter((p) => daysLeft(p) < 7) : P;
+  const cols = [...new Set(P.map((p) => p.col))];
+  const SW = { Daily: ['#7a3e1d', '#b5652f', '#e3a36b'], Black: ['#3b2418', '#6d3b22', '#a35b33'], Green: ['#40632b', '#7da452', '#c3d98d'], 'Caffeine free': ['#a3401f', '#d3743e', '#efb68a'], Gifts: ['#5b2d7a', '#f2b134', '#e9d7c2'] };
+  return `${crumbs(['Products', 'data-go="products" data-tab="all"'], [PT.find(([k]) => k === ptab)[1]])}
+    <div class="ph"><h1 tabindex="-1">${P.filter(low).length ? `${P.filter(low).length} teas run out<span> within a week</span>` : 'Stock lasts<span> at least a week for every tea</span>'}</h1></div>
+    ${tabs(PT, ptab, 'pt', 'Teas', (k) => k === 'all' ? P.length : k === 'low' ? P.filter(low).length : cols.length)}
+    <div id="pt-panel" role="tabpanel" aria-labelledby="pt-${ptab}" style="padding-top: 16px"><p class="said" role="status">${said}</p>
+    ${ptab === 'coll' ? `<div class="cols">${cols.map((c) => `<div class="coll"><div class="sw" aria-hidden="true">${SW[c].map((x) => `<i style="background: ${x}"></i>`).join('')}</div><b>${c}</b><small>${P.filter((p) => p.col === c).length} teas: ${P.filter((p) => p.col === c).map((p) => p.name).join(', ')}</small></div>`).join('')}</div>`
+    : `<div class="tbl"><table><thead><tr><th>Tea</th><th>Stock</th><th class="n hide">Sold this week</th><th class="n">Lasts</th><th><span class="sr-only">Reorder</span></th></tr></thead><tbody>${L.map((p, i) => { const dl = daysLeft(p), id = 'p' + P.indexOf(p);
+      return `<tr id="${id}"${hl === id ? ' class="hl"' : ''}><td class="prod"><b>${esc(p.name)}</b><small>${esc(p.what)}</small></td><td><span class="stock"><span class="bar" aria-hidden="true"><i class="${dl < 7 ? 'low' : ''}" style="transform: scaleX(${Math.min(1, dl / 30).toFixed(2)})"></i></span>${p.stock}</span></td><td class="n hide">${p.week}</td><td class="n">${dl < 7 ? `<b style="color: var(--bad)">${dl} days</b>` : `${dl} days`}</td><td>${dl < 7 ? (p.re ? '<span class="st" style="--sb: #e2f1e8; --sc: #17603b">Arrives Thursday</span>' : `<button class="btn" type="button" data-re="${P.indexOf(p)}">Reorder<span class="sr-only"> ${esc(p.name)}</span></button>`) : ''}</td></tr>`; }).join('')}</tbody></table></div>`}</div>`;
+}
+function discounts() {
+  return `${crumbs(['Discounts'])}<div class="ph"><h1 tabindex="-1">${D.filter((d) => d.on).length} discount codes<span> are on</span></h1></div><p class="said" role="status">${said}</p>
+    <div class="tbl"><table><thead><tr><th>Code</th><th class="hide">What it does</th><th class="n">Used</th><th>On</th></tr></thead><tbody>${D.map((d, i) => `<tr><td><b>${d.code}</b><small style="display: block; color: var(--muted); font-size: .8125rem">${esc(d.what)}</small></td><td class="hide">${esc(d.what)}</td><td class="n">${d.uses}</td><td><span class="swl"><button class="sw2" type="button" role="switch" aria-checked="${d.on}" data-dis="${i}"><span class="sr-only">${d.code}</span></button>${d.on ? 'On' : 'Off'}</span></td></tr>`).join('')}</tbody></table></div>`;
+}
+function customers() {
+  const C = NAMES.slice(0, 12).map((n) => { const os = O.filter((o) => o.who === n); return [n, os.length, os.reduce((s, o) => s + o.tot, 0)]; });
+  return `${crumbs(['Customers'])}<div class="ph"><h1 tabindex="-1">${C.length} customers<span> ordered this month</span></h1></div><div class="tbl"><table><thead><tr><th>Customer</th><th class="n">Orders</th><th class="n">Spent</th></tr></thead><tbody>${C.map(([n, k, s]) => `<tr><td>${esc(n)}</td><td class="n">${k}</td><td class="n">€${s.toFixed(2)}</td></tr>`).join('')}</tbody></table></div>`;
+}
+function draw(focus) {
+  closeMenu(false); drawNav();
+  $('[data-bake=main]').innerHTML = { orders, products, discounts, customers }[view]() + '<p class="foot">Counter, the tea shop and its customers are made up. A design for the skill; everything you change stays in your browser.</p>';
+  if (focus) $(focus)?.focus();
+}
+function go(v, tab, focus = 'h1') {
+  view = v; said = ''; hl = null;
+  if (tab && v === 'orders') { otab = tab; when = 'all'; } if (tab && v === 'products') ptab = tab;
+  draw(focus); scrollTo(0, 0);
+}
+document.addEventListener('click', (e) => {
+  const g = e.target.closest('[data-go]'), re = e.target.closest('[data-re]'), di = e.target.closest('[data-dis]'), no = e.target.closest('[data-note]');
+  if (g) { e.preventDefault(); go(g.dataset.go, g.dataset.tab); }
+  if (e.target.closest('[data-pal]')) openPal();
+  if (e.target.closest('[data-keys]')) $('#keys').showModal();
+  if (e.target.closest('[data-pack]')) { const n = [...sel].filter((x) => O.find((o) => o.n === x).s === 'topack'); O.forEach((o) => { if (n.includes(o.n)) o.s = 'packed'; }); said = n.length ? `${n.length} marked as packed. They go with the 16:00 pickup.` : 'None of those were waiting to be packed.'; sel.clear(); draw('h1'); }
+  if (e.target.closest('[data-slips]')) { said = `Packing slips for ${sel.size} order${sel.size > 1 ? 's' : ''} sent to the printer by the door.`; draw('[data-slips]'); }
+  if (e.target.closest('[data-clear]')) { sel.clear(); draw('[data-all]'); }
+  if (re) { const p = P[+re.dataset.re]; p.re = true; said = `Reordered 40 tins of ${p.name}. They arrive on Thursday.`; draw('h1'); }
+  if (di) { const d = D[+di.dataset.dis]; d.on = !d.on; said = `${d.code} is ${d.on ? 'on' : 'off'}. Checkout uses it from now.`; draw(`[data-dis="${di.dataset.dis}"]`); }
+  if (e.target.closest('[data-read]')) { N.forEach((n) => { n.new = false; }); drawNav(); $('#notes .note')?.focus(); }
+  if (no) { const n = N[+no.dataset.note]; n.new = false; go(...n.go); }
+});
+document.addEventListener('change', (e) => {
+  if (e.target.dataset.sel) { const n = +e.target.dataset.sel; e.target.checked ? sel.add(n) : sel.delete(n); draw(`[data-sel="${n}"]`); }
+  if (e.target.matches('[data-all]')) { $$('[data-sel]').forEach((c) => { const n = +c.dataset.sel; e.target.checked ? sel.add(n) : sel.delete(n); }); draw('[data-all]'); }
+});
+document.addEventListener('shell:tab', (e) => { const id = e.detail.tab; if (id.startsWith('ot-')) { otab = id.slice(3); sel.clear(); } else if (id.startsWith('w-')) when = id.slice(2); else if (id.startsWith('pt-')) ptab = id.slice(3); said = ''; draw(`#${id}`); });
+
+// the palette: focus stays in the field, Up and Down move the active option
+const pal = $('#pal'), pq = $('#pq');
+let opts = [], act = 0, recent = [['page', 'To pack', 'orders', 'topack'], ['tea', 'Advent box', 'products', 'all', 'p9']];
+function items() {
+  return [...OT.map(([k, l]) => ['page', `Orders: ${l}`, 'orders', k]), ...PT.map(([k, l]) => ['page', `Products: ${l}`, 'products', k]), ['page', 'Discounts', 'discounts'], ['page', 'Customers', 'customers'],
+    ...O.map((o) => ['order', `Order ${o.n}, ${o.who}`, 'orders', 'all', 'o' + o.n]), ...P.map((p, i) => ['tea', p.name, 'products', 'all', 'p' + i]), ['action', 'Keyboard shortcuts', 'keys']];
+}
+const mark = (t, q) => { if (!q) return esc(t); const i = t.toLowerCase().indexOf(q.toLowerCase()); return i < 0 ? esc(t) : `${esc(t.slice(0, i))}<mark>${esc(t.slice(i, i + q.length))}</mark>${esc(t.slice(i + q.length))}`; };
+function drawPal() {
+  const q = pq.value.trim();
+  opts = q ? items().filter((x) => x[1].toLowerCase().includes(q.toLowerCase())).slice(0, 12) : recent;
+  act = Math.min(act, Math.max(0, opts.length - 1));
+  const G = { page: 'Pages', order: 'Orders', tea: 'Teas', action: 'Actions' };
+  let html = q ? '' : '<h2 id="g-rec">Recent</h2><ul role="group" aria-labelledby="g-rec">', last = '';
+  opts.forEach((o, i) => { if (q && o[0] !== last) { html += `${last ? '</ul>' : ''}<h2 id="g-${o[0]}">${G[o[0]]}</h2><ul role="group" aria-labelledby="g-${o[0]}">`; last = o[0]; } html += `<li class="opt" role="option" id="op-${i}" aria-selected="${i === act}" data-opt="${i}">${mark(o[1], q)}<small>${G[o[0]].replace(/s$/, '')}</small></li>`; });
+  $('#plist').innerHTML = opts.length ? html + '</ul>' : `<p class="pempty">Nothing called “${esc(q)}”. Try an order number or a tea.</p>`;
+  pq.setAttribute('aria-activedescendant', opts.length ? `op-${act}` : '');
+  $(`#op-${act}`)?.scrollIntoView({ block: 'nearest' });
+}
+function openPal() { closeMenu(false); pq.value = ''; act = 0; drawPal(); pal.showModal(); pq.focus(); }
+function choose(i) {
+  const o = opts[i]; if (!o) return; pal.close();
+  if (o[2] === 'keys') { $('#keys').showModal(); return; }
+  if (o[0] !== 'page' || !recent.some((r) => r[1] === o[1])) recent = [o, ...recent.filter((r) => r[1] !== o[1])].slice(0, 4);
+  go(o[2], o[3]); if (o[4]) { hl = o[4]; draw(); const r = $('#' + o[4]); r?.scrollIntoView({ block: 'center' }); r?.querySelector('input, button')?.focus(); }
+}
+pq.addEventListener('input', () => { act = 0; drawPal(); });
+pq.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); act = (act + (e.key === 'ArrowDown' ? 1 : -1) + opts.length) % Math.max(1, opts.length); drawPal(); }
+  if (e.key === 'Enter') { e.preventDefault(); choose(act); }
+});
+$('#plist').addEventListener('click', (e) => { const o = e.target.closest('[data-opt]'); if (o) choose(+o.dataset.opt); });
+let gk = 0;
+document.addEventListener('keydown', (e) => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); if (!pal.open) openPal(); return; }
+  if (e.target.closest('input, textarea, select, dialog') || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.key === '?') { $('#keys').showModal(); return; }
+  if (e.key.toLowerCase() === 'g') { gk = Date.now(); return; }
+  if (Date.now() - gk < 1200) { if (e.key.toLowerCase() === 'o') go('orders'); if (e.key.toLowerCase() === 'p') go('products'); gk = 0; }
+});
+draw();
+</script>
+</body>
+</html>
