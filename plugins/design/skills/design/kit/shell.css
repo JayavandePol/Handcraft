@@ -62,6 +62,35 @@
 .shell-pop[hidden] { display: none; }
 .shell-pop .shell-item { min-height: 48px; }
 
+/* tabs: .shell-tabs for a page, .shell-tabs.is-sub for subtabs under them (behaviour: shell.js) */
+.shell-tabs { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; border-bottom: 1px solid var(--line, var(--side-line)); }
+.shell-tabs [role="tab"] { flex: none; position: relative; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px; border: 0; background: none; color: var(--muted, inherit); font: inherit; font-weight: 550; white-space: nowrap; cursor: pointer; }
+.shell-tabs [role="tab"]:hover { color: var(--ink); }
+.shell-tabs [role="tab"][aria-selected="true"] { color: var(--ink); }
+.shell-tabs [role="tab"][aria-selected="true"]::after { content: ""; position: absolute; left: 8px; right: 8px; bottom: -1px; height: 2px; border-radius: 2px; background: currentColor; }
+.shell-tabs.is-sub { gap: 6px; border: 0; }
+.shell-tabs.is-sub [role="tab"] { min-height: 36px; padding: 0 12px; border-radius: 999px; font-size: .875rem; }
+.shell-tabs.is-sub [role="tab"][aria-selected="true"] { background: var(--side-active); }
+.shell-tabs.is-sub [role="tab"][aria-selected="true"]::after { content: none; }
+.shell-tabs[aria-orientation="vertical"] { flex-direction: column; border: 0; }
+@media (pointer: coarse) { .shell-tabs.is-sub [role="tab"] { min-height: 44px; } }
+
+/* a tree of pages or folders: every level indents, closed branches hide their group */
+.shell-tree, .shell-tree [role="group"] { display: grid; gap: 1px; margin: 0; padding: 0; list-style: none; }
+.shell-tree [role="group"] { margin-left: 15px; padding-left: 8px; border-left: 1px solid var(--side-line); }
+.shell-tree [role="treeitem"][aria-expanded="false"] > [role="group"] { display: none; }
+.shell-tree [role="treeitem"]:focus-visible { outline: 2px solid transparent; }
+.shell-tree [role="treeitem"]:focus-visible > .shell-node { outline: 2px solid var(--focus, currentColor); outline-offset: -2px; }
+.shell-node { display: flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 8px 0 2px; border-radius: 8px; cursor: pointer; }
+.shell-node:hover { background: var(--side-hover); }
+[aria-selected="true"] > .shell-node { background: var(--side-active); font-weight: 600; }
+.shell-twist { flex: none; display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 6px; }
+.shell-twist::before { content: ""; width: 6px; height: 6px; border-right: 1.6px solid currentColor; border-bottom: 1.6px solid currentColor; transform: rotate(-45deg); transition: transform .15s; }
+[aria-expanded="true"] > .shell-node > .shell-twist::before { transform: rotate(45deg); }
+[role="treeitem"]:not([aria-expanded]) > .shell-node > .shell-twist::before { content: none; }
+.shell-twist:hover { background: var(--side-hover); }
+@media (pointer: coarse) { .shell-node { min-height: 44px; } .shell-twist { width: 32px; height: 32px; } }
+
 /* phones: the sidebar becomes a drawer behind a menu button, never a squeezed rail */
 .shell-scrim { position: fixed; inset: 0; z-index: 25; background: rgb(0 0 0 / .45); }
 @media (max-width: 900px) {
@@ -78,4 +107,4 @@
   .shell-sub .shell-item { min-height: 44px; }
   .shell-menu { display: inline-grid; place-items: center; flex: none; width: 44px; height: 44px; border: 0; border-radius: 10px; background: transparent; color: inherit; cursor: pointer; }
 }
-@media (prefers-reduced-motion: reduce) { .shell-side, .shell-fold svg, .shell-chev { transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { .shell-side, .shell-fold svg, .shell-chev, .shell-twist::before { transition: none !important; } }

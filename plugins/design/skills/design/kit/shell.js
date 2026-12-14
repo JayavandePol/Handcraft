@@ -12,6 +12,14 @@
  * Items with [data-keep] leave their menu open. Events: "shell:fold" and "shell:menu" on the shell.
  * On phones, links in the sidebar and buttons with [data-shell-go] close the drawer; filters stay.
  * The shell sets data-open and data-collapsed on itself: give your own hooks other names.
+ *
+ * Tabs, for pages and subtabs inside them (event "shell:tab" on the list, with the tab and panel ids):
+ *   <div role="tablist" data-shell-tabs aria-label="…">  <button role="tab" aria-controls="p1" aria-selected="true">
+ *   arrow keys move and select (Up and Down too with aria-orientation="vertical"), Home and End jump.
+ * A tree, for nested pages or folders (event "shell:pick" on the tree, with the item):
+ *   <ul role="tree" data-shell-tree aria-label="…">  <li role="treeitem" aria-expanded="true">
+ *     <span class="shell-node"><span class="shell-twist" aria-hidden="true"></span>Label</span>  <ul role="group">…</ul></li>
+ *   Up and Down move, Right opens or goes in, Left closes or goes up, Enter picks, Home and End jump.
  */
 const phone = () => matchMedia('(max-width: 900px)').matches;
 const store = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* private mode */ } } };
@@ -70,11 +78,37 @@ export function closeMenu(refocus = true) {
   openPop = opener = null;
 }
 
+function selectTab(tab, focus) {
+  const list = tab.closest('[role="tablist"]');
+  list.querySelectorAll('[role="tab"]').forEach((t) => {
+    const on = t === tab, panel = document.getElementById(t.getAttribute('aria-controls'));
+    t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; if (panel) panel.hidden = !on;
+  });
+  if (focus) tab.focus();
+  list.dispatchEvent(new CustomEvent('shell:tab', { bubbles: true, detail: { tab: tab.id, panel: tab.getAttribute('aria-controls') } }));
+}
+const shown = (tree) => [...tree.querySelectorAll('[role="treeitem"]')].filter((it) => !it.parentElement.closest('[role="treeitem"][aria-expanded="false"]') && it.getClientRects().length);
+function treeFocus(it) { it.closest('[role="tree"]').querySelectorAll('[role="treeitem"]').forEach((x) => { x.tabIndex = x === it ? 0 : -1; }); it.focus(); }
+function pick(it) {
+  const tree = it.closest('[role="tree"]');
+  tree.querySelectorAll('[role="treeitem"][aria-selected="true"]').forEach((x) => x.setAttribute('aria-selected', 'false'));
+  it.setAttribute('aria-selected', 'true'); treeFocus(it);
+  tree.dispatchEvent(new CustomEvent('shell:pick', { bubbles: true, detail: { item: it } }));
+}
+export function tidy(root = document) {
+  root.querySelectorAll('[data-shell-tabs]').forEach((l) => { const tabs = [...l.querySelectorAll('[role="tab"]')], on = tabs.find((t) => t.getAttribute('aria-selected') === 'true') || tabs[0]; tabs.forEach((t) => { t.tabIndex = t === on ? 0 : -1; const p = document.getElementById(t.getAttribute('aria-controls')); if (p) p.hidden = t !== on; }); });
+  root.querySelectorAll('[data-shell-tree]').forEach((tr) => { const its = [...tr.querySelectorAll('[role="treeitem"]')], on = its.find((x) => x.getAttribute('aria-selected') === 'true') || its[0]; its.forEach((x) => { x.tabIndex = x === on ? 0 : -1; }); });
+}
+
 export function shell(root = document) {
+  tidy(root);
   root.querySelectorAll('.shell[data-shell]').forEach((s) => { if (!phone()) setFold(s, store.get(`shell:${s.dataset.shell}`) === '1' || (store.get(`shell:${s.dataset.shell}`) == null && s.hasAttribute('data-collapsed')), false); });
 }
 
 document.addEventListener('click', (e) => {
+  const tab = e.target.closest('[data-shell-tabs] [role="tab"]'); if (tab) { selectTab(tab, true); return; }
+  const node = e.target.closest('[data-shell-tree] .shell-node');
+  if (node) { const it = node.closest('[role="treeitem"]'); if (it.hasAttribute('aria-expanded') && (e.target.closest('.shell-twist') || it.getAttribute('aria-expanded') === 'false')) it.setAttribute('aria-expanded', String(it.getAttribute('aria-expanded') !== 'true')); if (e.target.closest('.shell-twist')) treeFocus(it); else pick(it); return; }
   const t = e.target.closest('[data-shell-fold], [data-shell-open], [data-shell-close], [data-shell-group], [data-shell-menu]');
   const s = e.target.closest('.shell');
   if (openPop && !e.target.closest('.shell-pop') && t !== opener) closeMenu(false);
@@ -87,6 +121,24 @@ document.addEventListener('click', (e) => {
   else if (t.hasAttribute('data-shell-menu')) { if (opener === t) closeMenu(); else openMenu(t); }
 });
 document.addEventListener('keydown', (e) => {
+  const tab = e.target.closest?.('[data-shell-tabs] [role="tab"]');
+  if (tab) {
+    const list = tab.closest('[role="tablist"]'), tabs = [...list.querySelectorAll('[role="tab"]')], i = tabs.indexOf(tab), v = list.getAttribute('aria-orientation') === 'vertical';
+    const n = tabs.length, j = e.key === (v ? 'ArrowDown' : 'ArrowRight') ? (i + 1) % n : e.key === (v ? 'ArrowUp' : 'ArrowLeft') ? (i - 1 + n) % n : e.key === 'Home' ? 0 : e.key === 'End' ? n - 1 : -1;
+    if (j >= 0) { e.preventDefault(); selectTab(tabs[j], true); }
+    return;
+  }
+  const it = e.target.closest?.('[data-shell-tree] [role="treeitem"]');
+  if (it && e.target === it) {
+    const list = shown(it.closest('[role="tree"]')), i = list.indexOf(it), open = it.getAttribute('aria-expanded'), up = it.parentElement.closest('[role="treeitem"]');
+    const go = (x) => { if (x) { e.preventDefault(); treeFocus(x); } };
+    if (e.key === 'ArrowDown') go(list[i + 1]); else if (e.key === 'ArrowUp') go(list[i - 1]);
+    else if (e.key === 'Home') go(list[0]); else if (e.key === 'End') go(list[list.length - 1]);
+    else if (e.key === 'ArrowRight') { e.preventDefault(); if (open === 'false') it.setAttribute('aria-expanded', 'true'); else if (open === 'true') go(it.querySelector('[role="treeitem"]')); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); if (open === 'true') it.setAttribute('aria-expanded', 'false'); else go(up); }
+    else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(it); }
+    return;
+  }
   if (openPop) {
     const list = focusables(openPop), i = list.indexOf(document.activeElement);
     if (e.key === 'Escape') { e.preventDefault(); closeMenu(); return; }
