@@ -1,7 +1,7 @@
 ---
 name: binder
 lead: tool
-for: wikis, handbooks and knowledge bases, documentation apps, file and folder tools, any app with two levels of navigation (spaces and the pages inside them) and long pages to read
+for: wiki, handbook, knowledge base, documentation app, page tree, file and folder tools, two sidebars, any app with spaces and the pages inside them and long pages to read
 feel: calm, bookish, trustworthy
 opens: a dark green column of spaces with their names, beside a pale column with a filter field and a tree of nested pages, some marked with a dot because nobody has checked them for three months; the page itself set in a reading serif, with breadcrumbs, the date it was last checked and a "Still right" button, tabs for the page, its history and comments, and on the right a list of sections that follows your reading
 shows: a real tree you can walk with the arrow keys, folders that open and close and are remembered, filtering the tree as you type with the matched letters marked, a "needs a check" filter, switching spaces, marking a page as still right so its dot goes, history with what changed marked in and out, adding a comment, a page actions menu with a checkable "tell me when it changes", breadcrumbs that show the folder in the tree, and on phones one drawer with the spaces as a row over the tree

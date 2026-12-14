@@ -1,7 +1,7 @@
 ---
 name: rapport
 lead: tool
-for: CRMs and customer books, account and client records, sales tools, any app built around one record with many views of it (a patient, a member, an order, a supplier)
+for: CRM, customer records, sales tools, client book, account records, contacts, deals pipeline, any app built around one record with many views of it (a patient, a member, an order, a supplier)
 feel: light, clear, businesslike and warm
 opens: a pale green sidebar with groups that fold open to sub-items and a list of starred customers, beside one company's record: its name, the one fact that matters now on a warm note ("The lease on their deck oven ends in 12 days"), a stage path from new lead to won, page tabs with counts, and on the activity tab a form to log a call above subtabs for emails, calls, notes and meetings
 shows: logging a call or a note that lands at the top of the timeline and changes the last-contact line, subtabs that filter the activity, moving the customer along the stage path, changing owner, stage and phone in place with a saved note, starring a company so it appears in the sidebar, lists of companies and deals reached from the sidebar's sub-items, and breadcrumbs back

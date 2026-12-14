@@ -1,7 +1,7 @@
 ---
 name: counter
 lead: tool
-for: shop back offices and admin panels, order and stock tools, any app with five to seven places and wide tables where a top bar beats a sidebar, and anything that wants a command palette
+for: back office, admin panel, shop admin, orders, stock, top navigation, command palette, mega menu, any app with five to seven places and wide tables where a top bar beats a sidebar
 feel: crisp, warm, quick under the fingers
 opens: a deep aubergine bar across the top with the places as menus (Orders opens a list with counts, Products a two-column mega menu with a line under every page), a search button that says Ctrl K, and a bell with a count; under it breadcrumbs, the job of the day as the title ("8 orders to pack before the 16:00 pickup"), status tabs with counts and day subtabs as pills over an orders table
 shows: selecting orders and packing them in bulk so the title counts down, printing slips, status tabs and day subtabs that filter one table, a command palette with grouped results, marked letters and recent items, notifications that take you where they are about, reordering low stock, switching discount codes on and off, two-key shortcuts, and on phones a bottom tab bar whose More menu opens upwards

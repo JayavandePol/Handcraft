@@ -1,7 +1,7 @@
 ---
 name: fieldset
 lead: tool
-for: settings and account pages, preferences, workspace admin, members and roles, billing, API keys, and any app where people change how it behaves
+for: settings, account settings, profile, preferences, notification settings, workspace admin, members and roles, billing, API keys, any app where people change how it behaves
 feel: calm, exact, trustworthy
 opens: a navy icon rail with the club's mark and Settings lit at the bottom, a white second navigation grouped into "You" and the club with a search field on top, and the Notifications page, which leads with what the settings do in one big sentence ("About 4 emails and 27 phone alerts a week.") above three starting points and a grid of ticks for email and phone
 shows: ticks, switches and choices that save at once and say so, text fields that wait in an unsaved-changes bar with Discard and Save (Ctrl S too) and ask before you leave, a search that jumps to any setting and lights it up, members with roles and invites on subtabs, signing out of other devices, API keys you show, copy, revoke and undo, a new key shown once, a danger zone that asks you to type the club's name, and on phones a list with the current value of each section that opens it as a page with a back button
