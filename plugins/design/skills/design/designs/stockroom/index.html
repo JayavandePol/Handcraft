@@ -6,62 +6,65 @@
 <title>Stockroom: green coffee, how long it lasts</title>
 <meta name="description" content="An inventory dashboard for a coffee roaster where a runway chart leads: how many days each green coffee lasts, when a new bag could land, and the order to place today. A design from the skill; the roaster, the coffees and the prices are invented.">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;700;800&amp;family=Asap:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil+Display:wght@800&amp;family=Bitter:wght@600;700;800&amp;family=Asap:wght@400;500;600;700&amp;display=swap">
 <link rel="stylesheet" href="../../kit/base.css">
 <style>
 :root {
-  --paper: #f4f4f2; --surface: #fff; --ink: #1d1a18; --muted: #5a5550; --accent: #4e3426; --on-accent: #fff; --focus: #1f5fbf;
+  --paper: #f2f1ed; --surface: #fff; --ink: #1d1a18; --muted: #5a5550; --accent: #4e3426; --on-accent: #fff; --focus: #1f5fbf;
   --font-display: "Bitter", Georgia, serif; --font-body: "Asap", system-ui, sans-serif;
   --display-weight: 800; --display-tracking: -.02em; --display-leading: 1.02; --text-body: 1.0625rem; --edge: clamp(14px, 3vw, 40px);
-  --have: #6b4a35; --bag: #3a7d6e; --gap: #c9302c; --line: #e2e0dc;
+  --have: #6b4a35; --bag: #3a7d6e; --gap: #c9302c; --line: #e0d8c8; --jute: #cdb48a; --stencil: "Big Shoulders Stencil Display", "Bitter", sans-serif;
 }
-.top { display: flex; align-items: center; gap: 18px; min-height: 60px; padding: 0 var(--edge); background: var(--surface); border-bottom: 1px solid var(--line); }
+.top { display: flex; align-items: center; gap: 18px; min-height: 60px; padding: 0 var(--edge); background: var(--jute); border-bottom: 1px solid #cdb89a; }
 .top .mark { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; font: 800 1.25rem var(--font-display); color: inherit; text-decoration: none; }
 .top nav { display: flex; margin-right: auto; } .top nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; color: var(--muted); font-weight: 500; text-decoration: none; } .top nav a:hover { color: var(--ink); } .top nav a[aria-current] { color: var(--ink); font-weight: 700; }
 .top .who { color: var(--muted); font-size: .9375rem; }
 main { max-width: 1440px; margin: 0 auto; padding: 26px var(--edge) 56px; }
-.head { display: grid; grid-template-columns: minmax(0, 1fr) 24rem; gap: 30px; align-items: end; }
-.head h1 { font-size: clamp(2.25rem, 1.2rem + 2.8vw, 4rem); max-width: 18ch; }
-.head .lede { margin-top: 12px; max-width: 58ch; color: #3d3833; font-size: 1.125rem; }
-.speed { padding: 14px 16px 10px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+/* the opening: the order printed on the sack */
+.head { display: grid; grid-template-columns: minmax(0, 1fr) 24rem; gap: 30px 56px; align-items: end; margin-top: -26px; padding: clamp(40px, 5vw, 72px) 0 clamp(36px, 4vw, 56px); background-color: var(--jute); box-shadow: 0 0 0 100vmax var(--jute); clip-path: inset(0 -100vmax); }
+.head .mk { font: 800 clamp(.875rem, .8rem + .3vw, 1.125rem)/1 var(--stencil); letter-spacing: .14em; text-transform: uppercase; color: #3b2518; }
+.head h1 { margin-top: 14px; font: 800 clamp(3.5rem, 1rem + 7.4vw, 9.5rem)/.86 var(--stencil); letter-spacing: .01em; text-transform: uppercase; color: #3b2518; max-width: 12ch; }
+.head .lede { margin-top: 22px; max-width: 60ch; color: #3b2518; font-size: 1.125rem; }
+.speed { padding: 14px 0 6px; border-top: 3px solid #3b2518; }
 .speed label { display: flex; justify-content: space-between; align-items: baseline; font-weight: 600; } .speed output { font: 800 1.5rem var(--font-display); }
 .speed input { width: 100%; height: 44px; margin: 0; accent-color: var(--accent); cursor: pointer; }
-.speed .ends { display: flex; justify-content: space-between; font-size: .875rem; color: var(--muted); }
+.speed .ends { display: flex; justify-content: space-between; font-size: .875rem; color: #3b2518; }
 /* the runway */
-.runway { margin-top: 22px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
-.rhead, .row { display: grid; grid-template-columns: 16rem minmax(0, 1fr) 18.5rem; gap: 16px; align-items: center; padding: 0 16px; }
+.runway { margin-top: clamp(36px, 4vw, 56px); border-top: 3px solid var(--ink); }
+.rhead, .row { display: grid; grid-template-columns: 16rem minmax(0, 1fr) 18.5rem; gap: 16px; align-items: center; padding: 0 12px 0 0; }
 .rhead { min-height: 40px; border-bottom: 1px solid var(--line); font-size: .875rem; color: var(--muted); }
 .rhead .axis { position: relative; height: 40px; } .rhead .axis span { position: absolute; top: 50%; translate: -50% -50%; white-space: nowrap; font-variant-numeric: tabular-nums; }
-.row { min-height: 62px; border-top: 1px solid #f0eeea; cursor: pointer; } .row:first-of-type { border-top: 0; }
-.row:hover { background: #faf9f7; } .row.sel { background: #f3ede7; }
+.row { min-height: 66px; border-top: 1px solid var(--line); cursor: pointer; } .row:first-of-type { border-top: 0; }
+.row:hover { background: var(--surface); } .row.sel { background: #ebe1cf; box-shadow: inset 4px 0 #3b2518; } .row.sel .name { padding-left: 14px; }
 .row .name .pick { display: block; min-height: 44px; margin: -6px 0 -8px; padding: 0; border: 0; background: none; font: 600 1.0625rem var(--font-body); color: var(--ink); text-align: left; cursor: pointer; } .row .name .pick:hover { text-decoration: underline; } .row .name small { display: block; } .row .name small { color: var(--muted); font-size: .875rem; font-variant-numeric: tabular-nums; }
 .track { position: relative; height: 40px; }
-.track .grid { position: absolute; top: 0; bottom: 0; width: 1px; background: #f0eeea; }
-.track .have, .track .bag, .track .gap { position: absolute; top: 12px; height: 16px; }
-.track .have { background: var(--have); border-radius: 0 4px 4px 0; }
-.track .bag { background: var(--bag); border-radius: 0 4px 4px 0; } .track .bag + .bag { box-shadow: -2px 0 0 #fff; }
-.track .gap { top: 13px; height: 14px; background: repeating-linear-gradient(135deg, #fff 0 3px, var(--gap) 3px 5px); border: 1px solid var(--gap); }
+.track .grid { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--line); }
+.track .have, .track .bag, .track .gap { position: absolute; top: 10px; height: 20px; }
+.track .have { background: var(--have); }
+.track .bag { background: var(--bag); } .track .bag + .bag { box-shadow: -2px 0 0 var(--paper); }
+.track .gap { top: 11px; height: 18px; background: repeating-linear-gradient(135deg, var(--paper) 0 3px, var(--gap) 3px 5px); border: 1px solid var(--gap); }
 .track .lead { position: absolute; top: 4px; bottom: 4px; width: 0; border-left: 2px dashed var(--ink); }
 .track .lead i { position: absolute; top: -2px; left: -6px; width: 10px; height: 10px; background: var(--ink); rotate: 45deg; }
 .track .label { position: absolute; top: 12px; font-size: .8125rem; font-weight: 600; line-height: 16px; white-space: nowrap; }
 .today { position: absolute; top: 0; bottom: 0; width: 0; border-left: 2px solid var(--ink); }
 .act { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .st { display: inline-flex; align-items: center; gap: 6px; font-size: .9375rem; font-weight: 600; white-space: nowrap; } .st svg { flex: none; }
-.step { display: inline-flex; align-items: center; border: 1.5px solid var(--ink); border-radius: 22px; }
-.step button { width: 44px; height: 44px; border: 0; background: none; font: 700 1.25rem var(--font-body); color: var(--ink); cursor: pointer; border-radius: 22px; } .step button:hover { background: #efe8e1; } .step button[disabled] { color: #b9b2aa; cursor: default; background: none; }
+.step { display: inline-flex; align-items: center; border: 1.5px solid var(--ink); border-radius: 2px; background: var(--surface); }
+.step button { width: 44px; height: 44px; border: 0; background: none; font: 700 1.25rem var(--font-body); color: var(--ink); cursor: pointer; border-radius: 0; } .step button:hover { background: #ebe1cf; } .step button[disabled] { color: #b9b2aa; cursor: default; background: none; }
 .step span { min-width: 3.4rem; text-align: center; font-size: .875rem; font-weight: 600; font-variant-numeric: tabular-nums; }
-.rkey { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 10px; font-size: .9375rem; color: var(--muted); } .rkey span { display: inline-flex; align-items: center; gap: 8px; } .rkey i { display: inline-block; width: 22px; height: 12px; border-radius: 0 3px 3px 0; }
+.rkey { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 10px; font-size: .9375rem; color: var(--muted); } .rkey span { display: inline-flex; align-items: center; gap: 8px; } .rkey i { display: inline-block; width: 22px; height: 12px; }
 /* below: one coffee's weeks, and the order */
-.below { margin-top: 34px; display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 30px; }
-.below h2 { font-size: clamp(1.625rem, 1.2rem + 1vw, 2.25rem); } .sub { color: var(--muted); margin-top: 4px; }
+.below { margin-top: clamp(72px, 8vw, 112px); display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 30px clamp(32px, 5vw, 80px); }
+.below h2 { font-size: clamp(2rem, 1.2rem + 2vw, 3.25rem); } .sub { color: var(--muted); margin-top: 4px; }
 .plot { position: relative; margin-top: 12px; } .plot svg { display: block; width: 100%; height: auto; overflow: visible; }
 .plot text { font: 13px var(--font-body); fill: var(--muted); } .plot .lab { font-weight: 600; fill: var(--ink); paint-order: stroke; stroke: var(--paper); stroke-width: 4px; }
 .tip { position: absolute; pointer-events: none; padding: 7px 10px; background: var(--ink); color: #fff; border-radius: 6px; font-size: .875rem; white-space: nowrap; translate: -50% calc(-100% - 10px); opacity: 0; } .tip.on { opacity: 1; }
-.order { padding: 22px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; align-self: start; }
+.order { padding: clamp(24px, 3vw, 40px); background: #3b2518; color: #f3e6d2; align-self: start; --line: #6b4a35; --muted: #cdb89a; --ink: #f3e6d2; }
+.order h2 { font: 800 clamp(2.25rem, 1.4rem + 2vw, 3.5rem)/.9 var(--stencil); text-transform: uppercase; letter-spacing: .02em; }
 .order ul { list-style: none; padding: 0; margin-top: 12px; } .order li { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-top: 1px solid var(--line); } .order li small { display: block; color: var(--muted); font-size: .875rem; } .order li b { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .order .total { display: flex; justify-content: space-between; align-items: baseline; padding-top: 12px; border-top: 2px solid var(--ink); font-weight: 700; } .order .total b { font: 800 1.75rem var(--font-display); }
 .order .empty { margin-top: 12px; color: var(--muted); }
-.btn { display: inline-flex; align-items: center; min-height: 44px; margin-top: 16px; padding: 0 18px; border: 0; border-radius: 22px; background: var(--accent); color: #fff; font: 600 1rem var(--font-body); cursor: pointer; } .btn:hover { background: #3a2519; } .btn.ghost { background: none; color: var(--ink); border: 1.5px solid var(--ink); margin-left: 6px; }
+.btn { display: inline-flex; align-items: center; min-height: 48px; margin-top: 20px; padding: 0 20px; border: 0; border-radius: 2px; background: var(--jute); color: #3b2518; font: 700 1rem var(--font-body); cursor: pointer; } .btn:hover { background: #ebe1cf; } .btn.ghost { background: none; color: #f3e6d2; border: 1.5px solid #f3e6d2; margin-left: 6px; }
 details { margin-top: 8px; } summary { display: inline-flex; align-items: center; min-height: 44px; cursor: pointer; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 details table { width: 100%; border-collapse: collapse; font-size: .9375rem; font-variant-numeric: tabular-nums; } details td, details th { padding: 4px 8px; text-align: right; border-bottom: 1px solid var(--line); } details td:first-child, details th:first-child { text-align: left; }
 footer { padding: 22px var(--edge) 34px; color: var(--muted); font-size: .9375rem; }
@@ -78,11 +81,11 @@ footer { padding: 22px var(--edge) 34px; color: var(--muted); font-size: .9375re
 <header class="top">
   <a class="mark" href="#main"><svg width="24" height="26" viewBox="0 0 24 26" aria-hidden="true"><ellipse cx="12" cy="13" rx="9" ry="11.5" fill="#4e3426"/><path d="M12 2.5c-3 4-3 6 0 10.5s3 6.5 0 10.5" fill="none" stroke="#f4f4f2" stroke-width="1.8"/></svg>Stockroom</a>
   <nav aria-label="Main"><a href="#main" aria-current="page">Runway</a><a href="#weeks">Sales</a><a href="#order">Order</a></nav>
-  <span class="who">Harbour Roasting Co. · green coffee · Monday 6 July</span>
 </header>
 <main id="main">
   <div class="head">
     <div>
+      <p class="mk">Harbour Roasting Co. &middot; green coffee &middot; Monday 6 July</p>
       <h1 data-bake="h1"><!--bake:h1-->Order three coffees today<!--/bake:h1--></h1>
       <p class="lede" id="lede" data-bake="lede"><!--bake:lede-->Ethiopia Guji, Kenya Nyeri AA and Rwanda Nyamasheke run low before a new bag could land. Even ordered today, the shelf is empty: Rwanda Nyamasheke for 22 days, Kenya Nyeri AA for 6 days and Ethiopia Guji for 1 day. Press plus to order a bag; the bars move to when it lands.<!--/bake:lede--></p>
     </div>
