@@ -13,34 +13,40 @@
   --paper: #f5f5f8; --surface: #fff; --ink: #1a1830; --muted: #575672; --accent: #1d5fd1; --on-accent: #fff; --focus: #1d5fd1;
   --font-display: "Kumbh Sans", system-ui, sans-serif; --font-body: "Kumbh Sans", system-ui, sans-serif; --mono: "Azeret Mono", ui-monospace, monospace;
   --display-weight: 800; --display-tracking: -.03em; --display-leading: 1.04; --text-body: 1.0625rem; --edge: clamp(14px, 3vw, 40px);
-  --late: #c2410c; --ok: #e4e8f4; --line: #e2e2ea; --in: #6a5acd; --out: #1f9d8a;
+  --late: #c2410c; --news: #ffb38a; --good-news: #8fe0c6; --ok: #e4e8f4; --line: #e2e2ea; --in: #6a5acd; --out: #1f9d8a;
 }
 body { background: var(--paper); color: var(--ink); }
 .top { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 20px; min-height: 58px; padding: 6px var(--edge); background: var(--ink); color: #fff; }
 .mark { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 800; font-size: 1.1875rem; color: inherit; text-decoration: none; }
 .top nav { display: flex; margin-right: auto; } .top nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 11px; color: #c9c8dc; text-decoration: none; font-weight: 500; } .top nav a:hover { color: #fff; }
 .top .now { font: 500 .9375rem var(--mono); color: #c9c8dc; } .top .now b { color: #fff; font-weight: 600; }
-main { padding: 0 var(--edge) 40px; }
+main { padding: 0 0 40px; } main > section, .work { padding-inline: var(--edge); }
 h1, h2 { font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-tracking); line-height: var(--display-leading); }
 h2 { font-size: clamp(1.5rem, 1.15rem + 1vw, 2.125rem); }
 .mono { font-family: var(--mono); font-weight: 500; letter-spacing: -.01em; }
-.open { display: grid; grid-template-columns: minmax(0, 1fr) 23rem; gap: 18px 28px; padding-top: 20px; }
-.open .say { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 30px; }
-.open h1 { font-size: clamp(2.125rem, 1.25rem + 2.3vw, 3.5rem); max-width: 22ch; }
-.open .lede { margin-top: 10px; max-width: 62ch; color: var(--muted); }
-.reset { min-height: 44px; padding: 0 18px; border: 1.5px solid #c8c8d6; border-radius: 10px; background: var(--surface); color: var(--ink); font: 700 1rem var(--font-body); cursor: pointer; }
-.reset:hover { border-color: var(--accent); }
-.board { background: var(--surface); border-radius: 14px; padding: 12px 16px 14px; }
-.axis, .lane { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 12px; }
+.open { background: var(--ink); color: #fff; padding: clamp(28px, 4vw, 64px) var(--edge) clamp(32px, 4vw, 60px); --focus: #fff; }
+.open h1 { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0 clamp(20px, 3vw, 48px); font-size: clamp(2.25rem, 1rem + 4.6vw, 6.5rem); line-height: .98; }
+.open h1 .num { font: 800 clamp(9rem, 4rem + 18vw, 22rem)/.78 var(--font-display); letter-spacing: -.06em; color: var(--news); }
+.open h1 .num.zero { color: var(--good-news); }
+.open h1 .words { max-width: 12ch; }
+.open .under { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 18px 40px; margin-top: clamp(20px, 3vw, 40px); padding-top: 20px; border-top: 1px solid var(--muted); }
+.open .lede { max-width: 60ch; color: #c9c8dc; font-size: 1.1875rem; line-height: 1.5; }
+.reset { min-height: 48px; padding: 0 20px; border: 1.5px solid #c9c8dc; border-radius: 8px; background: transparent; color: #fff; font: 700 1rem var(--font-body); cursor: pointer; }
+.reset:hover { border-color: #fff; }
+.work { display: grid; grid-template-columns: minmax(0, 1fr) 22rem; gap: 24px clamp(28px, 3vw, 48px); padding-top: clamp(32px, 4vw, 56px); }
+.work .bh { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; }
+.work .bh p { color: var(--muted); }
+.board { background: var(--surface); padding: 14px 20px 16px; }
+.axis, .lane { display: grid; grid-template-columns: 10rem minmax(0, 1fr); gap: 16px; }
 .axis .ticks { position: relative; height: 22px; }
 .axis .ticks span { position: absolute; transform: translateX(-50%); font: 500 .8125rem var(--mono); color: var(--muted); white-space: nowrap; }
 .axis .ticks span:first-child { transform: none; font-weight: 600; color: var(--ink); } .axis .ticks span:last-child { transform: translateX(-100%); }
-.lane { border-top: 1px solid var(--line); padding: 6px 0; }
-.who b { display: block; font-size: 1.0625rem; } .who small { display: block; color: var(--muted); font-size: .8125rem; line-height: 1.35; }
-.track { position: relative; min-height: 50px; background: repeating-linear-gradient(90deg, transparent 0 calc(var(--tick) - 1px), #eeeef3 calc(var(--tick) - 1px) var(--tick)); }
+.lane { border-top: 1px solid var(--line); padding: 10px 0; }
+.who b { display: block; font-size: 1.25rem; } .who small { display: block; color: var(--muted); font-size: .8125rem; line-height: 1.35; }
+.track { position: relative; min-height: 58px; background: repeating-linear-gradient(90deg, transparent 0 calc(var(--tick) - 1px), #eeeef3 calc(var(--tick) - 1px) var(--tick)); }
 .track .busy .bt { display: none; }
-.track .busy { position: absolute; top: 5px; height: 40px; left: 0; width: var(--w); border-radius: 8px; background: repeating-linear-gradient(135deg, #f1f1f5 0 5px, #e4e4ec 5px 10px); color: var(--muted); font-size: .75rem; display: flex; align-items: center; padding: 0 6px; overflow: hidden; white-space: nowrap; }
-.tk { position: absolute; left: var(--x); width: var(--w); min-width: 30px; top: calc(5px + var(--row, 0) * 46px); height: 40px; display: flex; align-items: center; gap: 5px; padding: 0 7px; border: 1.5px solid #c3c9de; border-radius: 8px; background: var(--ok); color: var(--ink); font: 600 .8125rem var(--mono); text-align: left; cursor: pointer; overflow: hidden; white-space: nowrap; }
+.track .busy { position: absolute; top: 5px; height: 48px; left: 0; width: var(--w); border-radius: 8px; background: repeating-linear-gradient(135deg, #f1f1f5 0 5px, #e4e4ec 5px 10px); color: var(--muted); font-size: .75rem; display: flex; align-items: center; padding: 0 6px; overflow: hidden; white-space: nowrap; }
+.tk { position: absolute; left: var(--x); width: var(--w); min-width: 30px; top: calc(5px + var(--row, 0) * 54px); height: 48px; display: flex; align-items: center; gap: 5px; padding: 0 7px; border: 1.5px solid #c3c9de; border-radius: 8px; background: var(--ok); color: var(--ink); font: 600 .8125rem var(--mono); text-align: left; cursor: pointer; overflow: hidden; white-space: nowrap; }
 .tk:hover { border-color: var(--accent); }
 .tk .sub { min-width: 0; font: 500 .8125rem var(--font-body); color: var(--muted); overflow: hidden; text-overflow: ellipsis; }
 .tk .due, .tk .full { display: none; }
@@ -53,32 +59,33 @@ h2 { font-size: clamp(1.5rem, 1.15rem + 1vw, 2.125rem); }
 .dueline.flip span { left: auto; right: 4px; }
 .bkey { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 10px; color: var(--muted); font-size: .875rem; }
 .bkey span { display: inline-flex; align-items: center; gap: 6px; } .bkey i { width: 18px; height: 12px; border-radius: 3px; display: inline-block; }
-.pick { background: var(--surface); border-radius: 14px; padding: 18px 18px 16px; border: 2px solid var(--ink); align-self: start; }
+.pick { align-self: start; position: sticky; top: 16px; padding-top: 14px; border-top: 4px solid var(--ink); }
 .pick .id { font: 600 .9375rem var(--mono); color: var(--muted); }
-.pick h2 { font-size: 1.375rem; letter-spacing: -.02em; margin-top: 2px; }
-.pick .meta { margin-top: 6px; color: var(--muted); font-size: .9375rem; }
+.pick h2 { font-size: 1.75rem; letter-spacing: -.02em; margin-top: 4px; line-height: 1.1; }
+.pick .meta { margin-top: 8px; color: var(--muted); } .pick .when { margin-top: 14px; font-size: 1.0625rem; line-height: 1.5; } .pick .when b { font-family: var(--mono); font-weight: 600; }
 .pick .clock { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 12px; }
 .pick .clock div { background: var(--paper); border-radius: 8px; padding: 7px 10px; } .pick .clock small { display: block; color: var(--muted); font-size: .8125rem; } .pick .clock b { font: 600 1.0625rem var(--mono); }
-.pick h3 { margin-top: 14px; font-size: 1rem; }
-.give { list-style: none; padding: 0; margin-top: 6px; display: grid; gap: 6px; }
-.give button { width: 100%; min-height: 48px; display: grid; grid-template-columns: 4.75rem 1fr; align-items: center; gap: 2px 10px; padding: 6px 12px; border: 1.5px solid #c8c8d6; border-radius: 10px; background: var(--surface); color: var(--ink); text-align: left; font: inherit; cursor: pointer; }
-.give button:hover:not(:disabled) { border-color: var(--accent); }
+.pick h3 { margin-top: 22px; font-size: 1rem; }
+.give { list-style: none; padding: 0; margin-top: 6px; border-top: 1px solid var(--line); }
+.give button { width: 100%; min-height: 56px; display: grid; grid-template-columns: 4.75rem 1fr; align-items: center; gap: 2px 12px; padding: 8px 10px; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: none; color: var(--ink); text-align: left; font: inherit; cursor: pointer; }
+.give button:hover:not(:disabled) { background: var(--surface); }
 .give button b { font-size: 1rem; } .give button span { font-size: .875rem; line-height: 1.3; color: var(--muted); }
-.give button[aria-current="true"] { background: #e8effc; border-color: var(--accent); }
-.give button:disabled { cursor: not-allowed; background: var(--paper); border-style: dashed; }
+.give button[aria-current="true"] { background: #e8effc; box-shadow: inset 4px 0 0 var(--accent); }
+.give button:disabled { cursor: not-allowed; color: var(--muted); } .give button:disabled b { font-weight: 500; }
 .give .good { color: #1d6b3a; font-weight: 700; } .give .bad { color: #a8380a; font-weight: 700; }
-section.queue { margin-top: 54px; }
+section.queue { margin-top: clamp(64px, 7vw, 104px); }
 .queue .sub, .today .sub { margin-top: 6px; color: var(--muted); }
 .q { list-style: none; padding: 0; margin-top: 14px; border-top: 2px solid var(--ink); }
-.q li { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr) 7rem 8.5rem 10.5rem 6rem; gap: 6px 16px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.q li { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr) 7rem 8.5rem 10.5rem 6rem; gap: 6px 16px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); }
 .q .t b { display: block; } .q .t small { color: var(--muted); font-size: .875rem; }
 .q .st { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; font-size: .9375rem; }
 .q .open-btn { min-height: 44px; padding: 0 14px; border: 1.5px solid #c8c8d6; border-radius: 10px; background: var(--surface); font: 700 .9375rem var(--font-body); color: var(--ink); cursor: pointer; }
 .q .open-btn:hover { border-color: var(--accent); }
+.q li.more { display: block; border-bottom: 0; padding-top: 18px; }
 .q .head { font-size: .875rem; color: var(--muted); font-weight: 700; }
-section.today { margin-top: 56px; display: grid; grid-template-columns: 20rem minmax(0, 1fr); gap: 20px 40px; align-items: start; }
+section.today { margin-top: clamp(64px, 7vw, 104px); display: grid; grid-template-columns: 20rem minmax(0, 1fr); gap: 20px 40px; align-items: start; }
 .nums { display: grid; gap: 12px; margin-top: 16px; }
-.nums div { border-top: 2px solid var(--ink); padding-top: 6px; } .nums b { font: 600 2rem var(--mono); letter-spacing: -.03em; display: block; } .nums span { color: var(--muted); font-size: .9375rem; }
+.nums div { border-top: 2px solid var(--ink); padding-top: 6px; } .nums b { font: 600 3rem var(--mono); letter-spacing: -.03em; display: block; } .nums span { color: var(--muted); font-size: .9375rem; }
 .plot { position: relative; } .plot svg { display: block; width: 100%; height: auto; overflow: visible; }
 .plot text { font: 500 12px var(--mono); fill: var(--muted); }
 .plot text.lab { font: 700 12.5px var(--font-body); fill: var(--ink); paint-order: stroke; stroke: var(--paper); stroke-width: 4px; }
@@ -89,10 +96,11 @@ details { margin-top: 10px; } summary { display: inline-flex; align-items: cente
 table { border-collapse: collapse; font-size: .9375rem; } th, td { padding: 6px 16px 6px 0; text-align: right; border-bottom: 1px solid var(--line); } th:first-child, td:first-child { text-align: left; }
 footer { padding: 22px var(--edge) 32px; color: var(--muted); font-size: .9375rem; border-top: 1px solid var(--line); }
 @media (max-width: 1100px) {
-  .open { grid-template-columns: 1fr; }
+  .work { grid-template-columns: 1fr; } .pick { position: static; }
   .q li { grid-template-columns: 5rem minmax(0, 1fr) 7rem 9.5rem; } .q .who2, .q .head .who2 { display: none; } .q .rep { display: none; }
 }
 @media (max-width: 720px) {
+  .open h1 { grid-template-columns: 1fr; } .open h1 .num { font-size: 9rem; }
   .axis { display: none; }
   .lane { grid-template-columns: 1fr; gap: 6px; padding: 10px 0; }
   .track { background: none; min-height: 0; display: grid; gap: 6px; }
@@ -118,19 +126,20 @@ footer { padding: 22px var(--edge) 32px; color: var(--muted); font-size: .9375re
 </header>
 <main id="main">
   <div class="open">
-    <div class="say">
-      <div>
-        <h1 data-bake="h1"><!--bake:h1-->Four tickets will miss their reply time<!--/bake:h1--></h1>
-        <p class="lede" data-bake="lede"><!--bake:lede-->#4818 for Northgate Dental is due at 13:40, and Jonah cannot get to it before 14:14. Three tickets have nobody yet. Pick a ticket on the lanes, then give it to someone who can answer in time.<!--/bake:lede--></p>
-      </div>
+    <h1 data-bake="h1"><!--bake:h1--><span class="num">4</span><span class="words">tickets will miss their reply time</span><!--/bake:h1--></h1>
+    <div class="under">
+      <p class="lede" data-bake="lede"><!--bake:lede-->#4818 for Northgate Dental is due at 13:40, and Jonah cannot get to it before 14:14. Three tickets have nobody yet. Pick a ticket on the lanes, then give it to someone who can answer in time.<!--/bake:lede--></p>
       <button type="button" class="reset" id="reset">Put every ticket back</button>
     </div>
+  </div>
+  <div class="work">
+    <div class="bh"><h2>Who answers what</h2><p>One lane per person, from now to the last reply. Pick a block to hand it on.</p></div>
     <div class="board" id="board" aria-label="Who answers what, from now until the last reply">
       <div class="axis" aria-hidden="true"><span></span><div class="ticks" data-bake="ticks"><!--bake:ticks--><span style="left: 0.00%">now</span><span style="left: 12.50%">13:40</span><span style="left: 25.00%">14:00</span><span style="left: 37.50%">14:20</span><span style="left: 50.00%">14:40</span><span style="left: 62.50%">15:00</span><span style="left: 75.00%">15:20</span><span style="left: 87.50%">15:40</span><span style="left: 100.00%">16:00</span><!--/bake:ticks--></div></div>
       <div data-bake="lanes"><!--bake:lanes--><div class="lane" style="--tick: calc(100% / 8)"><div class="who"><b>Mira</b><small>EN, DE · billing, login</small><small class="bz">on #4809 to 13:30</small></div><div class="track"><span class="busy" style="--w: 6.25%"><span class="bt">on #4809 to 13:30</span></span><button type="button" class="tk" data-i="1" aria-pressed="false" style="--x: 6.25%; --w: calc(17.50% - 6.25% - 3px); --row: 0" aria-label="#4815, Cannot log in after a password reset. Mira starts 13:30, in time; due 13:58"><span>#4815</span><span class="sub"></span><span class="full">Cannot log in after a password reset</span><span class="due">13:30 to 13:48 · due 13:58 · in time</span></button><button type="button" class="tk" data-i="0" aria-pressed="false" style="--x: 17.50%; --w: calc(34.38% - 17.50% - 3px); --row: 0" aria-label="#4812, Charged twice for November. Mira starts 13:48, in time; due 14:05"><span>#4812</span><span class="sub">Charged t…</span><span class="full">Charged twice for November</span><span class="due">13:48 to 14:15 · due 14:05 · in time</span></button><button type="button" class="tk" data-i="2" aria-pressed="false" style="--x: 34.38%; --w: calc(48.13% - 34.38% - 3px); --row: 0" aria-label="#4816, Rechnung an die falsche Adresse. Mira starts 14:15, in time; due 14:20"><span>#4816</span><span class="sub">Rechn…</span><span class="full">Rechnung an die falsche Adresse</span><span class="due">14:15 to 14:37 · due 14:20 · in time</span></button><button type="button" class="tk" data-i="8" aria-pressed="false" style="--x: 48.13%; --w: calc(56.88% - 48.13% - 3px); --row: 0" aria-label="#4823, Move us from Team to Starter. Mira starts 14:37, in time; due 14:50"><span>#4823</span><span class="sub"></span><span class="full">Move us from Team to Starter</span><span class="due">14:37 to 14:51 · due 14:50 · in time</span></button></div></div><div class="lane" style="--tick: calc(100% / 8)"><div class="who"><b>Tobias</b><small>EN · bugs, data export, login</small><small class="bz">on #4811 to 13:25</small></div><div class="track"><span class="busy" style="--w: 3.13%"><span class="bt">on #4811 to 13:25</span></span><button type="button" class="tk" data-i="9" aria-pressed="false" style="--x: 3.13%; --w: calc(25.62% - 3.13% - 3px); --row: 0" aria-label="#4824, Bulk import ignores the dates. Tobias starts 13:25, in time; due 14:30"><span>#4824</span><span class="sub">Bulk import ign…</span><span class="full">Bulk import ignores the dates</span><span class="due">13:25 to 14:01 · due 14:30 · in time</span></button><button type="button" class="tk" data-i="10" aria-pressed="false" style="--x: 25.62%; --w: calc(48.13% - 25.62% - 3px); --row: 0" aria-label="#4825, App freezes on the invoice screen. Tobias starts 14:01, in time; due 15:15"><span>#4825</span><span class="sub">App freezes on…</span><span class="full">App freezes on the invoice screen</span><span class="due">14:01 to 14:37 · due 15:15 · in time</span></button></div></div><div class="lane" style="--tick: calc(100% / 8)"><div class="who"><b>Femke</b><small>EN, NL · billing, login, data export</small><small class="bz">on a call to 13:40</small></div><div class="track"><span class="busy" style="--w: 12.50%"><span class="bt">on a call to 13:40</span></span><button type="button" class="tk" data-i="5" aria-pressed="false" style="--x: 12.50%; --w: calc(26.25% - 12.50% - 3px); --row: 0" aria-label="#4820, Factuur klopt niet. Femke starts 13:40, in time; due 14:10"><span>#4820</span><span class="sub">Factu…</span><span class="full">Factuur klopt niet</span><span class="due">13:40 to 14:02 · due 14:10 · in time</span></button><button type="button" class="tk" data-i="12" aria-pressed="false" style="--x: 26.25%; --w: calc(37.50% - 26.25% - 3px); --row: 0" aria-label="#4827, Refund for unused seats. Femke starts 14:02, in time; due 14:50"><span>#4827</span><span class="sub"></span><span class="full">Refund for unused seats</span><span class="due">14:02 to 14:20 · due 14:50 · in time</span></button><button type="button" class="tk" data-i="4" aria-pressed="false" style="--x: 37.50%; --w: calc(46.25% - 37.50% - 3px); --row: 0" aria-label="#4819, Invite link has expired. Femke starts 14:20, in time; due 15:30"><span>#4819</span><span class="sub"></span><span class="full">Invite link has expired</span><span class="due">14:20 to 14:34 · due 15:30 · in time</span></button></div></div><div class="lane" style="--tick: calc(100% / 8)"><div class="who"><b>Jonah</b><small>EN · bugs, data export</small><small class="bz">free now</small></div><div class="track"><button type="button" class="tk" data-i="6" aria-pressed="false" style="--x: 0.00%; --w: calc(33.75% - 0.00% - 3px); --row: 0" aria-label="#4821, Report page shows a blank chart. Jonah starts 13:20, in time; due 13:35"><span>#4821</span><span class="sub">Report page shows a blank ch…</span><span class="full">Report page shows a blank chart</span><span class="due">13:20 to 14:14 · due 13:35 · in time</span></button><button type="button" class="tk late" data-i="3" aria-pressed="true" style="--x: 33.75%; --w: calc(61.88% - 33.75% - 3px); --row: 0" aria-label="#4818, CSV export stops at 10,000 rows. Jonah starts 14:14, late by 37 min; due 13:40"><svg width="16" height="16" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 1l8.2 15H.8z" fill="#fff" stroke="#fff" stroke-linejoin="round"></path><path d="M9 6.2v4.6" stroke="#c2410c" stroke-width="2.2" stroke-linecap="round"></path><circle cx="9" cy="13.4" r="1.3" fill="#c2410c"></circle></svg><span>#4818</span><span class="sub">CSV export stops at…</span><span class="full">CSV export stops at 10,000 rows</span><span class="due">14:14 to 14:59 · due 13:40 · late by 37 min</span></button><span class="dueline" style="left: 12.50%"><span>due 13:40</span></span></div></div><div class="lane" style="--tick: calc(100% / 8)"><div class="who"><b>Nobody yet</b><small>3 waiting</small></div><div class="track" style="min-height: 96px"><button type="button" class="tk none" data-i="7" aria-pressed="false" style="--x: 14.37%; --w: calc(28.13% - 14.37% - 3px); --row: 0" aria-label="#4822, Two-factor codes are not arriving. nobody has it; due 14:05"><span>#4822</span><span class="sub">Two-f…</span><span class="full">Two-factor codes are not arriving</span><span class="due">due 14:05 · nobody has it</span></button><button type="button" class="tk none" data-i="13" aria-pressed="false" style="--x: 0.00%; --w: calc(31.25% - 0.00% - 3px); --row: 1" aria-label="#4828, API returns 500 on /orders. nobody has it; due 14:10"><span>#4828</span><span class="sub">API returns 500 on /orders</span><span class="full">API returns 500 on /orders</span><span class="due">due 14:10 · nobody has it</span></button><button type="button" class="tk none" data-i="11" aria-pressed="false" style="--x: 78.75%; --w: calc(87.50% - 78.75% - 3px); --row: 0" aria-label="#4826, Zugang für eine neue Kollegin. nobody has it; due 15:40"><span>#4826</span><span class="sub"></span><span class="full">Zugang für eine neue Kollegin</span><span class="due">due 15:40 · nobody has it</span></button></div></div><!--/bake:lanes--></div>
       <p class="bkey" aria-hidden="true"><span><i style="background: var(--ok); border: 1.5px solid #c3c9de"></i>replies in time</span><span><i style="background: var(--late)"></i>replies late</span><span><i style="border: 1.5px dashed #8c8aa6"></i>nobody has it, shown ending at its deadline</span><span><i style="background: repeating-linear-gradient(135deg, #f1f1f5 0 3px, #e4e4ec 3px 6px)"></i>busy</span></p>
     </div>
-    <aside class="pick" id="pick" aria-live="polite" data-bake="pick"><!--bake:pick--><p class="id">#4818 · Data export</p><h2>CSV export stops at 10,000 rows</h2><p class="meta">Northgate Dental · Enterprise plan · written in English</p><div class="clock"><div><small>Waiting</small><b>40 min</b></div><div><small>Reply due</small><b>13:40</b></div><div><small>Takes about</small><b>45 min</b></div><div><small>Now</small><b style="font-family: var(--font-body); font-size: .9375rem">late by 37 min</b></div></div><h3>Give it to</h3><ul class="give"><li><button type="button" disabled=""><b>Mira</b><span>does not handle data export</span></button></li><li><button type="button" data-a="1" aria-current="false"><b>Tobias</b><span>would reply at 13:28, <span class="good">in time</span>; missed 4 → 3</span></button></li><li><button type="button" data-a="2" aria-current="false"><b>Femke</b><span>would reply at 13:43, <span class="bad">late</span>; missed 4 → 5</span></button></li><li><button type="button" data-a="3" aria-current="true"><b>Jonah</b><span>has it, replies at 14:17, <span class="bad">late</span>; now: 4 missed</span></button></li><li><button type="button" data-a="-1" aria-current="false"><b>Nobody</b><span>would wait, unanswered; missed 4 → 4</span></button></li></ul><!--/bake:pick--></aside>
+    <aside class="pick" id="pick" aria-live="polite" data-bake="pick"><!--bake:pick--><p class="id">#4818 · Data export</p><h2>CSV export stops at 10,000 rows</h2><p class="meta">Northgate Dental · Enterprise plan · written in English</p><p class="when">Waiting <b>40 min</b>, reply due at <b>13:40</b>, takes about <b>45 min</b>. As it stands, late by 37 min.</p><h3>Give it to</h3><ul class="give"><li><button type="button" disabled=""><b>Mira</b><span>does not handle data export</span></button></li><li><button type="button" data-a="1" aria-current="false"><b>Tobias</b><span>would reply at 13:28, <span class="good">in time</span>; missed 4 → 3</span></button></li><li><button type="button" data-a="2" aria-current="false"><b>Femke</b><span>would reply at 13:43, <span class="bad">late</span>; missed 4 → 5</span></button></li><li><button type="button" data-a="3" aria-current="true"><b>Jonah</b><span>has it, replies at 14:17, <span class="bad">late</span>; now: 4 missed</span></button></li><li><button type="button" data-a="-1" aria-current="false"><b>Nobody</b><span>would wait, unanswered; missed 4 → 4</span></button></li></ul><!--/bake:pick--></aside>
   </div>
 
   <section class="queue" id="queue" aria-labelledby="q-h">
@@ -205,8 +214,8 @@ function draw() {
   const r = run(asg), n = missed(asg);
   const end = Math.max(...r.filter(Boolean).map((x) => x.e), ...T.map((k) => k.dl)) + 10, t1 = Math.ceil(end / 20) * 20, span = t1 - NOW;
   const px = (m) => `${((m - NOW) / span * 100).toFixed(2)}%`;
-  const tw = ($('#board')?.clientWidth || 960) - 32 - 152 - 12, ppm = tw / span;
-  $('[data-bake=h1]').textContent = n ? `${WORD[n]} ${n === 1 ? 'ticket will miss its' : 'tickets will miss their'} reply time` : 'Every ticket gets its first reply in time';
+  const tw = ($('#board')?.clientWidth || 960) - 40 - 160 - 16, ppm = tw / span;
+  $('[data-bake=h1]').innerHTML = `<span class="num${n ? '' : ' zero'}">${n}</span><span class="words">${n ? `${n === 1 ? 'ticket will miss its' : 'tickets will miss their'} reply time` : 'tickets late. Every first reply goes out in time'}</span>`;
   const lateK = T.map((k, i) => [k, i]).filter(([k, i]) => r[i] && r[i].late).sort((x, y) => x[0].dl - y[0].dl), nobody = T.filter((k, i) => !r[i]).length;
   let lede;
   if (!n) lede = `The last first reply goes out at ${clk(Math.max(...r.map((x) => x.r)))}. ${A.map((a, ai) => { const e = Math.max(a.free, ...r.filter((x, i) => x && asg[i] === ai).map((x) => x.e)); return `${a.n} is free from ${clk(e)}`; }).join(', ')}.`;
@@ -245,12 +254,13 @@ function pick(r, n) {
     return `<li><button type="button" data-a="${ai}" aria-current="${ai === cur}"><b>${ai < 0 ? 'Nobody' : A[ai].n}</b><span>${ai === cur ? 'has it, ' : ''}${self}; ${all}</span></button></li>`;
   }).join('');
   const waited = NOW - k.at;
-  $('[data-bake=pick]').innerHTML = `<p class="id">#${k.id} · ${k.t}</p><h2>${k.s}</h2><p class="meta">${k.c} · ${k.p} plan · written in ${LANG[k.l]}</p><div class="clock"><div><small>Waiting</small><b>${dur(waited)}</b></div><div><small>Reply due</small><b>${clk(k.dl)}</b></div><div><small>Takes about</small><b>${dur(k.h)}</b></div><div><small>Now</small><b style="font-family: var(--font-body); font-size: .9375rem">${r[i] ? (r[i].late ? `late by ${dur(r[i].r - k.dl)}` : 'in time') : 'nobody has it'}</b></div></div><h3>Give it to</h3><ul class="give">${opts}</ul>`;
+  $('[data-bake=pick]').innerHTML = `<p class="id">#${k.id} · ${k.t}</p><h2>${k.s}</h2><p class="meta">${k.c} · ${k.p} plan · written in ${LANG[k.l]}</p><p class="when">Waiting <b>${dur(waited)}</b>, reply due at <b>${clk(k.dl)}</b>, takes about <b>${dur(k.h)}</b>. ${r[i] ? (r[i].late ? `As it stands, <span class="bad" style="color: #a8380a; font-weight: 700">late by ${dur(r[i].r - k.dl)}</span>.` : 'As it stands, <span style="color: #1d6b3a; font-weight: 700">in time</span>.') : 'Nobody has it yet.'}</p><h3>Give it to</h3><ul class="give">${opts}</ul>`;
 }
 
+let more = false;
 function queue(r) {
-  const rows = T.map((k, i) => [k, i]).sort((x, y) => x[0].dl - y[0].dl);
-  $('[data-bake=q]').innerHTML = `<li class="head" aria-hidden="true"><span>Due</span><span>Ticket</span><span class="who2">Who</span><span class="rep">Replies at</span><span>Status</span><span></span></li>` + rows.map(([k, i]) => `<li><span class="due2 mono">${clk(k.dl)}<span class="sr-only"> due</span></span><span class="t"><b>#${k.id} ${k.s}</b><small>${k.c} · ${k.p} · ${LANG[k.l]}</small></span><span class="who2">${asg[i] >= 0 ? A[asg[i]].n : 'nobody'}</span><span class="rep mono">${r[i] ? clk(r[i].r) : 'not yet'}</span>${status(k, r[i])}<button type="button" class="open-btn" data-i="${i}">Open<span class="sr-only"> #${k.id}</span></button></li>`).join('');
+  const all = T.map((k, i) => [k, i]).sort((x, y) => x[0].dl - y[0].dl), rows = more ? all : all.slice(0, 6);
+  $('[data-bake=q]').innerHTML = `<li class="head" aria-hidden="true"><span>Due</span><span>Ticket</span><span class="who2">Who</span><span class="rep">Replies at</span><span>Status</span><span></span></li>` + rows.map(([k, i]) => `<li><span class="due2 mono">${clk(k.dl)}<span class="sr-only"> due</span></span><span class="t"><b>#${k.id} ${k.s}</b><small>${k.c} · ${k.p} · ${LANG[k.l]}</small></span><span class="who2">${asg[i] >= 0 ? A[asg[i]].n : 'nobody'}</span><span class="rep mono">${r[i] ? clk(r[i].r) : 'not yet'}</span>${status(k, r[i])}<button type="button" class="open-btn" data-i="${i}">Open<span class="sr-only"> #${k.id}</span></button></li>`).join('') + `<li class="more"><button type="button" class="open-btn" data-more>${more ? 'Show the first six' : `Show all ${all.length} tickets`}</button></li>`;
 }
 
 const HRS = ['08', '09', '10', '11', '12', '13'], IN = [9, 14, 17, 15, 12, 8], OUT = [6, 12, 16, 15, 11, 5], INTIME = [6, 11, 15, 13, 10, 4];
@@ -277,6 +287,7 @@ function today() {
 draw(); today();
 
 document.addEventListener('click', (e) => {
+  if (e.target.closest('[data-more]')) { more = !more; draw(); $('[data-more]').focus(); return; }
   const b = e.target.closest('.tk, .open-btn');
   if (b) { sel = +b.dataset.i; draw(); if (b.classList.contains('open-btn') || matchMedia('(max-width: 1100px)').matches) { $('#pick').scrollIntoView({ block: 'nearest' }); $('#pick .give button:not(:disabled)')?.focus(); } else $(`.tk[data-i="${sel}"]`)?.focus(); return; }
   const g = e.target.closest('.give button[data-a]');
