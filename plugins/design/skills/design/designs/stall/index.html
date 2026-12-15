@@ -13,7 +13,7 @@
   --paper: #f3f2ee; --surface: #fff; --ink: #17251c; --muted: #4b5a50; --accent: #1f5f3a; --on-accent: #fff; --focus: #1f5f3a;
   --font-display: "Gloock", Georgia, serif; --font-body: "DM Sans", system-ui, sans-serif; --mono: "DM Mono", ui-monospace, monospace;
   --display-weight: 400; --display-tracking: -.01em; --display-leading: 1; --text-body: 1.0625rem; --edge: clamp(18px, 4vw, 64px);
-  --board: #17251c; --chalk: #f1efe6; --yolk: #ffd54a;
+  --board: #17251c; --chalk: #f1efe6; --yolk: #ffd54a; --kraft: #cfae7e;
 }
 .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 4px 18px; border: 2px solid var(--chalk); background: transparent; color: var(--chalk); font: 700 .9375rem var(--font-body); cursor: pointer; } .btn:hover { background: rgb(255 255 255 / .1); } .btn:disabled { opacity: .45; cursor: default; }
 /* the ticker: today's prices for the hour you choose, running along the top */
@@ -28,7 +28,24 @@
 .top { display: flex; gap: 22px; align-items: center; min-height: 60px; padding: 0 var(--edge); }
 .top a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); font-weight: 700; text-decoration: none; } .top a:hover { text-decoration: underline; text-underline-offset: .25em; }
 .top a:first-child { margin-right: auto; font: 1.5rem/1 var(--font-display); }
-/* the stall: tags sit on the produce in the photo, the chalk board stands over the soft red onions */
+/* the opening: the promise in large type, then the day as a ruler you slide along */
+.head { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 20px 56px; align-items: end; padding: clamp(28px, 4vw, 64px) var(--edge) 0; }
+.head h1 { font-size: clamp(3.5rem, 1rem + 8vw, 10rem); line-height: .88; letter-spacing: -.025em; }
+.head .lede { max-width: 34ch; font-size: 1.1875rem; color: var(--muted); padding-bottom: 10px; }
+.day { position: relative; padding: clamp(36px, 4vw, 56px) var(--edge) clamp(28px, 3vw, 40px); }
+.day .lab { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-weight: 700; }
+.day .lab output { font: 400 clamp(2rem, 1.4rem + 1.6vw, 3rem)/1 var(--font-display); }
+.ruler { position: relative; margin-top: 14px; height: 56px; }
+.ruler .zones { position: absolute; inset: 14px 7px auto; height: 28px; display: grid; grid-template-columns: 76.9% 15.4% 7.7%; }
+.ruler .zones span { display: flex; align-items: center; padding: 0 10px; font-size: .8125rem; font-weight: 700; white-space: nowrap; overflow: hidden; }
+.ruler .zones span:nth-child(1) { background: var(--ink); color: var(--chalk); } .ruler .zones span:nth-child(2) { background: #ffe58e; } .ruler .zones span:nth-child(3) { background: var(--yolk); }
+.ruler input { position: absolute; inset: 0; width: 100%; height: 56px; margin: 0; background: none; appearance: none; -webkit-appearance: none; cursor: pointer; }
+.ruler input::-webkit-slider-runnable-track { height: 56px; background: none; }
+.ruler input::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 56px; background: var(--accent); border: 3px solid var(--paper); box-shadow: 0 0 0 1px var(--accent); }
+.ruler input::-moz-range-thumb { width: 10px; height: 52px; border-radius: 0; background: var(--accent); border: 3px solid var(--paper); }
+.ruler input:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+.ticks { position: relative; height: 1.4em; margin: 8px 7px 0; font: 500 .875rem var(--mono); color: var(--muted); } .ticks span { position: absolute; translate: -50% 0; } .ticks span:first-child { translate: -7px 0; }
+/* the stall: tags sit on the produce in the photo, nothing floats over it */
 .stall { position: relative; aspect-ratio: 1920 / 1180; overflow: hidden; container-type: inline-size; }
 .stall .in { position: absolute; inset: 0 0 auto; aspect-ratio: 1920 / 1280; }
 .stall img { display: block; width: 100%; height: 100%; max-width: none; }
@@ -37,32 +54,35 @@
 .tag:hover { background: #fff; } .tag:active { translate: -50% calc(-50% + 2px); }
 .tag[data-n]:not([data-n="0"])::after { content: attr(data-n); position: absolute; right: -10px; top: -10px; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: #fff; font: 700 .8125rem/1 var(--font-body); }
 .tag:disabled { opacity: .6; cursor: default; } .tag:disabled span { text-decoration: line-through; }
-.board { position: absolute; left: 61%; top: 33%; width: 35%; padding: clamp(18px, 2cqw, 32px); background: var(--board); color: var(--chalk); box-shadow: 0 12px 30px rgb(0 0 0 / .35); }
-.board h1 { font-size: 4.4cqw; color: var(--chalk); }
-.board .lede { margin-top: 10px; color: #cfd6cf; font-size: max(.9375rem, 1.05cqw); }
-.when { margin-top: 16px; } .when label { display: flex; justify-content: space-between; font-weight: 700; } .when output { font-family: var(--mono); color: var(--yolk); }
-.when input { width: 100%; min-height: 44px; accent-color: var(--yolk); }
-.bag { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin-top: 6px; padding-top: 12px; border-top: 1px dashed #4d6355; }
-.bag p { flex: 1 1 12em; font-weight: 700; } .bag p span { display: block; font-weight: 400; color: #cfd6cf; font-size: .9375rem; }
-/* where it grows: a plain table */
-.farms { padding: clamp(56px, 8vw, 112px) var(--edge); display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(28px, 5vw, 88px); align-items: start; }
-.farms h2 { font-size: clamp(2rem, 1rem + 2.6vw, 3.5rem); max-width: 12ch; } .farms .t p { margin-top: 14px; color: var(--muted); max-width: 40ch; }
-.farms table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; } .farms th, .farms td { padding: 14px 12px 14px 0; text-align: left; border-bottom: 1px solid #cfd2c9; vertical-align: top; } .farms th { font-size: .875rem; color: var(--muted); } .farms td:last-child, .farms th:last-child { text-align: right; padding-right: 0; font-family: var(--mono); }
-.farms td small { display: block; color: var(--muted); font-size: .9375rem; }
+/* the bag: a strip of brown paper under the stall */
+.bag { display: flex; flex-wrap: wrap; gap: 14px 32px; align-items: center; padding: clamp(24px, 3vw, 40px) var(--edge); background: var(--kraft); color: var(--ink); background-image: repeating-linear-gradient(90deg, rgb(0 0 0 / .025) 0 2px, transparent 2px 7px); }
+.bag p { flex: 1 1 24em; font: 400 clamp(1.75rem, 1.2rem + 1.6vw, 2.75rem)/1.05 var(--font-display); } .bag p span { display: block; margin-top: 8px; font: 500 1rem/1.4 var(--font-body); color: #3e3121; }
+.bag .btn { border-color: var(--ink); color: var(--ink); } .bag .btn:hover { background: rgb(0 0 0 / .06); }
+/* where it grows: each farm by its distance */
+.farms { padding: clamp(72px, 9vw, 128px) var(--edge); }
+.farms h2 { font-size: clamp(2.5rem, 1rem + 4vw, 5.5rem); max-width: 12ch; line-height: .95; } .farms .t p { margin-top: 16px; color: var(--muted); max-width: 44ch; font-size: 1.125rem; }
+.dist { list-style: none; margin: clamp(36px, 5vw, 64px) 0 0; padding: 0; border-top: 2px solid var(--ink); }
+.dist li { display: grid; grid-template-columns: minmax(0, 18rem) minmax(0, 1fr); gap: 8px 40px; align-items: center; padding: 18px 0; border-bottom: 1px solid #cfd2c9; }
+.dist b { display: block; font-size: 1.125rem; } .dist small { display: block; color: var(--muted); }
+.dist .bar { position: relative; display: flex; align-items: center; gap: 14px; }
+.dist .bar i { display: block; height: 14px; width: var(--w); background: var(--accent); }
+.dist .bar span { font: 400 clamp(1.75rem, 1.2rem + 1.2vw, 2.5rem)/1 var(--font-display); white-space: nowrap; }
+.dist .bar em { font-style: normal; color: var(--muted); font-size: .9375rem; }
+.dist .far i { width: 100%; background: repeating-linear-gradient(90deg, var(--accent) 0 18px, transparent 18px 28px); }
 footer { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, .7fr); background: var(--board); color: var(--chalk); }
-footer .t { padding: clamp(48px, 7vw, 96px) var(--edge); align-self: center; }
-footer .big { font: clamp(2rem, 1rem + 3vw, 3.75rem)/1 var(--font-display); max-width: 15ch; }
-footer dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 22px; margin: 24px 0 0; } footer dt { font-weight: 700; } footer dd { margin: 0; }
-footer .end { margin-top: 30px; color: #aab6ad; font-size: .9375rem; }
+footer .t { padding: clamp(56px, 7vw, 104px) var(--edge); align-self: center; }
+footer .big { font: clamp(2.5rem, 1rem + 4vw, 5rem)/.95 var(--font-display); max-width: 13ch; }
+footer dl { display: grid; grid-template-columns: auto 1fr; gap: 8px 22px; margin: 32px 0 0; } footer dt { font-weight: 700; } footer dd { margin: 0; }
+footer .end { margin-top: 34px; color: #aab6ad; font-size: .9375rem; }
 footer img { width: 100%; height: 100%; min-height: 460px; max-width: none; object-fit: cover; }
 @media (max-width: 900px) {
-  .stall { aspect-ratio: auto; overflow: visible; container-type: normal; } .stall .wrap { position: relative; aspect-ratio: 1150 / 1100; overflow: hidden; container-type: inline-size; } .stall .in { width: 167%; }
+  .head { grid-template-columns: 1fr; }
+  .stall { aspect-ratio: 1150 / 1100; } .stall .in { width: 167%; }
   .tag { font-size: max(12px, 1.6cqw); } .tag.far { display: none; }
-  .board { position: static; width: auto; box-shadow: none; padding: 24px var(--edge) 28px; } .board h1 { font-size: clamp(2.25rem, 1rem + 6vw, 3.25rem); } .board .lede { font-size: 1rem; }
-  .farms { grid-template-columns: 1fr; }
+  .ruler .zones span { font-size: 0; padding: 0; } .ticks span:nth-child(even) { visibility: hidden; }
+  .dist li { grid-template-columns: 1fr; }
   footer { grid-template-columns: 1fr; } footer img { height: 90vw; min-height: 0; order: -1; }
 }
-@media (min-width: 901px) { .stall .wrap { position: absolute; inset: 0; } }
 @media (max-width: 480px) { .top a:not(:first-child):not(:last-child) { display: none; } }
 </style>
 </head>
@@ -70,8 +90,18 @@ footer img { width: 100%; height: 100%; min-height: 460px; max-width: none; obje
 <a class="skip" href="#main">Skip to the stall</a>
 <div class="ticker" id="ticker" aria-label="Prices for the hour you choose"><button class="pause" id="pause" type="button" data-pause aria-label="Stop the prices moving" aria-pressed="false">❚❚</button><div class="clip"><div class="run" id="run"><ul id="tick"><li><span>Lemongrass</span><span>bunch €1.20</span><span class="">= €0.00</span></li><li><span>Garlic</span><span>3 heads €1.50</span><span class="down">▼ €0.10</span></li><li><span>Shallots</span><span>500 g €1.80</span><span class="up">▲ €0.10</span></li><li><span>Chillies</span><span>100 g €0.90</span><span class="">= €0.00</span></li><li><span>Cucumbers</span><span>2 for €1.00</span><span class="down">▼ €0.10</span></li><li><span>Bitter gourd</span><span>500 g €2.40</span><span class="up">▲ €0.20</span></li><li><span>Limes</span><span>6 for €1.20</span><span class="down">▼ €0.10</span></li><li><span>Red onions</span><span>1 kg €1.60</span><span class="">= €0.00</span></li></ul><ul aria-hidden="true" id="tick2"><li><span>Lemongrass</span><span>bunch €1.20</span><span class="">= €0.00</span></li><li><span>Garlic</span><span>3 heads €1.50</span><span class="down">▼ €0.10</span></li><li><span>Shallots</span><span>500 g €1.80</span><span class="up">▲ €0.10</span></li><li><span>Chillies</span><span>100 g €0.90</span><span class="">= €0.00</span></li><li><span>Cucumbers</span><span>2 for €1.00</span><span class="down">▼ €0.10</span></li><li><span>Bitter gourd</span><span>500 g €2.40</span><span class="up">▲ €0.20</span></li><li><span>Limes</span><span>6 for €1.20</span><span class="down">▼ €0.10</span></li><li><span>Red onions</span><span>1 kg €1.60</span><span class="">= €0.00</span></li></ul></div></div></div>
 <nav class="top" aria-label="Main"><a href="#top">Stall 14</a><a href="#farms">The farms</a><a href="#hours">Saturday</a></nav>
-<header class="stall" id="top">
-  <div class="wrap">
+<header id="top">
+  <div class="head">
+    <h1>Come late, pay&nbsp;less</h1>
+    <p class="lede">Prices go down after twelve, and by the last hour what is left is half price. Pick when you come; tap a tag in the photo to put it in your bag.</p>
+  </div>
+  <div class="day">
+    <div class="lab"><label for="hour">You come at</label><output id="hourOut" for="hour">09:00</output></div>
+    <div class="ruler"><div class="zones" aria-hidden="true"><span>Morning prices</span><span>A fifth off</span><span>Half</span></div><input id="hour" type="range" min="14" max="27" step="1" value="18" aria-describedby="zones-say"></div>
+    <div class="ticks" aria-hidden="true"><span style="left: 0.0%">07</span><span style="left: 15.4%">08</span><span style="left: 30.8%">09</span><span style="left: 46.2%">10</span><span style="left: 61.5%">11</span><span style="left: 76.9%">12</span><span style="left: 92.3%">13</span></div>
+    <p class="sr-only" id="zones-say">Morning prices until 12:00, a fifth off from 12:00, half price from 13:00.</p>
+  </div>
+  <div class="stall">
     <div class="in">
       <img src="photo/produce.webp" srcset="photo/produce-s.webp 900w, photo/produce.webp 1920w" sizes="(max-width: 900px) 167vw, 100vw" width="1920" height="1280" alt="A market stall heaped with lemongrass, limes, bitter gourd, garlic, shallots and cucumbers, with soft red onions in front.">
       <button class="tag" type="button" data-k="lemongrass" style="left:14%;top:21%;--r:-3deg"><b>Lemongrass</b><span>bunch €1.20</span></button>
@@ -84,25 +114,17 @@ footer img { width: 100%; height: 100%; min-height: 460px; max-width: none; obje
       <button class="tag" type="button" data-k="onions" style="left:46%;top:83%;--r:3deg"><b>Red onions</b><span>1 kg €1.60</span></button>
     </div>
   </div>
-  <div class="board">
-    <h1>Come late, pay less</h1>
-    <p class="lede">Prices go down after twelve, and by the last hour what is left is half price. Pick when you come; tap a tag to put it in your bag.</p>
-    <div class="when"><label for="hour">You come at <output id="hourOut" for="hour">09:00</output></label><input id="hour" type="range" min="14" max="27" step="1" value="18"></div>
-    <div class="bag"><p id="bag" aria-live="polite">Your bag is empty<span>Tap a tag in the photo.</span></p><button class="btn" type="button" id="empty" disabled>Empty the bag</button></div>
-  </div>
+  <div class="bag"><p id="bag" aria-live="polite">Your bag is empty<span>Tap a tag in the photo.</span></p><button class="btn" type="button" id="empty" disabled>Empty the bag</button></div>
 </header>
 <main id="main">
   <section class="farms" id="farms" aria-labelledby="farms-h">
     <div class="t"><h2 id="farms-h">Grown less than an hour away</h2><p>Four farms bring their harvest on Friday evening. What does not sell goes to the food bank at two.</p></div>
-    <table>
-      <thead><tr><th scope="col">Farm</th><th scope="col">What they bring</th><th scope="col">Distance</th></tr></thead>
-      <tbody>
-        <tr><td>Greenhouse on the dyke<small>since 1994</small></td><td>Lemongrass, chillies, bitter gourd</td><td>18 km</td></tr>
-        <tr><td>Clay field farm<small>organic since 2008</small></td><td>Garlic, shallots, red onions</td><td>31 km</td></tr>
-        <tr><td>The glasshouses<small>two brothers</small></td><td>Cucumbers</td><td>9 km</td></tr>
-        <tr><td>Import, by ship<small>the one thing we cannot grow</small></td><td>Limes</td><td>far</td></tr>
-      </tbody>
-    </table>
+    <ol class="dist" role="list">
+      <li><div><b>The glasshouses</b><small>two brothers &middot; cucumbers</small></div><div class="bar"><i style="--w: 22%"></i><span>9 km</span></div></li>
+      <li><div><b>Greenhouse on the dyke</b><small>since 1994 &middot; lemongrass, chillies, bitter gourd</small></div><div class="bar"><i style="--w: 44%"></i><span>18 km</span></div></li>
+      <li><div><b>Clay field farm</b><small>organic since 2008 &middot; garlic, shallots, red onions</small></div><div class="bar"><i style="--w: 76%"></i><span>31 km</span></div></li>
+      <li class="far"><div><b>Import, by ship</b><small>the one thing we cannot grow &middot; limes</small></div><div class="bar"><i></i><span>far</span></div></li>
+    </ol>
   </section>
 </main>
 <footer id="hours">
