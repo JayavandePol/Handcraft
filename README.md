@@ -11,6 +11,9 @@
   <a href="#install">Install</a> &nbsp;·&nbsp;
   <a href="#skills">Skills</a> &nbsp;·&nbsp;
   <a href="#design">design</a> &nbsp;·&nbsp;
+  <a href="#writing">writing</a> &nbsp;·&nbsp;
+  <a href="#brand">brand</a> &nbsp;·&nbsp;
+  <a href="#email">email</a> &nbsp;·&nbsp;
   <a href="#add-a-skill">Add a skill</a> &nbsp;·&nbsp;
   <a href="#changelog">Changelog</a>
 </p>
@@ -29,6 +32,9 @@ Then install the skills you want, each on its own:
 
 ```
 /plugin install handcraft-design@handcraft
+/plugin install handcraft-writing@handcraft
+/plugin install handcraft-brand@handcraft
+/plugin install handcraft-email@handcraft
 ```
 
 Get updates with `/plugin marketplace update handcraft`.
@@ -41,8 +47,11 @@ Get updates with `/plugin marketplace update handcraft`.
 | Skill | Install | Command | What it does |
 | :-- | :-- | :-- | :-- |
 | [**design**](#design) | `handcraft-design@handcraft` | `/handcraft-design` | Designs and builds pages, dashboards and app screens that look made by a studio. |
+| [**writing**](#writing) | `handcraft-writing@handcraft` | `/handcraft-writing` | Writes texts that sound like a person wrote them, in Dutch or English, from a LinkedIn post to a report. |
+| [**brand**](#brand) | `handcraft-brand@handcraft` | `/handcraft-brand` | Makes a brand from the one true thing about a business: name, logo files, colours, type, voice and a brand book. |
+| [**email**](#email) | `handcraft-email@handcraft` | `/handcraft-email` | Designs and builds HTML emails that hold up in Outlook, Gmail and Apple Mail, in light and dark. |
 
-More are on the way. Type `/handcraft` to see the ones you have, or just ask for what you need: Claude picks the right skill when your request fits.
+They work alone and better together: brand writes a `brand/` folder with `tokens.css` and `voice.md`, and design, writing and email pick it up by themselves. Type `/handcraft` to see the ones you have, or just ask for what you need: Claude picks the right skill when your request fits.
 
 <br>
 
@@ -181,6 +190,86 @@ The photos are free of rights (CC0) and listed with their makers in [PHOTOS.md](
 
 <br>
 
+## writing
+
+Texts for anything that gets read, in Dutch or English: LinkedIn and Instagram posts, website pages, product texts, flyers and brochures, newsletters, emails, reports, press releases, bios and job ads. Written from the facts you give, in your voice, and checked for the habits that give generated text away.
+
+```
+/handcraft-writing a LinkedIn post about our new bread oven, here are my notes: …
+/handcraft-writing the about page for a two-person law firm in Utrecht, formal, u
+/handcraft-writing review this caption, does it sound like ChatGPT?
+/handcraft-writing voice anna, here are five posts I wrote myself
+/handcraft-writing clean draft.txt
+```
+
+<table>
+<tr><th>Before</th><th>After</th></tr>
+<tr><td valign="top">In de snel veranderende wereld van bakken is kwaliteit cruciaal. 🚀 Wij tillen brood naar een hoger niveau — snel, eenvoudig en betrouwbaar. Het geheim? Passie! Kortom: klaar om te proeven?</td><td valign="top">Vorige week stond er om kwart over zeven al een rij voor de deur. Niet voor het brood, bleek later, maar voor de krentenbollen die we op dinsdag bakken. Nu bakken we er zes platen. En nog zijn ze om negen uur op.</td></tr>
+</table>
+
+### What you get
+
+- **The tells, in two languages.** Over a hundred words, phrases and habits of generated text in English and Dutch, from "delve" and "naadloos" to "aan het eind van de dag", the em dash habit, "not X but Y", lists of three and the question that answers itself. Each comes with what to do instead.
+- **Every form.** What LinkedIn cuts after three lines, what a flyer can say in four seconds, how a report starts with its conclusion, what a press release may never invent.
+- **Your voice, kept.** Give it texts you wrote yourself, or answer six questions, and it writes a voice card that every later text follows. Cards live in `~/.handcraft/voices/`.
+- **Dutch that reads as Dutch.** Compounds as one word, sentence case, je or u kept, numbers and dates the Dutch way, no English underneath.
+- **A check and a clean.** `check.mjs` reports the tells, the rhythm, leftovers such as "I hope this helps" and `[Name]`, and what a platform will show wrongly. `clean.mjs` removes what nobody sees: zero-width characters, odd spaces, look-alike letters from other alphabets and maths "bold". It leaves emoji whole.
+- **Invents nothing.** Missing facts are marked `[CHECK: …]` and listed, never filled with a plausible number or a made-up quote.
+
+<br>
+
+## brand
+
+<p align="center">
+  <img src="assets/brand/book.webp" width="100%" alt="A brand book for an invented bakery: the name Bakkerij Mol set large in a high-contrast serif on a warm grey page, with the sentence 'bread from grain we mill ourselves', next to the logo on grey paper, on black, in cornflower blue, and the M as a square mark">
+</p>
+
+A brand built on the one true thing about a business, not on "modern, clean, trustworthy". It asks what makes this business different, writes that down as one sentence, and makes every part from it.
+
+```
+/handcraft-brand a bakery that mills its own flour in the windmill behind the shop
+/handcraft-brand name a bike repair shop that fixes bikes on the pavement while you wait
+/handcraft-brand logo for "Tannin", a tea shop in Utrecht
+/handcraft-brand review our current logo and colours
+```
+
+### What you get
+
+- **A brief** with the brand sentence, the personality in traits with what each does *not* mean, and what is off limits.
+- **Names**, when needed, in kinds (from the craft, a place, a person, a metaphor), tested on sound, spelling and meaning. It says plainly what it cannot check: domain, trade register and trademark, and where you can.
+- **A wordmark as real SVG outlines.** `wordmark.mjs` sets your name in any Google Font or `.ttf`, with the font's own kerning, and writes every letter as its own path, ready for the one touch that makes it yours. A sheet compares fonts side by side.
+- **Colours that are tested.** `palette.mjs` checks every pair for contrast, catches the generated palettes (indigo and cyan, cream and terracotta, black and neon), and writes `tokens.css` with the names handcraft-design reads.
+- **Icons the browsers ask for.** `export.mjs` makes favicon.ico, the app icons and PNGs of the logo with the browser you already have.
+- **A one-page brand book** in the brand's own type and colours, with the logo on every ground, the colours, the type, the voice and the picture rules.
+- Fonts are cached in `~/.handcraft/fonts`.
+
+<br>
+
+## email
+
+<p align="center">
+  <img src="assets/email/emails.webp" width="100%" alt="Two example emails. A Dutch bakery newsletter on a computer and on a phone in dark mode, with a blue button 'Bestel voor zaterdag'. An English order confirmation from a tea shop on a computer and a phone, with the items, the total and the delivery day">
+</p>
+
+Emails that say one thing to one reader, and hold together in every inbox. Outlook on Windows draws email with Word, Gmail strips what it does not know and every phone has its own dark mode; the kit has the hard parts done.
+
+```
+/handcraft-email our December newsletter, three items, Mailchimp
+/handcraft-email the order confirmation for our Shopify shop
+/handcraft-email a password reset for our Laravel app
+/handcraft-email fix newsletter.html, it breaks in Outlook
+```
+
+### What you get
+
+- **A kit that works**: Outlook-only tables that keep the width, a button that is clickable in Word, two columns that stack on phones without media queries, a preheader that does not leak, and dark mode for Apple Mail and Outlook.
+- **Every kind of email**, from a password reset to a newsletter, with what goes first, the one action, and what must never be in it.
+- **A check before sending.** `check.mjs` finds what breaks (flexbox, SVG, relative image paths, missing widths and alt text, Gmail's 102 KB limit), what hurts readers (tiny text, centred paragraphs, vague links) and what the law asks of marketing email (unsubscribe, address).
+- **Pictures as the reader sees it.** `look.mjs` photographs the email on a desktop, on a phone, in dark mode and with images blocked, and reports text that disappears in the dark.
+- **A plain-text version** from `text.mjs`, and the merge tags for Mailchimp, Klaviyo, Brevo, MailerLite, Shopify, WooCommerce and Laravel.
+
+<br>
+
 ## Add a skill
 
 Every skill is its own plugin, so installing one never brings in the others. Plugin and skill are both called `handcraft-<skill>`, so its command is `/handcraft-<skill>`.
@@ -190,6 +279,9 @@ handcraft
 ├── .claude-plugin/marketplace.json     the collection
 ├── studio                              scripts that photograph and test the designs
 └── plugins
+    ├── handcraft-writing               handcraft-writing@handcraft
+    ├── handcraft-brand                 handcraft-brand@handcraft
+    ├── handcraft-email                 handcraft-email@handcraft
     └── handcraft-design                handcraft-design@handcraft
         ├── .claude-plugin/plugin.json  name, version and description
         └── skills
@@ -210,6 +302,7 @@ handcraft
 
 ## Changelog
 
+- **writing 0.1.0, brand 0.1.0, email 0.1.0.** Three new skills. design 0.8.2 reads the `brand/` folder that brand makes.
 - **design 0.8.1.** The command is now just `/handcraft-design`.
 - **design 0.8.0.** Now its own plugin, `handcraft-design`, so every skill's command starts with `/handcraft`. 13 designs removed, 16 reworked to look less generated.
 - **design 0.7.0.** Four app screens: a CRM, menus across the top, two sidebars with a page tree, and settings.

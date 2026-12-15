@@ -41,6 +41,7 @@ Read the project first: framework, tokens, components, content, pictures, `CLAUD
 - **People** who want to be seen? A portrait can carry a whole page.
 - **A product** that can be used right on the page: a tool, a calculator, a booking.
 - **Facts**: prices, hours, numbers, names, dates.
+- **A brand**: a `brand/` folder from handcraft-brand gives the logo, `tokens.css` (the same token names as the themes) and `voice.md`. It wins from any theme.
 
 Ask at most two questions, and only when the answer changes the whole page. Otherwise decide and say what you assumed. `references/direction.md` has the rest.
 

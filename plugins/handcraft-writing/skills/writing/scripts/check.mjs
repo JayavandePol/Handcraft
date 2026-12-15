@@ -81,6 +81,7 @@ for (const file of files) {
   }
   if (isMd || !isHtml) {
     text = text.replace(/```[\s\S]*?```/g, keepLines).replace(/<!--[\s\S]*?-->/g, keepLines).replace(/`[^`\n]+`/g, ' ');
+    if (isMd) text = text.replace(/<[a-z\/][^>]*>/gi, keepLines);
     if (isMd) for (const m of text.matchAll(/^#{1,6}\s+(.+)$/gm)) headings.push({ t: m[1].trim(), line: lineOf(text, m.index) });
     // in plain text, a short line on its own without a full stop reads as a heading
     else for (const m of text.matchAll(/(?:^|\n\n)([^\n#*\-•\d][^\n]{0,70}[^\n.!?:;,…])(?=\n\n|\n?$)/g)) if (words(m[1]).length >= 3 && words(m[1]).length <= 9) headings.push({ t: m[1].trim(), line: lineOf(text, m.index + m[0].indexOf(m[1])) });
