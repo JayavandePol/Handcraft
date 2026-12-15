@@ -1,0 +1,12 @@
+{
+  "name": "handcraft-brand",
+  "version": "0.1.0",
+  "description": "Make a brand that belongs to one business: brief, name, a wordmark as real SVG outlines, mark and favicon, tested colours, type, voice and a brand book, in a brand/ folder that handcraft-design and handcraft-writing read. Run it with /handcraft-brand.",
+  "author": {
+    "name": "JayavandePol"
+  },
+  "homepage": "https://github.com/JayavandePol/Handcraft",
+  "repository": "https://github.com/JayavandePol/Handcraft",
+  "license": "MIT",
+  "keywords": ["brand", "logo", "identity", "huisstijl", "wordmark", "svg", "favicon", "palette", "brand book", "naming"]
+}

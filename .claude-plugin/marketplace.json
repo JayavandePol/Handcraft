@@ -19,6 +19,12 @@
       "source": "./plugins/handcraft-writing",
       "description": "Write texts that sound like a person wrote them, in Dutch or English: LinkedIn and Instagram posts, websites, product texts, flyers, newsletters, emails, reports, press releases, bios and more. Finds AI tells and strips hidden characters. Run it with /handcraft-writing.",
       "category": "writing"
+    },
+    {
+      "name": "handcraft-brand",
+      "source": "./plugins/handcraft-brand",
+      "description": "Make a brand that belongs to one business: brief, name, a wordmark as real SVG outlines, mark and favicon, tested colours, type, voice and a brand book, in a brand/ folder that handcraft-design and handcraft-writing read. Run it with /handcraft-brand.",
+      "category": "design"
     }
   ]
 }
