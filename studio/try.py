@@ -4,7 +4,7 @@ Read the output: it says what each control answered. Page errors are printed at 
 """
 from browser import *
 
-B = sys.argv[1] + '/plugins/handcraft/skills/design/designs/'
+B = sys.argv[1] + '/plugins/handcraft-design/skills/design/designs/'
 O = str(ROOT / '.look') + '/'; os.makedirs(O, exist_ok=True)
 
 with sync_playwright() as p:

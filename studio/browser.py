@@ -4,7 +4,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parent.parent
-DESIGNS = ROOT / 'plugins/handcraft/skills/design/designs'
+DESIGNS = ROOT / 'plugins/handcraft-design/skills/design/designs'
 sys.stdout.reconfigure(encoding='utf-8')
 # Chrome by default; CHANNEL= (empty) uses the Chromium that comes with playwright
 CHANNEL = os.environ.get('CHANNEL', 'chrome') or None

@@ -1,7 +1,7 @@
 {
-  "name": "handcraft",
+  "name": "handcraft-design",
   "version": "0.8.0",
-  "description": "Handmade skills for Claude Code, each run as /handcraft:<skill>. Now with design: pages, dashboards and app screens that look made by a studio, from 65 complete designs, 86 palettes, motion, 3D, shop guides and a check against generated-looking design.",
+  "description": "Design and build pages that look made by a studio: 65 complete designs led by photos, people, type, drawing, data, working tools, app screens or 3D, 86 palettes, motion, shop guides and a check against generated-looking design. Run it with /handcraft-design:design.",
   "author": {
     "name": "JayavandePol"
   },
@@ -9,7 +9,6 @@
   "repository": "https://github.com/JayavandePol/Handcraft",
   "license": "MIT",
   "keywords": [
-    "skills",
     "design",
     "frontend",
     "themes",
