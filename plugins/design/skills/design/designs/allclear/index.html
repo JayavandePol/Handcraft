@@ -6,12 +6,12 @@
 <title>Kestrel status: builds in Asia start slowly</title>
 <meta name="description" content="Status page for a made-up hosting platform: the state in one sentence, the open incident with its updates, planned maintenance, 90 days of uptime per part with a region filter, and the incident history. A design from the skill; the company does not exist.">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Urbanist:wght@600;800&amp;family=Signika:wght@400;500;600&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,700;125,800&amp;family=Signika:wght@400;500;600&amp;display=swap">
 <link rel="stylesheet" href="../../kit/base.css">
 <style>
 :root {
-  --paper: #f5f6f8; --surface: #fff; --ink: #141821; --muted: #505a6b; --accent: #3a3f9e; --on-accent: #fff; --focus: #3a3f9e; --line: #dde1e8;
-  --font-display: "Urbanist", system-ui, sans-serif; --font-body: "Signika", system-ui, sans-serif;
+  --paper: #fafaf7; --surface: #fff; --ink: #141821; --muted: #505a6b; --accent: #141821; --on-accent: #fff; --focus: #2f5fb3; --line: #dcdcd6; --amber: #f4c55a;
+  --font-display: "Archivo", system-ui, sans-serif; --font-body: "Signika", system-ui, sans-serif;
   --display-weight: 800; --display-tracking: -.02em; --display-leading: 1.05; --text-body: 1.0625rem; --edge: clamp(16px, 4vw, 40px);
   --ok: #1d7f4e; --deg: #8f5600; --out: #b3261e; --mnt: #2f5fb3; --nodata: #c9ced8;
 }
@@ -19,35 +19,36 @@ body { background: var(--paper); color: var(--ink); }
 .wrap { max-width: 1000px; margin-inline: auto; padding-inline: var(--edge); }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 header .wrap { display: flex; justify-content: space-between; align-items: center; min-height: 68px; gap: 16px; }
-.name { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font: 800 1.375rem var(--font-display); color: inherit; text-decoration: none; letter-spacing: -.02em; }
+.name { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font: 800 1.375rem var(--font-display); font-stretch: 125%; color: inherit; text-decoration: none; letter-spacing: -.01em; }
 .name span { font: 500 1rem var(--font-body); color: var(--muted); letter-spacing: 0; }
-.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 18px; border-radius: 8px; background: var(--accent); color: var(--on-accent); font: 600 1rem var(--font-body); text-decoration: none; border: 0; cursor: pointer; }
-.btn:hover { background: #2d3180; }
-.banner { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 18px; align-items: center; background: #fff4e0; border: 2px solid var(--deg); border-radius: 16px; padding: 22px 24px; }
-.banner h1 { font-family: var(--font-display); font-weight: 800; letter-spacing: var(--display-tracking); line-height: var(--display-leading); font-size: clamp(1.75rem, 1.1rem + 2vw, 2.75rem); }
-.banner p { margin-top: 6px; color: #5a4520; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 18px; border-radius: 2px; background: var(--accent); color: var(--on-accent); font: 600 1rem var(--font-body); text-decoration: none; border: 0; cursor: pointer; }
+.btn:hover { background: #2e3442; }
+/* the state of the service, as one sentence on a band the colour of the state */
+.banner { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 22px; align-items: start; padding: clamp(40px, 5vw, 72px) 0 clamp(36px, 4vw, 56px); background: var(--amber); box-shadow: 0 0 0 100vmax var(--amber); clip-path: inset(0 -100vmax); }
+.banner h1 { font-family: var(--font-display); font-weight: 800; font-stretch: 112%; letter-spacing: -.02em; line-height: 1; font-size: clamp(2.25rem, 1rem + 3.8vw, 4.25rem); }
+.banner p { margin-top: 16px; color: #3d2c00; }
 .ico { display: inline-grid; place-items: center; flex: none; }
 .st { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }
 .st.ok { color: var(--ok); } .st.deg { color: var(--deg); } .st.out { color: var(--out); } .st.mnt { color: var(--mnt); }
-.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px; margin-top: 16px; }
-.card h2 { font: 800 1.375rem/1.2 var(--font-display); letter-spacing: -.01em; }
+.card { padding: 18px 0 4px; margin-top: clamp(36px, 4vw, 56px); border-top: 3px solid var(--ink); }
+.card h2 { font: 800 clamp(1.5rem, 1.2rem + .8vw, 2rem)/1.1 var(--font-display); font-stretch: 112%; letter-spacing: -.01em; }
 .card .meta { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 6px; color: var(--muted); font-size: .9375rem; }
 .tl { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 0; }
 .tl li { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 14px; padding: 10px 0; border-top: 1px solid var(--line); }
 .tl b { font-weight: 600; } .tl time { color: var(--muted); font-size: .9375rem; }
-.card.mnt { border: 2px solid var(--mnt); }
-.parts { margin-top: 40px; }
+.card.mnt { border-top-color: var(--mnt); } .card.mnt h2 { color: var(--mnt); }
+.parts { margin-top: clamp(64px, 7vw, 96px); }
 .ph { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 12px 24px; }
-.ph h2, .hist h2, .sub h2 { font: 800 1.75rem var(--font-display); letter-spacing: -.02em; }
-.seg { display: inline-flex; border: 1.5px solid var(--ink); border-radius: 10px; overflow: hidden; flex-wrap: wrap; }
+.ph h2, .hist h2, .sub h2 { font: 800 clamp(2rem, 1.4rem + 1.6vw, 3rem)/1 var(--font-display); font-stretch: 112%; letter-spacing: -.02em; }
+.seg { display: inline-flex; border: 1.5px solid var(--ink); border-radius: 2px; overflow: hidden; flex-wrap: wrap; }
 .seg button { min-height: 44px; padding: 0 14px; border: 0; background: var(--surface); color: var(--ink); font: 500 .9375rem var(--font-body); cursor: pointer; }
 .seg button + button { border-left: 1.5px solid var(--ink); }
 .seg button[aria-pressed="true"] { background: var(--ink); color: #fff; }
-.list { margin-top: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
-.row { padding: 16px 20px 14px; } .row + .row { border-top: 1px solid var(--line); }
+.list { margin-top: 18px; border-top: 3px solid var(--ink); }
+.row { padding: 18px 0 14px; } .row + .row { border-top: 1px solid var(--line); }
 .rh { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
 .rh b { font-weight: 600; font-size: 1.0625rem; } .rh .up { color: var(--muted); font-size: .9375rem; margin-left: 8px; font-weight: 400; }
-.strip { display: block; width: 100%; height: 34px; margin-top: 10px; cursor: crosshair; border-radius: 3px; }
+.strip { display: block; width: 100%; height: 34px; margin-top: 10px; cursor: crosshair; }
 .strip:focus-visible { outline-offset: 4px; }
 .axis { display: flex; justify-content: space-between; color: var(--muted); font-size: .8125rem; margin-top: 4px; }
 .read { min-height: 1.6em; margin-top: 8px; font-size: .9375rem; color: var(--ink); }
@@ -55,9 +56,9 @@ header .wrap { display: flex; justify-content: space-between; align-items: cente
 .key span { display: inline-flex; align-items: center; gap: 6px; } .key i { width: 10px; height: 18px; border-radius: 2px; }
 .tip { position: fixed; z-index: 10; pointer-events: none; background: var(--ink); color: #fff; padding: 8px 10px; border-radius: 8px; font-size: .875rem; max-width: 18rem; opacity: 0; }
 .tip.on { opacity: 1; }
-.hist { margin-top: 48px; }
+.hist { margin-top: clamp(64px, 7vw, 96px); }
 .hist .ph label { display: flex; align-items: center; gap: 10px; font-weight: 500; }
-.hist select { min-height: 44px; padding: 0 12px; border: 1.5px solid var(--ink); border-radius: 10px; background: var(--surface); color: var(--ink); font: 500 1rem var(--font-body); }
+.hist select { min-height: 44px; padding: 0 12px; border: 1.5px solid var(--ink); border-radius: 2px; background: var(--surface); color: var(--ink); font: 500 1rem var(--font-body); }
 .month { margin-top: 18px; } .month h3 { font: 600 .9375rem var(--font-body); color: var(--muted); padding-bottom: 6px; border-bottom: 1px solid var(--line); }
 details { border-bottom: 1px solid var(--line); }
 summary { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr) auto; gap: 12px; align-items: center; min-height: 56px; padding: 8px 0; cursor: pointer; list-style: none; }
@@ -67,16 +68,16 @@ details[open] summary { color: var(--accent); }
 details .tl { margin: 0 0 12px 5.5rem; padding-left: 12px; }
 details .tl li { grid-template-columns: 6.5rem minmax(0, 1fr); }
 .none { padding: 18px 0; color: var(--muted); }
-.sub { margin-top: 48px; background: var(--ink); color: #eef0f5; border-radius: 16px; padding: 26px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 18px 36px; align-items: start; }
+.sub { margin-top: clamp(72px, 8vw, 112px); background: var(--ink); color: #eef0f5; box-shadow: 0 0 0 100vmax var(--ink); clip-path: inset(0 -100vmax); padding: clamp(48px, 6vw, 80px) 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 18px 36px; align-items: start; }
 .sub p { margin-top: 8px; color: #b9c0ce; }
 .sub form { display: grid; gap: 12px; }
 .sub label { display: grid; gap: 6px; font-weight: 500; }
-.sub input[type=email] { min-height: 48px; padding: 0 14px; border-radius: 10px; border: 1.5px solid #6c7486; background: #1e2330; color: #fff; font: 500 1rem var(--font-body); }
+.sub input[type=email] { min-height: 48px; padding: 0 14px; border-radius: 2px; border: 1.5px solid #6c7486; background: #1e2330; color: #fff; font: 500 1rem var(--font-body); }
 .sub fieldset { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 4px 18px; } .sub legend { font-weight: 500; margin-bottom: 4px; }
 .sub fieldset label { display: inline-flex; grid-auto-flow: column; align-items: center; gap: 8px; min-height: 44px; font-weight: 400; }
-.sub input[type=radio] { width: 24px; height: 24px; accent-color: #9aa2ff; }
-.sub .btn { background: #fff; color: var(--ink); justify-self: start; } .sub .btn:hover { background: #dfe3ff; }
-.sub :focus-visible { outline-color: #9aa2ff; }
+.sub input[type=radio] { width: 24px; height: 24px; accent-color: var(--amber); }
+.sub .btn { background: #fff; color: var(--ink); justify-self: start; } .sub .btn { background: var(--amber); } .sub .btn:hover { background: #f8d784; }
+.sub :focus-visible { outline-color: var(--amber); }
 .sub .msg { min-height: 1.5em; } .sub .msg.bad { color: #ffb4ab; } .sub .msg.good { color: #9fe0b9; }
 footer { padding-block: 36px 40px; color: var(--muted); font-size: .9375rem; }
 @media (max-width: 720px) { .banner { grid-template-columns: 1fr; } .tl li, details .tl li { grid-template-columns: 1fr; gap: 2px; } details .tl { margin-left: 0; } summary { grid-template-columns: minmax(0, 1fr) auto; } summary time { grid-column: 1 / -1; } .sub { grid-template-columns: 1fr; } }
@@ -85,12 +86,12 @@ footer { padding-block: 36px 40px; color: var(--muted); font-size: .9375rem; }
 <body>
 <a class="skip" href="#parts">Skip to the parts of the service</a>
 <header><div class="wrap">
-  <a class="name" href="#parts"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M2 18c6-1 9-6 12-12 3 6 6 11 12 12-5 1-8 2-12 6-4-4-7-5-12-6z" fill="#3a3f9e"/></svg>Kestrel <span>status</span></a>
+  <a class="name" href="#parts"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M2 18c6-1 9-6 12-12 3 6 6 11 12 12-5 1-8 2-12 6-4-4-7-5-12-6z" fill="#141821"/></svg>Kestrel <span>status</span></a>
   <a class="btn" href="#sub">Get updates</a>
 </div></header>
 <main class="wrap">
   <div class="banner">
-    <span class="ico" aria-hidden="true"><svg width="44" height="44" viewBox="0 0 44 44"><path d="M22 4l19 34H3z" fill="#8f5600"/><path d="M22 16v10" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/><circle cx="22" cy="32" r="2.2" fill="#fff"/></svg></span>
+    <span class="ico" aria-hidden="true"><svg width="44" height="44" viewBox="0 0 44 44"><path d="M22 4l19 34H3z" fill="#141821"/><path d="M22 16v10" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/><circle cx="22" cy="32" r="2.2" fill="#fff"/></svg></span>
     <div><h1>Builds in Asia start slowly, and everything else is working.</h1><p>Checked every minute from 9 places. Last check 10:42 UTC, Saturday 12 December 2026.</p></div>
   </div>
 
