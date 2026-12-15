@@ -124,7 +124,7 @@ Every design is a whole page for a business that does not exist. Open a folder f
 | Design | Page | Design | Page |
 | :-- | :-- | :-- | :-- |
 | [**passbook**](plugins/design/skills/design/designs/passbook) | a savings account as a paper book | [**cabinet**](plugins/design/skills/design/designs/cabinet) | an arcade game that fills the screen |
-| [**tollgate**](plugins/design/skills/design/designs/tollgate) | a moderation bot, a live channel it guards | [**campfire**](plugins/design/skills/design/designs/campfire) | a levels bot with slash commands you type |
+| [**tollgate**](plugins/design/skills/design/designs/tollgate) | a moderation bot, a live channel it guards | [**campfire**](plugins/design/skills/design/designs/campfire) | a levels bot, the top members sit by the fire |
 | [**relay**](plugins/design/skills/design/designs/relay) | a support assistant that shows its sources | [**pacer**](plugins/design/skills/design/designs/pacer) | sprint planning, stories stacked in a box |
 | [**endpoint**](plugins/design/skills/design/designs/endpoint) | an API, build a request and send it | [**calm**](plugins/design/skills/design/designs/calm) | a browser extension, drag across before and after |
 | [**sprout**](plugins/design/skills/design/designs/sprout) | a plant app, a phone that works | [**docket**](plugins/design/skills/design/designs/docket) | tasks in a sidebar that folds to a rail |

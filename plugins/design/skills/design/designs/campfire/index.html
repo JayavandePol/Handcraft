@@ -13,28 +13,42 @@
   --paper: #0f1a15; --surface: #18261f; --ink: #f3efe6; --muted: #b5bfb6; --accent: #ffa630; --on-accent: #1a1206; --focus: #ffd089;
   --font-display: "Baloo 2", system-ui, sans-serif; --font-body: "Reddit Sans", system-ui, sans-serif; --mono: "Reddit Mono", ui-monospace, monospace;
   --display-weight: 800; --display-tracking: -.02em; --display-leading: .98; --text-body: 1.0625rem; --edge: clamp(16px, 4vw, 56px);
-  --line: #2b3d33;
+  /* handcraft-allow: colour-drift the fire is drawn in its own five colours, from coal to spark, all of them tokens */
+  --line: #2b3d33; --coal: #6b3410; --ember: #b4561a; --spark: #ffd089; --log: #5a3b22; --ground: #0a120e;
 }
-body { background: radial-gradient(1200px 520px at 50% -120px, #3a2a12 0%, rgba(58, 42, 18, 0) 70%), var(--paper); color: var(--ink); }
+body { background: var(--paper); color: var(--ink); }
 .wrap { max-width: 1180px; margin-inline: auto; padding-inline: var(--edge); }
 header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 68px; }
 .name { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font: 800 1.625rem var(--font-display); color: inherit; text-decoration: none; }
 header nav { display: flex; } header nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; color: var(--muted); text-decoration: none; } header nav a:hover { color: var(--ink); }
-.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 24px; border: 0; border-radius: 26px; background: var(--accent); color: var(--on-accent); font: 700 1.0625rem var(--font-body); text-decoration: none; cursor: pointer; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 24px; border: 0; border-radius: 6px; background: var(--accent); color: var(--on-accent); font: 700 1.0625rem var(--font-body); text-decoration: none; cursor: pointer; }
 .btn:hover { background: #ffbb5c; }
 h1, h2 { font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-tracking); line-height: var(--display-leading); }
 h2 { font-size: clamp(2rem, 1.4rem + 2vw, 3.25rem); }
-.hero { text-align: center; padding-block: 8px 36px; }
-.hero h1 { font-size: clamp(2.5rem, 1.4rem + 3vw, 4.25rem); max-width: 20ch; margin-inline: auto; }
-.hero .lede { margin: 14px auto 0; max-width: 52ch; color: var(--muted); font-size: 1.1875rem; }
-.hero .acts { margin-top: 20px; display: flex; justify-content: center; flex-wrap: wrap; gap: 10px 18px; align-items: center; }
+.hero { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 20px clamp(24px, 5vw, 80px); align-items: end; padding-block: clamp(16px, 3vw, 48px) 0; }
+.hero h1 { font-size: clamp(2.75rem, 1rem + 5.6vw, 6.75rem); line-height: .92; max-width: 12ch; }
+.hero .lede { color: var(--muted); font-size: 1.1875rem; max-width: 40ch; }
+.hero .acts { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; }
 .hero .acts span { color: var(--muted); }
-.play { max-width: 760px; margin: 26px auto 0; text-align: left; }
+/* the fire: whoever has the most XP sits closest */
+.camp { container-type: inline-size; position: relative; height: clamp(320px, 30vw, 460px); margin-top: clamp(-40px, -2vw, 0px); background: radial-gradient(ellipse 40% 80% at 50% 96%, var(--coal) 0%, #3d2611 40%, #0f1a1500 74%); overflow: clip; }
+.camp::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 18%; background: var(--ground); border-top: 2px solid #23362b; }
+.fire { position: absolute; left: 50%; bottom: 8%; width: clamp(150px, 17vw, 250px); translate: -50% 0; z-index: 2; transform-origin: 50% 100%; }
+.fire.flare { animation: flare 900ms cubic-bezier(.2, .8, .2, 1); }
+@keyframes flare { 30% { scale: 1.18 1.32; } 100% { scale: 1; } }
+.sit { position: absolute; bottom: 4%; z-index: 3; width: 110px; margin-left: -55px; display: grid; justify-items: center; gap: 4px; left: 50%; translate: calc(var(--x, 0) * 1cqw) 0; transition: translate 700ms cubic-bezier(.2, .8, .2, 1); }
+.sit svg { width: clamp(48px, 6vw, 92px); height: auto; overflow: visible; }
+.sit .body { fill: #1c2a23; } .sit .lit { fill: var(--heat, #8a4a17); }
+.sit b { font: 700 1rem var(--mono); line-height: 1; margin-top: 2px; } .sit small { font: 500 .8125rem var(--mono); color: var(--muted); }
+.sit.me .lit { fill: var(--accent); } .sit.me b { color: var(--accent); }
+.sit.far { opacity: .55; }
+.play { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px clamp(24px, 4vw, 56px); align-items: start; padding-block: clamp(20px, 3vw, 36px) 12px; }
+.play .try { color: var(--muted); margin-bottom: 10px; }
 .out { list-style: none; padding: 0; margin: 0 0 12px; display: grid; gap: 10px; }
 .reply { display: grid; grid-template-columns: 40px 1fr; gap: 4px 12px; }
 .reply .av { width: 40px; height: 40px; border-radius: 12px; background: var(--accent); display: grid; place-items: center; }
 .reply .who { font-weight: 700; } .reply .who small { color: var(--muted); font-weight: 400; margin-left: 6px; font-family: var(--mono); }
-.card { grid-column: 2; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
+.card { grid-column: 2; background: var(--surface); border-radius: 8px; padding: 14px 16px; }
 .card.err { border-color: #6b4a1f; }
 .rank { display: grid; grid-template-columns: auto 1fr auto; gap: 6px 14px; align-items: center; }
 .rank .lv { width: 64px; height: 64px; border-radius: 50%; border: 4px solid var(--accent); display: grid; place-items: center; font: 800 1.5rem var(--font-display); line-height: 1; text-align: center; }
@@ -49,7 +63,7 @@ h2 { font-size: clamp(2rem, 1.4rem + 2vw, 3.25rem); }
 .dots { display: grid; grid-template-columns: repeat(14, 1fr); gap: 6px; margin-top: 8px; }
 .dots i { aspect-ratio: 1; border-radius: 50%; border: 2px solid #4b6155; } .dots i.on { background: var(--accent); border-color: var(--accent); }
 .days { display: flex; justify-content: space-between; color: var(--muted); font: 500 .8125rem var(--mono); margin-top: 4px; }
-.composer { position: relative; display: flex; gap: 8px; align-items: center; padding: 8px 8px 8px 16px; background: #22332a; border: 2px solid #3d5546; border-radius: 16px; }
+.composer { position: relative; display: flex; gap: 8px; align-items: center; padding: 8px 8px 8px 16px; background: #22332a; border: 2px solid #3d5546; border-radius: 8px; }
 .composer:focus-within { border-color: var(--accent); }
 .composer input { flex: 1; min-width: 0; min-height: 48px; border: 0; background: transparent; color: var(--ink); font: 500 1.125rem var(--mono); }
 .composer input:focus-visible { outline: 3px solid var(--focus); outline-offset: 6px; border-radius: 6px; }
@@ -59,29 +73,29 @@ h2 { font-size: clamp(2rem, 1.4rem + 2vw, 3.25rem); }
 .sug button { width: 100%; min-height: 48px; display: grid; grid-template-columns: 9rem 1fr; gap: 10px; align-items: center; padding: 0 12px; border: 0; border-radius: 10px; background: transparent; color: var(--ink); text-align: left; font: inherit; cursor: pointer; }
 .sug button[aria-selected="true"], .sug button:hover { background: #31473a; }
 .sug b { font: 700 1rem var(--mono); } .sug span { color: var(--muted); font-size: .9375rem; }
-.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; justify-content: center; }
-.chips button { min-height: 44px; padding: 0 14px; border: 1.5px solid #3d5546; border-radius: 22px; background: transparent; color: var(--ink); font: 500 .9375rem var(--mono); cursor: pointer; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.chips button { min-height: 44px; padding: 0 14px; border: 1.5px solid #3d5546; border-radius: 6px; background: transparent; color: var(--ink); font: 500 .9375rem var(--mono); cursor: pointer; }
 .chips button:hover { border-color: var(--accent); }
 section { padding-block: 60px; }
 .earn { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px 56px; align-items: start; }
 .earn p { color: var(--muted); margin-top: 12px; max-width: 46ch; }
 .earn ul { margin-top: 14px; padding-left: 1.1em; color: var(--muted); display: grid; gap: 6px; }
-.calc { background: var(--surface); border-radius: 18px; padding: 22px; border: 1px solid var(--line); }
+.calc { border-top: 2px solid var(--accent); padding-top: 20px; }
 .calc label { display: flex; justify-content: space-between; font-weight: 700; margin-top: 12px; } .calc label:first-child { margin-top: 0; }
 .calc output { font: 700 1.0625rem var(--mono); color: var(--accent); }
 .calc input[type="range"] { width: 100%; min-height: 44px; accent-color: var(--accent); }
 .calc .res { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 1.125rem; }
-.calc .res b { font: 800 2.25rem var(--font-display); color: var(--accent); display: block; line-height: 1.1; }
-.ladder { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 24px; align-items: end; }
-.step { background: var(--surface); border: 1px solid var(--line); border-radius: 16px 16px 6px 6px; padding: 16px; display: grid; align-content: end; gap: 4px; }
-.step b { font: 800 1.5rem var(--font-display); } .step span { color: var(--muted); font-size: .9375rem; } .step .lvl { font: 700 .9375rem var(--mono); color: var(--accent); }
-.ladder .step:nth-child(1) { min-height: 140px; } .ladder .step:nth-child(2) { min-height: 180px; } .ladder .step:nth-child(3) { min-height: 220px; } .ladder .step:nth-child(4) { min-height: 260px; }
+.calc .res b { font: 800 clamp(3.5rem, 2rem + 4vw, 6rem) var(--font-display); color: var(--accent); display: block; line-height: .9; }
+.ladder { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 28px; align-items: end; }
+.step { padding: 18px clamp(14px, 1.6vw, 24px); display: grid; align-content: start; gap: 4px; color: #1a1206; }
+.step b { font: 800 clamp(1.5rem, 1rem + 1.4vw, 2.5rem)/1 var(--font-display); } .step span { font-size: .9375rem; } .step .lvl { font: 700 .9375rem var(--mono); } .step .here { margin-top: auto; padding-top: 16px; font: 700 .9375rem var(--mono); }
+.ladder .step:nth-child(1) { min-height: 180px; background: var(--coal); color: var(--ink); } .ladder .step:nth-child(2) { min-height: 250px; background: var(--ember); } .ladder .step:nth-child(3) { min-height: 320px; background: #ffa630; } .ladder .step:nth-child(4) { min-height: 390px; background: var(--spark); }
 .cmds { margin-top: 20px; width: 100%; border-collapse: collapse; }
 .cmds th, .cmds td { text-align: left; padding: 12px 16px 12px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
 .cmds th { color: var(--muted); font-weight: 500; } .cmds td:first-child { font: 700 1rem var(--mono); white-space: nowrap; color: var(--accent); }
-.end { text-align: center; } .end p { color: var(--muted); margin: 12px auto 22px; max-width: 46ch; }
+.end { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 20px 40px; } .end h2 { font-size: clamp(2.5rem, 1rem + 4.6vw, 5.5rem); max-width: 12ch; } .end p { color: var(--muted); margin: 0 0 16px; max-width: 40ch; }
 footer { padding-block: 28px 40px; color: var(--muted); font-size: .9375rem; border-top: 1px solid var(--line); }
-@media (max-width: 860px) { .earn { grid-template-columns: 1fr; } .ladder { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ladder .step { min-height: 0 !important; } }
+@media (max-width: 860px) { .hero, .play { grid-template-columns: 1fr; } .earn { grid-template-columns: 1fr; } .ladder { grid-template-columns: 1fr; } .ladder .step { min-height: 0 !important; } .ladder .step:nth-child(2) { margin-left: 12%; } .ladder .step:nth-child(3) { margin-left: 24%; } .ladder .step:nth-child(4) { margin-left: 36%; } .sit.gone { display: none; } .sit { width: 70px; margin-left: -35px; } .sit svg { width: 40px; } .sit small { display: none; } .camp { height: 260px; margin-top: 0; } .fire { width: 120px; } }
 @media (max-width: 560px) { header nav { display: none; } .board li { grid-template-columns: 1.5rem 4.5rem 1fr 5.25rem; } .sug button { grid-template-columns: 1fr; gap: 0; padding: 6px 12px; } .cmds td, .cmds th { display: block; padding: 2px 0; border: 0; } .cmds tr { display: block; padding: 10px 0; border-bottom: 1px solid var(--line); } .cmds thead { display: none; } }
 </style>
 </head>
@@ -94,18 +108,26 @@ footer { padding-block: 28px 40px; color: var(--muted); font-size: .9375rem; bor
 <main id="main">
   <div class="wrap hero">
     <h1>Levels that reward people for showing up</h1>
-    <p class="lede">Campfire is a levels bot for Discord communities. Members earn XP for talking and hanging out in voice, and get new roles as they level up. Try its commands below; you are kofi, a moderator.</p>
-    <div class="acts"><a class="btn" href="#end">Add Campfire to a server</a><span>Free, with no paid perks for XP.</span></div>
-    <div class="play" id="play">
-      <ol class="out" id="out" aria-live="polite" data-bake="out"><!--bake:out--><li class="reply"><span class="av" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 30 30"><path d="M15 3c2 5 7 7 7 13a7 7 0 0 1-14 0c0-3 2-5 3-6 0 3 2 4 3 4-1-4 0-8 1-11z" fill="#1a1206"></path></svg></span><span class="who">Campfire <small>/top</small></span><div class="card"><ol class="board"><li class=""><span class="n">1</span><span>ines</span><span class="b" style="width: 100.0%"></span><span class="x">6,480</span></li><li class=""><span class="n">2</span><span>maru</span><span class="b" style="width: 91.2%"></span><span class="x">5,910</span></li><li class="me"><span class="n">3</span><span>kofi</span><span class="b" style="width: 82.1%"></span><span class="x">5,320</span></li><li class=""><span class="n">4</span><span>wren</span><span class="b" style="width: 73.6%"></span><span class="x">4,770</span></li><li class=""><span class="n">5</span><span>dex</span><span class="b" style="width: 47.1%"></span><span class="x">3,050</span></li></ol></div></li><!--/bake:out--></ol>
+    <div>
+      <p class="lede">Campfire is a levels bot for Discord communities. Members earn XP for talking and hanging out in voice, and the more they have, the closer to the fire they sit.</p>
+      <div class="acts"><a class="btn" href="#end">Add Campfire to a server</a><span>Free, with no paid perks for XP.</span></div>
+    </div>
+  </div>
+  <div class="camp" id="camp" role="img" aria-label="The members around the fire, the highest XP closest">
+    <svg class="fire" id="fire" viewBox="0 0 200 180" aria-hidden="true"><path d="M100 4c14 34 52 52 52 104a52 52 0 0 1-104 0c0-26 14-40 22-50 0 22 12 32 22 32-6-34 0-62 8-86z" fill="#e8580f"/><path d="M100 50c10 24 32 38 32 70a32 32 0 0 1-64 0c0-16 8-26 14-32 0 12 6 20 14 20-4-22 0-42 4-58z" fill="#ffa630"/><path d="M100 98c6 12 16 20 16 34a16 16 0 0 1-32 0c0-10 6-16 8-20 2 8 6 10 8 10 0-10-2-16 0-24z" fill="var(--spark)"/><path d="M24 160l152 16M24 178l152-18" stroke="var(--log)" stroke-width="14" stroke-linecap="round"/></svg>
+  </div>
+  <div class="wrap play" id="play">
+    <div>
+      <p class="try">Try its commands. You are kofi, a moderator.</p>
       <form class="composer" id="cmd" autocomplete="off">
         <label class="sr-only" for="q">Type a command</label>
         <input id="q" type="text" placeholder="Type / for commands" role="combobox" aria-expanded="false" aria-controls="sug" aria-autocomplete="list" spellcheck="false">
-        <button class="btn" type="submit" style="min-height: 48px; border-radius: 12px">Send</button>
+        <button class="btn" type="submit" style="min-height: 48px">Send</button>
         <ul class="sug" id="sug" role="listbox" aria-label="Commands" hidden></ul>
       </form>
       <div class="chips" aria-label="Try one"><button type="button" data-try="/rank">/rank</button><button type="button" data-try="/top">/top</button><button type="button" data-try="/give @dex 800">/give @dex 800</button><button type="button" data-try="/streak">/streak</button><button type="button" data-try="/roles">/roles</button></div>
     </div>
+    <ol class="out" id="out" aria-live="polite" data-bake="out"></ol>
   </div>
 
   <section class="wrap earn" id="earn" aria-labelledby="earn-h">
@@ -130,7 +152,7 @@ footer { padding-block: 28px 40px; color: var(--muted); font-size: .9375rem; bor
 
   <section class="wrap" id="roles" aria-labelledby="roles-h">
     <h2 id="roles-h">Four roles to climb to</h2>
-    <div class="ladder" data-bake="ladder"><!--bake:ladder--><div class="step"><span class="lvl">level 5</span><b>Kindling</b><span>can post pictures</span><span>7 of 7 here</span></div><div class="step"><span class="lvl">level 10</span><b>Flame</b><span>can start threads</span><span>4 of 7 here</span></div><div class="step"><span class="lvl">level 15</span><b>Bonfire</b><span>can use soundboard</span><span>nobody here yet</span></div><div class="step"><span class="lvl">level 20</span><b>Beacon</b><span>picks the weekly topic</span><span>nobody here yet</span></div><!--/bake:ladder--></div>
+    <div class="ladder" data-bake="ladder"><!--bake:ladder--><div class="step"><span class="lvl">level 5</span><b>Kindling</b><span>can post pictures</span><span class="here">7 of 7 here</span></div><div class="step"><span class="lvl">level 10</span><b>Flame</b><span>can start threads</span><span class="here">4 of 7 here</span></div><div class="step"><span class="lvl">level 15</span><b>Bonfire</b><span>can use soundboard</span><span class="here">nobody here yet</span></div><div class="step"><span class="lvl">level 20</span><b>Beacon</b><span>picks the weekly topic</span><span class="here">nobody here yet</span></div><!--/bake:ladder--></div>
   </section>
 
   <section class="wrap" id="commands" aria-labelledby="cmd-h">
@@ -188,7 +210,7 @@ function say(t) {
   const r = run(t), [html, err] = Array.isArray(r) ? [`<p>${r[0]}</p>`, 1] : [r, 0];
   log.push(`<li class="reply">${AV}<span class="who">Campfire <small>${t.trim()}</small></span><div class="card${err ? ' err' : ''}">${html}</div></li>`);
   $('[data-bake=out]').innerHTML = log.slice(-1).join('');
-  ladder(); calc();
+  ladder(); calc(); camp(/^\/give/i.test(t.trim()) && !err);
 }
 const input = $('#q'), sug = $('#sug'); let pick = 0;
 function suggest() {
@@ -216,9 +238,19 @@ function calc() {
   $('[data-bake=calc]').innerHTML = perDay ? `<b>${d} ${d === 1 ? 'day' : 'days'}</b>to reach Flame at level 10, earning ${fmt(perDay)} XP a day.` : '<b>Never</b>without talking or joining voice.';
 }
 function ladder() {
-  $('[data-bake=ladder]').innerHTML = ROLES.map(([lv, n, p]) => { const c = order().filter(([, x]) => level(x) >= lv).length; return `<div class="step"><span class="lvl">level ${lv}</span><b>${n}</b><span>${p}</span><span>${c ? `${c} of ${Object.keys(M).length} here` : 'nobody here yet'}</span></div>`; }).join('');
+  $('[data-bake=ladder]').innerHTML = ROLES.map(([lv, n, p]) => { const c = order().filter(([, x]) => level(x) >= lv).length; return `<div class="step"><span class="lvl">level ${lv}</span><b>${n}</b><span>${p}</span><span class="here">${c ? `${c} of ${Object.keys(M).length} here` : 'nobody here yet'}</span></div>`; }).join('');
 }
 document.addEventListener('input', (e) => { if (e.target.type === 'range') calc(); });
+const SIT = '<svg viewBox="0 0 60 70" aria-hidden="true"><circle class="body" cx="30" cy="14" r="12"/><path class="body" d="M10 70c0-24 6-40 20-40s20 16 20 40z"/><path class="lit" d="M30 2a12 12 0 0 1 0 24zM30 30c14 0 20 16 20 40H30z"/></svg>';
+function camp(flare) {
+  const box = $('#camp'); if (!box.querySelector('.sit')) box.insertAdjacentHTML('beforeend', Object.keys(M).map((n) => `<div class="sit${n === 'kofi' ? ' me' : ''}" data-n="${n}">${SIT}<b>${n}</b><small></small></div>`).join(''));
+  order().forEach(([n, x], k) => {
+    const el = box.querySelector(`[data-n="${n}"]`), left = k % 2 === 0, narrow = box.clientWidth < 600, d = narrow ? 24 + 17 * Math.floor(k / 2) : 11 + 12 * Math.floor(k / 2);
+    el.style.setProperty('--x', left ? -d : d); el.querySelector('small').textContent = `${fmt(x)} XP`; el.classList.toggle('far', k > 4); el.classList.toggle('gone', k > 3);
+    el.querySelector('svg').style.scale = left ? '1 1' : '-1 1'; el.style.setProperty('--heat', ['var(--ember)', 'var(--ember)', 'var(--coal)', 'var(--coal)', 'var(--log)', 'var(--log)', 'var(--log)'][k]);
+  });
+  if (flare && !matchMedia('(prefers-reduced-motion: reduce)').matches) { const f = $('#fire'); f.classList.remove('flare'); void f.getBoundingClientRect(); f.classList.add('flare'); }
+}
 $('[data-bake=cmds]').innerHTML = CMDS.map(([c, a, d, w]) => `<tr><td>${c}${a ? ` ${a}` : ''}</td><td>${d}</td><td>${w}</td></tr>`).join('');
 say('/top');
 </script>
