@@ -94,12 +94,6 @@ Every photo in these designs is in the public domain under CC0 and comes from Wi
 | vintage | sep.webp | Ian Schneider | [A bunch of grapes on a vine.jpg](https://commons.wikimedia.org/wiki/File:A_bunch_of_grapes_on_a_vine.jpg) |
 | vintage | oct.webp | Thomas Schaefer | [Grapes (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Grapes_(Unsplash).jpg) |
 | vintage | nov.webp | Chris De Wit | [Dürnstein, Austria (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:D%C3%BCrnstein,_Austria_(Unsplash).jpg) |
-| margin | shop.webp | James Barker | [Riverby Books, Fredericksburg, United States (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Riverby_Books,_Fredericksburg,_United_States_(Unsplash).jpg) |
-| margin | heaps.webp | Cristina Gottardi | [Heaps of books (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Heaps_of_books_(Unsplash).jpg) |
-| margin | spines.webp | Clem Onojeghuo | [Collection of old books (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Collection_of_old_books_(Unsplash).jpg) |
-| spoke | bike.webp | Natasza Remesz | [White bicycle (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:White_bicycle_(Unsplash).jpg) |
-| spoke | cassette.webp | Wayne Bishop | [Wheel and gears of bicycle (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Wheel_and_gears_of_bicycle_(Unsplash).jpg) |
-| spoke | saddle.webp | Alex Read | [Eastbourne bicycle (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Eastbourne_bicycle_(Unsplash).jpg) |
 | bulb | yellow.webp | Aaron Burden | [Yellow tulips 2016-04-14 (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Yellow_tulips_2016-04-14_(Unsplash).jpg) |
 | bulb | red.webp | Andrian Valeanu | [Tulips in Bloom (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Tulips_in_Bloom_(Unsplash).jpg) |
 | bulb | purple.webp | Sylwia Forysińska | [Tulip season (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Tulip_season_(Unsplash).jpg) |
@@ -129,11 +123,6 @@ Every photo in these designs is in the public domain under CC0 and comes from Wi
 | nave | door.webp | Kelly Sikkema | [Church of our Saviour, Brookline (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Church_of_our_Saviour,_Brookline_(Unsplash).jpg) |
 | stall | produce.webp | Julian Hanslmaier | [Farmer's Market Produce (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Farmer's_Market_Produce_(Unsplash).jpg) |
 | stall | bunch.webp | Alisa Anton | [Flower market buckets (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Flower_market_buckets_(Unsplash).jpg) |
-| last | carve.webp | Raoul Ortega | [Carving wooden shoes (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Carving_wooden_shoes_(Unsplash).jpg) |
-| last | cabin.webp | Melanie Mauer | [Cowboy shoes in a cabin (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Cowboy_shoes_in_a_cabin_(Unsplash).jpg) |
-| last | loupe.webp | Melanie Mauer | [Cowboy shoes in a cabin (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Cowboy_shoes_in_a_cabin_(Unsplash).jpg) |
-| last | boots.webp | Dương Trần Quốc | [Leather shoes and boots (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Leather_shoes_and_boots_(Unsplash).jpg) |
-| last | above.webp | Bruno Nascimento | [Man looking down at shoes (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Man_looking_down_at_shoes_(Unsplash).jpg) |
 | comb | keeper.webp | Annie Spratt | [Deans Court beekeeper (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Deans_Court_beekeeper_(Unsplash).jpg) |
 | comb | lavender.webp | Jenna Lee | [Bee on lavender (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Bee_on_lavender_(Unsplash).jpg) |
 | comb | workshop.webp | Roman Kraft | [Beekeeper's workshop (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Beekeeper's_workshop_(Unsplash).jpg) |

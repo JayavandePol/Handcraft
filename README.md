@@ -58,8 +58,8 @@ Ask for a page and you get one idea that belongs to your subject, instead of the
 
 ### What is in it
 
-- **78 complete designs.** Working pages, each with its own composition, type, copy and interaction, a design book that says what to take and what never to do, and a picture. The picker deals three that fit your brief, always led by different things, and skips the ones it used last.
-- **Dashboards and software.** Seventeen dashboards that state their point as a sentence, with charts you can read without colour, a table behind every chart and controls that change the numbers. Ten pages for software, from bots and APIs to a command line tool and an app, where the first screen is the product working.
+- **65 complete designs.** Working pages, each with its own composition, type, copy and interaction, a design book that says what to take and what never to do, and a picture. The picker deals three that fit your brief, always led by different things, and skips the ones it used last.
+- **Dashboards and software.** Thirteen dashboards that state their point as a sentence, with charts you can read without colour, a table behind every chart and controls that change the numbers. Eight pages for software, from bots and an API to a browser extension and an app, where the first screen is the product working.
 - **App screens.** A sidebar that folds to an icon rail, a switcher that flies out of it, a drawer on phones, tabs and subtabs, a tree of pages and menus from a top bar, all in a small kit. Seven designs show it: a task list, a team's week in cards, a project board, a CRM record, a shop back office with a command palette, a handbook with two sidebars and a settings page that saves the right way.
 - **Photos used well.** The whole first screen as a photo, a person cut out to stand in front of the name, a photo cropped to its own shape, text in the quiet part instead of under a dark veil, and never over a face.
 - **86 palettes.** Colour and type for when you make a design of your own.
@@ -87,7 +87,7 @@ Every design is a whole page for a business that does not exist. Open a folder f
   <br><sub>New in 0.4.0: 25 designs built around a photo, each with something on it you can use.</sub>
 </p>
 
-**Led by a photo** (28)
+**Led by a photo** (25)
 
 | Design | Page | Design | Page |
 | :-- | :-- | :-- | :-- |
@@ -98,13 +98,12 @@ Every design is a whole page for a business that does not exist. Open a folder f
 | [**scoop**](plugins/design/skills/design/designs/scoop) | an ice cream parlour with tubs that empty | [**curtain**](plugins/design/skills/design/designs/curtain) | a theatre, the curtain parts as you scroll |
 | [**quiet**](plugins/design/skills/design/designs/quiet) | a library, a walk from the door to your desk | [**swell**](plugins/design/skills/design/designs/swell) | a surf school, the tide comes up the sand |
 | [**reef**](plugins/design/skills/design/designs/reef) | a sailing school, the name on a sail | [**fade**](plugins/design/skills/design/designs/fade) | a barbershop, the fade drawn on a head |
-| [**vintage**](plugins/design/skills/design/designs/vintage) | a vineyard through twelve months | [**margin**](plugins/design/skills/design/designs/margin) | a second-hand bookshop with notes in the margin |
-| [**spoke**](plugins/design/skills/design/designs/spoke) | a bike repair shop with a repair slip | [**bulb**](plugins/design/skills/design/designs/bulb) | a bulb grower, three tulip fields |
+| [**vintage**](plugins/design/skills/design/designs/vintage) | a vineyard through twelve months | [**bulb**](plugins/design/skills/design/designs/bulb) | a bulb grower, three tulip fields |
 | [**scale**](plugins/design/skills/design/designs/scale) | a piano school with keys you can hear | [**paw**](plugins/design/skills/design/designs/paw) | a vet, the morning list beside a dog |
 | [**fetch**](plugins/design/skills/design/designs/fetch) | a shelter, prints that sort to your home | [**cleaver**](plugins/design/skills/design/designs/cleaver) | a butcher, cut the steak to your thickness |
 | [**bite**](plugins/design/skills/design/designs/bite) | a dentist, tap the tooth that hurts | [**plan**](plugins/design/skills/design/designs/plan) | an architect, measure a facade in metres |
 | [**nave**](plugins/design/skills/design/designs/nave) | a choir, sing a note and find your part | [**stall**](plugins/design/skills/design/designs/stall) | a market stall, prices drop by the hour |
-| [**last**](plugins/design/skills/design/designs/last) | a shoemaker, a loupe over worn boots | [**comb**](plugins/design/skills/design/designs/comb) | a beekeeper, the comb fills all summer |
+| [**comb**](plugins/design/skills/design/designs/comb) | a beekeeper, the comb fills all summer |  |  |
 
 **Led by a person** (5)
 
@@ -114,23 +113,20 @@ Every design is a whole page for a business that does not exist. Open a folder f
 | [**heat**](plugins/design/skills/design/designs/heat) | a running club with a start test | [**lens**](plugins/design/skills/design/designs/lens) | an optician with a magnifier you move |
 | [**linework**](plugins/design/skills/design/designs/linework) | a tattoo studio, a ring sized on an arm |  | |
 
-**Led by type or drawing** (3)
+**Led by type or drawing** (2)
 
 | Design | Page | Design | Page |
 | :-- | :-- | :-- | :-- |
 | [**gazette**](plugins/design/skills/design/designs/gazette) | a town paper as a front page | [**bluenote**](plugins/design/skills/design/designs/bluenote) | a jazz club in cut paper, with sound |
-| [**assay**](plugins/design/skills/design/designs/assay) | test results you can read |  | |
 
-**Led by a working tool** (19)
+**Led by a working tool** (15)
 
 | Design | Page | Design | Page |
 | :-- | :-- | :-- | :-- |
-| [**flightdeck**](plugins/design/skills/design/designs/flightdeck) | a yard planner on a departure board | [**passbook**](plugins/design/skills/design/designs/passbook) | a savings account as a paper book |
-| [**cabinet**](plugins/design/skills/design/designs/cabinet) | an arcade game that fills the screen | [**switchboard**](plugins/design/skills/design/designs/switchboard) | automation with cables you pull |
+| [**passbook**](plugins/design/skills/design/designs/passbook) | a savings account as a paper book | [**cabinet**](plugins/design/skills/design/designs/cabinet) | an arcade game that fills the screen |
 | [**tollgate**](plugins/design/skills/design/designs/tollgate) | a moderation bot, a live channel it guards | [**campfire**](plugins/design/skills/design/designs/campfire) | a levels bot with slash commands you type |
 | [**relay**](plugins/design/skills/design/designs/relay) | a support assistant that shows its sources | [**pacer**](plugins/design/skills/design/designs/pacer) | sprint planning, stories stacked in a box |
-| [**endpoint**](plugins/design/skills/design/designs/endpoint) | an API, build a request and send it | [**sweep**](plugins/design/skills/design/designs/sweep) | a command line tool in a terminal you type in |
-| [**calm**](plugins/design/skills/design/designs/calm) | a browser extension, drag across before and after | [**splice**](plugins/design/skills/design/designs/splice) | a diff library with a live playground |
+| [**endpoint**](plugins/design/skills/design/designs/endpoint) | an API, build a request and send it | [**calm**](plugins/design/skills/design/designs/calm) | a browser extension, drag across before and after |
 | [**sprout**](plugins/design/skills/design/designs/sprout) | a plant app, a phone that works | [**docket**](plugins/design/skills/design/designs/docket) | tasks in a sidebar that folds to a rail |
 | [**brief**](plugins/design/skills/design/designs/brief) | a project board, cards open in a drawer | [**rapport**](plugins/design/skills/design/designs/rapport) | a CRM, one customer with tabs and subtabs |
 | [**counter**](plugins/design/skills/design/designs/counter) | a shop back office with menus across the top | [**binder**](plugins/design/skills/design/designs/binder) | a handbook with two sidebars and a page tree |
@@ -141,17 +137,15 @@ Every design is a whole page for a business that does not exist. Open a folder f
   <br><sub>New in 0.5.0: 15 dashboards and 10 pages for software, each one working.</sub>
 </p>
 
-**Led by data** (17)
+**Led by data** (13)
 
 | Design | Page | Design | Page |
 | :-- | :-- | :-- | :-- |
 | [**tally**](plugins/design/skills/design/designs/tally) | subscription revenue, month by month | [**cohort**](plugins/design/skills/design/designs/cohort) | retention as a cohort table |
-| [**headroom**](plugins/design/skills/design/designs/headroom) | an error budget, days left to spend | [**newsroom**](plugins/design/skills/design/designs/newsroom) | who is reading right now |
-| [**route**](plugins/design/skills/design/designs/route) | a dispatch board with vans on a map | [**stockroom**](plugins/design/skills/design/designs/stockroom) | coffee stock and when to reorder |
-| [**meter**](plugins/design/skills/design/designs/meter) | where the power came from today | [**glasshouse**](plugins/design/skills/design/designs/glasshouse) | tomorrow's greenhouse climate |
-| [**pitch**](plugins/design/skills/design/designs/pitch) | a football match as a shot map | [**watchkeep**](plugins/design/skills/design/designs/watchkeep) | chat moderation for a bot |
-| [**standup**](plugins/design/skills/design/designs/standup) | a sprint burndown and its board | [**envelope**](plugins/design/skills/design/designs/envelope) | a household budget in envelopes |
-| [**smog**](plugins/design/skills/design/designs/smog) | a city's air, with levers to test | [**helpdesk**](plugins/design/skills/design/designs/helpdesk) | a support queue to share out |
+| [**headroom**](plugins/design/skills/design/designs/headroom) | an error budget, days left to spend | [**route**](plugins/design/skills/design/designs/route) | a dispatch board with vans on a map |
+| [**stockroom**](plugins/design/skills/design/designs/stockroom) | coffee stock and when to reorder | [**pitch**](plugins/design/skills/design/designs/pitch) | a football match as a shot map |
+| [**watchkeep**](plugins/design/skills/design/designs/watchkeep) | chat moderation for a bot | [**standup**](plugins/design/skills/design/designs/standup) | a sprint burndown and its board |
+| [**envelope**](plugins/design/skills/design/designs/envelope) | a household budget in envelopes | [**helpdesk**](plugins/design/skills/design/designs/helpdesk) | a support queue to share out |
 | [**runs**](plugins/design/skills/design/designs/runs) | training runs to compare and stop | [**allclear**](plugins/design/skills/design/designs/allclear) | a status page, 90 days of uptime |
 | [**crew**](plugins/design/skills/design/designs/crew) | a kitchen rota as a grid of cards |  |  |
 
@@ -165,13 +159,13 @@ Every design is a whole page for a business that does not exist. Open a folder f
   <br><sub>New in 0.7.0: a CRM, top navigation, two sidebars with a tree, and settings.</sub>
 </p>
 
-**Led by 3D** (6)
+**Led by 3D** (5)
 
 | Design | Page | Design | Page |
 | :-- | :-- | :-- | :-- |
-| [**tin**](plugins/design/skills/design/designs/tin) | a fish tin that opens as you scroll | [**reactor**](plugins/design/skills/design/designs/reactor) | a battery in a steel box |
-| [**orchard**](plugins/design/skills/design/designs/orchard) | apple trees to adopt | [**whitecube**](plugins/design/skills/design/designs/whitecube) | a gallery room you stand in |
-| [**selvedge**](plugins/design/skills/design/designs/selvedge) | cloth that moves in the wind | [**mesa**](plugins/design/skills/design/designs/mesa) | a house in the dunes at sunset |
+| [**tin**](plugins/design/skills/design/designs/tin) | a fish tin that opens as you scroll | [**orchard**](plugins/design/skills/design/designs/orchard) | apple trees to adopt |
+| [**whitecube**](plugins/design/skills/design/designs/whitecube) | a gallery room you stand in | [**selvedge**](plugins/design/skills/design/designs/selvedge) | cloth that moves in the wind |
+| [**mesa**](plugins/design/skills/design/designs/mesa) | a house in the dunes at sunset |  |  |
 
 The photos are free of rights (CC0) and listed with their makers in [PHOTOS.md](plugins/design/skills/design/designs/PHOTOS.md). The people in them have nothing to do with the invented businesses.
 
@@ -181,10 +175,10 @@ The photos are free of rights (CC0) and listed with their makers in [PHOTOS.md](
   <img src="assets/design/lata.webp" width="100%" alt="A fish tin turns and rolls open while the page scrolls, showing five sardines">
 </p>
 
-| [Kabel](plugins/design/skills/design/designs/switchboard) | [The red house](plugins/design/skills/design/designs/mesa) |
-| :-- | :-- |
-| <img src="assets/design/patchbay.webp" alt="Cables are dragged from one hole to another on a patch board"> | <img src="assets/design/red-house.webp" alt="The sun sets over the dunes while the camera moves to a red house"> |
-| A software tool whose front page is the product. The cables hang, swing and work with the keyboard. No canvas, only SVG. | Scrolling is the evening. The sun sets, the clock runs, and each window on the list lights up. |
+<p align="center">
+  <img src="assets/design/red-house.webp" width="70%" alt="The sun sets over the dunes while the camera moves to a red house">
+  <br><sub><a href="plugins/design/skills/design/designs/mesa">The red house</a>: scrolling is the evening. The sun sets, the clock runs, and each window on the list lights up.</sub>
+</p>
 
 **Try them yourself.** Clone the repository, run `npx serve .` in it and open `/plugins/design/skills/design/designs/tin/`, or any other design folder.
 
@@ -212,7 +206,7 @@ handcraft
             └── design
                 ├── SKILL.md     the instructions Claude follows
                 ├── references   guides it opens when needed
-                ├── designs      78 complete pages, each with a design book
+                ├── designs      65 complete pages, each with a design book
                 ├── palettes     colour and type for a design of your own
                 ├── kit          styles, motion and 3D to build with
                 └── scripts      theme picker and checks
