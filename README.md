@@ -41,7 +41,7 @@ You can type the command, or just ask for what you need. Claude picks the skill 
 ## design
 
 <p align="center">
-  <img src="assets/design/wall.webp" width="100%" alt="Sixteen of the designs side by side: a sea pool under a giant name, the word Crust cut from a loaf, a woman whose flower crown is the O in Flowers, an ice cream cone held up against pink, the back of a head between the words Back and Sides, a departure board, three tulip fields under one headline, a newspaper front page, a lit theatre curtain, an old man behind a magnifier, a sail with the words Sail by Sunday, a battery in front of a headline, a church nave in a pointed arch, a honeycomb drawn around a beekeeper, a dancer in front of giant letters, and a vegetable stall with price tags">
+  <img src="assets/design/wall.webp" width="100%" alt="Sixteen of the designs side by side: a sea pool under a giant name, the word Crust cut from a loaf, a woman whose flower crown is the O in Flowers, an ice cream cone held up against pink, the back of a head between the words Back and Sides, a jazz club poster in cut paper, tulips against a blue sky, a newspaper front page, a lit theatre curtain, an old man behind a magnifier, a sail with the words Sail by Sunday, a coffee order stencilled on a band of jute, a church nave in a pointed arch, a honeycomb drawn around a beekeeper, a dancer in front of giant letters, and a market stall whose prices run along a ruler">
 </p>
 
 Ask for a page and you get one idea that belongs to your subject, instead of the layout every generator makes. Not every page needs 3D: most of the designs are led by a photo, a person, type, data or the product itself, and 3D only comes in when it shows something a photo cannot.
@@ -59,7 +59,7 @@ Ask for a page and you get one idea that belongs to your subject, instead of the
 ### What is in it
 
 - **65 complete designs.** Working pages, each with its own composition, type, copy and interaction, a design book that says what to take and what never to do, and a picture. The picker deals three that fit your brief, always led by different things, and skips the ones it used last.
-- **Dashboards and software.** Thirteen dashboards that state their point as a sentence, with charts you can read without colour, a table behind every chart and controls that change the numbers. Eight pages for software, from bots and an API to a browser extension and an app, where the first screen is the product working.
+- **Dashboards and software.** Thirteen dashboards that state their point as a sentence, with charts you can read without colour, a table behind every chart and controls that change the numbers. Seven pages for software, from bots and an API to a browser extension and an app, where the first screen is the product working.
 - **App screens.** A sidebar that folds to an icon rail, a switcher that flies out of it, a drawer on phones, tabs and subtabs, a tree of pages and menus from a top bar, all in a small kit. Seven designs show it: a task list, a team's week in cards, a project board, a CRM record, a shop back office with a command palette, a handbook with two sidebars and a settings page that saves the right way.
 - **Photos used well.** The whole first screen as a photo, a person cut out to stand in front of the name, a photo cropped to its own shape, text in the quiet part instead of under a dark veil, and never over a face.
 - **86 palettes.** Colour and type for when you make a design of your own.
@@ -83,8 +83,8 @@ Ask for a page and you get one idea that belongs to your subject, instead of the
 Every design is a whole page for a business that does not exist. Open a folder for its picture, its design book and its code.
 
 <p align="center">
-  <img src="assets/design/new.webp" width="100%" alt="The 25 designs added in 0.4.0, each built around a photo: a bakery, a coffee roaster, a wedding photographer, a climbing gym, an ice cream parlour, a theatre, a library, a surf school, a tattoo studio, a sailing school, a barbershop, a vineyard, a bookshop, a bike repair shop, a bulb grower, a piano school, a vet, an animal shelter, a butcher, a dentist, an architect, a choir, a market stall, a shoemaker and a beekeeper">
-  <br><sub>New in 0.4.0: 25 designs built around a photo, each with something on it you can use.</sub>
+  <img src="assets/design/new.webp" width="100%" alt="The 25 designs led by a photo: a sea pool, a hotel above the fog, a pottery class, a restaurant, a bakery, a coffee roaster, a wedding photographer, a climbing gym, an ice cream parlour, a theatre, a library, a surf school, a sailing school, a barbershop, a vineyard, a bulb grower, a piano school, a vet, an animal shelter, a butcher, a dentist, an architect, a choir, a market stall and a beekeeper">
+  <br><sub>Led by a photo: 25 designs, each with something on it you can use.</sub>
 </p>
 
 **Led by a photo** (25)
@@ -133,8 +133,8 @@ Every design is a whole page for a business that does not exist. Open a folder f
 | [**fieldset**](plugins/design/skills/design/designs/fieldset) | settings that say what they add up to |  |  |
 
 <p align="center">
-  <img src="assets/design/tech.webp" width="100%" alt="The 25 designs added in 0.5.0: fifteen dashboards for revenue, retention, an error budget, live readers, delivery vans, coffee stock, home energy, a greenhouse, a football match, chat moderation, a sprint, a household budget, air quality, a support queue and training runs, then pages for a moderation bot, a levels bot, a support assistant, sprint planning, an API, a command line tool, a browser extension, a diff library, a plant app and a status page">
-  <br><sub>New in 0.5.0: 15 dashboards and 10 pages for software, each one working.</sub>
+  <img src="assets/design/tech.webp" width="100%" alt="Twenty designs for data and software: thirteen dashboards for revenue, retention, an error budget, delivery vans, coffee stock, a football match, chat moderation, a sprint, a household budget, a support queue, training runs, a status page and a kitchen rota, then pages for a moderation bot, a levels bot, a support assistant, sprint planning, an API, a browser extension and a plant app">
+  <br><sub>Led by data and by software: 13 dashboards and 7 pages for software, where the product works on the first screen.</sub>
 </p>
 
 **Led by data** (13)
@@ -155,7 +155,7 @@ Every design is a whole page for a business that does not exist. Open a folder f
 </p>
 
 <p align="center">
-  <img src="assets/design/screens.webp" width="100%" alt="The four app screens added in 0.7.0: rapport, a CRM record for a bakery with a stage path, page tabs and activity subtabs; counter, a tea shop back office with the products mega menu open from the top bar; binder, a bike workshop handbook with a column of spaces, a page tree and a table of contents; and fieldset, a rowing club's notification settings that start with how many emails and alerts they add up to">
+  <img src="assets/design/screens.webp" width="100%" alt="The four app screens added in 0.7.0: rapport, a CRM record for a bakery with a stage path, page tabs and activity subtabs; counter, a tea shop back office with the products mega menu open from the top bar; binder, a bike workshop handbook set like a printed manual, with a column of spaces, a page tree and a table of contents; and fieldset, a rowing club's notification settings that start with how many emails and alerts they add up to, beside the week they make">
   <br><sub>New in 0.7.0: a CRM, top navigation, two sidebars with a tree, and settings.</sub>
 </p>
 
