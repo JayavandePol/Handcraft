@@ -15,7 +15,7 @@ depth: 0
 
 **Type.** A wide, round, heavy display face that fills an edge on its own; a quiet sans for the ticket.
 
-**Parts worth taking.** The headline broken into its words and set around the subject: one word above, two running up and down the side edges, so the head stays clear at every width; on a phone the side words turn back to lines above and below. A builder on a crop of the photo: a dashed line where the fade starts and a blue band for the blend, moved by three choices; a ticket that gives the cut its real name, time and price.
+**Parts worth taking.** The headline broken into its words and set around the subject: one word above, two running up and down the side edges, so the head stays clear at every width; on a phone the side words turn back to lines above and below. The same move in every section, so the page is one voice: the builder's title runs up the edge beside the photo, the neck's title stands on the black cape and runs off the photo, the facts are giant figures (0 mm, 1 blade, 10 days), and the hours end on the hero's grey with the pole cut into a strip at the edge. A builder on a crop of the photo: a dashed line where the fade starts and a blue band for the blend, moved by three choices; a black ticket that gives the cut its real name, time and price.
 
 **For another subject.** Words around a pet at a groomer, around a hand at a nail bar, around a cake at a bakery. Lines drawn on the photo for a brow shape, a beard line, a hem length.
 
