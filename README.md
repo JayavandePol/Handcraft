@@ -34,13 +34,13 @@ Then install the skills you want, each on its own:
 Get updates with `/plugin marketplace update handcraft`.
 
 > [!NOTE]
-> Installed `design@handcraft` before 0.8.0? Remove it with `/plugin uninstall design@handcraft` and install `handcraft-design@handcraft` instead. The skill is the same; its command is now `/handcraft-design:design`.
+> Installed `design@handcraft` before 0.8.0? Remove it with `/plugin uninstall design@handcraft` and install `handcraft-design@handcraft` instead. The skill is the same; its command is now `/handcraft-design`.
 
 ## Skills
 
 | Skill | Install | Command | What it does |
 | :-- | :-- | :-- | :-- |
-| [**design**](#design) | `handcraft-design@handcraft` | `/handcraft-design:design` | Designs and builds pages, dashboards and app screens that look made by a studio. |
+| [**design**](#design) | `handcraft-design@handcraft` | `/handcraft-design` | Designs and builds pages, dashboards and app screens that look made by a studio. |
 
 More are on the way. Type `/handcraft` to see the ones you have, or just ask for what you need: Claude picks the right skill when your request fits.
 
@@ -55,11 +55,11 @@ More are on the way. Type `/handcraft` to see the ones you have, or just ask for
 Ask for a page and you get one idea that belongs to your subject, not the layout every generator makes. Most designs are led by a photo, a person, type, data or the product itself. 3D only comes in when it shows something a photo cannot.
 
 ```
-/handcraft-design:design a landing page for our tinned fish shop in Lisbon
-/handcraft-design:design a dashboard for the moderators of our Discord bot
-/handcraft-design:design a page for my hair salon, I have photos of the team
-/handcraft-design:design review src/pages/index.astro
-/handcraft-design:design redesign the product page, calmer, with the chair in 3D
+/handcraft-design a landing page for our tinned fish shop in Lisbon
+/handcraft-design a dashboard for the moderators of our Discord bot
+/handcraft-design a page for my hair salon, I have photos of the team
+/handcraft-design review src/pages/index.astro
+/handcraft-design redesign the product page, calmer, with the chair in 3D
 ```
 
 ### What you get
@@ -183,7 +183,7 @@ The photos are free of rights (CC0) and listed with their makers in [PHOTOS.md](
 
 ## Add a skill
 
-Every skill is its own plugin, so installing one never brings in the others. Its plugin is called `handcraft-<skill>`, which makes its command start with `/handcraft`.
+Every skill is its own plugin, so installing one never brings in the others. Plugin and skill are both called `handcraft-<skill>`, so its command is `/handcraft-<skill>`.
 
 ```
 handcraft
@@ -193,7 +193,7 @@ handcraft
     └── handcraft-design                handcraft-design@handcraft
         ├── .claude-plugin/plugin.json  name, version and description
         └── skills
-            └── design                  /handcraft-design:design
+            └── design                  /handcraft-design
                 ├── SKILL.md            the instructions Claude follows
                 ├── references          guides it opens when needed
                 ├── designs             65 complete pages, each with a design book
@@ -203,14 +203,15 @@ handcraft
 ```
 
 1. Make `plugins/handcraft-<skill>/` with `.claude-plugin/plugin.json` (`name` set to `handcraft-<skill>`, `version` to `0.1.0`) and `skills/<skill>/SKILL.md`.
-2. Start `SKILL.md` with `name` and `description`. The description is what Claude reads to decide when to use the skill, so name the situations it is for. Point to the skill's own files with `${CLAUDE_SKILL_DIR}`.
+2. Start `SKILL.md` with `name: handcraft-<skill>` and a `description`. The description is what Claude reads to decide when to use the skill, so name the situations it is for. Point to the skill's own files with `${CLAUDE_SKILL_DIR}`.
 3. Add the plugin to `marketplace.json`, a row to the [Skills](#skills) table, a section below it, and a line to the [Changelog](#changelog).
 4. Raise `version` in its `plugin.json` with each release. People only get your changes when that number goes up.
 5. Try it from your local copy before you push: `/plugin marketplace add ./` and `/plugin install handcraft-<skill>@handcraft`.
 
 ## Changelog
 
-- **design 0.8.0.** Now `handcraft-design`, run with `/handcraft-design:design`, so every skill's command starts with `/handcraft`. 13 designs removed, 16 reworked to look less generated.
+- **design 0.8.1.** The command is now just `/handcraft-design`.
+- **design 0.8.0.** Now its own plugin, `handcraft-design`, so every skill's command starts with `/handcraft`. 13 designs removed, 16 reworked to look less generated.
 - **design 0.7.0.** Four app screens: a CRM, menus across the top, two sidebars with a page tree, and settings.
 - **design 0.6.0.** Three app screens with a sidebar, a rail and a drawer.
 - **design 0.5.0.** Dashboards and pages for software, each one working.

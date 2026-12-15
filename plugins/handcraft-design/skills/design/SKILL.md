@@ -1,5 +1,5 @@
 ---
-name: design
+name: handcraft-design
 description: Designs and builds websites, landing pages, shops, product pages, portfolios, dashboards and app screens that look made by a studio. Starts from 65 complete designs (photo-led, type-led, drawn, data dashboards, working tools, app screens with sidebars, top bars, tabs and settings, and real-time 3D) plus 86 palettes, and checks the result against generated-looking design. Use when the user asks to design, build, restyle, redesign or review the look of a page, dashboard, component, web app or online shop (also Shopify, WooCommerce and PrestaShop), or asks for photos used well, animation, 3D, a theme, or something that does not look like AI made it. Not for backend work or for visual changes of one line.
 argument-hint: "[what to design, optionally with links or screenshots | review <path> | redesign <path> | themes <words>]"
 ---
