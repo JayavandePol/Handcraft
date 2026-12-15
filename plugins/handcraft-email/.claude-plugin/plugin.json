@@ -1,0 +1,12 @@
+{
+  "name": "handcraft-email",
+  "version": "0.1.0",
+  "description": "Design and build HTML emails that look made by a studio and work in Outlook, Gmail and Apple Mail: newsletters, welcome mails, order and shipping mails, password resets and invitations, with dark mode, a plain-text version and a check before sending. Run it with /handcraft-email.",
+  "author": {
+    "name": "JayavandePol"
+  },
+  "homepage": "https://github.com/JayavandePol/Handcraft",
+  "repository": "https://github.com/JayavandePol/Handcraft",
+  "license": "MIT",
+  "keywords": ["email", "html email", "newsletter", "transactional", "outlook", "gmail", "dark mode", "mailchimp", "klaviyo", "shopify", "woocommerce"]
+}

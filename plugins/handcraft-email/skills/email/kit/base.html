@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="{{LANG}}" xmlns="http://www.w3.org/1999/xhtml" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="x-apple-disable-message-reformatting">
+<meta name="format-detection" content="telephone=no, date=no, address=no, email=no, url=no">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<title>{{SUBJECT}}</title>
+<!--[if mso]><noscript><xml><o:OfficeDocumentSettings><o:PixelsPerInch>96</o:PixelsPerInch></o:OfficeDocumentSettings></xml></noscript><![endif]-->
+<!--[if mso]><style>body, table, td, th, p, a, h1, h2, h3, span { font-family: {{FALLBACK_STACK}} !important; }</style><![endif]-->
+<!--[if !mso]><!--><link href="{{FONTS_LINK}}" rel="stylesheet"><!--<![endif]-->
+<!--
+  The kit. Copy it, replace every {{UPPER_CASE}} value, keep the blocks you need and
+  delete the rest. Colours come from brand/tokens.css when there is one. The <style>
+  below holds only what cannot be inline; everything else is inline on purpose.
+  Remove this comment before sending.
+-->
+<style>
+  :root { color-scheme: light dark; supported-color-schemes: light dark; }
+  body { margin: 0 !important; padding: 0 !important; width: 100% !important; -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; }
+  table, td { mso-table-lspace: 0pt; mso-table-rspace: 0pt; }
+  img { -ms-interpolation-mode: bicubic; border: 0; outline: none; text-decoration: none; }
+  a[x-apple-data-detectors] { color: inherit !important; text-decoration: none !important; }
+  @media (max-width: 620px) {
+    .pad { padding-left: 24px !important; padding-right: 24px !important; }
+    .h1 { font-size: 30px !important; line-height: 36px !important; }
+    .col { max-width: 100% !important; }
+    .pad-cols { padding-left: 12px !important; padding-right: 12px !important; }
+  }
+  @media (prefers-color-scheme: dark) {
+    .bg { background: {{DARK_BG}} !important; }
+    .card { background: {{DARK_CARD}} !important; }
+    .ink { color: {{DARK_INK}} !important; }
+    .muted { color: {{DARK_MUTED}} !important; }
+    .rule { border-color: {{DARK_RULE}} !important; }
+    .btn-bg { background: {{DARK_ACCENT}} !important; }
+    .btn-ink { color: {{DARK_ON_ACCENT}} !important; }
+    .link { color: {{DARK_ACCENT}} !important; }
+    .logo-light { display: none !important; }
+    .logo-dark { display: block !important; max-height: none !important; overflow: visible !important; }
+  }
+  [data-ogsc] .ink { color: {{DARK_INK}} !important; }
+  [data-ogsc] .muted { color: {{DARK_MUTED}} !important; }
+  [data-ogsc] .link { color: {{DARK_ACCENT}} !important; }
+  [data-ogsb] .bg { background: {{DARK_BG}} !important; }
+  [data-ogsb] .card { background: {{DARK_CARD}} !important; }
+  [data-ogsb] .btn-bg { background: {{DARK_ACCENT}} !important; }
+</style>
+</head>
+<body id="body" class="bg" style="margin:0;padding:0;background:{{PAPER_2}};">
+
+<!-- preheader: 40 to 110 characters, then padding so the body does not leak into the inbox line -->
+<div style="display:none;max-height:0;overflow:hidden;mso-hide:all;font-size:1px;line-height:1px;color:{{PAPER_2}};" aria-hidden="true">{{PREHEADER}}&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;</div>
+
+<div role="article" aria-roledescription="email" aria-label="{{SUBJECT}}" lang="{{LANG}}">
+<table role="presentation" class="bg" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:{{PAPER_2}};">
+<tr><td align="center" style="padding:24px 0;">
+<!--[if mso]><table role="presentation" width="600" align="center" cellpadding="0" cellspacing="0" border="0"><tr><td><![endif]-->
+<table role="presentation" class="card" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:600px;background:{{PAPER}};">
+
+  <!-- block: header. The name in type, or a logo PNG at twice its size. With a dark version, show it only in dark mode. -->
+  <tr><td class="pad" style="padding:32px 40px 0;">
+    <a href="{{SITE_URL}}" style="text-decoration:none;"><img class="logo-light" src="{{LOGO_PNG_URL}}" width="{{LOGO_WIDTH}}" alt="{{BRAND_NAME}}" style="display:block;width:{{LOGO_WIDTH}}px;max-width:100%;height:auto;border:0;"></a>
+    <!--[if !mso]><!--><div class="logo-dark" style="display:none;max-height:0;overflow:hidden;"><a href="{{SITE_URL}}" style="text-decoration:none;"><img src="{{LOGO_DARK_PNG_URL}}" width="{{LOGO_WIDTH}}" alt="{{BRAND_NAME}}" style="display:block;width:{{LOGO_WIDTH}}px;max-width:100%;height:auto;border:0;"></a></div><!--<![endif]-->
+  </td></tr>
+
+  <!-- block: the point -->
+  <tr><td class="pad" style="padding:40px 40px 0;">
+    <h1 class="h1 ink" style="margin:0;font-family:{{FONT_DISPLAY}};font-size:34px;line-height:40px;font-weight:{{DISPLAY_WEIGHT}};color:{{INK}};mso-line-height-rule:exactly;">{{HEADING}}</h1>
+  </td></tr>
+  <tr><td class="pad ink" style="padding:16px 40px 0;font-family:{{FONT_BODY}};font-size:16px;line-height:25px;color:{{INK}};mso-line-height-rule:exactly;">
+    <p style="margin:0 0 16px;">{{PARAGRAPH}}</p>
+  </td></tr>
+
+  <!-- block: the button -->
+  <tr><td class="pad" style="padding:8px 40px 8px;">
+    <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+      <td class="btn-bg" style="border-radius:4px;background:{{ACCENT}};">
+        <a class="btn-bg btn-ink" href="{{BUTTON_URL}}" style="display:inline-block;padding:14px 26px;background:{{ACCENT}};border-radius:4px;font-family:{{FONT_BODY}};font-size:16px;line-height:20px;font-weight:600;color:{{ON_ACCENT}};text-decoration:none;mso-padding-alt:0;"><!--[if mso]><i style="mso-font-width:150%;mso-text-raise:21pt" hidden>&#8195;</i><![endif]--><span style="mso-text-raise:10.5pt;">{{BUTTON_LABEL}}</span><!--[if mso]><i style="mso-font-width:150%;" hidden>&#8195;&#8203;</i><![endif]--></a>
+      </td>
+    </tr></table>
+  </td></tr>
+
+  <!-- block: a rule -->
+  <tr><td class="pad" style="padding:32px 40px 0;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td class="rule" style="border-top:1px solid {{RULE}};font-size:0;line-height:0;">&nbsp;</td></tr></table></td></tr>
+
+  <!-- block: a short item. Repeat for each. -->
+  <tr><td class="pad" style="padding:24px 40px 0;font-family:{{FONT_BODY}};">
+    <h2 class="ink" style="margin:0 0 6px;font-family:{{FONT_DISPLAY}};font-size:21px;line-height:27px;font-weight:{{DISPLAY_WEIGHT}};color:{{INK}};">{{ITEM_HEADING}}</h2>
+    <p class="ink" style="margin:0;font-size:16px;line-height:25px;color:{{INK}};">{{ITEM_TEXT}} <a class="link" href="{{ITEM_URL}}" style="color:{{ACCENT}};text-decoration:underline;">{{ITEM_LINK_TEXT}}</a></p>
+  </td></tr>
+
+  <!-- block: two columns, side by side on a computer, stacked on a phone. Use rarely. -->
+  <tr><td class="pad-cols" style="padding:24px 28px 0;font-size:0;" align="left">
+    <!--[if mso]><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td width="272" valign="top"><![endif]-->
+    <div class="col" style="display:inline-block;width:100%;max-width:272px;vertical-align:top;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td class="ink" style="padding:0 12px 16px;font-family:{{FONT_BODY}};font-size:16px;line-height:25px;color:{{INK}};">{{LEFT}}</td></tr></table>
+    </div>
+    <!--[if mso]></td><td width="272" valign="top"><![endif]-->
+    <div class="col" style="display:inline-block;width:100%;max-width:272px;vertical-align:top;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td class="ink" style="padding:0 12px 16px;font-family:{{FONT_BODY}};font-size:16px;line-height:25px;color:{{INK}};">{{RIGHT}}</td></tr></table>
+    </div>
+    <!--[if mso]></td></tr></table><![endif]-->
+  </td></tr>
+
+  <!-- block: footer. Marketing mail needs the unsubscribe link and the address. -->
+  <tr><td class="pad muted" style="padding:40px 40px 36px;font-family:{{FONT_BODY}};font-size:14px;line-height:21px;color:{{INK_2}};">
+    <p style="margin:0 0 8px;">{{WHY_YOU_GET_THIS}}</p>
+    <p style="margin:0 0 8px;">{{BRAND_NAME}}, {{ADDRESS}}</p>
+    <p style="margin:0;"><a class="link" href="{{UNSUBSCRIBE}}" style="color:{{INK_2}};text-decoration:underline;">{{UNSUBSCRIBE_LABEL}}</a></p>
+  </td></tr>
+
+</table>
+<!--[if mso]></td></tr></table><![endif]-->
+</td></tr>
+</table>
+</div>
+</body>
+</html>

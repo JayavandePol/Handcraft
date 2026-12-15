@@ -25,6 +25,12 @@
       "source": "./plugins/handcraft-brand",
       "description": "Make a brand that belongs to one business: brief, name, a wordmark as real SVG outlines, mark and favicon, tested colours, type, voice and a brand book, in a brand/ folder that handcraft-design and handcraft-writing read. Run it with /handcraft-brand.",
       "category": "design"
+    },
+    {
+      "name": "handcraft-email",
+      "source": "./plugins/handcraft-email",
+      "description": "Design and build HTML emails that look made by a studio and work in Outlook, Gmail and Apple Mail: newsletters, welcome mails, order and shipping mails, password resets and invitations, with dark mode, a plain-text version and a check before sending. Run it with /handcraft-email.",
+      "category": "design"
     }
   ]
 }
