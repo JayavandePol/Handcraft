@@ -1,0 +1,12 @@
+{
+  "name": "handcraft-writing",
+  "version": "0.1.0",
+  "description": "Write texts that sound like a person wrote them, in Dutch or English: LinkedIn and Instagram posts, websites, product texts, flyers, newsletters, emails, reports, press releases, bios and more. Finds AI tells and strips hidden characters. Run it with /handcraft-writing.",
+  "author": {
+    "name": "JayavandePol"
+  },
+  "homepage": "https://github.com/JayavandePol/Handcraft",
+  "repository": "https://github.com/JayavandePol/Handcraft",
+  "license": "MIT",
+  "keywords": ["writing", "copywriting", "linkedin", "instagram", "website copy", "dutch", "nederlands", "ai tells", "humanize"]
+}

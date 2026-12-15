@@ -13,6 +13,12 @@
       "source": "./plugins/handcraft-design",
       "description": "Design and build pages that look made by a studio: 65 complete designs led by photos, people, type, drawing, data, working tools, app screens or 3D, 86 palettes, motion, shop guides and a check against generated-looking design. Run it with /handcraft-design.",
       "category": "design"
+    },
+    {
+      "name": "handcraft-writing",
+      "source": "./plugins/handcraft-writing",
+      "description": "Write texts that sound like a person wrote them, in Dutch or English: LinkedIn and Instagram posts, websites, product texts, flyers, newsletters, emails, reports, press releases, bios and more. Finds AI tells and strips hidden characters. Run it with /handcraft-writing.",
+      "category": "writing"
     }
   ]
 }
