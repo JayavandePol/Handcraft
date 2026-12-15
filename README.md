@@ -98,7 +98,7 @@ Every design is a whole page for a business that does not exist. Open a folder f
 | [**scoop**](plugins/design/skills/design/designs/scoop) | an ice cream parlour with tubs that empty | [**curtain**](plugins/design/skills/design/designs/curtain) | a theatre, the curtain parts as you scroll |
 | [**quiet**](plugins/design/skills/design/designs/quiet) | a library, a walk from the door to your desk | [**swell**](plugins/design/skills/design/designs/swell) | a surf school, the tide comes up the sand |
 | [**reef**](plugins/design/skills/design/designs/reef) | a sailing school, the name on a sail | [**fade**](plugins/design/skills/design/designs/fade) | a barbershop, the fade drawn on a head |
-| [**vintage**](plugins/design/skills/design/designs/vintage) | a vineyard through twelve months | [**bulb**](plugins/design/skills/design/designs/bulb) | a bulb grower, three tulip fields |
+| [**vintage**](plugins/design/skills/design/designs/vintage) | a vineyard through twelve months | [**bulb**](plugins/design/skills/design/designs/bulb) | a bulb grower, tulips against the sky |
 | [**scale**](plugins/design/skills/design/designs/scale) | a piano school with keys you can hear | [**paw**](plugins/design/skills/design/designs/paw) | a vet, the morning list beside a dog |
 | [**fetch**](plugins/design/skills/design/designs/fetch) | a shelter, prints that sort to your home | [**cleaver**](plugins/design/skills/design/designs/cleaver) | a butcher, cut the steak to your thickness |
 | [**bite**](plugins/design/skills/design/designs/bite) | a dentist, tap the tooth that hurts | [**plan**](plugins/design/skills/design/designs/plan) | an architect, measure a facade in metres |
