@@ -1,0 +1,24 @@
+{
+  "name": "handcraft",
+  "version": "0.8.0",
+  "description": "Handmade skills for Claude Code, each run as /handcraft:<skill>. Now with design: pages, dashboards and app screens that look made by a studio, from 65 complete designs, 86 palettes, motion, 3D, shop guides and a check against generated-looking design.",
+  "author": {
+    "name": "JayavandePol"
+  },
+  "homepage": "https://github.com/JayavandePol/Handcraft",
+  "repository": "https://github.com/JayavandePol/Handcraft",
+  "license": "MIT",
+  "keywords": [
+    "skills",
+    "design",
+    "frontend",
+    "themes",
+    "dashboard",
+    "animation",
+    "3d",
+    "threejs",
+    "shopify",
+    "woocommerce",
+    "prestashop"
+  ]
+}

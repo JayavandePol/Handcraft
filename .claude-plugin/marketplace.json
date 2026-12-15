@@ -9,10 +9,10 @@
   },
   "plugins": [
     {
-      "name": "design",
-      "source": "./plugins/design",
-      "description": "Design and build pages that look made by a studio: 65 complete designs led by photos, people, type, drawing, data, working tools, app screens or 3D, 86 palettes, motion, shop guides and a check against generated-looking design.",
-      "category": "design"
+      "name": "handcraft",
+      "source": "./plugins/handcraft",
+      "description": "Handmade skills for Claude Code, each run as /handcraft:<skill>. Now with design: pages, dashboards and app screens that look made by a studio, from 65 complete designs, 86 palettes, motion, 3D, shop guides and a check against generated-looking design.",
+      "category": "productivity"
     }
   ]
 }

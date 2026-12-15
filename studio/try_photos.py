@@ -1,7 +1,7 @@
 """Click, type and drag through the photo-led designs and print what happens: try_photos.py <base url> [slug ...]"""
 from browser import *
 
-B = sys.argv[1] + '/plugins/design/skills/design/designs/'
+B = sys.argv[1] + '/plugins/handcraft/skills/design/designs/'
 ONLY = sys.argv[2:]; want = lambda s: not ONLY or s in ONLY
 O = str(ROOT / '.look') + '/'; os.makedirs(O, exist_ok=True)
 with sync_playwright() as p:

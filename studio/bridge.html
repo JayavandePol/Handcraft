@@ -1,6 +1,6 @@
 <!doctype html><meta charset="utf-8"><link rel="icon" href="data:,"><body style="margin:0;background:#e9e6df"><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
 <script type="module">
-import * as THREE from 'three'; import { press } from '../plugins/design/skills/design/kit/print.js'; import { lightRig } from '../plugins/design/skills/design/kit/light.js';
+import * as THREE from 'three'; import { press } from '../plugins/handcraft/skills/design/kit/print.js'; import { lightRig } from '../plugins/handcraft/skills/design/kit/light.js';
 const W=1800,H=1000,r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setSize(W,H);r.shadowMap.enabled=true;r.shadowMap.type=THREE.VSMShadowMap;
 const s=new THREE.Scene(),cam=new THREE.PerspectiveCamera(34,W/H,.1,300);cam.position.set(-7.5,3.2,27);cam.lookAt(.4,3.2,0);cam.setViewOffset(W,H,0,-95,W,H);s.fog=new THREE.Fog('#e8e8e8',22,75);
 const rig=lightRig(THREE,r,s,{name:'window',fill:.2});rig.key.position.set(-14,13,12);rig.key.intensity=3.6;Object.assign(rig.key.shadow.camera,{left:-22,right:22,top:16,bottom:-8,far:60});rig.key.shadow.mapSize.set(2048,2048);rig.key.shadow.radius=3;s.environmentIntensity=.42;
