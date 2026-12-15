@@ -31,7 +31,7 @@ Generated and copied text often carries characters nobody sees. They make the te
 | `bold-lead` | LOOK | Every bullet starting with a bold label and a colon. That is a slide, not a text |
 | `markdown` | FIX | Asterisks, hashes or bullets in a text for LinkedIn, Instagram, an email or plain text. They show as characters there |
 | `unicode-bold` | FIX | 𝗕𝗼𝗹𝗱 or 𝘪𝘵𝘢𝘭𝘪𝘤 letters made from maths symbols. Screen readers spell them out and search cannot find them |
-| `title-case` | FIX (Dutch) / LOOK | Headings With Every Word Capitalised. Dutch never does this; in English use sentence case unless the house style says otherwise |
+| `title-case` | FIX (Dutch) / LOOK | Headings With Every Word Capitalised. Dutch never does this; in English use sentence case unless the house style says otherwise. Not checked in German, where every noun has a capital |
 | `hashtag-pile` | LOOK | More than five hashtags, or hashtags inside sentences. Three that people actually follow, at the end |
 
 ## Words and phrases
@@ -48,21 +48,27 @@ Use these only when they are the plain, exact word, which is rare. `check.mjs` k
 
 **Dutch, `calque`** (FIX): English sentences in Dutch words. aan het eind van de dag (uiteindelijk), dat maakt sense / dat maakt zin (dat klopt, dat is logisch), voel je vrij om (je mag gerust), in termen van (wat betreft), neem een kijkje (kijk), dit is waar X binnenkomt (hier helpt X), heb een geweldige dag, ik kijk ernaar uit om (ik verheug me erop), het is aan jou, laat me je vertellen, op het einde van de dag, excited, impact maken (effect hebben, verschil maken), een verschil maken (verschil maken).
 
+**German, `buzzword`** (LOOK): nahtlos, maßgeschneidert, ganzheitlich, innovativ, zukunftsweisend, wegweisend, bahnbrechend, revolutionär, transformativ, Synergie, essenziell, unverzichtbar, einzigartig, Leidenschaft, leidenschaftlich, optimal, State of the Art, Mehrwert, Game Changer, Next Level, facettenreich, pulsierend, vielfältig, Herzstück, eintauchen, die spannende Reise.
+
+**German, `stock-phrase`** (FIX): in der heutigen schnelllebigen Welt, in der sich ständig wandelnden Welt, in einer Welt, in der, es ist wichtig zu beachten, es ist erwähnenswert, spielt eine entscheidende Rolle, ein Zeugnis für, tauchen Sie ein in, lassen Sie uns eintauchen, auf das nächste Level, egal ob … oder, entdecken Sie die Kraft, entfesseln, Ihr Partner für, Qualität steht bei uns an erster Stelle, zusammenfassend, abschließend lässt sich sagen, alles in allem, kurz gesagt, aber das ist noch nicht alles, hier ist der Grund, bereit, … ?, der Schlüssel zum Erfolg, ich freue mich, euch mitteilen zu dürfen, ich bin stolz, … zu verkünden, mit Herz und Seele.
+
+**German, `calque`** (FIX): English sentences in German words. Sinn machen (Sinn ergeben, stimmen), am Ende des Tages (letztlich), in 2026 (2026, im Jahr 2026), einen Unterschied machen (etwas bewirken), fühl dich frei (du kannst gern), das ist, wo (hier), hab einen schönen Tag, ich erinnere das (ich erinnere mich daran), Impact (Wirkung), excited.
+
 ## Sentences and structure
 
 | id | | Instead |
 |---|---|---|
-| `not-but` | LOOK | "It's not X, it's Y", "Geen X, maar Y", "Niet alleen X, maar ook Y", more than once. Say what it is |
+| `not-but` | LOOK | "It's not X, it's Y", "Geen X, maar Y", "Niet alleen X, maar ook Y", "Nicht nur X, sondern auch Y", more than once. Say what it is |
 | `triad` | LOOK | Lists of three by reflex: "fast, simple and reliable". Two strong ones, or one with proof |
-| `opener` | FIX | "In today's…", "Imagine…", "Have you ever wondered…", "Stel je voor…", "Heb je je ooit afgevraagd…", "We leven in een tijd waarin…". Start with the fact, the scene or the point |
-| `closer` | LOOK | "In conclusion", "Thoughts?", "Agree?", "What do you think?", "Wat vind jij?", "Herkenbaar?". End on the last thing worth saying |
+| `opener` | FIX | "In today's…", "Imagine…", "Have you ever wondered…", "Stel je voor…", "Heb je je ooit afgevraagd…", "We leven in een tijd waarin…", "Stellen Sie sich vor…", "Hast du dich jemals gefragt…", "Wussten Sie, dass…". Start with the fact, the scene or the point |
+| `closer` | LOOK | "In conclusion", "Thoughts?", "Agree?", "What do you think?", "Wat vind jij?", "Herkenbaar?", "Fazit:", "Was denkt ihr?". End on the last thing worth saying |
 | `even-rhythm` | LOOK | Every sentence about the same length. Vary on purpose |
 | `one-liners` | LOOK | Nearly every paragraph a single sentence on its own line. Some, yes; all of them reads like a template |
-| `hedge` | LOOK | "may potentially", "could possibly", "kan mogelijk", "wellicht eventueel". Say it or don't |
-| `intensifier` | LOOK | truly, really, incredibly, absolutely, echt, ontzettend, enorm, super, heel erg, more than one per hundred words |
-| `long-sentence` | LOOK | Over 30 words (25 in Dutch for a broad audience). Split it, unless the length is the point |
-| `passive` | LOOK | "Er wordt…", "is being…", many times. Say who does it |
-| `nominal` | LOOK | Dutch: "het uitvoeren van", "zorg dragen voor", "overgaan tot", "in overweging nemen". Use the verb |
+| `hedge` | LOOK | "may potentially", "could possibly", "kan mogelijk", "wellicht eventueel", "könnte möglicherweise", "eventuell vielleicht". Say it or don't |
+| `intensifier` | LOOK | truly, really, incredibly, absolutely, echt, ontzettend, enorm, super, wirklich, unglaublich, extrem, total, more than one per hundred words |
+| `long-sentence` | LOOK | Over 30 words (25 in Dutch, 28 in German, for a broad audience). Split it, unless the length is the point |
+| `passive` | LOOK | "Er wordt…", "is being…", "Es wird…", "wird … durchgeführt", many times. Say who does it |
+| `nominal` | LOOK | Dutch: "het uitvoeren van", "zorg dragen voor", "overgaan tot". German: "zur Durchführung bringen", "Berücksichtigung finden", "eine Prüfung vornehmen", "in Erwägung ziehen". Use the verb |
 
 ## Also, by ear
 

@@ -47,7 +47,7 @@ Get updates with `/plugin marketplace update handcraft`.
 | Skill | Install | Command | What it does |
 | :-- | :-- | :-- | :-- |
 | [**design**](#design) | `handcraft-design@handcraft` | `/handcraft-design` | Designs and builds pages, dashboards and app screens that look made by a studio. |
-| [**writing**](#writing) | `handcraft-writing@handcraft` | `/handcraft-writing` | Writes texts that sound like a person wrote them, in Dutch or English, from a LinkedIn post to a report. |
+| [**writing**](#writing) | `handcraft-writing@handcraft` | `/handcraft-writing` | Writes texts that sound like a person wrote them, in Dutch, English or German, from a LinkedIn post to a report. |
 | [**brand**](#brand) | `handcraft-brand@handcraft` | `/handcraft-brand` | Makes a brand from the one true thing about a business: name, logo files, colours, type, voice and a brand book. |
 | [**email**](#email) | `handcraft-email@handcraft` | `/handcraft-email` | Designs and builds HTML emails that hold up in Outlook, Gmail and Apple Mail, in light and dark. |
 
@@ -192,13 +192,14 @@ The photos are free of rights (CC0) and listed with their makers in [PHOTOS.md](
 
 ## writing
 
-Texts for anything that gets read, in Dutch or English: LinkedIn and Instagram posts, website pages, product texts, flyers and brochures, newsletters, emails, reports, press releases, bios and job ads. Written from the facts you give, in your voice, and checked for the habits that give generated text away.
+Texts for anything that gets read, in Dutch, English or German: LinkedIn and Instagram posts, website pages, product texts, flyers and brochures, newsletters, emails, reports, press releases, bios and job ads. Written from the facts you give, in your voice, and checked for the habits that give generated text away.
 
 ```
 /handcraft-writing a LinkedIn post about our new bread oven, here are my notes: …
 /handcraft-writing the about page for a two-person law firm in Utrecht, formal, u
 /handcraft-writing review this caption, does it sound like ChatGPT?
 /handcraft-writing voice anna, here are five posts I wrote myself
+/handcraft-writing ein Instagram-Post für unser Café in Köln, per du
 /handcraft-writing clean draft.txt
 ```
 
@@ -209,10 +210,10 @@ Texts for anything that gets read, in Dutch or English: LinkedIn and Instagram p
 
 ### What you get
 
-- **The tells, in two languages.** Over a hundred words, phrases and habits of generated text in English and Dutch, from "delve" and "naadloos" to "aan het eind van de dag", the em dash habit, "not X but Y", lists of three and the question that answers itself. Each comes with what to do instead.
+- **The tells, in three languages.** Some two hundred words, phrases and habits of generated text in English, Dutch and German, from "delve", "naadloos" and "nahtlos" to "aan het eind van de dag" and "Sinn machen", the em dash habit, "not X but Y", lists of three and the question that answers itself. Each comes with what to do instead.
 - **Every form.** What LinkedIn cuts after three lines, what a flyer can say in four seconds, how a report starts with its conclusion, what a press release may never invent.
 - **Your voice, kept.** Give it texts you wrote yourself, or answer six questions, and it writes a voice card that every later text follows. Cards live in `~/.handcraft/voices/`.
-- **Dutch that reads as Dutch.** Compounds as one word, sentence case, je or u kept, numbers and dates the Dutch way, no English underneath.
+- **Dutch that reads as Dutch, German as German.** Compounds as one word, je or u and du or Sie kept, quotes, numbers and dates the local way, no English underneath.
 - **A check and a clean.** `check.mjs` reports the tells, the rhythm, leftovers such as "I hope this helps" and `[Name]`, and what a platform will show wrongly. `clean.mjs` removes what nobody sees: zero-width characters, odd spaces, look-alike letters from other alphabets and maths "bold". It leaves emoji whole.
 - **Invents nothing.** Missing facts are marked `[CHECK: …]` and listed, never filled with a plausible number or a made-up quote.
 
@@ -302,6 +303,7 @@ handcraft
 
 ## Changelog
 
+- **writing 0.2.0.** German, next to Dutch and English: the tells, the conventions, du or Sie.
 - **writing 0.1.0, brand 0.1.0, email 0.1.0.** Three new skills. design 0.8.2 reads the `brand/` folder that brand makes.
 - **design 0.8.1.** The command is now just `/handcraft-design`.
 - **design 0.8.0.** Now its own plugin, `handcraft-design`, so every skill's command starts with `/handcraft`. 13 designs removed, 16 reworked to look less generated.

@@ -1,6 +1,6 @@
 # Language
 
-Write in the language as someone who grew up with it. Generated text is often English underneath with other words on top. This file lists what gives that away, and the conventions to settle once per text.
+Write in the language as someone who grew up with it: Dutch, English or German. Generated text is often English underneath with other words on top. This file lists what gives that away, and the conventions to settle once per text.
 
 ## Dutch
 
@@ -31,6 +31,34 @@ Write in the language as someone who grew up with it. Generated text is often En
 - No calques: see `calque` in `tells.md`. Read each sentence and ask whether a Dutch speaker would say it at a kitchen table.
 
 **Flemish or Dutch?** Ask when the reader is in Belgium. Differences in words (gsm/mobiel, aanbod/aanbieding, bellen/telefoneren, voorbehouden/gereserveerd) and in register: Flemish business text is often a step more formal.
+
+## German
+
+**Settle first**
+- **du or Sie.** Decide from the reader and the brand, and keep it. Du for most consumer brands, young readers, sport and food; Sie for legal, medical, finance, B2B and older readers. Sie, Ihr and Ihnen take a capital; du and dein do not, except optionally in letters.
+- **Germany, Austria or Switzerland.** Switzerland writes ss, never ß, and uses «…» quotes. Austria has its own words (Jänner, Paradeiser, Matura). Ask when the reader is outside Germany.
+- **Gendering.** Choose one way with the user and keep it: pairs (Kundinnen und Kunden), neutral words (Teilnehmende, Team), or a sign (Kund:innen, Kund*innen). Some clients and public bodies forbid the signs; neutral words work everywhere.
+- **For a broad audience** sentences of about 15 words, and keep the verb bracket short: not "Wir werden Ihnen die Unterlagen, die Sie bei unserem Termin im März angefordert haben, morgen zuschicken" but two sentences.
+
+**Spelling and form**
+- **Every noun takes a capital**, also in headings, which are otherwise in sentence case: "Unsere Öffnungszeiten im Sommer".
+- **Compounds are one word**: Kundenservice, Lieferzeit, Kontaktformular. "Kunden Service" with a space is the classic error. With English or abbreviated parts, hyphens: E-Mail-Adresse, Online-Shop (or Onlineshop), PDF-Datei, 24-Stunden-Service.
+- Quotation marks „…" in Germany and Austria, «…» in Switzerland. The dash is a spaced en dash ( – ).
+- English loan words where they are the normal word (Team, Newsletter, Meeting, Feedback), German where one is common (Rabatt, Termin, Angebot, Veranstaltung). No "committen", "pitchen" or "leveragen" for a general audience.
+- A comma before "dass", "weil", "wenn", "ob" and relative clauses, always.
+
+**Numbers, dates and money**
+- 1.000 for thousands, 3,5 for decimals, 3,5 % with a space.
+- 12,50 € in Germany (the sign after the amount, with a space); € 12,50 is common in Austria. Round: 15 €.
+- 15. Dezember 2026, Dienstag, 15. Dezember, or 15.12.2026.
+- 14:30 Uhr, 9 bis 17 Uhr.
+- Numbers one to twelve in words in running text.
+
+**Sentences**
+- **Verbs over nouns**: "wir prüfen" not "wir nehmen eine Prüfung vor"; watch for zur Durchführung bringen, Berücksichtigung finden, in Erwägung ziehen, Sorge tragen für.
+- **Active**: "wir schicken Ihnen die Rechnung", not "die Rechnung wird Ihnen zugeschickt". "Es wird…" once per text at most.
+- No calques: see `calque` in `tells.md`. "Sinn machen", "am Ende des Tages" and "in 2026" are English underneath.
+- **The law on a website**: a business site in Germany and Austria needs an Impressum and a privacy page. Say so when you write a site, but do not write the legal text itself unless the user gives the facts.
 
 ## English
 

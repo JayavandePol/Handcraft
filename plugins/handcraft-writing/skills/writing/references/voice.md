@@ -42,7 +42,7 @@ Then write a short sample paragraph in the voice and ask: "Does this sound like 
 
 **Who speaks**: <person or company, I or we>
 **To whom**: <reader, in one line>
-**Address**: <je / u / you>, <British or American>
+**Address**: <je / u / du / Sie / you>, <British or American; Germany, Austria or Switzerland>
 
 **Sounds like**: <three traits, each with what it means in practice>
 - Dry: states facts, lets the reader draw the conclusion. "We open at seven. The bread is out by half past."

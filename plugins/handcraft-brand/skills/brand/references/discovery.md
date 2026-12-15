@@ -51,7 +51,7 @@ Write the voice card from the personality, in the format handcraft-writing uses 
 
 **Who speaks**: <person or company, I or we>
 **To whom**: <reader, in one line>
-**Address**: <je / u / you>, <British or American>
+**Address**: <je / u / du / Sie / you>, <British or American>
 
 **Sounds like**: <the three traits, each with a short example sentence>
 **Sentences**: <length, rhythm>

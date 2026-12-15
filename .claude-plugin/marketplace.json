@@ -17,7 +17,7 @@
     {
       "name": "handcraft-writing",
       "source": "./plugins/handcraft-writing",
-      "description": "Write texts that sound like a person wrote them, in Dutch or English: LinkedIn and Instagram posts, websites, product texts, flyers, newsletters, emails, reports, press releases, bios and more. Finds AI tells and strips hidden characters. Run it with /handcraft-writing.",
+      "description": "Write texts that sound like a person wrote them, in Dutch, English or German: LinkedIn and Instagram posts, websites, product texts, flyers, newsletters, emails, reports, press releases, bios and more. Finds AI tells and strips hidden characters. Run it with /handcraft-writing.",
       "category": "writing"
     },
     {

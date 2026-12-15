@@ -48,6 +48,7 @@ Real questions in the customer's words, the answer in the first sentence, detail
 
 ### Meta and small text
 - Title tag up to 60 characters, meta description up to 155, both specific.
+- A business site in Germany or Austria needs an Impressum and a privacy page; in the Netherlands the KvK number and address belong in the footer. Ask for the facts; never make them up.
 - Buttons say what happens: "Book a table", "Download the price list", not "Submit" or "Learn more".
 - Error messages: what went wrong and what to do, in plain words.
 - Empty states: what goes here and how to add the first one.
