@@ -1,0 +1,50 @@
+/* base.css: what every page needs and no visitor should notice. The page sets --paper, --ink, --body, --display and --edge. */
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; overflow-x: clip; scroll-padding-top: 5rem; }
+  body { margin: 0; overflow-x: clip; background: var(--paper); color: var(--ink); font: 400 1.0625rem/1.5 var(--body); -webkit-font-smoothing: antialiased; }
+  h1, h2, h3, p, ul, ol, dl, dd, figure, fieldset, legend { margin: 0; padding: 0; border: 0; }
+  ul, ol { list-style: none; }
+  h1, h2, h3 { font-family: var(--display); font-weight: var(--display-weight, 400); line-height: .98; letter-spacing: var(--tracking, -.03em); text-wrap: balance; overflow-wrap: break-word; }
+  p { text-wrap: pretty; max-width: 58ch; }
+  img, svg, canvas, video { display: block; max-width: 100%; height: auto; }
+  a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 1px; }
+  button, input, select, textarea { font: inherit; color: inherit; letter-spacing: inherit; }
+  button { cursor: pointer; background: none; border: 0; padding: 0; text-align: inherit; }
+  input, select, textarea { font-size: max(1rem, 16px); }
+  table { border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  :focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+  [hidden] { display: none !important; }
+}
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+html:not(.js) .needs-js { display: none !important; } /* on controls that do nothing without the script */
+.skip { position: fixed; left: 12px; top: 12px; z-index: 100; padding: 12px 18px; background: var(--ink); color: var(--paper); transform: translateY(-200%); }
+.skip:focus { transform: none; }
+
+/*
+ * The top of the page: <header class="top"> <a class="top__name">, <button class="top__menu" hidden>, <nav>.
+ * On a phone the nav becomes a full screen with the same links, large. Without script it stays a row that wraps.
+ */
+.top { position: fixed; inset: 0 0 auto; z-index: 50; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 2rem; padding: .75rem var(--edge); }
+.top nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.75rem; }
+.top nav a, .top__name { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
+.top nav a:hover { text-decoration: underline; }
+.top__menu { min-height: 44px; padding: 0 .25rem; z-index: 2; }
+@media (max-width: 759px) {
+  .js .top__name { position: relative; z-index: 2; }
+  .js .top nav { position: fixed; inset: 0; z-index: 1; height: 100dvh; flex-direction: column; flex-wrap: nowrap; align-items: flex-start; justify-content: flex-end; gap: .15rem; padding: 6rem var(--edge) 2.5rem; overflow-y: auto; background: var(--menu-paper, var(--paper)); color: var(--menu-ink, var(--ink)); visibility: hidden; clip-path: inset(0 0 100% 0); transition: clip-path .5s cubic-bezier(.7, 0, .2, 1), visibility 0s .5s; }
+  .js .top nav a { flex: none; font: var(--display-weight, 400) clamp(2.25rem, 12vw, 3.5rem)/1.12 var(--display); letter-spacing: var(--tracking, -.03em); }
+  .js .top.is-open nav { visibility: visible; clip-path: inset(0); transition-delay: 0s; }
+  .js .top.is-open :is(.top__name, .top__menu) { color: var(--menu-ink, var(--ink)); }
+}
+
+/* A scene that stays while you scroll through it: .hold is the distance, .hold__view the screen. hold() in scene.js writes --p. */
+.hold { --p: 0; position: relative; }
+.hold__view { position: relative; min-height: 100svh; overflow: clip; }
+@media (prefers-reduced-motion: no-preference) {
+  .js .hold { height: var(--length, 400vh); }
+  .js .hold__view { position: sticky; top: 0; height: 100svh; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+}
