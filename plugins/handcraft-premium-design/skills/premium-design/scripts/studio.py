@@ -205,8 +205,9 @@ def camera(at, to, lens=50, fstop=0, focus=None, ortho=0, shift=(0, 0)):
     return ob
 
 
-def shoot(path, quality=84, linear=None):
-    """Renders to webp. linear=<peak> writes raw light (square root, 1.0 = peak) for a page that mixes lights itself."""
+def shoot(path, quality=84, linear=None, grade=None):
+    """Renders to webp. linear=<peak> writes raw light (square root, 1.0 = peak) for a page that mixes lights itself.
+    grade=(r, g, b) is a gamma per colour afterwards: above 1 is more of it, below 1 is less."""
     from PIL import Image
     import numpy as np
     t = time.time(); r = sc.render
@@ -222,5 +223,6 @@ def shoot(path, quality=84, linear=None):
         a += (np.random.default_rng(1).random(a.shape) - .5) / 255      # hides the steps in dark walls
         im = Image.fromarray((np.clip(a, 0, 1) * 255 + .5).astype('uint8'))
     else: im = Image.open(r.filepath)
+    if grade: im = Image.merge(im.mode, [c.point([round(255 * (v / 255) ** (1 / g)) for v in range(256)]) for c, g in zip(im.split(), (*grade, 1))])
     im.save(path, quality=quality, method=6); os.remove(r.filepath)
     print(f'{os.path.basename(path)}  {im.size[0]}x{im.size[1]}  {os.path.getsize(path) // 1024} kB  {time.time() - t:.0f}s', flush=True)
