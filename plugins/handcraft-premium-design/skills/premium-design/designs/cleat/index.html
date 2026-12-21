@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cleat, the berth plan for marinas</title>
+<meta name="description" content="Berths, arrivals and bills for marinas on one plan of your own harbour. Try it here: drag a boat to a free berth.">
+<meta name="theme-color" content="#1e6062">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&display=swap">
+<link rel="stylesheet" href="../../kit/base.css">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script>
+<script type="module" src="page.js" onerror="document.documentElement.classList.remove('js')"></script>
+</head>
+<body>
+<a class="skip" href="#what">Skip the harbour</a>
+<header class="top on-sea">
+  <a class="top__name" href="#plan">Cleat</a>
+  <button class="top__menu" type="button" aria-expanded="false" hidden>Menu</button>
+  <nav aria-label="Main">
+    <a href="#what">What it does</a>
+    <a href="#price">Price</a>
+    <a href="#questions">Questions</a>
+    <a class="top__call" href="#call">Show us your harbour</a>
+  </nav>
+</header>
+
+<main>
+  <section class="plan" id="plan" aria-label="A harbour plan you can use">
+    <div class="sea" data-map>
+      <img class="sea__water" src="img/harbour.webp" width="2400" height="1500" alt="A scale model of a marina from above: a stone quay with trees and red roofs, and two wooden piers with berths on both sides." fetchpriority="high">
+    </div>
+    <div class="plan__text">
+      <h1>A berth for every boat, before lunch</h1>
+      <p>Cleat is the berth plan for marinas. <span class="needs-js">This one works: drag a boat that is waiting to a free berth.</span></p>
+    </div>
+    <div class="desk needs-js">
+      <p class="desk__say" data-say aria-live="polite">Four boats are waiting. Pick one up.</p>
+      <dl class="desk__sum"><div><dt>Free <span>tonight</span></dt><dd data-free>13</dd></div><div><dt>Visitors <span>tonight</span></dt><dd data-fee>€ 0</dd></div></dl>
+      <div class="desk__do"><button class="go" type="button" data-auto>Let Cleat do it</button><button class="plain" type="button" data-reset>Start again</button></div>
+    </div>
+  </section>
+
+  <section class="what" id="what">
+    <h2>Cleat keeps the plan, the arrivals and the bills of marinas with 40 to 600 berths. <span>The harbour master keeps the binoculars.</span></h2>
+  </section>
+
+  <section class="hold tour" aria-label="What Cleat checks">
+    <div class="hold__view">
+      <div class="tour__window"><div class="sea" data-tour><img class="sea__water" src="img/harbour.webp" width="2400" height="1500" alt="" loading="lazy"></div></div>
+      <div class="tour__lines">
+        <article class="stop"><h3>An empty berth is only empty until its owner is back</h3><p>Berth holders tell Cleat when they leave and return, from their phone. You let the berth in between, and nobody comes home to a stranger.</p></article>
+        <article class="stop"><h3>It measures before you do</h3><p>Length, beam and depth of every berth are in the plan. A boat that does not fit cannot be dropped there, also not at eleven at night in the rain.</p></article>
+        <article class="stop"><h3>The bill sails along</h3><p>Move the boat and the bill moves with it: metres times nights, power and tourist tax. The skipper pays with a link and gets the gate code.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="price" id="price" aria-labelledby="price-h">
+    <h2 id="price-h">One price, for the number of berths you have</h2>
+    <div class="price__sum">
+      <p class="price__big"><output for="berths" data-price>€ 221</output> <span>a month</span></p>
+      <label for="berths"><strong data-berths>120 berths</strong><span class="sr-only">Number of berths</span></label>
+      <input class="needs-js" id="berths" type="range" min="40" max="600" step="5" value="120">
+      <p>We draw your harbour from the air, move your current list across and come by for the first weekend. That is in the price, and so is every update. You can stop each month.</p>
+    </div>
+  </section>
+
+  <section class="ask" id="questions" aria-labelledby="ask-h">
+    <h2 id="ask-h">What harbour masters ask us</h2>
+    <div>
+      <details name="q"><summary>Does it work when the internet is out?</summary><p>Yes. The plan is on your tablet and keeps working. Once there is a connection again, it sends what you changed.</p></details>
+      <details name="q"><summary>Our plan is a drawing from 1987. Is that enough?</summary><p>It is where we start. We fly over once with a drone and measure the berths from the pictures. You check the numbers.</p></details>
+      <details name="q"><summary>Do berth holders need an app?</summary><p>No. They get a text message with a link, and answer with a date.</p></details>
+      <details name="q"><summary>What happens to our data if we stop?</summary><p>You download everything as a spreadsheet, and we delete our copy after thirty days.</p></details>
+    </div>
+  </section>
+
+  <section class="call" id="call" aria-labelledby="call-h">
+    <div class="call__text"><h2 id="call-h">Show us your harbour</h2><p>Half an hour on the phone, with your own harbour on the screen. We look up the aerial photo beforehand. Rather write? <a href="mailto:hello@cleat.example">hello@cleat.example</a></p></div>
+    <form class="form needs-js" novalidate>
+      <label>Name of the harbour <input name="harbour" autocomplete="organization" required></label>
+      <label>Your email <input name="email" type="email" autocomplete="email" required></label>
+      <fieldset><legend>When do you have a quiet half hour?</legend>
+        <label><input type="radio" name="when" value="early" checked> Before nine</label>
+        <label><input type="radio" name="when" value="noon"> Over lunch</label>
+        <label><input type="radio" name="when" value="late"> After five</label>
+      </fieldset>
+      <button class="go" type="submit">Ask for a call</button>
+      <p class="form__say" role="status"></p>
+    </form>
+  </section>
+</main>
+<footer class="foot"><p>Cleat</p><p><a href="mailto:hello@cleat.example">hello@cleat.example</a></p><p>Cleat does not exist. The harbour is a rendered scale model, made for this design.</p></footer>
+</body>
+</html>

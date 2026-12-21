@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glou, cold tea with fruit and bubbles</title>
+<meta name="description" content="Four cans of cold-brewed tea with real fruit and bubbles. Walk past them and fill a box of twelve.">
+<meta name="theme-color" content="#ffc4cb">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&display=swap">
+<link rel="stylesheet" href="../../kit/base.css">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script>
+<script type="module" src="page.js" onerror="document.documentElement.classList.remove('js')"></script>
+</head>
+<body>
+<a class="skip" href="#box">Skip to the box</a>
+<header class="top">
+  <a class="top__name" href="#start">glou</a>
+  <button class="top__menu" type="button" aria-expanded="false" hidden>Menu</button>
+  <nav aria-label="Main">
+    <a href="#rooms" data-room="0">The four</a>
+    <a href="#inside">What is in it</a>
+    <a href="#shops">For shops</a>
+    <a href="#box">Your box <span class="count" data-count>0 of 12</span></a>
+  </nav>
+</header>
+
+<main>
+  <section class="hold walk" id="start" aria-label="The four flavours">
+    <div class="hold__view">
+      <div class="open">
+        <h1>Tea that goes <span>glou&nbsp;glou</span></h1>
+        <p>Brewed cold for fourteen hours, pressed fruit in, bubbles last. Twelve to a box.</p>
+      </div>
+      <div class="set" id="rooms">
+        <article class="room" data-flavour="orange">
+          <img src="img/orange.webp" width="1920" height="1200" alt="A can of blood orange Glou in an orange room with an arch, two whole oranges and one cut open." fetchpriority="high">
+          <div class="room__text"><h2>blood orange</h2><div><p>Assam, strong enough to stand up to the peel.</p><button class="add needs-js" type="button" data-add="orange">Put one in the box</button></div></div>
+        </article>
+        <article class="room" data-flavour="cherry">
+          <img src="img/cherry.webp" width="1920" height="1200" alt="A can of sour cherry Glou on a round step in a red room, beside two cherries almost as tall as the can.">
+          <div class="room__text"><h2>sour cherry</h2><div><p>Hibiscus instead of tea leaves, so you can have it at ten at night.</p><button class="add needs-js" type="button" data-add="cherry">Put one in the box</button></div></div>
+        </article>
+        <article class="room" data-flavour="lemon">
+          <img src="img/lemon.webp" width="1920" height="1200" alt="A can of lemon Glou in a yellow room with a small staircase, three lemons and a second can on its side.">
+          <div class="room__text"><h2>lemon</h2><div><p>Green sencha and the whole lemon. The sourest of the four.</p><button class="add needs-js" type="button" data-add="lemon">Put one in the box</button></div></div>
+        </article>
+        <article class="room" data-flavour="plum">
+          <img src="img/plum.webp" width="1920" height="1200" alt="A can of damson plum Glou in a purple room with three arches and four dark plums.">
+          <div class="room__text"><h2>damson plum</h2><div><p>Oolong and small dark plums. Nearly a wine, without the wine.</p><button class="add needs-js" type="button" data-add="plum">Put one in the box</button></div></div>
+        </article>
+      </div>
+      <nav class="stops" aria-label="Flavours"><button type="button" data-room="0">blood orange</button><button type="button" data-room="1">sour cherry</button><button type="button" data-room="2">lemon</button><button type="button" data-room="3">damson plum</button></nav>
+    </div>
+  </section>
+
+  <section class="box" id="box" aria-labelledby="box-h">
+    <div class="box__head">
+      <h2 id="box-h">Pick twelve for your box</h2>
+      <p data-say aria-live="polite">Twelve cans, any mix, € 27.60. Tell us which: <a href="mailto:box@glou.example">box@glou.example</a></p>
+    </div>
+    <ol class="crate needs-js" aria-label="The box"></ol>
+    <div class="box__foot needs-js">
+      <div class="mix">
+        <fieldset data-mix="orange"><legend>blood orange</legend><button type="button" data-less="orange" aria-label="One blood orange less">−</button><output>0</output><button type="button" data-add="orange" aria-label="One blood orange more">+</button></fieldset>
+        <fieldset data-mix="cherry"><legend>sour cherry</legend><button type="button" data-less="cherry" aria-label="One sour cherry less">−</button><output>0</output><button type="button" data-add="cherry" aria-label="One sour cherry more">+</button></fieldset>
+        <fieldset data-mix="lemon"><legend>lemon</legend><button type="button" data-less="lemon" aria-label="One lemon less">−</button><output>0</output><button type="button" data-add="lemon" aria-label="One lemon more">+</button></fieldset>
+        <fieldset data-mix="plum"><legend>damson plum</legend><button type="button" data-less="plum" aria-label="One damson plum less">−</button><output>0</output><button type="button" data-add="plum" aria-label="One damson plum more">+</button></fieldset>
+      </div>
+      <div class="box__buy">
+        <button class="ghost" type="button" data-fill>Fill it evenly</button>
+        <button class="buy" type="button" data-buy>12 cans, € 27.60</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="inside" id="inside" aria-labelledby="inside-h">
+    <h2 id="inside-h">Only tea, fruit, water and bubbles go in</h2>
+    <div class="band" data-flavour="orange"><canvas class="band__can" width="210" height="525" aria-hidden="true"></canvas><h3>blood orange</h3><dl><div><dt>Fruit</dt><dd>18%</dd></div><div><dt>Sugar, from the fruit</dt><dd>3.1 g</dd></div><div><dt>Caffeine</dt><dd>32 mg</dd></div></dl></div>
+    <div class="band" data-flavour="cherry"><canvas class="band__can" width="210" height="525" aria-hidden="true"></canvas><h3>sour cherry</h3><dl><div><dt>Fruit</dt><dd>21%</dd></div><div><dt>Sugar, from the fruit</dt><dd>3.6 g</dd></div><div><dt>Caffeine</dt><dd>none</dd></div></dl></div>
+    <div class="band" data-flavour="lemon"><canvas class="band__can" width="210" height="525" aria-hidden="true"></canvas><h3>lemon</h3><dl><div><dt>Fruit</dt><dd>12%</dd></div><div><dt>Sugar, from the fruit</dt><dd>1.2 g</dd></div><div><dt>Caffeine</dt><dd>21 mg</dd></div></dl></div>
+    <div class="band" data-flavour="plum"><canvas class="band__can" width="210" height="525" aria-hidden="true"></canvas><h3>damson plum</h3><dl><div><dt>Fruit</dt><dd>19%</dd></div><div><dt>Sugar, from the fruit</dt><dd>3.9 g</dd></div><div><dt>Caffeine</dt><dd>26 mg</dd></div></dl></div>
+    <p class="inside__note">Per 100 ml, except caffeine: that is per can of 250 ml.</p>
+  </section>
+</main>
+
+<footer class="end" id="shops">
+  <div class="end__text">
+    <h2>Got a fridge people walk past?</h2>
+    <p>We deliver to cafes and shops from four boxes. The first box is for tasting and costs nothing. <a href="mailto:fridge@glou.example">fridge@glou.example</a></p>
+  </div>
+  <p class="end__word" aria-hidden="true">glou glou</p>
+  <p class="end__small">Glou does not exist. The cans, the fruit and the rooms were rendered for this design.</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Morrow, lamps for the hours after work</title>
+<meta name="description" content="Three lamps in opal glass and steel. Scroll through one evening in one room, then switch them on yourself.">
+<meta name="theme-color" content="#1b1410">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@300..500&family=Funnel+Sans:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../kit/base.css">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script>
+<script type="module" src="page.js" onerror="document.documentElement.classList.remove('js')"></script>
+</head>
+<body>
+<a class="skip" href="#lamps">Skip to the lamps</a>
+<header class="top">
+  <a class="top__name" href="#evening">Morrow</a>
+  <button class="top__menu" type="button" aria-expanded="false" hidden>Menu</button>
+  <nav aria-label="Main">
+    <a href="#lamps">Lamps</a>
+    <a href="#sizes">Sizes and prices</a>
+    <a href="#showroom">Showroom</a>
+    <a href="mailto:hello@morrow.example">Write to us</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hold evening" id="evening" aria-label="An evening in one room">
+    <div class="hold__view">
+      <picture class="room__still">
+        <source media="(max-aspect-ratio: 1/1)" srcset="img/still-t.webp">
+        <img src="img/still-w.webp" width="1800" height="1012" alt="A plastered room in low afternoon sun: a globe lamp on a brass pole, a white glass mushroom lamp on a long walnut sideboard, and a wide red shade hanging low over a red wool chair." fetchpriority="high">
+      </picture>
+      <canvas class="room" aria-hidden="true"></canvas>
+
+      <div class="lines">
+        <div class="line is-on">
+          <h1>Lamps for the hours after work</h1>
+        </div>
+        <div class="line">
+          <h2>Moon goes on first</h2>
+          <p>One globe of opal glass, as high as your shoulder. It lights the wall and lets the room follow.</p>
+        </div>
+        <div class="line">
+          <h2>Then Cap, by the book</h2>
+          <p>Low and warm. The glass stem glows too, so the table gets light without a bright spot.</p>
+        </div>
+        <div class="line">
+          <h2>Brim stays with the chair</h2>
+          <p>Its steel shade sends everything down to your lap and leaves the ceiling dark.</p>
+        </div>
+        <div class="line needs-js">
+          <h2>Now you</h2>
+          <p>Tap a lamp in the room, or set each one below. The light in this picture is really added up, lamp by lamp.</p>
+        </div>
+      </div>
+
+      <div class="desk">
+        <div class="clock">
+          <output class="clock__time" for="hour">16:00</output>
+          <label class="sr-only" for="hour">Time of day</label>
+          <input id="hour" type="range" min="16" max="23.5" step="0.05" value="16" aria-valuetext="16:00">
+        </div>
+        <fieldset class="dim">
+          <legend class="sr-only">Set the lamps</legend>
+          <label>Moon <input type="range" data-dim="moon" min="0" max="100" value="0"></label>
+          <label>Cap <input type="range" data-dim="cap" min="0" max="100" value="0"></label>
+          <label>Brim <input type="range" data-dim="brim" min="0" max="100" value="0"></label>
+        </fieldset>
+      </div>
+      <div class="taps"></div>
+    </div>
+  </section>
+
+  <section class="lamps" id="lamps" aria-labelledby="lamps-h">
+    <h2 class="sr-only" id="lamps-h">The three lamps</h2>
+    <article class="lamp">
+      <div class="lamp__pic"><img src="img/moon-off.webp" width="1000" height="1250" alt="Moon switched off: a white glass globe on a thin brass pole, in daylight." loading="lazy"><img class="lamp__on" src="img/moon-on.webp" width="1000" height="1250" alt="" loading="lazy"></div>
+      <button class="lamp__switch needs-js" type="button" aria-pressed="true"><span class="sr-only">Moon: </span><span data-say>Switch off</span></button>
+      <div class="lamp__text"><h3>Moon</h3><p>The floor lamp. Turn the pole to dim it, from the whole wall to a night light.</p><p class="lamp__price">€ 685</p></div>
+    </article>
+    <article class="lamp">
+      <div class="lamp__pic"><img src="img/cap-off.webp" width="1000" height="1250" alt="Cap switched off: a white glass mushroom lamp on a walnut sideboard, half in the sun." loading="lazy"><img class="lamp__on" src="img/cap-on.webp" width="1000" height="1250" alt="" loading="lazy"></div>
+      <button class="lamp__switch needs-js" type="button" aria-pressed="true"><span class="sr-only">Cap: </span><span data-say>Switch off</span></button>
+      <div class="lamp__text"><h3>Cap</h3><p>The table lamp. Foot and shade are blown separately, so each can be replaced.</p><p class="lamp__price">€ 390</p></div>
+    </article>
+    <article class="lamp">
+      <div class="lamp__pic"><img src="img/brim-off.webp" width="1000" height="1250" alt="Brim switched off: a wide, shallow red steel shade hanging over a chair with red wool rolls." loading="lazy"><img class="lamp__on" src="img/brim-on.webp" width="1000" height="1250" alt="" loading="lazy"></div>
+      <button class="lamp__switch needs-js" type="button" aria-pressed="true"><span class="sr-only">Brim: </span><span data-say>Switch off</span></button>
+      <div class="lamp__text"><h3>Brim</h3><p>The hanging lamp. Four metres of cord, and a knot that lets it hang where you sit.</p><p class="lamp__price">€ 445</p></div>
+    </article>
+  </section>
+
+  <section class="sizes" id="sizes" aria-labelledby="sizes-h">
+    <h2 id="sizes-h">Measure first, because most people hang a lamp too high</h2>
+    <div class="sizes__scroll" tabindex="0" role="region" aria-label="Table of sizes and prices">
+      <table>
+        <thead><tr><th scope="col">Lamp</th><th scope="col">Height</th><th scope="col">Width</th><th scope="col">Hang or place it</th><th scope="col">Bulb</th><th scope="col">Price</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Moon</th><td data-of="Height">184 cm</td><td data-of="Width">47 cm</td><td data-of="Hang or place it">40 cm from the wall</td><td data-of="Bulb">E27, 9 W</td><td data-of="Price">€ 685</td></tr>
+          <tr><th scope="row">Cap</th><td data-of="Height">43 cm</td><td data-of="Width">40 cm</td><td data-of="Hang or place it">Below eye level when you sit</td><td data-of="Bulb">E14, 4 W</td><td data-of="Price">€ 390</td></tr>
+          <tr><th scope="row">Brim</th><td data-of="Height">10 cm</td><td data-of="Width">81 cm</td><td data-of="Hang or place it">70 cm above the lap</td><td data-of="Bulb">E27, 7 W</td><td data-of="Price">€ 445</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="sizes__note">The bulbs are in the box: 2700 kelvin, and they dim without a hum. Delivery takes three weeks, because the glass is blown after you order.</p>
+  </section>
+
+  <section class="showroom" id="showroom" aria-labelledby="showroom-h">
+    <div class="showroom__text">
+      <h2 id="showroom-h">The showroom opens when the sun goes down</h2>
+      <p data-tonight>You cannot judge a lamp at noon. So we open at sunset and close at 22:00, from Wednesday to Saturday.</p>
+    </div>
+    <figure class="year needs-js">
+      <svg viewBox="0 0 1200 420" role="img" aria-label="Opening hours over the year: from about half past four in December, later and later towards summer, closed around midsummer, always until 22:00."></svg>
+      <figcaption>Our opening hours over the year. Around midsummer the sun sets after closing time and we stay shut. Come in winter.</figcaption>
+    </figure>
+    <p class="showroom__where">Schiehaven 14, Rotterdam<br><a href="mailto:hello@morrow.example?subject=An%20evening%20in%20the%20showroom">Tell us when you are coming</a></p>
+  </section>
+</main>
+
+<footer class="morning">
+  <picture><source media="(max-aspect-ratio: 1/1)" srcset="img/still-t.webp"><img src="img/still-w.webp" width="1800" height="1012" alt="" loading="lazy"></picture>
+  <p class="morning__word">Good morrow</p>
+  <div class="morning__foot">
+    <p><a href="mailto:hello@morrow.example">hello@morrow.example</a></p>
+    <p>Schiehaven 14, Rotterdam</p>
+    <p>Morrow does not exist. The room and the lamps were rendered for this design.</p>
+  </div>
+</footer>
+</body>
+</html>
