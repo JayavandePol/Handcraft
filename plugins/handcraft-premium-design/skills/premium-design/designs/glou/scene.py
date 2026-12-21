@@ -98,6 +98,6 @@ def bare(shade):
 
 if __name__ == '__main__':
     for n in ('orange', 'cherry', 'lemon', 'plum'):
-        if not ONLY or n in ONLY: room(n); shoot(str(OUT / f'{n}.webp'), 86)
+        if not ONLY or n in ONLY: room(n); shoot(str(OUT / f'{n}.webp'), 86, grade=(1.1, 1.14, .6) if n == 'lemon' else None)
     for n in ('white', 'black'):
         if not ONLY or n in ONLY: bare(n == 'white'); shoot(str(OUT / f'can-{n}.webp'), 90)

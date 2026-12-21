@@ -39,7 +39,7 @@ html:not(.js) .box { min-height: 0; }
 @media (prefers-reduced-motion: no-preference) {
   .js .set { position: absolute; left: 0; top: 0; display: flex; transform-origin: 0 100%; transform: translateY(0) scale(.46); will-change: transform; }
   .js .room { width: 100vw; flex: none; }
-  .js .room__text { opacity: 0; transition: opacity .35s; } .js .room.is-on .room__text { opacity: 1; } .js .is-leaving .room.is-on .room__text { opacity: 0; }
+  .js .room__text { opacity: 0; transition: opacity .35s; } .js .room.is-on .room__text { opacity: 1; } @media (min-width: 760px) { .js .is-leaving .room.is-on .room__text { opacity: 0; } }
   .js .room__text > * { transition: translate .6s cubic-bezier(.2, .9, .2, 1); } .js .room:not(.is-on) .room__text > * { translate: 0 1.5rem; }
   .js .walk .hold__view { background: var(--paper); }
   .js .stops { position: absolute; z-index: 3; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: repeat(4, 1fr); padding: 0 var(--edge); gap: .75rem; opacity: 0; visibility: hidden; transition: opacity .3s, background-color .4s; background: var(--bg); color: var(--on); }

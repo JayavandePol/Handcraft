@@ -7,7 +7,7 @@ const top = $('.top'), view = $('.walk .hold__view'), set = $('.set'), rooms = $
 /* ---------- the walk ---------- */
 const IN = 0.17, FROM = 0.23;                          // zooming in is done at IN, the walk starts at FROM
 const START = () => (innerWidth < 900 ? 0.44 : 0.47);
-let here = 0, inside = false;
+let here = 0, inside = false, rushing = false;
 /** Waits in each room and hurries through the wall. */
 const stride = (t) => { const i = Math.min(2, Math.floor(t)), f = t - i; return i + ramp(f, 0.3, 0.9); };
 const walk = hold($('.walk'), (p) => {
@@ -15,7 +15,7 @@ const walk = hold($('.walk'), (p) => {
   const z = ramp(p, 0.01, IN), s = START() + (1 - START()) * z, t = clamp((p - FROM) / (0.96 - FROM)) * 3, x = stride(Math.min(t, 2.9999));
   set.style.transform = `translate3d(${(-x * innerWidth).toFixed(1)}px,0,0) scale(${s.toFixed(4)})`;
   $('.open').style.translate = `0 ${(-z * 70).toFixed(1)}svh`; $('.open').style.opacity = clamp(1.15 - z * 3);
-  here = Math.round(x); inside = z > 0.96;
+  here = Math.round(x); inside = z > 0.96; rushing = inside && Math.abs(x - here) > 0.02;
   rooms.forEach((r, i) => { const on = inside && i === here && Math.abs(x - i) < 0.12; r.classList.toggle('is-on', on); $('.room__text', r).inert = !on; });
   view.classList.toggle('is-inside', inside); view.dataset.flavour = KINDS[here];
   stops.forEach((b, i) => { b.style.setProperty('--done', clamp(t - i + 0.35)); b.toggleAttribute('aria-current', i === here); });
@@ -30,8 +30,8 @@ function tint() {
   const y = 34, w = $('.walk').getBoundingClientRect(), under = bands.find((b) => { const r = b.getBoundingClientRect(); return r.top <= y && r.bottom > y; });
   const still = !walk?.held(), at = still ? rooms.find((r) => { const q = r.getBoundingClientRect(); return q.top <= y && q.bottom > y; }) : inside && w.bottom > y && rooms[here], f = (under || at)?.dataset?.flavour || '';
   top.classList.toggle('on-room', !!f || under === bands.at(-1)); f ? (top.dataset.flavour = f) : delete top.dataset.flavour;
-  top.classList.toggle('is-solid', w.bottom <= y); view.classList.toggle('is-leaving', w.bottom < innerHeight - 30);
-  top.style.setProperty('--band', under ? getComputedStyle(under).backgroundColor : '');
+  top.classList.toggle('is-solid', w.bottom <= y || rushing); view.classList.toggle('is-leaving', w.bottom < innerHeight - 30);
+  top.style.setProperty('--band', under || at ? getComputedStyle(under || at).backgroundColor : '');
 }
 addEventListener('scroll', tint, { passive: true });
 
