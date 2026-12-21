@@ -15,6 +15,12 @@
       "category": "design"
     },
     {
+      "name": "handcraft-premium-design",
+      "source": "./plugins/handcraft-premium-design",
+      "description": "Design and build premium, cinematic websites: one directed idea, full-screen pictures or a product that really works, large type, few words and scroll that moves through scenes. With three complete designs, a scroll kit, a Blender studio for product pictures and a check in the browser. Run it with /handcraft-premium-design.",
+      "category": "design"
+    },
+    {
       "name": "handcraft-writing",
       "source": "./plugins/handcraft-writing",
       "description": "Write texts that sound like a person wrote them, in Dutch, English or German: LinkedIn and Instagram posts, websites, product texts, flyers, newsletters, emails, reports, press releases, bios and more. Finds AI tells and strips hidden characters. Run it with /handcraft-writing.",

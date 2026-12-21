@@ -11,6 +11,7 @@
   <a href="#install">Install</a> &nbsp;·&nbsp;
   <a href="#skills">Skills</a> &nbsp;·&nbsp;
   <a href="#design">design</a> &nbsp;·&nbsp;
+  <a href="#premium-design">premium-design</a> &nbsp;·&nbsp;
   <a href="#writing">writing</a> &nbsp;·&nbsp;
   <a href="#brand">brand</a> &nbsp;·&nbsp;
   <a href="#email">email</a> &nbsp;·&nbsp;
@@ -32,6 +33,7 @@ Then install the skills you want, each on its own:
 
 ```
 /plugin install handcraft-design@handcraft
+/plugin install handcraft-premium-design@handcraft
 /plugin install handcraft-writing@handcraft
 /plugin install handcraft-brand@handcraft
 /plugin install handcraft-email@handcraft
@@ -47,6 +49,7 @@ Get updates with `/plugin marketplace update handcraft`.
 | Skill | Install | Command | What it does |
 | :-- | :-- | :-- | :-- |
 | [**design**](#design) | `handcraft-design@handcraft` | `/handcraft-design` | Designs and builds pages, dashboards and app screens that look made by a studio. |
+| [**premium-design**](#premium-design) | `handcraft-premium-design@handcraft` | `/handcraft-premium-design` | Directs one cinematic page for a brand or product: big pictures, big type, few words, scroll as the timeline. |
 | [**writing**](#writing) | `handcraft-writing@handcraft` | `/handcraft-writing` | Writes texts that sound like a person wrote them, in Dutch, English or German, from a LinkedIn post to a report. |
 | [**brand**](#brand) | `handcraft-brand@handcraft` | `/handcraft-brand` | Makes a brand from the one true thing about a business: name, logo files, colours, type, voice and a brand book. |
 | [**email**](#email) | `handcraft-email@handcraft` | `/handcraft-email` | Designs and builds HTML emails that hold up in Outlook, Gmail and Apple Mail, in light and dark. |
@@ -190,6 +193,40 @@ The photos are free of rights (CC0) and listed with their makers in [PHOTOS.md](
 
 <br>
 
+## premium-design
+
+<p align="center">
+  <img src="assets/premium/three.webp" width="100%" alt="Three designs. Morrow: a room at dusk with a lit globe lamp, a glass mushroom lamp and a red hanging shade. Glou: a can of cold tea in a room that is orange from wall to floor. Cleat: a marina from above as a wooden scale model, with boats waiting for a berth">
+</p>
+
+For the page that has to carry a brand: a launch, a flagship product, a hotel, a studio. Where `design` picks from many directions and gets any page right, this one takes longer over a single idea and directs it shot by shot. Little text, very large type, and a picture or a working product that fills the screen.
+
+```
+/handcraft-premium-design a site for our furniture brand, the photos are in /photos
+/handcraft-premium-design a launch page for our cold brew in four flavours, there are no pictures yet
+/handcraft-premium-design our planning software, people should be able to use it on the first screen
+/handcraft-premium-design review https://example.com
+```
+
+### What you get
+
+- **Three complete designs, one for each kind of page.** They show how far to go; the skill makes a new idea for your subject.
+
+| Design | Kind | The idea |
+|---|---|---|
+| [**morrow**](plugins/handcraft-premium-design/skills/premium-design/designs/morrow) | atmosphere: furniture, hotels, interiors | Scrolling is one evening in one room. Then you switch the lamps yourself |
+| [**glou**](plugins/handcraft-premium-design/skills/premium-design/designs/glou) | product: drinks, food, cosmetics | A walk through four rooms of one colour. Then you fill a box of twelve |
+| [**cleat**](plugins/handcraft-premium-design/skills/premium-design/designs/cleat) | working: software and services | The first screen is a scale model of a harbour. You moor the boats |
+
+- **A way to find the idea**, with the questions that lead to one and four tests it has to pass, and a shot list before any code.
+- **Pictures when there are none.** `studio.py` is a small photo studio on top of Blender: sets, materials, light and lens from a short script. The guide also says when a render is honest and when only a photo will do.
+- **Scroll as the timeline, never the lock.** A small kit without packages for scenes that hold while you scroll. The wheel stays yours, reduced motion gets a complete page, and so does a browser without scripts.
+- **A check at every stop.** `look.mjs` scrolls through the page at three widths, photographs it, and measures the contrast of text on the pixels behind it.
+
+**Good to know.** The check needs Node 22 and Chrome, Edge or Chromium. The studio is optional and needs Python 3.13 and about 400 MB for Blender. The three businesses are invented and everything in their pictures is rendered; the scene files are included.
+
+<br>
+
 ## writing
 
 Texts for anything that gets read, in Dutch, English or German: LinkedIn and Instagram posts, website pages, product texts, flyers and brochures, newsletters, emails, reports, press releases, bios and job ads. Written from the facts you give, in your voice, and checked for the habits that give generated text away.
@@ -280,6 +317,7 @@ handcraft
 ├── .claude-plugin/marketplace.json     the collection
 ├── studio                              scripts that photograph and test the designs
 └── plugins
+    ├── handcraft-premium-design        handcraft-premium-design@handcraft
     ├── handcraft-writing               handcraft-writing@handcraft
     ├── handcraft-brand                 handcraft-brand@handcraft
     ├── handcraft-email                 handcraft-email@handcraft
@@ -303,6 +341,7 @@ handcraft
 
 ## Changelog
 
+- **premium-design 0.1.0.** A new skill for cinematic brand and product pages, with three designs, a scroll kit and a Blender studio.
 - **writing 0.2.0.** German, next to Dutch and English: the tells, the conventions, du or Sie.
 - **writing 0.1.0, brand 0.1.0, email 0.1.0.** Three new skills. design 0.8.2 reads the `brand/` folder that brand makes.
 - **design 0.8.1.** The command is now just `/handcraft-design`.
