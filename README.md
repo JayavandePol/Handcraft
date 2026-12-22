@@ -348,6 +348,7 @@ handcraft
 
 ## Changelog
 
+- **design 0.9.1.** All 68 designs went through the stricter browser check. Titles over photos are easier to read, and nothing runs off a 320 pixel phone. The check itself gives fewer false alarms.
 - **design 0.9.0.** premium-design is now part of design: its three designs, its scroll kit, its photo studio and its stricter browser check. One command for everything, `/handcraft-design`.
 - **launch 0.1.0.** A new skill that checks a whole site before it goes live, asks your country and looks up the legal requirements in official sources.
 - **premium-design 0.1.0.** A new skill for cinematic brand and product pages, with three designs, a scroll kit and a Blender studio.

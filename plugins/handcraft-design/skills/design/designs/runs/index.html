@@ -73,7 +73,7 @@ section.gpus { margin-top: clamp(80px, 10vw, 140px); display: grid; grid-templat
 .gpu { position: relative; display: grid; grid-template-rows: auto 1fr auto; justify-items: center; gap: 10px; min-height: 340px; padding: 12px 4px; background: repeating-linear-gradient(0deg, transparent 0 5px, rgb(255 255 255 / .03) 5px 6px), var(--surface); }
 .gpu::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--live); box-shadow: 0 0 8px var(--live); }
 .gpu.idle::before { background: var(--grey); box-shadow: none; } .gpu.new::before { background: var(--s0); box-shadow: 0 0 8px var(--s0); }
-.gpu small { position: absolute; top: 26px; font: 500 .75rem var(--mono); color: var(--muted); }
+.gpu small i { font-style: normal; } .gpu small { position: absolute; top: 26px; font: 500 .75rem var(--mono); color: var(--muted); }
 .gpu b { writing-mode: vertical-rl; rotate: 180deg; margin-top: 34px; font: 600 1rem var(--mono); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-height: 236px; }
 .gpu span { writing-mode: vertical-rl; rotate: 180deg; font-size: .8125rem; color: var(--muted); white-space: nowrap; }
 .gpu.new { outline: 1px solid var(--s0); outline-offset: -1px; }
@@ -90,7 +90,7 @@ footer { padding: 26px var(--edge) 34px; color: var(--muted); font-size: .9375re
 @media (max-width: 1100px) { .open { grid-template-columns: 1fr; } .mults { grid-template-columns: 1fr; } .mult + .mult { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); margin-top: 18px; } section.gpus { grid-template-columns: 1fr; } }
 @media (max-width: 640px) {
   .say { grid-template-columns: 1fr; } .stopall { justify-self: start; }
-  .rack { gap: 4px; padding: 6px; } .gpu { min-height: 250px; } .gpu small { font-size: .625rem; } .gpu b { font-size: .875rem; max-height: 150px; }
+  .rack { gap: 4px; padding: 6px; } .gpu { min-height: 250px; } .gpu small i { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .gpu b { font-size: .875rem; max-height: 150px; }
   .smooth input { width: 110px; }
   .top .proj { width: 100%; order: 3; }
 }
@@ -137,7 +137,7 @@ footer { padding: 26px var(--edge) 34px; color: var(--muted); font-size: .9375re
       <ul class="waits" data-bake="waits"><!--bake:waits--><li><b>batch-256-dropout-0.2</b><span>starts about 15:48</span></li><li><b>batch-256-lr-1e-3</b><span>starts about 16:10</span></li><!--/bake:waits--></ul>
       <p class="saved" data-bake="saved"><!--bake:saved-->Nothing stopped yet. The queue waits 3 h 38 min in total.<!--/bake:saved--></p>
     </div>
-    <div class="rack" data-bake="rack"><!--bake:rack--><div class="gpu"><small>GPU 0</small><b>lr-1e-3</b><span>free about 16:10</span></div><div class="gpu"><small>GPU 1</small><b>lr-1e-3</b><span>free about 16:10</span></div><div class="gpu"><small>GPU 2</small><b>no-dropout</b><span>free about 15:48</span></div><div class="gpu"><small>GPU 3</small><b>no-dropout</b><span>free about 15:48</span></div><div class="gpu"><small>GPU 4</small><b>batch-256</b><span>free about 19:19</span></div><div class="gpu"><small>GPU 5</small><b>batch-256</b><span>free about 19:19</span></div><div class="gpu"><small>GPU 6</small><b>warmup-2k</b><span>free about 18:10</span></div><div class="gpu"><small>GPU 7</small><b>warmup-2k</b><span>free about 18:10</span></div><!--/bake:rack--></div>
+    <div class="rack" data-bake="rack"><!--bake:rack--><div class="gpu"><small><i>GPU </i>0</small><b>lr-1e-3</b><span>free about 16:10</span></div><div class="gpu"><small><i>GPU </i>1</small><b>lr-1e-3</b><span>free about 16:10</span></div><div class="gpu"><small><i>GPU </i>2</small><b>no-dropout</b><span>free about 15:48</span></div><div class="gpu"><small><i>GPU </i>3</small><b>no-dropout</b><span>free about 15:48</span></div><div class="gpu"><small><i>GPU </i>4</small><b>batch-256</b><span>free about 19:19</span></div><div class="gpu"><small><i>GPU </i>5</small><b>batch-256</b><span>free about 19:19</span></div><div class="gpu"><small><i>GPU </i>6</small><b>warmup-2k</b><span>free about 18:10</span></div><div class="gpu"><small><i>GPU </i>7</small><b>warmup-2k</b><span>free about 18:10</span></div><!--/bake:rack--></div>
   </section>
 
   <section class="table" id="all" aria-labelledby="t-h">
@@ -271,7 +271,7 @@ function gpus() {
   s.filter((q) => q.start <= NOW).forEach((q) => owners.push({ n: q.n, end: null, isNew: true }));
   const cards = []; owners.forEach((o) => { cards.push(o, o); });
   while (cards.length < 8) cards.push(null);
-  $('[data-bake=rack]').innerHTML = cards.slice(0, 8).map((o, k) => `<div class="gpu${o?.isNew ? ' new' : o ? '' : ' idle'}"><small>GPU ${k}</small>${o ? `<b>${o.n}</b><span>${o.isNew ? `started ${clk(NOW)}` : `free about ${clk(o.end)}`}</span>` : '<b>free</b><span></span>'}</div>`).join('');
+  $('[data-bake=rack]').innerHTML = cards.slice(0, 8).map((o, k) => `<div class="gpu${o?.isNew ? ' new' : o ? '' : ' idle'}"><small><i>GPU </i>${k}</small>${o ? `<b>${o.n}</b><span>${o.isNew ? `started ${clk(NOW)}` : `free about ${clk(o.end)}`}</span>` : '<b>free</b><span></span>'}</div>`).join('');
   $('[data-bake=waits]').innerHTML = s.map((q, k) => `<li><b>${q.n}</b><span>${q.start <= NOW ? `started ${clk(NOW)}` : `starts about ${clk(q.start)}`}</span></li>`).join('');
   const sooner = s.reduce((a, q, k) => a + Math.max(0, base[k] - q.start), 0);
   const gh = [...stopped].reduce((a, i) => a + (END - RUNS[i].at) / RUNS[i].rate * 2, 0);

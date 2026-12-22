@@ -26,7 +26,7 @@
 .card.held::after { content: "Held"; position: absolute; right: 6cqi; bottom: 6cqi; padding: 1cqi 4cqi; border: 1.5cqi solid #9a2b1f; color: #9a2b1f; font: 700 10cqi/1.2 var(--font-body); rotate: -12deg; }
 .bill { position: absolute; top: 0; left: 0; right: 0; padding: 0 var(--edge); opacity: calc(1 - var(--e, 0) * 3); }
 .bill nav { display: flex; gap: 28px; align-items: center; min-height: 72px; } .bill nav a { display: inline-flex; align-items: center; min-height: 48px; font-weight: 600; text-decoration: none; } .bill nav a:first-child { margin-right: auto; font: 600 1.25rem/1 var(--font-display); } .bill nav a:hover { text-decoration: underline; text-underline-offset: .25em; }
-.bill .t { display: grid; grid-template-columns: auto minmax(0, 30ch); gap: 10px 48px; align-items: end; margin-top: clamp(8px, 2vw, 28px); } .bill h1 { font-size: clamp(2.5rem, 1rem + 3.4vw, 5rem); max-width: 14ch; } .bill p { line-height: 1.5; color: #e2d3bf; }
+.bill .t { display: grid; grid-template-columns: auto minmax(0, 30ch); gap: 10px 48px; align-items: end; margin-top: clamp(8px, 2vw, 28px); } .bill h1 { font-size: clamp(2.5rem, 1rem + 3.4vw, 5rem); max-width: 14ch; } .bill p { line-height: 1.5; color: #f3eadc; }
 /* the desk: a panel on its own ground beside the photo */
 .panel { background: var(--paper); color: var(--ink); padding: clamp(36px, 5vw, 72px) var(--edge); display: grid; gap: 22px; align-content: center; --focus: var(--ink); }
 .panel h2 { font-size: clamp(2rem, 1rem + 2vw, 3.25rem); } .panel > p { line-height: 1.5; max-width: 36ch; color: var(--muted); }
@@ -44,7 +44,7 @@
 footer { padding: clamp(56px, 7vw, 110px) var(--edge) 36px; background: var(--wood); color: #f3eadc; } footer .big { font: 500 clamp(2.5rem, 1rem + 4.6vw, 6.75rem)/1 var(--font-display); } footer .big em { color: var(--lamp); } footer .row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px; margin-top: 48px; padding-top: 18px; border-top: 1px solid #5a4d43; font-size: .9375rem; color: #cdbfae; }
 @media (max-width: 900px) {
   .bill nav a:not(:first-child):not(:last-child) { display: none; } .bill .t { grid-template-columns: 1fr; } .bill h1 { font-size: clamp(2.125rem, 1rem + 5vw, 3rem); }
-  .go .panel { position: static; width: auto; translate: none; }
+  .go .panel { position: static; width: auto; translate: none; } .go .photo { -webkit-mask-image: linear-gradient(transparent 8%, #000 30%); mask-image: linear-gradient(transparent 8%, #000 30%); }
   .go .walk { height: auto; } .go .scene { height: auto; position: static; } .go .stage { position: relative; height: 330svh; } .go .stage .pin { position: sticky; top: 0; height: 100svh; overflow: clip; }
   .rules ol { grid-template-columns: 1fr 1fr; } .down .t { grid-template-columns: 1fr; }
 }

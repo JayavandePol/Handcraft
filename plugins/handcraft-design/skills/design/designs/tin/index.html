@@ -73,7 +73,7 @@ html { transition: --paper .6s var(--ease-in-out); }
   .shelf { grid-template-columns: repeat(3, minmax(0, 1fr)); } .box { position: sticky; top: 24px; }
   .ways li { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); align-items: end; }
 }
-@media (max-width: 899px) { .beat { align-items: end; padding-bottom: 10svh; } .beat > div, .beat.right > div { width: auto; margin: 0; } .facts .btn { width: 100%; } .open h1 { transform: translateY(-14%); } }
+@media (max-width: 899px) { .beat { align-items: end; padding-bottom: 10svh; } .beat > div, .beat.right > div { width: auto; margin: 0 calc(var(--edge) * -1); padding: 28px var(--edge); background: var(--paper); } .facts .btn { width: 100%; } .open h1 { transform: translateY(-14%); } }
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
 </head>
