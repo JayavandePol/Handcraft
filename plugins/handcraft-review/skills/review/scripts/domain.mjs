@@ -63,12 +63,12 @@ else {
   const hidden = S.pages.filter((p) => /noindex/i.test(p.views?.[390]?.robots || '')); if (hidden.length) put('noindex', 'google', 'bad', 'meta robots', host, hidden.map((p) => short(p.final)), `These pages ask Google not to show them. Right for a thank-you page, wrong for ${hidden[0].name}.`);
 
   /* the sitemap */
-  const todo = (named.length ? named : ['/sitemap.xml', '/sitemap_index.xml', '/wp-sitemap.xml']).map((u) => { try { return new URL(u, origin).href; } catch { return null; } }).filter(Boolean), urls = [], files = [], wrong = [], dates = []; let cut = 0, denied = 0;
+  const todo = (named.length ? named : ['/sitemap.xml', '/sitemap_index.xml', '/wp-sitemap.xml']).map((u) => { try { return new URL(u, origin).href; } catch { return null; } }).filter(Boolean), urls = [], files = [], wrong = [], dates = [], inIndex = new Set(); let cut = 0, denied = 0;
   for (let i = 0; i < todo.length; i++) {
     if (i >= 25) { cut = todo.length - i; break; } const m = await follow(todo[i]); if (!m.status || [401, 403, 429, 503].includes(m.status)) { denied++; continue; }
-    if (m.status !== 200 || !/<(?:\w+:)?(urlset|sitemapindex)\b/i.test(m.body.slice(0, 4000))) { if (named.includes(todo[i]) || files.length) wrong.push(`${m.status === 200 ? '≠ sitemap' : m.status} ${short(todo[i])}`); continue; }
+    if (m.status !== 200 || !/<(?:\w+:)?(urlset|sitemapindex)\b/i.test(m.body.slice(0, 4000))) { if (named.includes(todo[i]) || inIndex.has(todo[i])) wrong.push(`${m.status === 200 ? '≠ sitemap' : m.status} ${short(todo[i])}`); continue; }
     files.push(short(todo[i])); const locs = [...m.body.matchAll(/<(?:\w+:)?loc>\s*(?:<!\[CDATA\[)?\s*([^<\]]+?)\s*(?:\]\]>)?\s*<\/(?:\w+:)?loc>/gi)].map((x) => x[1].replace(/&amp;/g, '&').replace(/&apos;/g, "'"));
-    if (/<(?:\w+:)?sitemapindex\b/i.test(m.body.slice(0, 4000))) for (const l of locs) { try { const h = new URL(l, origin).href; if (!todo.includes(h)) todo.push(h); } catch { wrong.push(l.slice(0, 80)); } }
+    if (/<(?:\w+:)?sitemapindex\b/i.test(m.body.slice(0, 4000))) for (const l of locs) { try { const h = new URL(l, origin).href; inIndex.add(h); if (!todo.includes(h)) todo.push(h); } catch { wrong.push(l.slice(0, 80)); } }
     else { urls.push(...locs.filter((l) => !/\/(?:cdn|image)/.test(l) || new URL(l, origin).origin === origin)); dates.push(...[...m.body.matchAll(/<(?:\w+:)?lastmod>\s*([^<\s]+)/gi)].map((x) => x[1])); if (locs.length > 50000) wrong.push(`${locs.length} > 50000`); if (!locs.length) wrong.push(`0 × <loc> ${short(todo[i])}`); }
   }
   const all = new Set(S.pages.flatMap((p) => Object.values(p.views || {}).flatMap((v) => v.links || [])).filter((u) => { try { return new URL(u).origin === new URL(S.pages[0].final).origin; } catch { return false; } }));
