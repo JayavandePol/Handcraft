@@ -1,0 +1,41 @@
+# Written by the setup of handcraft-care. It looks at the sites in {{dir}}/care.json, keeps what it finds in
+# this repository, and fails when there is something new, so that GitHub sends a message. It changes no site.
+name: Site care
+on:
+  schedule:
+    - cron: '{{cron}}' # UTC. GitHub can start later than this when it is busy
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: site-care
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Look at the sites
+        id: look
+        env:
+          MXTOOLBOX_API_KEY: ${{ secrets.MXTOOLBOX_API_KEY }}
+        run: |
+          set +e
+          node {{dir}}/tools/scripts/care.mjs check --due --dir {{dir}} | tee result.txt
+          echo "code=${PIPESTATUS[0]}" >> "$GITHUB_OUTPUT"
+          { echo '```'; cat result.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Keep what was found
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add {{dir}}
+          git diff --cached --quiet || git commit -m 'chore(care): Checked the sites.'
+          git pull --rebase --quiet && git push
+      - name: Say that something is new
+        if: steps.look.outputs.code != '0'
+        run: |
+          echo "::error::See the summary of this run."
+          exit 1

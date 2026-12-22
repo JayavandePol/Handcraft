@@ -19,6 +19,7 @@
   <a href="#slides">slides</a> &nbsp;·&nbsp;
   <a href="#motion">motion</a> &nbsp;·&nbsp;
   <a href="#compare">compare</a> &nbsp;·&nbsp;
+  <a href="#care">care</a> &nbsp;·&nbsp;
   <a href="#add-a-skill">Add a skill</a> &nbsp;·&nbsp;
   <a href="#changelog">Changelog</a>
 </p>
@@ -45,6 +46,7 @@ Then install the skills you want, each on its own:
 /plugin install handcraft-slides@handcraft
 /plugin install handcraft-motion@handcraft
 /plugin install handcraft-compare@handcraft
+/plugin install handcraft-care@handcraft
 ```
 
 Get updates with `/plugin marketplace update handcraft`.
@@ -67,6 +69,7 @@ Get updates with `/plugin marketplace update handcraft`.
 | [**slides**](#slides) | `handcraft-slides@handcraft` | `/handcraft-slides` | Makes a presentation as a PowerPoint file you can edit: pitch, talk, report or workshop, in eight complete styles or your own brand. |
 | [**motion**](#motion) | `handcraft-motion@handcraft` | `/handcraft-motion` | Makes short films: videos for social media and ads, product films, a logo that moves and loops for a website, as real video files. |
 | [**compare**](#compare) | `handcraft-compare@handcraft` | `/handcraft-compare` | Lays a business next to its competitors: who says what, what it costs, how they look, what nobody says. A designed PDF, and a file the other skills read. |
+| [**care**](#care) | `handcraft-care@handcraft` | `/handcraft-care setup` | Looks after sites that are live: does it open, what changed, what broke, what got old. Tells you only when something is wrong, and makes the month report. |
 
 They work alone and better together: brand writes a `brand/` folder with `tokens.css` and `voice.md`, and design, writing and email pick it up by themselves. Type `/handcraft` to see the ones you have, or just ask for what you need: Claude picks the right skill when your request fits.
 
@@ -439,6 +442,36 @@ See your street the way a customer does. Who says what, who asks what, who looks
 
 <br>
 
+## care
+
+A site is never finished. Texts get old, a form falls out after an update, a domain runs out. Care walks past, tries the door, and tells you only when something is wrong.
+
+<p align="center">
+  <img src="assets/care/report.webp" width="100%" alt="The two pages of a month report for an invented bakery: a strip with the days on which somebody looked, one of them red; what came up and whether it is solved; two pieces of advice; what changed, with a picture before and after; and three small charts">
+</p>
+
+```
+/handcraft-care setup
+/handcraft-care check
+/handcraft-care status
+/handcraft-care report bakery 2026-11
+```
+
+### What you get
+
+- **A setup that asks**: which sites, how it runs, how often, what to watch, which report, and what it may look at. Your own sites and those of clients, each with its own file.
+- **It runs where you want**: a scheduled task in Claude, in the app on your computer, on GitHub, or only when you ask.
+- **Does everything work?** The site, the links and pictures, the forms, the words that may never go missing, the certificate, the domain, the sitemap and the mail.
+- **Has something changed?** Texts, prices, pages and pictures, before and after. Loud when it could be a break-in: another bank account, strange words, many new pages at once.
+- **Speed and Google**: heavier or slower than before, hidden from Google, and your own visitor numbers if you want.
+- **What got old**: the holiday that is over, the offer of last month, "coming soon" since spring.
+- **No false alarm.** It tries three times, checks its own connection first, and says "not seen" when it could not look. What you call fine stays quiet.
+- **A report for the client**, of a month or a year: two pages, with a mail. It says "open 5 of the 6 times we looked", never "100% available".
+
+**Good to know.** It only reports, and changes nothing on a site. Between two checks nobody looks: a shop that has to be open every minute needs a service for that as well. It sees that a form is there, not that it arrives. Keep the folder in a private repository of its own. In the cloud your sites have to be allowed in the network settings; the setup lists them. Messages come in English, Dutch and German. Needs Node 22, and Chrome, Edge or Chromium for a full check. The bakery above does not exist.
+
+<br>
+
 ## Add a skill
 
 Every skill is its own plugin, so installing one never brings in the others. Plugin and skill are both called `handcraft-<skill>`, so its command is `/handcraft-<skill>`.
@@ -456,6 +489,7 @@ handcraft
     ├── handcraft-slides                handcraft-slides@handcraft
     ├── handcraft-motion                handcraft-motion@handcraft
     ├── handcraft-compare               handcraft-compare@handcraft
+    ├── handcraft-care                  handcraft-care@handcraft
     └── handcraft-design                handcraft-design@handcraft
         ├── .claude-plugin/plugin.json  name, version and description
         └── skills
@@ -476,6 +510,7 @@ handcraft
 
 ## Changelog
 
+- **care 0.1.0.** A new skill that looks after websites that are live, your own and those of clients. It starts with a setup, runs in Claude, on your computer or on GitHub, only reports, and makes the report of the month. review 0.2.1 no longer calls a sitemap in order wrong when robots.txt does not name it.
 - **compare 0.1.0.** A new skill that puts a business next to its competitors and shows where it can stand out. design 0.9.2, writing 0.2.1 and brand 0.1.1 read its `market.md`, so that they choose something else than the others.
 - **review 0.2.0.** It now also looks at what no page shows: the sitemap and robots.txt, https and www, the domain name (DNS), and whether mail arrives and nobody else can send it in your name (MX, SPF, DMARC, DKIM).
 - **motion 0.1.0.** A new skill that makes short films: for social media and ads, product and app films, moving logos and website loops. It always asks which material you have and what it should sound like.
