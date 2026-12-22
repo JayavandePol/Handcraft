@@ -33,7 +33,7 @@ Find the one true thing about this business and make every part of the brand fro
 ## The six steps
 
 ### 1. Discover
-Ask the questions in `references/discovery.md` in one message, after reading what the project, site or conversation already says. Find **the one true, specific thing**, write the **brand sentence**, and get a yes on it before anything is drawn. Write `brand/brand.md`.
+Ask the questions in `references/discovery.md` in one message, after reading what the project, site or conversation already says. Is there a `market.md` from handcraft-compare? Then the brand must not look or sound like what it lists. Find **the one true, specific thing**, write the **brand sentence**, and get a yes on it before anything is drawn. Write `brand/brand.md`.
 
 ### 2. Name, if needed
 Only when there is none or the user asks: `references/naming.md`. Show 8 to 12 in groups, recommend three, and say plainly that you cannot check whether a name is free, and where they can.

@@ -1,0 +1,61 @@
+/* The comparison: a street of shop windows on one ground line. A4 on its side, one .a4 per page.
+   The red pencil is only for the one it is about. A brand/tokens.css may replace the first block. */
+@font-face { font-family: Archivo; src: url(archivo-ext.woff2) format('woff2'); font-weight: 100 900; font-stretch: 62% 125%; unicode-range: U+0100-02BA, U+1E00-1E9F, U+1EF2-1EFF, U+20A0-20AB, U+20AD-20C0; }
+@font-face { font-family: Archivo; src: url(archivo.woff2) format('woff2'); font-weight: 100 900; font-stretch: 62% 125%; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02DC, U+2000-206F, U+20AC, U+2122, U+2191-2193, U+2212, U+2215; }
+:root { --page: #fff; --text: #17191c; --soft: #5b6167; --hair: #d5d9dd; --desk: #e7eaed; --pencil: #d2301c; --display: Archivo, Arial, sans-serif; --body: Archivo, Arial, sans-serif; }
+@page { size: A4 landscape; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: #777; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font: 400 14px/1.5 var(--body); color: var(--text); }
+.a4 { position: relative; width: 1123px; height: 794px; background: var(--page); overflow: hidden; padding: 46px 60px 58px; break-after: page; }
+.a4:last-child { break-after: auto; }
+h1, h2, h3 { font-family: var(--display); font-stretch: 78%; font-weight: 700; line-height: 1; letter-spacing: -.01em; text-wrap: balance; }
+h2 { font-size: 42px; max-width: 17em; } h3 { font-size: 18px; line-height: 1.15; font-stretch: 88%; }
+ul, ol { list-style: none; } a { color: inherit; } .soft { color: var(--soft); }
+.foot { position: absolute; left: 60px; right: 60px; bottom: 24px; display: flex; justify-content: space-between; font-size: 11px; color: var(--soft); }
+.lede { margin-top: 10px; max-width: 640px; color: var(--soft); }
+.us { color: var(--pencil); }
+
+/* cover: the street */
+.cover { background: var(--desk); padding: 0; } .cover .sky { padding: 46px 60px 0; } .cover .what { display: flex; justify-content: space-between; font-weight: 600; }
+.cover h1 { margin-top: 30px; font-size: 74px; line-height: .94; max-width: 13em; } .cover h1.long { font-size: 56px; }
+.street { position: absolute; left: 0; right: 0; bottom: 78px; padding: 0 60px; display: flex; align-items: flex-end; gap: 18px; border-bottom: 3px solid var(--text); }
+.street > div { flex: 1 1 0; min-width: 0; } .street .front { position: relative; overflow: hidden; background: #fff; outline: 1px solid var(--hair); } .street img { display: block; width: 100%; }
+.names { position: absolute; left: 60px; right: 60px; top: 728px; display: flex; gap: 18px; font-weight: 600; font-size: 13px; line-height: 1.2; } .names span { flex: 1 1 0; min-width: 0; }
+
+/* in short */
+.short { margin-top: 26px; border-top: 2px solid var(--text); display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); } .short li { padding: 16px 22px 0 0; } .short li + li { padding-left: 22px; border-left: 1px solid var(--hair); } .short p { font-size: 16px; } .short h3 { font-size: 31px; font-stretch: 80%; line-height: 1.06; margin-bottom: 8px; }
+.who { position: absolute; left: 60px; right: 60px; bottom: 58px; border-top: 2px solid var(--text); } .who li { display: grid; grid-template-columns: 220px 250px 1fr; gap: 18px; padding: 7px 0; border-bottom: 1px solid var(--hair); font-size: 13px; } .who b { font-size: 14px; }
+
+/* tables: firms are columns, ours is marked */
+table { width: 100%; border-collapse: collapse; margin-top: 22px; table-layout: fixed; } th, td { text-align: left; vertical-align: top; padding: 9px 10px 9px 0; border-bottom: 1px solid var(--hair); font-size: 13px; line-height: 1.35; } th { border-bottom: 2px solid var(--text); font-weight: 700; vertical-align: bottom; } th:first-child, td:first-child { width: var(--first, 220px); padding-right: 18px; } td:first-child { font-weight: 600; font-size: 14px; } td small { display: block; color: var(--soft); font-size: 11.5px; line-height: 1.3; margin-top: 2px; } .num { font: 700 17px/1.2 var(--body); font-stretch: 88%; } td.none { color: var(--soft); }
+.dot { display: inline-block; width: 15px; height: 15px; border-radius: 50%; background: var(--text); } .us .dot { background: var(--pencil); } .dot.no { background: none; border: 1.5px solid var(--hair); } .bad { font-weight: 800; border-bottom: 2px solid var(--text); }
+.key { margin-top: 12px; font-size: 12px; color: var(--soft); }
+
+/* everybody says it */
+.echo { margin-top: 24px; display: grid; gap: 22px 40px; grid-template-columns: repeat(2, minmax(0, 1fr)); } .echo > div { border-top: 2px solid var(--text); padding-top: 12px; } .echo h3 { font-size: 23px; font-stretch: 80%; margin-bottom: 8px; } .echo li { display: grid; grid-template-columns: 130px 1fr; gap: 12px; padding: 4px 0; font-size: 13px; line-height: 1.4; } .echo li b { font-weight: 600; }
+
+/* the looks */
+.looks { margin-top: 20px; display: grid; gap: 18px 20px; grid-template-columns: repeat(var(--c, 3), minmax(0, 1fr)); } .looks .pic { overflow: hidden; outline: 1px solid var(--hair); } .looks img { display: block; width: 100%; } .bar { display: flex; height: 14px; outline: 1px solid var(--hair); margin-top: 7px; } .looks p { font-size: 12.5px; line-height: 1.35; margin-top: 6px; } .looks b { font-size: 14px; }
+.wire { position: relative; overflow: hidden; background: #fff; outline: 1px solid var(--hair); } .wire i { position: absolute; background: var(--hair); } .wire i.t { background: #9aa1a8; }
+.said { margin-top: 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; } .said h3 { margin-bottom: 4px; }
+
+/* one of them */
+.one { display: grid; grid-template-columns: 540px minmax(0, 1fr); gap: 40px; margin-top: 22px; } .pair { position: relative; height: 470px; } .pair .d { width: 480px; outline: 1px solid var(--hair); } .pair .m { position: absolute; right: 0; top: 116px; width: 164px; outline: 6px solid var(--page); box-shadow: 0 0 0 7px var(--hair); } .pair img { display: block; width: 100%; }
+.promise { font-family: var(--display); font-weight: 700; font-stretch: 80%; font-size: 27px; line-height: 1.08; } .promise + p { margin-top: 4px; font-size: 12px; color: var(--soft); } .one .part { margin-top: 18px; } .one .part h3 { margin-bottom: 4px; } .one .part li { padding-left: 16px; position: relative; } .one .part li::before { content: ''; position: absolute; left: 0; top: .72em; width: 8px; height: 2px; background: var(--text); }
+.facts { position: absolute; left: 60px; right: 60px; bottom: 56px; display: flex; gap: 34px; padding-top: 9px; border-top: 1px solid var(--hair); font-size: 12px; } .facts b { display: block; } .facts span { color: var(--soft); }
+
+/* outside their own site */
+.out { margin-top: 20px; display: grid; gap: 26px 40px; grid-template-columns: repeat(2, minmax(0, 1fr)); } .out > div { border-top: 2px solid var(--text); padding-top: 11px; } .out ol li, .out ul li { padding: 4px 0; font-size: 13px; line-height: 1.4; } .out ol li { display: grid; grid-template-columns: 26px 1fr; } .out .sub { font-size: 12px; color: var(--soft); }
+
+/* where to stand */
+.stand h1 { font-size: 60px; line-height: .96; max-width: 14em; } .stand .why { margin-top: 18px; max-width: 700px; font-size: 16px; } .say { margin-top: 28px; display: grid; grid-template-columns: 150px 1fr; gap: 20px; align-items: baseline; border-top: 2px solid var(--pencil); padding-top: 14px; } .say p { font-family: var(--display); font-weight: 700; font-stretch: 80%; font-size: 30px; line-height: 1.08; } .say.after { border-top-color: var(--hair); border-top-width: 1px; margin-top: 16px; } .say.after p { font: 600 17px/1.35 var(--body); font-stretch: 92%; }
+.steps { margin-top: 26px; display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); border-top: 2px solid var(--text); } .steps li { padding: 12px 20px 0 0; } .steps li + li { padding-left: 20px; border-left: 1px solid var(--hair); } .steps b { display: block; }
+.ways { margin-top: 26px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 2px solid var(--text); } .ways > div { padding: 18px 24px 0 0; font-size: 16px; } .ways > div + div { padding-left: 24px; border-left: 1px solid var(--hair); } .ways h3 { font-size: 36px; font-stretch: 78%; line-height: 1.02; min-height: 2.1em; } .ways .s { font-weight: 600; font-size: 20px; line-height: 1.3; margin: 14px 0; color: var(--pencil); } .ways h4 { font-size: 13px; margin-top: 16px; }
+.unsaid { margin-top: 22px; border-top: 2px solid var(--text); } .unsaid li { display: grid; grid-template-columns: 420px 1fr; gap: 30px; padding: 18px 0; border-bottom: 1px solid var(--hair); font-size: 16px; } .unsaid h3 { font-size: 30px; line-height: 1.04; font-stretch: 80%; }
+.how { margin-top: 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px 40px; font-size: 12.5px; line-height: 1.45; } .how h3 { margin-bottom: 5px; } .how li { padding: 2px 0; overflow-wrap: anywhere; }
+
+/* few rows: use the paper */
+.roomy th, .roomy td { padding-top: 17px; padding-bottom: 17px; font-size: 15px; } .roomy td:first-child { font-size: 18px; } .roomy .dot { width: 22px; height: 22px; } .roomy .num { font-size: 25px; } .roomy td small { font-size: 12.5px; }
+.echo.roomy li { grid-template-columns: 1fr; gap: 0; font-size: 18px; line-height: 1.35; padding: 9px 0; } .echo.roomy li b { font-size: 13px; } .echo.roomy h3 { font-size: 30px; } .out.roomy li { font-size: 15px; padding: 6px 0; } .out.roomy h3 { font-size: 22px; }
+.many th:not(:first-child) { height: 150px; } .many th span { display: inline-block; writing-mode: vertical-rl; transform: rotate(180deg); max-height: 140px; line-height: 1.1; }

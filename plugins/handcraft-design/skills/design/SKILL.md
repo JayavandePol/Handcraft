@@ -44,6 +44,7 @@ Read the project first: framework, tokens, components, content, pictures, `CLAUD
 - **A product** that can be used right on the page: a tool, a calculator, a booking.
 - **Facts**: prices, hours, numbers, names, dates.
 - **A brand**: a `brand/` folder from handcraft-brand gives the logo, `tokens.css` (the same token names as the themes) and `voice.md`. It wins from any theme.
+- **The market**: a `market.md` from handcraft-compare says how the competitors look and what they all say. Choose another colour family, letter and opening than the one most of them share, on purpose.
 
 Ask at most two questions, and only when the answer changes the whole page. Otherwise decide and say what you assumed. `references/direction.md` has the rest.
 

@@ -18,6 +18,7 @@
   <a href="#review">review</a> &nbsp;·&nbsp;
   <a href="#slides">slides</a> &nbsp;·&nbsp;
   <a href="#motion">motion</a> &nbsp;·&nbsp;
+  <a href="#compare">compare</a> &nbsp;·&nbsp;
   <a href="#add-a-skill">Add a skill</a> &nbsp;·&nbsp;
   <a href="#changelog">Changelog</a>
 </p>
@@ -43,6 +44,7 @@ Then install the skills you want, each on its own:
 /plugin install handcraft-review@handcraft
 /plugin install handcraft-slides@handcraft
 /plugin install handcraft-motion@handcraft
+/plugin install handcraft-compare@handcraft
 ```
 
 Get updates with `/plugin marketplace update handcraft`.
@@ -64,6 +66,7 @@ Get updates with `/plugin marketplace update handcraft`.
 | [**review**](#review) | `handcraft-review@handcraft` | `/handcraft-review` | Looks at a website as a stranger would and makes a designed PDF: what is good, and the five fixes that matter most, with proof. |
 | [**slides**](#slides) | `handcraft-slides@handcraft` | `/handcraft-slides` | Makes a presentation as a PowerPoint file you can edit: pitch, talk, report or workshop, in eight complete styles or your own brand. |
 | [**motion**](#motion) | `handcraft-motion@handcraft` | `/handcraft-motion` | Makes short films: videos for social media and ads, product films, a logo that moves and loops for a website, as real video files. |
+| [**compare**](#compare) | `handcraft-compare@handcraft` | `/handcraft-compare` | Lays a business next to its competitors: who says what, what it costs, how they look, what nobody says. A designed PDF, and a file the other skills read. |
 
 They work alone and better together: brand writes a `brand/` folder with `tokens.css` and `voice.md`, and design, writing and email pick it up by themselves. Type `/handcraft` to see the ones you have, or just ask for what you need: Claude picks the right skill when your request fits.
 
@@ -408,6 +411,34 @@ A short film is one idea that needs time to be told. This skill looks for someth
 
 <br>
 
+## compare
+
+See your street the way a customer does. Who says what, who asks what, who looks like whom, and which place is still free.
+
+<p align="center">
+  <img src="assets/compare/report.webp" width="100%" alt="Four pages of a comparison of invented bicycle shops: a cover with five phones in a row, four of them green; a table of who says what; how they look, with their colours below; and one place to stand out: the one that comes to get your bike">
+</p>
+
+```
+/handcraft-compare
+/handcraft-compare example.com
+/handcraft-compare example.com competitor-one.com competitor-two.com
+```
+
+### What you get
+
+- **The right others.** It looks the way your customers look, makes a list with a reason for each, and visits nobody before you say yes.
+- **Everything side by side**: promises and texts, offer and prices, colours, letters and pictures, speed and technique. On a phone and a large screen.
+- **What others say about them**: reviews, search results and social media, each with its source and date.
+- **What everybody says, and what nobody says.** The first is counted, the second is looked up on every page.
+- **Advice as you like it.** One choice with first steps, three directions, or only the facts. It advises nothing that nobody at the business confirmed.
+- **For you, a client or a possible client**, with or without the names of the others. Quick with up to ten, or thorough with three to five.
+- **A `market.md`** that design, writing and brand read, so that they choose something else on purpose.
+
+**Good to know.** It opens a handful of public pages per site, as a visitor. It has no account, fills in nothing and does not go around a wall; a site it cannot see stays out. "Not found" means: not on the pages that were opened. The PDF is for a decision, not for publishing: naming others in advertising has its own rules. Headings come in English, Dutch and German. Needs Node 22 and Chrome, Edge or Chromium. The shops above do not exist.
+
+<br>
+
 ## Add a skill
 
 Every skill is its own plugin, so installing one never brings in the others. Plugin and skill are both called `handcraft-<skill>`, so its command is `/handcraft-<skill>`.
@@ -424,6 +455,7 @@ handcraft
     ├── handcraft-review                handcraft-review@handcraft
     ├── handcraft-slides                handcraft-slides@handcraft
     ├── handcraft-motion                handcraft-motion@handcraft
+    ├── handcraft-compare               handcraft-compare@handcraft
     └── handcraft-design                handcraft-design@handcraft
         ├── .claude-plugin/plugin.json  name, version and description
         └── skills
@@ -444,6 +476,7 @@ handcraft
 
 ## Changelog
 
+- **compare 0.1.0.** A new skill that puts a business next to its competitors and shows where it can stand out. design 0.9.2, writing 0.2.1 and brand 0.1.1 read its `market.md`, so that they choose something else than the others.
 - **review 0.2.0.** It now also looks at what no page shows: the sitemap and robots.txt, https and www, the domain name (DNS), and whether mail arrives and nobody else can send it in your name (MX, SPF, DMARC, DKIM).
 - **motion 0.1.0.** A new skill that makes short films: for social media and ads, product and app films, moving logos and website loops. It always asks which material you have and what it should sound like.
 - **slides 0.1.0.** A new skill that makes editable PowerPoint presentations: it agrees on the story first, then builds it in one of eight complete deck styles or in your own brand.

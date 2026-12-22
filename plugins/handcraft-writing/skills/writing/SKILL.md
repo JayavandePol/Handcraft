@@ -36,6 +36,7 @@ Find out, from the request or by asking at most two questions:
 - **Who reads it**, and what they should do, know or feel afterwards. One aim per text.
 - **Who speaks**: a person ("I"), a company ("we"), or nobody (a report). In Dutch also **je or u**, in German **du or Sie**.
 - **The voice**: a saved card in `~/.handcraft/voices/`, a `brand/voice.md` in the project, samples the user gives, or the questions in `voice.md`. No voice given: plain, warm, direct, and say so.
+- **The market**: a `market.md` from handcraft-compare lists the sentences everybody in the trade uses. Leave those out; lead with what nobody says and what is confirmed there.
 
 Ask only when the answer changes the whole text. Otherwise decide and say what you assumed.
 
