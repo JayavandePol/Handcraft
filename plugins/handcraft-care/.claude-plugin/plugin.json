@@ -1,0 +1,10 @@
+{
+  "name": "handcraft-care",
+  "version": "0.1.0",
+  "description": "Look after websites that are live, your own and those of clients. A setup asks which sites, how it runs (scheduled in Claude, on your computer, on GitHub, or when you ask), how often, what to watch and which report. It checks whether the site opens, whether the important texts, forms and numbers are still there, links, domain, certificate, sitemap and mail, what changed, what got slower and which texts got old. It only reports and never changes a site, and makes a designed month report for a client. Run it with /handcraft-care setup.",
+  "author": { "name": "JayavandePol" },
+  "homepage": "https://github.com/JayavandePol/Handcraft",
+  "repository": "https://github.com/JayavandePol/Handcraft",
+  "license": "MIT",
+  "keywords": ["website maintenance", "monitoring", "care", "uptime", "changes", "broken links", "report", "clients", "website", "onderhoud"]
+}

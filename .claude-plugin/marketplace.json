@@ -64,6 +64,12 @@
       "source": "./plugins/handcraft-compare",
       "description": "Lay a business next to its competitors and see where it can stand out. Finds the others with you, opens their sites on a phone and a large screen, and compares promises, offer and prices, looks and technique, plus reviews, search results and social media. Every quote and price is checked against the page it came from. Makes a designed PDF and a file that handcraft-design, handcraft-writing and handcraft-brand read, so that they choose something else on purpose. Run it with /handcraft-compare.",
       "category": "design"
+    },
+    {
+      "name": "handcraft-care",
+      "source": "./plugins/handcraft-care",
+      "description": "Look after websites that are live, your own and those of clients. A setup asks which sites, how it runs (scheduled in Claude, on your computer, on GitHub, or when you ask), how often, what to watch and which report. It checks whether the site opens, whether the important texts, forms and numbers are still there, links, domain, certificate, sitemap and mail, what changed, what got slower and which texts got old. It only reports and never changes a site, and makes a designed month report for a client. Run it with /handcraft-care setup.",
+      "category": "design"
     }
   ]
 }
