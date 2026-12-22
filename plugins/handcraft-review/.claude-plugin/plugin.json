@@ -1,0 +1,10 @@
+{
+  "name": "handcraft-review",
+  "version": "0.1.0",
+  "description": "Review a website and get a designed PDF: what is good, and the five fixes that matter most, each with a marked screenshot, the effect on a visitor, the steps and the effort. Looks at design, bringing in customers, texts and technique, on a phone and a large screen. Written for the owner, a possible client or a developer. Run it with /handcraft-review.",
+  "author": { "name": "JayavandePol" },
+  "homepage": "https://github.com/JayavandePol/Handcraft",
+  "repository": "https://github.com/JayavandePol/Handcraft",
+  "license": "MIT",
+  "keywords": ["website review", "audit", "ux", "conversion", "feedback", "report", "pdf", "accessibility", "speed", "copy"]
+}

@@ -40,6 +40,12 @@
       "source": "./plugins/handcraft-launch",
       "description": "Get a finished website ready to go live: titles, share pictures, structured data, sitemap, redirects, 404, forms, links, speed and cookies, checked across the whole site. Asks in which country you are, looks up what your site must have there in official sources, and verifies every quote. Run it with /handcraft-launch.",
       "category": "development"
+    },
+    {
+      "name": "handcraft-review",
+      "source": "./plugins/handcraft-review",
+      "description": "Review a website and get a designed PDF: what is good, and the five fixes that matter most, each with a marked screenshot, the effect on a visitor, the steps and the effort. Looks at design, bringing in customers, texts and technique, on a phone and a large screen. Written for the owner, a possible client or a developer. Run it with /handcraft-review.",
+      "category": "design"
     }
   ]
 }
