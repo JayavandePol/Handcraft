@@ -82,7 +82,8 @@ const program = gl && (() => {
       float l = dot(c, vec3(.2126, .7152, .0722)); c = pow(max(c, 0.), vec3(1.32)); c = l + 1.28 * (c - l);
       return mat3(1.196879, -.0528969, -.0529716, -.0980209, 1.151903, -.0980434, -.0990297, -.0989612, 1.151074) * c; }
     void main() { vec3 c = vec3(0.), x; ${NAMES.map((n) => `x = texture2D(t_${n}, v).rgb; c += x * x * x * k_${n};`).join(' ')} 
-      c *= 1. - late * (.62 * smoothstep(.8, 1., y) + .5 * (1. - smoothstep(0., .2, y))); // the edges of the lens, so the menu and the sliders stay readable
+      c *= 1. - late * (.66 * smoothstep(.8, 1., y) + .66 * (1. - smoothstep(.02, .22, y))); // the edges of the lens, so the menu and the sliders stay readable
+      c *= 1. + (1. - late) * .5 * (1. - smoothstep(0., .3, y)); // by day the ceiling throws light back, which lifts the wall behind the menu
       float grain = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453) - .5; // hides the steps in dark walls
       gl_FragColor = vec4(clamp(film(c * 1.5) + grain / 160., 0., 1.), 1.); }`));
   gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
@@ -102,7 +103,7 @@ async function load(k) {
   const where = Object.fromEntries(NAMES.map((n) => [n, gl.getUniformLocation(program, `k_${n}`)])), s = gl.getUniformLocation(program, 's'), late = gl.getUniformLocation(program, 'late'), [iw, ih] = SIZE[k];
   draw = (v) => {
     const w = canvas.width, h = canvas.height, f = Math.max(w / iw, h / ih);
-    gl.viewport(0, 0, w, h); gl.uniform3f(s, w / f / iw, h / f / ih, CUT[k]); gl.uniform1f(late, ramp(state.h, 17.2, 18.6));
+    gl.viewport(0, 0, w, h); gl.uniform3f(s, w / f / iw, h / f / ih, CUT[k]); gl.uniform1f(late, ramp(state.h, 16.9, 17.6));
     for (const n of NAMES) gl.uniform1f(where[n], PEAK[n] * v[n]);
     gl.drawArrays(gl.TRIANGLES, 0, 3); canvas.classList.add('is-live');
   };
@@ -114,7 +115,7 @@ canvas.addEventListener('webglcontextlost', () => canvas.classList.remove('is-li
 function light() {
   const y = scrollY + 36, room = box.offsetTop + box.offsetHeight, foot = $('.morning').offsetTop;
   top.classList.toggle('on-day', y < room ? state.h <= 17.3 : y > foot);
-  top.classList.toggle('is-solid', y > room && y < foot);
+  top.classList.toggle('is-solid', scrollY + innerHeight > room + 30 && y < foot);
 }
 addEventListener('scroll', light, { passive: true });
 

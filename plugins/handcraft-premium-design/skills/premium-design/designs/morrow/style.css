@@ -9,7 +9,7 @@
 
 /* the top follows the light behind it: dark by day, light by night */
 .top { color: var(--ink); transition: color .5s; }
-.top.on-day { color: var(--dark); }
+.top.on-day { color: #1a0f08; }
 .top__name { font: 400 1.5rem/1 var(--display); letter-spacing: -.04em; }
 .top.is-solid::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--paper); }
 
@@ -71,7 +71,7 @@ input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border: 0; bord
 .lamp__switch { position: absolute; right: var(--edge); top: 5.25rem; min-height: 44px; padding: 0 1.1rem; border: 1px solid currentColor; border-radius: 22px; z-index: 1; transition: background-color .2s, color .2s; }
 .lamp__switch:hover { background: var(--ink); color: var(--paper); }
 @media (hover: hover) and (min-width: 900px) { .lamps:hover .lamp:hover { flex-grow: 1.55; } }
-@media (max-width: 899px) { .lamps { display: block; height: auto; } .lamp { height: min(135vw, 88svh); } .lamp__switch { top: 1.25rem; } .lamp h3 { font-size: clamp(4.5rem, 24vw, 9rem); } }
+@media (max-width: 899px) { .lamps { display: block; height: auto; } .lamp h3 { grid-column: 1; } .lamp__text .lamp__price { order: -1; } .lamp h3 { order: -2; } .lamp__text p:not(.lamp__price) { grid-column: 1 / -1; max-width: 34ch; } .lamp:nth-of-type(2) .lamp__pic { scale: 1.12; transform-origin: 50% 100%; } .lamp { height: min(150vw, 88svh); } .lamp__switch { top: 1.25rem; } .lamp h3 { font-size: clamp(3.75rem, 19vw, 9rem); } }
 
 /* ---- sizes ---- */
 .sizes { padding: clamp(6rem, 17svh, 11rem) var(--edge); }

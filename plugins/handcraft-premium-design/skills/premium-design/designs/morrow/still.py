@@ -18,4 +18,5 @@ def film(x):
 
 for size in 'wt':
     light = (np.asarray(Image.open(IMG / f'day-{size}.webp').convert('RGB')) / 255.) ** 3 * 2.2
+    y = np.clip(np.linspace(0, 1, len(light)) / .3, 0, 1)[:, None, None]; light = light * (1 + .5 * (1 - y * y * (3 - 2 * y)))      # the lift behind the menu, as in the shader
     Image.fromarray((film(light * 1.5) * 255).astype('uint8')).save(IMG / f'still-{size}.webp', quality=84, method=6)
