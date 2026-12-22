@@ -102,7 +102,7 @@ const spread = (png) => {
 const lum = (r, g, b) => { const [x, y, z] = [r, g, b].map((v) => { v /= 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * x + 0.7152 * y + 0.0722 * z; };
 const behind = async (w) => {
   const list = await run(texts); if (!list.length) return;
-  await run(() => { const s = document.createElement('style'); s.id = 'look-bare'; s.textContent = '*,*::before,*::after{color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important;transition:none!important}'; document.head.append(s); return new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))); });
+  await run(() => { const s = document.createElement('style'); s.id = 'look-bare'; s.textContent = '*,*::before,*::after{color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important;text-decoration-color:transparent!important;transition:none!important}'; document.head.append(s); return new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))); });
   const { w: pw, h: ph, ch, data } = decode(await shot(null, 'png'));
   await run(async () => { const s = document.getElementById('look-bare'); s.textContent = '*,*::before,*::after{transition:none!important}'; const next = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))); await next(); s.remove(); await next(); }); // put back at once, not faded in
   for (const t of list) {
@@ -161,9 +161,12 @@ const texts = () => {
   const out = [];
   for (const e of document.querySelectorAll('body *')) {
     const words = [...e.childNodes].filter((n) => n.nodeType === 3 && n.nodeValue.trim()); if (!words.length || e.closest('svg, option, script, style, noscript, .sr-only, .skip, [aria-hidden="true"], [inert], :disabled, [aria-disabled="true"]')) continue;
-    const s = getComputedStyle(e); if (s.visibility === 'hidden') continue; let see = 1; for (let p = e; p; p = p.parentElement) see *= +getComputedStyle(p).opacity; if (see < 0.9) continue;
-    const mine = (r) => [0.15, 0.5, 0.85].every((k) => { const x = Math.min(innerWidth - 1, Math.max(0, r.left + r.width / 2)), y = r.top + r.height * k; if (y < 0 || y >= innerHeight) return false; const hit = document.elementFromPoint(x, y); return !hit || hit === e || e.contains(hit) || hit.contains(e) || (s.pointerEvents === 'none' && !hit.closest('header')); });
-    const g = document.createRange(), boxes = words.flatMap((n) => { g.selectNodeContents(n); return [...g.getClientRects()]; }).filter((r) => r.width > 4 && r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth).filter(mine).map((r) => [r.left, r.top, r.right, r.bottom]);
+    const s = getComputedStyle(e); if (s.visibility === 'hidden') continue; let see = 1; for (let p = e; p; p = p.parentElement) see *= +getComputedStyle(p).opacity; if (see < 0.9 || /text/.test(s.backgroundClip || s.webkitBackgroundClip)) continue; // letters filled with a picture are judged by eye
+    let L = 0, T = 0, R = innerWidth, B = innerHeight; for (let p = e; p && p !== document.body; p = p.parentElement) { const o = getComputedStyle(p); if (/hidden|clip|auto|scroll/.test(o.overflowX + o.overflowY)) { const c = p.getBoundingClientRect(); L = Math.max(L, c.left); T = Math.max(T, c.top); R = Math.min(R, c.right); B = Math.min(B, c.bottom); } }
+    // only the part of a line that is really on top counts: a sticky column or a header may cover the rest
+    const top = (x, y) => { if (y < T || y >= B || x < L || x >= R) return false; const hit = document.elementFromPoint(x, y); return !hit || hit === e || e.contains(hit) || hit.contains(e) || (s.pointerEvents === 'none' && !hit.closest('header')); };
+    const mine = (r) => { const n = Math.max(1, Math.min(16, Math.round(r.width / 14))), c = r.width / n, out = []; for (let k = 0; k < n; k++) { const a = r.left + k * c, b = a + c; if ([a + 1, b - 1].every((x) => [0.15, 0.5, 0.85].every((q) => top(x, r.top + r.height * q)))) out.push([a, r.top + r.height * 0.15, b, r.top + r.height * 0.85]); } return out; };
+    const g = document.createRange(), boxes = words.flatMap((n) => { g.selectNodeContents(n); return [...g.getClientRects()]; }).filter((r) => r.width > 4 && r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth).flatMap(mine);
     if (!boxes.length) continue; const f = parseFloat(s.fontSize), t = e.innerText.trim().replace(/\s+/g, ' ').slice(0, 36);
     if (t) out.push({ name: `<${e.tagName.toLowerCase()}> "${t}"`, color: px(s.color).slice(0, 3), need: f >= 24 || (f >= 18.66 && +s.fontWeight >= 700) ? 3 : 4.5, boxes });
   }
