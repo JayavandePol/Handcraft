@@ -50,6 +50,7 @@ footer { padding: clamp(56px, 7vw, 110px) var(--edge) 36px; background: #000; co
   .season li { grid-template-columns: 1fr; } .late { grid-template-columns: 1fr; } .late img { min-height: 0; height: 52svh; }
   .go .reveal figcaption { padding-top: 76px; }
 }
+@media (max-width: 380px) { .seats { padding-inline: 6px; } .row { gap: 0; grid-template-columns: 14px repeat(6, 1fr) 4px repeat(6, 1fr); } .seat { clip-path: inset(1px round 5px); } }
 </style>
 </head>
 <body>

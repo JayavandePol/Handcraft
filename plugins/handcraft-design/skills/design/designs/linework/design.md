@@ -3,7 +3,7 @@ name: linework
 lead: person
 for: tattoo studio, piercing studio, jeweller, watchmaker, tailor, glasses shop, anything sized on a body
 feel: precise, calm, a little severe
-opens: one bare forearm across the whole width, the headline set in the blurred bands above and below it, a measured 5 cm mark on the wrist, and a dashed ring you drag and size in real centimetres; the tool sits below in one row of hairline columns
+opens: one bare forearm across the whole width, the headline on one line in the pale blurred band below it, a measured 5 cm mark on the wrist, and a dashed ring you drag and size in real centimetres; the tool sits below in one row of hairline columns
 shows: what a size really looks like on an arm, with the time and the price beside it
 build: css+js
 motion: 0

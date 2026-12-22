@@ -80,9 +80,10 @@ footer .hrs { grid-row: span 2; font-size: 1.125rem; font-weight: 700; line-heig
   .open > img { min-height: 380px; margin-top: -60px; object-position: 46% 30%; }
   .top a:not(:first-child):not(:last-child) { display: none; }
   .strips { grid-template-columns: 1fr; gap: 28px; margin-inline: 0; } .strips img { aspect-ratio: 4 / 3; } .strips figcaption { padding-inline: 0; }
-  .bed { grid-template-columns: 1fr; } .sum { position: static; }
+  .bed { grid-template-columns: minmax(0, 1fr); } .sum { position: static; }
   footer .end { grid-template-columns: 1fr; }
 }
+@media (max-width: 380px) { .grid button { min-height: 0; } }
 </style>
 </head>
 <body>

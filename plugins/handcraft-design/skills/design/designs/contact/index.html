@@ -19,8 +19,8 @@
 .say { display: grid; gap: 22px; align-content: center; justify-items: start; padding-block: 90px 20px; } .open nav { position: absolute; inset: 0 0 auto; display: flex; justify-content: space-between; padding: 10px var(--edge); } .open nav a { display: inline-flex; align-items: center; min-height: 48px; font-weight: 600; text-decoration: none; } .open nav a:hover { text-decoration: underline; text-underline-offset: .25em; }
 .open h1 { font-size: clamp(3.5rem, 1rem + 5vw, 6.75rem); } .say p { font-size: 1.25rem; line-height: 1.4; max-width: 28ch; } .say small { font: 500 .9375rem var(--font-mono); color: var(--muted); }
 .sheet { --n: 4; display: grid; grid-template-columns: repeat(var(--n), 1fr); gap: clamp(16px, 2.4svh, 30px) 0; padding-top: 72px; } /* each row of frames is a strip of film */
-.frame { position: relative; padding: 16px 4px 24px; border: 0; background: var(--film); box-shadow: 0 1px 1px rgb(0 0 0 / .25); color: var(--edge-code); text-align: left; cursor: pointer; } .frame img { width: 100%; aspect-ratio: 3/2; object-fit: cover; } .frame::before, .frame::after { content: ""; position: absolute; left: 0; right: 0; height: 6px; background: repeating-linear-gradient(90deg, #0000 0 4px, #f1efea66 4px 11px, #0000 11px 15px); } .frame::before { top: 5px; } .frame::after { bottom: 3px; }
-.frame span { position: absolute; left: 6px; bottom: 9px; font: 500 .75rem/1 var(--font-mono); letter-spacing: .04em; } .frame span i { font-style: normal; } .frame:hover img { filter: brightness(1.12); }
+.frame { position: relative; padding: 16px 4px 30px; border: 0; background: var(--film); box-shadow: 0 1px 1px rgb(0 0 0 / .25); color: var(--edge-code); text-align: left; cursor: pointer; } .frame img { width: 100%; aspect-ratio: 3/2; object-fit: cover; } .frame::before, .frame::after { content: ""; position: absolute; left: 0; right: 0; height: 6px; background: repeating-linear-gradient(90deg, #0000 0 4px, #f1efea66 4px 11px, #0000 11px 15px); } .frame::before { top: 5px; } .frame::after { bottom: 3px; }
+.frame span { position: absolute; left: 6px; bottom: 13px; font: 500 .75rem/1 var(--font-mono); letter-spacing: .04em; } .frame span i { font-style: normal; } .frame:hover img { filter: brightness(1.12); }
 .frame svg { position: absolute; inset: -14% -10% 2%; width: 120%; height: 112%; overflow: visible; pointer-events: none; opacity: 0; rotate: var(--c, -3deg); } .frame svg path { fill: none; stroke: var(--pencil); stroke-width: 3.2; stroke-linecap: round; stroke-dasharray: 520; stroke-dashoffset: 520; } .frame[aria-pressed=true] svg { opacity: 1; } .frame[aria-pressed=true] svg path { stroke-dashoffset: 0; transition: stroke-dashoffset 450ms cubic-bezier(.4,.1,.2,1); } .frame:focus-visible { outline: 3px solid var(--edge-code); outline-offset: 2px; }
 /* what you circled, printed */
 .read { display: grid; gap: clamp(32px, 5vw, 90px); align-items: center; padding: clamp(64px, 8vw, 140px) var(--edge); background: #dcd8d0; } .print { background: #fff; padding: clamp(14px, 2vw, 30px) clamp(14px, 2vw, 30px) clamp(40px, 5vw, 80px); box-shadow: 0 2px 2px rgb(0 0 0 / .08), 0 30px 60px -30px rgb(30 25 20 / .5); rotate: -1.2deg; } .print img { width: 100%; aspect-ratio: 3/2; object-fit: cover; } .print figcaption { margin-top: 14px; font: 500 .9375rem var(--font-mono); color: var(--muted); }
@@ -34,8 +34,9 @@ footer { border-top: 1px solid #c9c3b8; padding: 26px var(--edge); display: flex
 @media (min-width: 900px) { .read { grid-template-columns: 7fr 5fr; } .cost { grid-template-columns: 5fr 7fr; } }
 @media (max-width: 899px) {
   .open { grid-template-columns: 1fr; align-items: start; } .say { padding-block: 72px 18px; gap: 14px; } .open h1 { font-size: 13vw; } .say p { font-size: 1.125rem; }
-  .sheet { --n: 3; padding-top: 6px; row-gap: 12px; } .frame { padding: 12px 3px 22px; } .frame span { font-size: .75rem; } .frame span i { display: none; }
+  .sheet { --n: 3; padding-top: 6px; row-gap: 12px; } .frame { padding: 12px 3px 30px; } .frame span { font-size: .75rem; } .frame span i { display: none; }
 }
+@media (max-width: 380px) { .cost th { white-space: normal; font-size: 1.375rem; } }
 @media (prefers-reduced-motion: reduce) { .frame svg path { transition: none !important; } }
 </style>
 </head>

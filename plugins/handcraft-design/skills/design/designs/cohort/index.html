@@ -38,7 +38,7 @@ main { max-width: 1320px; margin: 0 auto; padding: 26px var(--edge) 56px; }
 .tri tr.after-line td, .tri tr.after-line th { border-top: 0; }
 .tri .mark-row td:first-child { position: relative; }
 .split td, .split th { padding: 0; height: 22px; } .split th span { display: inline-flex; align-items: center; gap: 8px; font-size: .8125rem; color: var(--ink); font-weight: 600; } .split th span::before { content: ""; width: 26px; border-top: 2px dashed var(--ink); }
-.scale { display: flex; align-items: center; gap: 10px; margin-top: 10px; font-size: .875rem; color: var(--muted); } .scale i { display: flex; } .scale i b { width: 30px; height: 12px; }
+.scale { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: 10px; font-size: .875rem; color: var(--muted); } .scale i { display: flex; } .scale i b { width: 30px; height: 12px; }
 .ctip { position: fixed; z-index: 5; pointer-events: none; padding: 7px 10px; background: var(--ink); color: #fff; border-radius: 6px; font-size: .875rem; white-space: nowrap; translate: -50% calc(-100% - 10px); opacity: 0; } .ctip.on { opacity: 1; }
 /* curves and sign-ups */
 .pair { margin-top: 36px; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 34px; }

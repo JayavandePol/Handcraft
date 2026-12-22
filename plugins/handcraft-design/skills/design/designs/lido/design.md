@@ -17,7 +17,7 @@ depth: 0
 
 **Parts worth taking.** The full photo with the name in its quiet water and the facts on a solid panel in the corner. Lanes as a live timetable: slide the hour and see who swims. Two halves with a hard edge, where the photo is always the taller one. A dark full-screen photo halfway as a pause.
 
-**For another subject.** One photo with a quiet area of a third. Check it at 390 wide: there the name moves to the sky and changes colour.
+**For another subject.** One photo with a quiet area of a third. Frame the photo so that the name lies on one even tone, then pick the ink that reads on it: here dark sea blue, on pale water and on white sky. Check it at 390 wide, where the name moves to the sky.
 
 **Voice.** The attendant. Temperature first, opinion after.
 
