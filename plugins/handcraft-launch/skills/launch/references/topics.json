@@ -1,0 +1,21 @@
+[
+  { "id": "identity", "ask": "Which details must a business show on its website, and where? Think of the legal name, address, register and VAT numbers, email, phone, who answers for the content, who hosts the site. The list differs per legal form.", "when": "always" },
+  { "id": "privacy", "ask": "What must the privacy statement say, where must it be linked, and which authority does a visitor complain to?", "when": "always, as soon as anything personal is collected, and a server log or a form already does" },
+  { "id": "cookies", "ask": "What may be stored or read on a device before the visitor agrees? What must the notice offer, and are simple statistics exempt?", "when": "always; compare with the output of visit.mjs" },
+  { "id": "marketing", "ask": "When may somebody get a newsletter or offers? What of existing customers, how must they be able to stop, and what must be in the email?", "when": "a newsletter, an email field, an account or a shop" },
+  { "id": "accessibility", "ask": "Must this site be accessible by law, to which standard, and must it publish a statement? Which sizes or kinds of business are exempt, and does the exemption cover products as well as services?", "when": "always; size and turnover decide" },
+  { "id": "prices", "ask": "How must prices be shown: with VAT, as a total, with which extra costs? What are the rules for a crossed-out price? What may a business-only site do?", "when": "any price" },
+  { "id": "order", "ask": "What must a customer know before ordering, what must the order button say, and what must be confirmed afterwards?", "when": "selling online" },
+  { "id": "withdrawal", "ask": "Is there a right to change your mind, for how long, with which form, and must the site have a button or function for it? What is exempt, and who pays for returning?", "when": "selling online to consumers" },
+  { "id": "guarantee", "ask": "What must be said about legal guarantee, and is a fixed notice or label required?", "when": "selling goods to consumers" },
+  { "id": "complaints", "ask": "What must the site say about complaints and dispute bodies? Is a link to a dispute platform required, or has that platform closed and must the link go?", "when": "selling to consumers" },
+  { "id": "subscriptions", "ask": "What must be clear before a subscription or trial starts, may it renew by itself, and must it be possible to cancel online?", "when": "subscriptions, memberships, trials" },
+  { "id": "claims", "ask": "What applies to reviews, comparisons, advertising by others and claims such as green, natural or the best?", "when": "reviews, ratings, sponsored content, environmental or health claims" },
+  { "id": "product", "ask": "What must be shown with this kind of product: maker, warnings, ingredients, energy label, age limit, packaging register number?", "when": "selling goods; per kind of product" },
+  { "id": "trade", "ask": "Does this trade have its own rules for a website: a licence number, a register, a supervisor, a fixed text? Think of health, food, alcohol, finance, law, building, travel, childcare, games of chance.", "when": "always; often the answer is no" },
+  { "id": "ai", "ask": "Must visitors be told that they talk to a machine, or that a picture, voice or text was made by one?", "when": "a chatbot, or generated pictures, video, voice or text" },
+  { "id": "children", "ask": "From which age can somebody agree for themselves, and what else applies when children use the site?", "when": "children or schools are visitors" },
+  { "id": "language", "ask": "In which language must terms, product information or legal details be?", "when": "always; matters most when selling in another language or country" },
+  { "id": "abroad", "ask": "Which rules of the countries that are sold to apply on top: consumer law there, VAT, delivery, a representative?", "when": "customers in other countries" },
+  { "id": "coming", "ask": "Which rules for websites and online selling start or change in the coming twelve months?", "when": "always" }
+]
