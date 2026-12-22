@@ -44,7 +44,7 @@ Get updates with `/plugin marketplace update handcraft`.
 > [!NOTE]
 > Installed `design@handcraft` before 0.8.0? Remove it with `/plugin uninstall design@handcraft` and install `handcraft-design@handcraft` instead. The skill is the same; its command is now `/handcraft-design`.
 >
-> `handcraft-premium-design` is part of `handcraft-design` since 0.9.0. Update the collection and the design plugin, then remove the old one with `/plugin uninstall handcraft-premium-design@handcraft`.
+> `handcraft-premium-design` is part of `handcraft-design` since 0.9.0. Run `/plugin marketplace update handcraft` and `/plugin install handcraft-design@handcraft`; that replaces the old one. Is it still in your list? Remove it with `/plugin uninstall handcraft-premium-design@handcraft`.
 
 ## Skills
 
