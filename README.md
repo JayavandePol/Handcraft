@@ -17,6 +17,7 @@
   <a href="#launch">launch</a> &nbsp;·&nbsp;
   <a href="#review">review</a> &nbsp;·&nbsp;
   <a href="#slides">slides</a> &nbsp;·&nbsp;
+  <a href="#motion">motion</a> &nbsp;·&nbsp;
   <a href="#add-a-skill">Add a skill</a> &nbsp;·&nbsp;
   <a href="#changelog">Changelog</a>
 </p>
@@ -41,6 +42,7 @@ Then install the skills you want, each on its own:
 /plugin install handcraft-launch@handcraft
 /plugin install handcraft-review@handcraft
 /plugin install handcraft-slides@handcraft
+/plugin install handcraft-motion@handcraft
 ```
 
 Get updates with `/plugin marketplace update handcraft`.
@@ -61,6 +63,7 @@ Get updates with `/plugin marketplace update handcraft`.
 | [**launch**](#launch) | `handcraft-launch@handcraft` | `/handcraft-launch` | Gets a finished site ready to go live, and looks up in official sources what it must have by law in your country. |
 | [**review**](#review) | `handcraft-review@handcraft` | `/handcraft-review` | Looks at a website as a stranger would and makes a designed PDF: what is good, and the five fixes that matter most, with proof. |
 | [**slides**](#slides) | `handcraft-slides@handcraft` | `/handcraft-slides` | Makes a presentation as a PowerPoint file you can edit: pitch, talk, report or workshop, in eight complete styles or your own brand. |
+| [**motion**](#motion) | `handcraft-motion@handcraft` | `/handcraft-motion` | Makes short films: videos for social media and ads, product films, a logo that moves and loops for a website, as real video files. |
 
 They work alone and better together: brand writes a `brand/` folder with `tokens.css` and `voice.md`, and design, writing and email pick it up by themselves. Type `/handcraft` to see the ones you have, or just ask for what you need: Claude picks the right skill when your request fits.
 
@@ -376,6 +379,34 @@ A presentation is a story somebody tells to get something decided. This skill fi
 
 <br>
 
+## motion
+
+A short film is one idea that needs time to be told. This skill looks for something your subject really does (a clock turns, a wave rolls, a cursor clicks), shows you the storyboard in words, and makes the video after your yes.
+
+<p align="center">
+  <img src="assets/motion/films.webp" width="100%" alt="Five short films playing side by side: a library film where a clock hand wipes in the next hour, a surf school with photos rolling in like waves, an ice cream cone in front of large words, a tour of an app for bike repairs, and seven dots that become a logo">
+</p>
+
+```
+/handcraft-motion a reel for our autumn sale, no photos yet
+/handcraft-motion clips/ thirty seconds of the new kitchen, on our own song
+/handcraft-motion logo.svg make it move, transparent, for the start of our videos
+/handcraft-motion a quiet loop for the top of our website
+```
+
+### What you get
+
+- **Four kinds of film**: a video for social media or an ad, a product or app film, a logo that moves, and a loop for a website without a visible seam.
+- **It works with what you have.** Only words, photos, clips from your phone, a logo, or nothing yet. It asks every time.
+- **It always asks about the sound**: silent, your own music with the cuts on the beat, or simple sound made by code that nobody owns.
+- **Storyboard first.** Scene by scene in the chat: the seconds, what you see, the words, what you hear. Nothing is made before you agree.
+- **Real files in the right size**: mp4 for Reels, TikTok, Shorts, the feed and YouTube, webm and mp4 with a still picture for a site, gif, and a transparent mov, webm and png for a logo.
+- **A check on every film**: is there time to read it, is the text large enough, does the app cover it, is there enough contrast, does it flash too often, does the loop jump.
+
+**Good to know.** The safe areas for Reels and TikTok are a guide: the apps change them, so hold an advertisement against the template of the platform itself. The skill sees pictures but hears nothing, so listen once before you post. The clips it was tested with were made from photos, not filmed. Needs Node 22, Chrome, Edge or Chromium, and ffmpeg. The companies in the films do not exist.
+
+<br>
+
 ## Add a skill
 
 Every skill is its own plugin, so installing one never brings in the others. Plugin and skill are both called `handcraft-<skill>`, so its command is `/handcraft-<skill>`.
@@ -391,6 +422,7 @@ handcraft
     ├── handcraft-launch                handcraft-launch@handcraft
     ├── handcraft-review                handcraft-review@handcraft
     ├── handcraft-slides                handcraft-slides@handcraft
+    ├── handcraft-motion                handcraft-motion@handcraft
     └── handcraft-design                handcraft-design@handcraft
         ├── .claude-plugin/plugin.json  name, version and description
         └── skills
@@ -411,6 +443,7 @@ handcraft
 
 ## Changelog
 
+- **motion 0.1.0.** A new skill that makes short films: for social media and ads, product and app films, moving logos and website loops. It always asks which material you have and what it should sound like.
 - **slides 0.1.0.** A new skill that makes editable PowerPoint presentations: it agrees on the story first, then builds it in one of eight complete deck styles or in your own brand.
 - **review 0.1.0.** A new skill that reviews a website and makes a PDF report with marked screenshots, for the owner, a possible client or a developer.
 - **design 0.9.1.** All 68 designs went through the stricter browser check. Titles over photos are easier to read, and nothing runs off a 320 pixel phone. The check itself gives fewer false alarms.
