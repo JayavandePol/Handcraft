@@ -16,6 +16,7 @@
   <a href="#email">email</a> &nbsp;·&nbsp;
   <a href="#launch">launch</a> &nbsp;·&nbsp;
   <a href="#review">review</a> &nbsp;·&nbsp;
+  <a href="#slides">slides</a> &nbsp;·&nbsp;
   <a href="#add-a-skill">Add a skill</a> &nbsp;·&nbsp;
   <a href="#changelog">Changelog</a>
 </p>
@@ -39,6 +40,7 @@ Then install the skills you want, each on its own:
 /plugin install handcraft-email@handcraft
 /plugin install handcraft-launch@handcraft
 /plugin install handcraft-review@handcraft
+/plugin install handcraft-slides@handcraft
 ```
 
 Get updates with `/plugin marketplace update handcraft`.
@@ -58,6 +60,7 @@ Get updates with `/plugin marketplace update handcraft`.
 | [**email**](#email) | `handcraft-email@handcraft` | `/handcraft-email` | Designs and builds HTML emails that hold up in Outlook, Gmail and Apple Mail, in light and dark. |
 | [**launch**](#launch) | `handcraft-launch@handcraft` | `/handcraft-launch` | Gets a finished site ready to go live, and looks up in official sources what it must have by law in your country. |
 | [**review**](#review) | `handcraft-review@handcraft` | `/handcraft-review` | Looks at a website as a stranger would and makes a designed PDF: what is good, and the five fixes that matter most, with proof. |
+| [**slides**](#slides) | `handcraft-slides@handcraft` | `/handcraft-slides` | Makes a presentation as a PowerPoint file you can edit: pitch, talk, report or workshop, in eight complete styles or your own brand. |
 
 They work alone and better together: brand writes a `brand/` folder with `tokens.css` and `voice.md`, and design, writing and email pick it up by themselves. Type `/handcraft` to see the ones you have, or just ask for what you need: Claude picks the right skill when your request fits.
 
@@ -345,6 +348,34 @@ Give it an address and get a report somebody can act on. Not forty remarks and a
 
 <br>
 
+## slides
+
+A presentation is a story somebody tells to get something decided. This skill finds the story first, shows it to you as one sentence per slide, and makes the slides after your yes.
+
+<p align="center">
+  <img src="assets/slides/styles.webp" width="100%" alt="Twelve slides from eight deck styles: a red poster for a running club, a green account book for a vineyard, a dark stage with a yellow lamp for a dancer, cut paper shapes for a swimming pool, a report, a tulip year book, index cards for a baking course and station signs for a sailing school">
+</p>
+
+```
+/handcraft-slides pitch for our second bakery, ten minutes, for the bank
+/handcraft-slides report.docx report
+/handcraft-slides old-deck.pptx make this a talk of twenty minutes
+/handcraft-slides workshop baking bread, half a day, eight people
+```
+
+### What you get
+
+- **A real PowerPoint file.** Every text, chart and table can be changed. Charts have their numbers inside, colours and fonts belong to the theme, and *New slide* gives the same look.
+- **Four kinds of presentation**: a pitch, a talk on a stage, a report that is read without a speaker, a workshop or lesson. Each has its own order, text size and number of words.
+- **Outline first.** It asks who listens and what they have to decide, then shows the whole story in the chat. Nothing is built before you agree.
+- **Eight complete styles** that share no composition: `placard`, `ledger`, `spotlight`, `cutout`, `dossier`, `almanac`, `index` and `wayfinding`. A `brand/` folder in your project gives them your colours and fonts.
+- **Speaker notes** with what you say, so it does not have to stand on the slide.
+- **A check on every slide**: does the text fit, can you read it from the back, is it too much, does a figure have a source, do bars start at zero, is the last slide more than "Thank you".
+
+**Good to know.** The styles use free fonts. They come along in a folder and have to be installed on the computer that shows the slides; with `--safe` it uses fonts every computer already has. Tested against the official file format, LibreOffice and python-pptx, not yet in PowerPoint or Keynote itself. Needs Node 22 and Chrome, Edge or Chromium. The companies and figures in the pictures do not exist.
+
+<br>
+
 ## Add a skill
 
 Every skill is its own plugin, so installing one never brings in the others. Plugin and skill are both called `handcraft-<skill>`, so its command is `/handcraft-<skill>`.
@@ -359,6 +390,7 @@ handcraft
     ├── handcraft-email                 handcraft-email@handcraft
     ├── handcraft-launch                handcraft-launch@handcraft
     ├── handcraft-review                handcraft-review@handcraft
+    ├── handcraft-slides                handcraft-slides@handcraft
     └── handcraft-design                handcraft-design@handcraft
         ├── .claude-plugin/plugin.json  name, version and description
         └── skills
@@ -379,6 +411,7 @@ handcraft
 
 ## Changelog
 
+- **slides 0.1.0.** A new skill that makes editable PowerPoint presentations: it agrees on the story first, then builds it in one of eight complete deck styles or in your own brand.
 - **review 0.1.0.** A new skill that reviews a website and makes a PDF report with marked screenshots, for the owner, a possible client or a developer.
 - **design 0.9.1.** All 68 designs went through the stricter browser check. Titles over photos are easier to read, and nothing runs off a 320 pixel phone. The check itself gives fewer false alarms.
 - **design 0.9.0.** premium-design is now part of design: its three designs, its scroll kit, its photo studio and its stricter browser check. One command for everything, `/handcraft-design`.

@@ -1,0 +1,20 @@
+/* Placard: a poster that shouts one thing. Heavy condensed letters on one strong colour. */
+import { W, H, text, rect, line, pic, stack } from './kit.mjs';
+const T = (t, o) => text(t, { font: 'head', lh: 1.04, ls: -0.005, ph: 'title', name: 'Title', ...o }), up = (s) => String(s || '').toUpperCase();
+export default {
+  name: 'placard', for: ['pitch', 'stage'], words: 'loud direct brand launch campaign food sport retail event agency start-up product',
+  about: 'Poster type on red, black and white. For a pitch or launch with one bold claim and few words.',
+  colors: { paper: '#ffffff', ink: '#121212', paper2: '#efefed', ink2: '#55534f', accent: '#d92b14', on: '#ffffff', accent2: '#121212', accent3: '#ffb8a8', rule: '#cfcdc8', mute: '#b9b6b0' },
+  fonts: { head: 'Anton', body: 'Archivo' }, safe: { head: 'Impact', body: 'Arial' }, head: { bold: false, lh: 1.08, ls: 0 }, bullet: false, low: 1,
+  frame: (s) => ({ deco: [rect(64, 56, W - 128, 6, 'ink')], title: { x: 64, y: 82, w: 1040, h: 124, size: s.title?.length > 48 ? 50 : 58 }, area: { x: 64, y: 246, w: W - 128, h: 380 } }),
+  kinds: {
+    cover: (s) => ({ bg: s.photo ? 'paper' : 'accent', boxes: s.photo ? [pic(s.photo, 640, 0, 640, H, { name: 'Photo' }), rect(0, 0, 640, H, 'accent', { deco: true }), T(up(s.title), { x: 56, y: 56, w: 540, h: 480, size: 150, min: 60, color: 'on', anchor: 'top' }), text([s.sub, s.by].filter(Boolean), { x: 56, y: 560, w: 520, h: 104, size: 26, gap: 6, anchor: 'bottom', color: 'on', ph: 'body', name: 'Subtitle' })] : [T(up(s.title), { x: 56, y: 140, w: W - 112, h: 520, size: 300, min: 80, color: 'on', anchor: 'bottom', lh: 1.0 }), text([s.sub, s.by].filter(Boolean), { x: 60, y: 52, w: 900, h: 76, size: 26, gap: 4, color: 'on', ph: 'body', name: 'Subtitle' })] }),
+    section: (s) => ({ bg: 'ink', boxes: [text(String(s.n || ''), { font: 'head', x: 700, y: -60, w: 560, h: 840, size: 700, lh: 1.2, align: 'right', color: 'accent', name: 'Number' }), T(up(s.title), { x: 60, y: 300, w: 760, h: 360, size: 130, min: 60, color: 'paper', anchor: 'bottom' })] }),
+    statement: (s, k) => { const red = s.bg !== 'paper'; return { bg: red ? 'accent' : 'paper', boxes: [stack(60, 56, W - 120, H - 112, [T(up(s.title), { size: 200, min: 56, color: red ? 'on' : 'ink' }), s.sub && text(s.sub, { size: k.body * 1.1, color: red ? 'on' : 'ink', name: 'Below' })], { gap: 26, anchor: 'middle' })] }; },
+    photo: (s) => { const top = /^t/.test(s.at || 'b'); return { boxes: [pic(s.photo, 0, 0, W, H, { name: 'Photo' }), rect(0, top ? 0 : 520, s.w || 860, 200, 'accent', { name: 'Ground' }), T(up(s.title), { x: 60, y: top ? 24 : 544, w: (s.w || 860) - 110, h: 152, size: 84, min: 40, color: 'on', anchor: 'middle' })] }; },
+    number: (s, k) => ({ bg: 'paper', boxes: [text(s.value, { font: 'head', x: 48, y: 24, w: 1184, h: 470, size: 460, min: 160, lines: 1, lh: 1.06, color: 'accent', anchor: 'middle', name: 'Number' }), rect(64, 520, W - 128, 6, 'ink', { deco: true }), T(s.title, { x: 64, y: 546, w: 1000, h: 110, size: 44, min: 28 }), s.source && text(s.source, { x: 64, y: 670, w: 1000, h: 22, size: 14, color: 'ink2', name: 'Source' })].filter(Boolean) }),
+    quote: (s) => ({ bg: 'ink', boxes: [s.photo && pic(s.photo, 0, 0, 440, H, { name: 'Photo' }), stack(s.photo ? 500 : 64, 60, s.photo ? 716 : 1100, H - 120, [T(up(s.title), { size: 96, min: 44, color: 'paper' }), text(s.who, { size: 26, color: 'paper', name: 'Who' })], { gap: 28, anchor: 'middle' })].filter(Boolean) }),
+    pause: (s) => ({ bg: 'accent', boxes: [T(up(s.title), { x: 60, y: 60, w: 1160, h: 380, size: 260, min: 90, lines: 1, color: 'on', anchor: 'middle' }), text(s.until, { x: 64, y: 520, w: 1100, h: 130, font: 'head', size: 80, min: 40, color: 'on', name: 'Until' })] }),
+    closing: (s, k) => ({ bg: 'ink', boxes: [T(up(s.title), { x: 60, y: 56, w: 1160, h: 380, size: 190, min: 64, color: 'paper' }), line(64, 470, W - 64, 470, 'paper', 6), text([].concat(s.sub || [], s.contact || []), { x: 64, y: 500, w: 1100, h: 170, size: k.body * 1.1, gap: 6, color: 'paper', ph: 'body', name: 'Next step' })] }),
+  },
+};
