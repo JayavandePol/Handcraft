@@ -1,10 +1,34 @@
-# Directing
+# Directing: the premium page
 
-How to get from a brand to one idea, and from the idea to a shot list.
+One page, directed like a short film: somebody decided what you see first, what happens next and what is left out. What makes it feel expensive is not decoration. It is **one idea carried to the end, pictures made for this page, and the nerve to leave things out.** Effects without those three make a page look cheaper.
+
+**When.** The user asks for premium, cinematic, immersive or award-level, or the page has to carry a brand: a launch, a flagship product, a hotel, a campaign. **Not** for a dashboard, an app screen, a shop with hundreds of products, or a page that has to be ready in one go. It takes longer, so say that.
+
+Three designs show how far to go, one per kind (see The three kinds): `morrow`, `glou`, `cleat`. Look at all three. Never use the same idea again: a drink is not automatically a row of coloured rooms.
+
+## What changes in the seven steps
+
+1. **Ask**: also what the one thing is they should remember, and what the visitor should do at the end. Three questions at most. Did they give a site as an example? Reading an example, below.
+2. **Choose**: write three ideas, not three themes. Finding the idea, below. When the user is around and the choice is open, show the best two in a sentence each.
+3. **Plan**: a shot list of 5 to 9 lines. **Then cut a third.**
+4. **Collect**: make the pictures before the layout. Real photos and film win; otherwise `studio.md`, or an idea led by type or by the working product. Put the first picture on the screen with the real headline, at 1440 and 390. **If that one screen is not striking when it stands still, no movement will save it.** Go back to 2.
+5. **Build** with `--kit scene`: every section in plain HTML in reading order, then the first screen, then the held scenes one at a time (`scenes.md`), then the part the visitor can use, then the phone as its own frame.
+6. **Check**: every stop in the sheets. Freeze it: would it hold up as a poster? Cover the logo: whose page is this? Take out the weakest shot and look again; usually it was not needed. Does the movement tell something, or only show that it can move? Two or three rounds is normal.
+7. **Hand over**: also which pictures are renders, and which fonts need a licence.
+
+## Stricter here than elsewhere
+
+- **20 to 60 words per screen**; a service page may go to 115.
+- **Two sizes do the work**: one very large, one around 18px.
+- **The picture has the whole screen, or the screen has no picture.** No cards with thumbnails.
+- **Colour comes from the subject** and changes only when the subject changes. No cream with a serif, black with gold or near-black with purple because it "looks premium".
+- **Scroll is the timeline, never the lock.** The wheel is never taken over, no scene lasts longer than about two screens per thing it shows, and every menu link lands where it says.
+- **No loading screen, no intro to sit through, no custom cursor, no sound by itself.** The headline is readable before any script runs.
+- **Under about 1.5 MB** for the first screen on a phone, one canvas on screen at most, and nothing drawn while it is out of view.
 
 ## What the good ones share
 
-Three sites were measured for this skill at 1440 by 900, in December 2026: a maker of furniture (koesia.it), a drink (matelibre.com) and a studio for software (Xstros). They look nothing alike.
+Three sites were measured at 1440 by 900, in December 2026: a maker of furniture (koesia.it), a drink (matelibre.com) and a studio for software (Xstros). They look nothing alike.
 
 | | Furniture | Drink | Studio |
 |---|---|---|---|

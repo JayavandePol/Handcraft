@@ -1,6 +1,6 @@
 /*
  * base.css: what every page needs and no visitor should notice.
- * Reads the tokens that `theme.mjs scaffold` writes to tokens.css.
+ * Reads the tokens that `theme.mjs add` writes to tokens.css.
  */
 @layer base {
   *, *::before, *::after { box-sizing: border-box; }
@@ -20,7 +20,7 @@
   button { cursor: pointer; }
   input, select, textarea { font-size: max(1rem, 16px); }
   table { border-collapse: collapse; font-variant-numeric: tabular-nums; }
-  ::selection { background: var(--accent); color: var(--on-accent); }
+  ::selection { background: var(--accent, var(--ink)); color: var(--on-accent, var(--paper)); }
   :focus-visible { outline: 3px solid var(--focus, var(--ink)); outline-offset: 3px; }
   [hidden] { display: none !important; }
   :target { scroll-margin-top: 6rem; }

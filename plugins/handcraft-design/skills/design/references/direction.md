@@ -24,9 +24,9 @@ node scripts/theme.mjs list                                           # all them
 node scripts/theme.mjs sheet <palette,palette> .look/palettes.html    # palettes side by side
 ```
 
-`pick` deals the themes that fit by subject, then fills up with themes led by something else, so that there is a real choice; 3D only comes in when it fits. It leaves out what recent builds used. **Open the three `preview.webp` files.** Compare on what leads and on how it feels, since colours and type change easily. Take "another way in" when the obvious match is also the cliché from question 4. Read the chosen theme's `design.md` and `index.html`.
+`pick` deals the themes that fit by subject, then fills up with themes led by something else, so that there is a real choice; 3D or a directed scene only comes in when it fits, or when you ask for something premium or cinematic. It leaves out what recent builds used. **Open the three `preview.webp` files.** Compare on what leads and on how it feels, since colours and type change easily. Take "another way in" when the obvious match is also the cliché from question 4. Read the chosen theme's `design.md` and `index.html`.
 
-Then `node scripts/theme.mjs add <name> <dir> --kit motion` writes `tokens.css` with the theme's values and copies the kit. `--kit none` for a still page, `--kit motion,3d` only at Depth 2 or more.
+Then `node scripts/theme.mjs add <name> <dir> --kit motion` writes `tokens.css` with the theme's values and copies the kit. `--kit none` for a still page, `--kit scene` for a directed page, `--kit motion,3d` only at Depth 2 or more.
 
 A theme is a quality bar and a box of parts, not a template. Your page gets its own opening, its own sections and its own copy. Take one or two parts and the care; never the whole layout with other names, unless the user asks for exactly that.
 

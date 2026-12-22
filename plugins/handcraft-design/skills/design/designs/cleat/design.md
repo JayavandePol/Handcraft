@@ -1,12 +1,18 @@
 ---
 name: cleat
-kind: working
-for: software, planning tools, services, agencies, logistics, campsites, anything that sells by doing
-idea: the site where the first screen is a scale model of a harbour, and you moor the boats
-carries: the product, working, on a model seen from above
+lead: tool
+for: marina, planning software, booking software, logistics, campsite, car park, warehouse, agency
+feel: premium, cinematic, practical, clear, sunny
+opens: a scale model of a harbour, edge to edge, where you moor the boats
+shows: a place or a plan with rules, seen from straight above
+build: css+js
+motion: 3
+depth: 0
 ---
 
 # Cleat
+**Idea.** The site where the first screen is a scale model of a harbour, and you moor the boats.
+
 **The shots.** 1. The harbour, edge to edge: four boats wait, thirteen berths are free, the bar below counts along. 2. One sentence on plain paper. 3 to 5. One camera over the same harbour: a berth that is empty until tomorrow, a boat that is measured, a bill that is paid. 6. The price as one big number and one slider. 7. Four questions people really ask. 8. "Show us your harbour".
 
 **World.** A wooden model in low sun: teal water, planks, white hulls. The page around it is the paper of a chart, dark sea ink and the red of the roofs for the one thing you press. Archivo, a little wide, like the names on a stern.

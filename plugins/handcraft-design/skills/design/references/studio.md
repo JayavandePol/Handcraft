@@ -1,6 +1,6 @@
-# Pictures
+# The studio: pictures nobody has taken yet
 
-These pages are carried by pictures. Decide how you get them before you decide on a layout.
+For a product without photos, and for the scenes of a directed page. How to use photos you do have: `imagery.md`. Decide how you get the pictures before you decide on a layout.
 
 ## Which route
 

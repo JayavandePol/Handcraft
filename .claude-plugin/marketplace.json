@@ -7,17 +7,14 @@
   "metadata": {
     "description": "A growing set of handmade skills for Claude Code."
   },
+  "renames": {
+    "handcraft-premium-design": "handcraft-design"
+  },
   "plugins": [
     {
       "name": "handcraft-design",
       "source": "./plugins/handcraft-design",
-      "description": "Design and build pages that look made by a studio: 65 complete designs led by photos, people, type, drawing, data, working tools, app screens or 3D, 86 palettes, motion, shop guides and a check against generated-looking design. Run it with /handcraft-design.",
-      "category": "design"
-    },
-    {
-      "name": "handcraft-premium-design",
-      "source": "./plugins/handcraft-premium-design",
-      "description": "Design and build premium, cinematic websites: one directed idea, full-screen pictures or a product that really works, large type, few words and scroll that moves through scenes. With three complete designs, a scroll kit, a Blender studio for product pictures and a check in the browser. Run it with /handcraft-premium-design.",
+      "description": "Design and build pages that look made by a studio, up to premium, cinematic sites: 68 complete designs led by photos, people, type, drawing, data, working tools, app screens, directed scenes or 3D, 86 palettes, motion, a photo studio for products without photos, shop guides and a check against generated-looking design. Run it with /handcraft-design.",
       "category": "design"
     },
     {

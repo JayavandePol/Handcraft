@@ -11,6 +11,8 @@ Motion explains, directs or answers. Everything that moves can say which of the 
 | 2 Directed | + one scroll scene that explains something, + page or state transitions |
 | 3 Cinematic | + the page in chapters with one object or camera that travels through all of them |
 
+For a whole page directed as one story, use `scenes.md` and `--kit scene` instead of the scroll scenes below. On any other page:
+
 At most **one** scroll scene holds the page still per three screens of ordinary scrolling. Two strong effects never run on the same screen.
 
 ## Moving like the theme

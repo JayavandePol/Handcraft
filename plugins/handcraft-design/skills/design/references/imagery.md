@@ -36,7 +36,8 @@ In this order:
 2. Choose a direction that does not need them: type, a table, a drawing, the working product, a 3D object. Better than a poor photo.
 3. Ask for exactly what you need: "One photo of the counter in the morning, landscape, at least 2400px wide, quiet on the left because the text goes there."
 4. Until then: a flat area in the surface colour, right size, with a line of text saying what comes here (`data-todo`). Visible, honest, and it does not shift later.
-5. Free photos only with the user's agreement: CC0 or public domain, licence checked on the file's own page, source written down. No recognisable minors, no team shirts or logos. Never present a free photo as the real shop, team or customers.
+5. A product that exists only as a design or a file can be rendered: `studio.md`. Say that it is a render. Never a place, a person or food.
+6. Free photos only with the user's agreement: CC0 or public domain, licence checked on the file's own page, source written down. No recognisable minors, no team shirts or logos. Never present a free photo as the real shop, team or customers.
 
 Pictures made by an image model: only when the user agrees, never as proof (people, results, places that exist), and checked for hands, letters and reflections.
 
