@@ -15,6 +15,7 @@
   <a href="#brand">brand</a> &nbsp;·&nbsp;
   <a href="#email">email</a> &nbsp;·&nbsp;
   <a href="#launch">launch</a> &nbsp;·&nbsp;
+  <a href="#review">review</a> &nbsp;·&nbsp;
   <a href="#add-a-skill">Add a skill</a> &nbsp;·&nbsp;
   <a href="#changelog">Changelog</a>
 </p>
@@ -37,6 +38,7 @@ Then install the skills you want, each on its own:
 /plugin install handcraft-brand@handcraft
 /plugin install handcraft-email@handcraft
 /plugin install handcraft-launch@handcraft
+/plugin install handcraft-review@handcraft
 ```
 
 Get updates with `/plugin marketplace update handcraft`.
@@ -55,6 +57,7 @@ Get updates with `/plugin marketplace update handcraft`.
 | [**brand**](#brand) | `handcraft-brand@handcraft` | `/handcraft-brand` | Makes a brand from the one true thing about a business: name, logo files, colours, type, voice and a brand book. |
 | [**email**](#email) | `handcraft-email@handcraft` | `/handcraft-email` | Designs and builds HTML emails that hold up in Outlook, Gmail and Apple Mail, in light and dark. |
 | [**launch**](#launch) | `handcraft-launch@handcraft` | `/handcraft-launch` | Gets a finished site ready to go live, and looks up in official sources what it must have by law in your country. |
+| [**review**](#review) | `handcraft-review@handcraft` | `/handcraft-review` | Looks at a website as a stranger would and makes a designed PDF: what is good, and the five fixes that matter most, with proof. |
 
 They work alone and better together: brand writes a `brand/` folder with `tokens.css` and `voice.md`, and design, writing and email pick it up by themselves. Type `/handcraft` to see the ones you have, or just ask for what you need: Claude picks the right skill when your request fits.
 
@@ -315,6 +318,33 @@ Everything between a finished site and a live one: it is found, a shared link sh
 
 <br>
 
+## review
+
+Give it an address and get a report somebody can act on. Not forty remarks and a score, but what has to stay and the five things to fix first, in order.
+
+<p align="center">
+  <img src="assets/review/report.webp" width="100%" alt="Four pages of a review of an invented barber's website: a cover that says Walk in, sit down in twenty minutes, nobody can find that; a page with what is good and five fixes in order; and two fixes with the website's own screen, circled in red pencil">
+</p>
+
+```
+/handcraft-review example.com
+/handcraft-review example.com client
+/handcraft-review ./dist maker
+/handcraft-review example.com /prices /contact
+```
+
+### What you get
+
+- **A designed PDF.** The site's own screens with red pencil around what matters, and one page per fix: what we see, what it does to a visitor, what to do, how much work it is and who can do it.
+- **Four subjects**: design and first impression, whether it brings customers, the texts, and technique.
+- **Written for whoever reads it.** It asks first: the owner, a possible client you want to win, or a designer or developer. That changes the words, the depth and the ending.
+- **Proof for every remark.** `visit.mjs` opens the site on a phone and a large screen, and once more on a slow phone. It measures weight, speed, contrast, buttons, forms and links. `report.mjs` refuses a quote that is not on the site, a mark on something that is not there, and a number without a source.
+- **The new sentence, not only the remark.** Where a text is weak, the report shows a finished one beside it.
+
+**Good to know.** It clicks nothing, sends nothing and accepts no cookies, so it is safe on somebody else's site. It cannot see behind a login or into your visitor figures, and says so. Needs Node 22 and Chrome, Edge or Chromium. The report's headings come in English, Dutch and German; other languages are translated on the spot. The barber above does not exist.
+
+<br>
+
 ## Add a skill
 
 Every skill is its own plugin, so installing one never brings in the others. Plugin and skill are both called `handcraft-<skill>`, so its command is `/handcraft-<skill>`.
@@ -328,6 +358,7 @@ handcraft
     ├── handcraft-brand                 handcraft-brand@handcraft
     ├── handcraft-email                 handcraft-email@handcraft
     ├── handcraft-launch                handcraft-launch@handcraft
+    ├── handcraft-review                handcraft-review@handcraft
     └── handcraft-design                handcraft-design@handcraft
         ├── .claude-plugin/plugin.json  name, version and description
         └── skills
@@ -348,6 +379,7 @@ handcraft
 
 ## Changelog
 
+- **review 0.1.0.** A new skill that reviews a website and makes a PDF report with marked screenshots, for the owner, a possible client or a developer.
 - **design 0.9.1.** All 68 designs went through the stricter browser check. Titles over photos are easier to read, and nothing runs off a 320 pixel phone. The check itself gives fewer false alarms.
 - **design 0.9.0.** premium-design is now part of design: its three designs, its scroll kit, its photo studio and its stricter browser check. One command for everything, `/handcraft-design`.
 - **launch 0.1.0.** A new skill that checks a whole site before it goes live, asks your country and looks up the legal requirements in official sources.
