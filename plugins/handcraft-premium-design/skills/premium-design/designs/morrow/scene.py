@@ -82,7 +82,7 @@ if __name__ == '__main__':
         for name in PEAK:
             key = f'{name}-{size}'
             if ONLY and key not in ONLY and name not in ONLY and size not in ONLY: continue
-            room([name], size == 'w'); shoot(str(OUT / f'{key}.webp'), 91, linear=PEAK[name])
+            room([name], size == 'w'); shoot(str(OUT / f'{key}.webp'), 95, linear=PEAK[name])
     for name in CLOSE:      # each lamp from close by, off in the afternoon and on in the evening
         if not ONLY or 'close' in ONLY:
             room(['day'], True, name); shoot(str(OUT / f'{name}-off.webp'), 84)

@@ -4,6 +4,7 @@ import { $, $$, calm, clamp, hold, menu, only, ramp, seen } from '../../kit/scen
 const PEAK = { day: 2.2, gold: 2.2, dusk: 0.5, cap: 5, moon: 5, brim: 5 };    // the brightest value in each file, from scene.py
 const NAMES = Object.keys(PEAK), LAMPS = ['moon', 'cap', 'brim'];
 const SPOT = { w: { moon: [0.195, 0.407, 0.09], cap: [0.437, 0.595, 0.07], brim: [0.751, 0.335, 0.11] }, t: { moon: [0.148, 0.571, 0.18], cap: [0.38, 0.662, 0.14], brim: [0.715, 0.507, 0.3] } };
+const CUT = { w: 0.35, t: 1 };      // where a window that is too wide cuts the picture: 1 is all from the top
 const SIZE = { w: [2000, 1125], t: [900, 1800] };
 
 const box = $('.evening'), view = $('.evening .hold__view'), canvas = $('.room'), top = $('.top');
@@ -62,7 +63,7 @@ $('.taps').append(...LAMPS.map((n) => {
 }));
 function place() {
   const w = view.clientWidth, h = view.clientHeight, k = w / h > 1 ? 'w' : 't', [iw, ih] = SIZE[k], s = Math.max(w / iw, h / ih), dw = iw * s, dh = ih * s;
-  for (const n of LAMPS) { const [x, y, d] = SPOT[k][n], b = $(`[data-tap=${n}]`); b.style.left = `${(w - dw) / 2 + x * dw}px`; b.style.top = `${h - dh + y * dh}px`; b.style.setProperty('--s', `${Math.max(48, d * dw)}px`); }
+  for (const n of LAMPS) { const [x, y, d] = SPOT[k][n], b = $(`[data-tap=${n}]`); b.style.left = `${(w - dw) / 2 + x * dw}px`; b.style.top = `${(h - dh) * CUT[k] + y * dh}px`; b.style.setProperty('--s', `${Math.max(48, d * dw)}px`); }
   if (k !== kind) { kind = k; load(k); }
   const r = Math.min(devicePixelRatio || 1, 2); canvas.width = Math.round(w * r); canvas.height = Math.round(h * r); refresh();
 }
@@ -72,17 +73,18 @@ const gl = canvas.getContext('webgl', { antialias: false, alpha: false, powerPre
 const program = gl && (() => {
   const make = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; };
   const p = gl.createProgram();
-  gl.attachShader(p, make(gl.VERTEX_SHADER, 'attribute vec2 a; uniform vec2 s; varying vec2 v; void main(){ v = vec2(.5 + a.x * .5 * s.x, 1. - (a.y * .5 + .5) * s.y); gl_Position = vec4(a, 0., 1.); }'));
-  gl.attachShader(p, make(gl.FRAGMENT_SHADER, `precision highp float; varying vec2 v; uniform float late; uniform vec2 edge; ${NAMES.map((n) => `uniform sampler2D t_${n}; uniform float k_${n};`).join('')}
+  gl.attachShader(p, make(gl.VERTEX_SHADER, 'attribute vec2 a; uniform vec3 s; varying vec2 v; varying float y; void main(){ y = .5 - a.y * .5; v = vec2(.5 + a.x * .5 * s.x, s.z * (1. - s.y) + y * s.y); gl_Position = vec4(a, 0., 1.); }'));
+  gl.attachShader(p, make(gl.FRAGMENT_SHADER, `precision highp float; varying vec2 v; varying float y; uniform float late; ${NAMES.map((n) => `uniform sampler2D t_${n}; uniform float k_${n};`).join('')}
     vec3 film(vec3 c) { // AgX, after Troy Sobotka and Benjamin Wrensch: bright light goes pale instead of yellow
       c = mat3(.842479, .0423282, .0423757, .0784336, .8784686, .0784336, .0792237, .0791661, .879143) * c;
       c = clamp((log2(max(c, 1e-10)) + 12.47393) / 16.5, 0., 1.); vec3 a = c * c, b = a * a;
       c = 15.5 * b * a - 40.14 * b * c + 31.96 * b - 6.868 * a * c + .4298 * a + .1191 * c - .00232;
       float l = dot(c, vec3(.2126, .7152, .0722)); c = pow(max(c, 0.), vec3(1.32)); c = l + 1.28 * (c - l);
       return mat3(1.196879, -.0528969, -.0529716, -.0980209, 1.151903, -.0980434, -.0990297, -.0989612, 1.151074) * c; }
-    void main() { vec3 c = vec3(0.), x; ${NAMES.map((n) => `x = texture2D(t_${n}, v).rgb; c += x * x * k_${n};`).join(' ')} 
-      c *= 1. - late * (.62 * smoothstep(edge.y, 1., v.y) + .5 * smoothstep(edge.x, 0., v.y)); // the edges of the lens, so the menu and the sliders stay readable
-      gl_FragColor = vec4(clamp(film(c * 1.5), 0., 1.), 1.); }`));
+    void main() { vec3 c = vec3(0.), x; ${NAMES.map((n) => `x = texture2D(t_${n}, v).rgb; c += x * x * x * k_${n};`).join(' ')} 
+      c *= 1. - late * (.62 * smoothstep(.8, 1., y) + .5 * (1. - smoothstep(0., .2, y))); // the edges of the lens, so the menu and the sliders stay readable
+      float grain = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453) - .5; // hides the steps in dark walls
+      gl_FragColor = vec4(clamp(film(c * 1.5) + grain / 160., 0., 1.), 1.); }`));
   gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
   gl.useProgram(p); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
   gl.enableVertexAttribArray(0); gl.bindAttribLocation(p, 0, 'a'); gl.linkProgram(p); gl.useProgram(p); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
@@ -97,10 +99,10 @@ async function load(k) {
     for (const [a, b] of [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]]) gl.texParameteri(gl.TEXTURE_2D, a, b);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, im); gl.uniform1i(gl.getUniformLocation(program, `t_${NAMES[i]}`), i);
   });
-  const where = Object.fromEntries(NAMES.map((n) => [n, gl.getUniformLocation(program, `k_${n}`)])), s = gl.getUniformLocation(program, 's'), late = gl.getUniformLocation(program, 'late'), edge = gl.getUniformLocation(program, 'edge'), [iw, ih] = SIZE[k];
+  const where = Object.fromEntries(NAMES.map((n) => [n, gl.getUniformLocation(program, `k_${n}`)])), s = gl.getUniformLocation(program, 's'), late = gl.getUniformLocation(program, 'late'), [iw, ih] = SIZE[k];
   draw = (v) => {
     const w = canvas.width, h = canvas.height, f = Math.max(w / iw, h / ih);
-    gl.viewport(0, 0, w, h); gl.uniform2f(s, w / f / iw, h / f / ih); const tall = h / f / ih; gl.uniform2f(edge, 1 - tall * 0.8, 1 - tall * 0.2); gl.uniform1f(late, ramp(state.h, 17.2, 18.6));
+    gl.viewport(0, 0, w, h); gl.uniform3f(s, w / f / iw, h / f / ih, CUT[k]); gl.uniform1f(late, ramp(state.h, 17.2, 18.6));
     for (const n of NAMES) gl.uniform1f(where[n], PEAK[n] * v[n]);
     gl.drawArrays(gl.TRIANGLES, 0, 3); canvas.classList.add('is-live');
   };

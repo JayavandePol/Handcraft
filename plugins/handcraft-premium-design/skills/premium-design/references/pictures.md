@@ -65,7 +65,7 @@ Work in drafts until light and frame are right. Change one thing at a time, look
 
 ## Three tricks used in the designs
 
-**Lamps you can really switch** (`morrow`). Render the room once per light, with only that light on: `shoot(path, linear=peak)`. The page adds them up in a shader and then exposes the sum, as a camera does. Light adds up, so every combination is right, at any strength, from a handful of pictures. The peak in the scene and in the page must be the same number.
+**Lamps you can really switch** (`morrow`). Render the room once per light, with only that light on: `shoot(path, linear=peak)`. The page adds them up in a shader and then exposes the sum, as a camera does. Light adds up, so every combination is right, at any strength, from a handful of pictures. The files hold the cube root of the light, so the shader does `x * x * x * peak`, and the peak in the scene and in the page must be the same number. Keep the quality at 95: a dim wall that is compressed harder shows blotches once the page brightens it.
 
 **A label that turns** (`glou`). Render the can once with a white label (all the shade) and once with a black one (only the shine). The page draws the flat artwork column by column around the cylinder, multiplies it with the first and adds the second. One can, any label, any angle, and the artwork stays sharp.
 
