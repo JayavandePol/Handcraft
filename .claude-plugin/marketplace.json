@@ -46,6 +46,12 @@
       "source": "./plugins/handcraft-review",
       "description": "Review a website and get a designed PDF: what is good, and the five fixes that matter most, each with a marked screenshot, the effect on a visitor, the steps and the effort. Looks at design, bringing in customers, texts and technique, on a phone and a large screen. Written for the owner, a possible client or a developer. Run it with /handcraft-review.",
       "category": "design"
+    },
+    {
+      "name": "handcraft-slides",
+      "source": "./plugins/handcraft-slides",
+      "description": "Make a presentation as a PowerPoint file you can edit: a pitch, a talk on a stage, a report to read or a workshop. Asks who listens and what they have to decide, shows the story as one sentence per slide, and builds after your yes. Eight complete deck styles, or your own brand, with real charts, tables and speaker notes. Run it with /handcraft-slides.",
+      "category": "design"
     }
   ]
 }

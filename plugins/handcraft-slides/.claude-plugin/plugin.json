@@ -1,0 +1,10 @@
+{
+  "name": "handcraft-slides",
+  "version": "0.1.0",
+  "description": "Make a presentation as a PowerPoint file you can edit: a pitch, a talk on a stage, a report to read or a workshop. Asks who listens and what they have to decide, shows the story as one sentence per slide, and builds after your yes. Eight complete deck styles, or your own brand, with real charts, tables and speaker notes. Run it with /handcraft-slides.",
+  "author": { "name": "JayavandePol" },
+  "homepage": "https://github.com/JayavandePol/Handcraft",
+  "repository": "https://github.com/JayavandePol/Handcraft",
+  "license": "MIT",
+  "keywords": ["presentation", "slides", "powerpoint", "pptx", "pitch deck", "keynote", "talk", "workshop", "report", "speaker notes"]
+}
