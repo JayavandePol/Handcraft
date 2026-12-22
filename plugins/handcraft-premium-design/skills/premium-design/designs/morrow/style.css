@@ -18,16 +18,17 @@
 .evening .hold__view { background: var(--day); color: var(--dark); transition: color .6s; }
 .evening .hold__view.is-late { color: var(--ink); }
 .room, .room__still img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
+@media (min-aspect-ratio: 1001/1000) { .room__still img, .morning img { object-position: 50% 35% !important; } }
 .room { opacity: 0; } .room.is-live { opacity: 1; }
 
 .lines { position: relative; z-index: 2; padding: clamp(5rem, 11svh, 7.5rem) var(--edge) 0; display: grid; pointer-events: none; }
-.line h1, .line h2 { font-size: clamp(2.75rem, min(7.4vw, 13svh), 8rem); max-width: 13ch; }
+.line h1, .line h2 { font-size: clamp(2.75rem, min(7.4vw, 11.2svh), 8rem); max-width: 13ch; }
 .line p { margin-top: 1.25rem; max-width: 34ch; font-size: 1.125rem; }
 .js .line { grid-area: 1 / 1; }
 .js .line > * { transition: clip-path .7s cubic-bezier(.7, 0, .2, 1), translate .7s cubic-bezier(.7, 0, .2, 1), opacity .3s; }
 .js .line:not(.is-on) > * { clip-path: inset(-.1em 0 110% 0); translate: 0 45%; opacity: 0; }
 .js .line.is-past > * { clip-path: inset(110% 0 -.1em 0); translate: 0 -45%; }
-@media (min-width: 1000px) { .line:not(:first-child) { display: grid; grid-template-columns: auto minmax(0, 30ch); gap: 0 3rem; justify-content: space-between; align-items: start; } .line:not(:first-child) h2 { max-width: 11ch; } .line p { margin-top: .5rem; } }
+@media (min-width: 1000px) { .line:not(:first-child) { display: grid; grid-template-columns: calc(50vw - var(--edge)) min(30ch, 22vw); align-items: start; } .line:not(:first-child) h2 { max-width: 11ch; } .line p { margin-top: .5rem; } }
 
 html:not(.js) :is(.room__still img, .line:first-child) { height: 100svh; } html:not(.js) .lines { padding: 0; } html:not(.js) .line { padding: clamp(5rem, 11svh, 7.5rem) var(--edge) 0; } html:not(.js) .line:not(:first-child) { background: var(--paper); color: var(--ink); } html:not(.js) .lines { padding-bottom: 7rem; background: var(--paper); } html:not(.js) .line:first-child { background: url(img/still-w.webp) 50% 100% / cover; }
 

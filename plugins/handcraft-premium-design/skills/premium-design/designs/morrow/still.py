@@ -17,5 +17,5 @@ def film(x):
 
 
 for size in 'wt':
-    light = (np.asarray(Image.open(IMG / f'day-{size}.webp').convert('RGB')) / 255.) ** 2 * 2.2
+    light = (np.asarray(Image.open(IMG / f'day-{size}.webp').convert('RGB')) / 255.) ** 3 * 2.2
     Image.fromarray((film(light * 1.5) * 255).astype('uint8')).save(IMG / f'still-{size}.webp', quality=84, method=6)

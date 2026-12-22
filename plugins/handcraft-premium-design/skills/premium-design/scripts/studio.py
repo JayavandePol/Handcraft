@@ -206,7 +206,7 @@ def camera(at, to, lens=50, fstop=0, focus=None, ortho=0, shift=(0, 0)):
 
 
 def shoot(path, quality=84, linear=None, grade=None):
-    """Renders to webp. linear=<peak> writes raw light (square root, 1.0 = peak) for a page that mixes lights itself.
+    """Renders to webp. linear=<peak> writes raw light (cube root, 1.0 = peak, so cube it again) for a page that mixes lights itself.
     grade=(r, g, b) is a gamma per colour afterwards: above 1 is more of it, below 1 is less."""
     from PIL import Image
     import numpy as np
@@ -219,7 +219,7 @@ def shoot(path, quality=84, linear=None, grade=None):
     if linear:
         i = bpy.data.images.load(r.filepath); i.colorspace_settings.name = 'Non-Color'
         w, h = i.size; a = np.empty(w * h * 4, dtype=np.float32); i.pixels.foreach_get(a)
-        a = np.clip(a.reshape(h, w, 4)[::-1, :, :3] / linear, 0, 1) ** .5
+        a = np.clip(a.reshape(h, w, 4)[::-1, :, :3] / linear, 0, 1) ** (1 / 3)      # cube root: most of the steps go to the dark end
         a += (np.random.default_rng(1).random(a.shape) - .5) / 255      # hides the steps in dark walls
         im = Image.fromarray((np.clip(a, 0, 1) * 255 + .5).astype('uint8'))
     else: im = Image.open(r.filepath)
