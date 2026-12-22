@@ -1,0 +1,10 @@
+{
+  "name": "handcraft-compare",
+  "version": "0.1.0",
+  "description": "Lay a business next to its competitors and see where it can stand out. Finds the others with you, opens their sites on a phone and a large screen, and compares promises, offer and prices, looks and technique, plus reviews, search results and social media. Every quote and price is checked against the page it came from. Makes a designed PDF and a file that handcraft-design, handcraft-writing and handcraft-brand read, so that they choose something else on purpose. Run it with /handcraft-compare.",
+  "author": { "name": "JayavandePol" },
+  "homepage": "https://github.com/JayavandePol/Handcraft",
+  "repository": "https://github.com/JayavandePol/Handcraft",
+  "license": "MIT",
+  "keywords": ["competitors", "competitor analysis", "comparison", "market", "positioning", "prices", "website", "report", "pdf", "concurrentie"]
+}

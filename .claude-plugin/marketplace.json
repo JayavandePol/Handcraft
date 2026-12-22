@@ -58,6 +58,12 @@
       "source": "./plugins/handcraft-motion",
       "description": "Make short films that look directed: videos for social media and ads, product and app films, a logo that moves, and seamless loops for a website. Works with only words, photos, your own clips or nothing at all. Always asks about the sound: silent, your own music with the cuts on the beat, or simple sound made by code. Shows a storyboard, waits for your yes and makes real mp4, webm, gif or transparent files. Run it with /handcraft-motion.",
       "category": "design"
+    },
+    {
+      "name": "handcraft-compare",
+      "source": "./plugins/handcraft-compare",
+      "description": "Lay a business next to its competitors and see where it can stand out. Finds the others with you, opens their sites on a phone and a large screen, and compares promises, offer and prices, looks and technique, plus reviews, search results and social media. Every quote and price is checked against the page it came from. Makes a designed PDF and a file that handcraft-design, handcraft-writing and handcraft-brand read, so that they choose something else on purpose. Run it with /handcraft-compare.",
+      "category": "design"
     }
   ]
 }
