@@ -24,11 +24,12 @@
 }
 ```
 
-- Every fix has one proof. A `shot` when there is something to see. `"search": { "page": "home", "title": "", "description": "" }` shows how Google lists the page now, beside your title (under 60 characters) and description. `"number": "6.2 s"` prints a measurement large, with `measured` for how.
+- Every fix has one proof. A `shot` when there is something to see. `"search": { "page": "home", "title": "", "description": "" }` shows how Google lists the page now, beside your title (under 60 characters) and description. `"domain": { "check": "dmarc", "better": "v=DMARC1; p=none; rua=mailto:…" }` prints a setting: the name and what is there now come from `domain.json`, only `better` is yours, and it may be left out. `"number": "6.2 s"` prints a measurement large, with `measured` for how.
 - `by`, `text`, `measured`, `rest`, `next.text` and `sources` are only there when there is something to say.
 - `page` is a name from `site.json`, `width` is 390 or 1440. `first: true` shows the screen before scrolling, cookie notice included. `from: 1200` starts the picture at that height, `whole: true` keeps a large screen whole instead of coming closer.
 - `on` takes the smallest thing that contains those words. A picture, an empty field or a button without words: its number from `site.json`, `"#12"`.
 - At most three marks in one picture. The letters are drawn for you.
+- With `domain.json` beside `site.json` the report gets a page "Address, Google and mail" by itself: every check in plain words, with good, can be better, not right or could not see. For a `maker` the values are added.
 - Headings exist in English, Dutch and German. Another language: copy the keys of `WORDS.en` from `report.mjs` into `"labels"`, translated.
 - The report takes the colours and type of whoever sends it: `--brand brand/tokens.css`. Never those of the site under review.
 
