@@ -47,6 +47,7 @@ Then do the job: take the visitor's question and walk through the pages in the p
 **Technique**
 - From `visit.mjs`: contrast, small letters, small buttons, pictures without a description, a page wider than the screen, errors, broken links, weight, the slow phone.
 - Whether Google understands it: title and description per page, one main heading, the place and the service in words, `noindex` left on by accident.
+- From `domain.mjs`: whether Google can find everything, whether each way of typing the address works, whether mail arrives and nobody else can send it in their name. What it means: `domain.md`.
 - What it calls and stores before anybody agrees. What the law wants: do not judge that here, point to handcraft-launch.
 
 ## Is it real

@@ -343,11 +343,12 @@ Give it an address and get a report somebody can act on. Not forty remarks and a
 
 - **A designed PDF.** The site's own screens with red pencil around what matters, and one page per fix: what we see, what it does to a visitor, what to do, how much work it is and who can do it.
 - **Four subjects**: design and first impression, whether it brings customers, the texts, and technique.
+- **What no page shows.** Whether Google may come in and the pages in the sitemap work, whether every way of typing the address works, and whether mail arrives while strangers cannot send it in your name (MX, SPF, DMARC, DKIM). It gets its own page in the report, in plain words, with links to MXToolbox and internet.nl to check it yourself.
 - **Written for whoever reads it.** It asks first: the owner, a possible client you want to win, or a designer or developer. That changes the words, the depth and the ending.
 - **Proof for every remark.** `visit.mjs` opens the site on a phone and a large screen, and once more on a slow phone. It measures weight, speed, contrast, buttons, forms and links. `report.mjs` refuses a quote that is not on the site, a mark on something that is not there, and a number without a source.
 - **The new sentence, not only the remark.** Where a text is weak, the report shows a finished one beside it.
 
-**Good to know.** It clicks nothing, sends nothing and accepts no cookies, so it is safe on somebody else's site. It cannot see behind a login or into your visitor figures, and says so. Needs Node 22 and Chrome, Edge or Chromium. The report's headings come in English, Dutch and German; other languages are translated on the spot. The barber above does not exist.
+**Good to know.** It clicks nothing, sends nothing and accepts no cookies, so it is safe on somebody else's site. It cannot see behind a login or into your visitor figures, and says so. DNS is asked at Google's or Cloudflare's public service, so that service sees which domain is looked up. Blacklists are looked up only with your own key for the MXToolbox API (`MXTOOLBOX_API_KEY`). Needs Node 22 and Chrome, Edge or Chromium. The report's headings come in English, Dutch and German; other languages are translated on the spot. The barber above does not exist.
 
 <br>
 
@@ -443,6 +444,7 @@ handcraft
 
 ## Changelog
 
+- **review 0.2.0.** It now also looks at what no page shows: the sitemap and robots.txt, https and www, the domain name (DNS), and whether mail arrives and nobody else can send it in your name (MX, SPF, DMARC, DKIM).
 - **motion 0.1.0.** A new skill that makes short films: for social media and ads, product and app films, moving logos and website loops. It always asks which material you have and what it should sound like.
 - **slides 0.1.0.** A new skill that makes editable PowerPoint presentations: it agrees on the story first, then builds it in one of eight complete deck styles or in your own brand.
 - **review 0.1.0.** A new skill that reviews a website and makes a PDF report with marked screenshots, for the owner, a possible client or a developer.
