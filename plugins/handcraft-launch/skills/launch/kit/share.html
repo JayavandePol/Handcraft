@@ -1,0 +1,17 @@
+<!doctype html>
+<!-- The picture that shows when a link is shared: 1200 × 630. It is seen at the size of a matchbox, so: the name, and one thing.
+     Use the site's own fonts, colours and best picture. No list, no web address, no button. Then: node share.mjs share.html --out share.png -->
+<html lang="{{LANG}}">
+<meta charset="utf-8">
+<title>Share picture</title>
+<style>
+  :root { --paper: #f3f1ec; --ink: #17201c; --display: Georgia, serif; }   /* take these from the site, or from brand/tokens.css */
+  * { box-sizing: border-box; margin: 0; }
+  body { width: 1200px; height: 630px; overflow: hidden; position: relative; background: var(--paper); color: var(--ink); font-family: var(--display); }
+  img { position: absolute; inset: 0 0 0 auto; width: 560px; height: 100%; object-fit: cover; }
+  h1 { position: absolute; left: 64px; top: 56px; max-width: 520px; font-size: 92px; line-height: .98; letter-spacing: -.03em; font-weight: 400; text-wrap: balance; }
+  p { position: absolute; left: 64px; bottom: 56px; max-width: 500px; font-size: 38px; line-height: 1.2; }
+</style>
+<img src="{{PICTURE}}" alt="">
+<h1>{{ONE_THING}}</h1>
+<p>{{NAME}}</p>
