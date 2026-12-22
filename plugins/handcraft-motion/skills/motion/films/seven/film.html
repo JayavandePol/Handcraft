@@ -1,0 +1,28 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Seven: a logo that puts itself together</title>
+<!-- A logo with a reason to move: seven dots drop in, one note higher each, find their places, and the name comes from behind them.
+     For your own logo: paste its SVG, give each part a class, and find the one thing that this mark would do. -->
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600&display=block" rel="stylesheet">
+<style>
+  .film { color: #17233a; font: 600 calc(var(--u) * 31)/1 Outfit, sans-serif; letter-spacing: -.045em }
+  .mark { position: absolute; left: 50%; top: 50%; width: calc(var(--u) * 36); height: calc(var(--u) * 36); margin: calc(var(--u) * -18) }
+  .mark i { position: absolute; left: 50%; top: 50%; width: 29%; aspect-ratio: 1; margin: -14.5%; border-radius: 50%; background: #17233a } .mark i:first-child { background: #ff4b2b }
+  .name { position: absolute; left: 50%; top: 50%; translate: 0 -56%; white-space: nowrap; overflow: clip; padding: 0 .1em .25em 0 } .name span { display: inline-block }
+</style>
+<div class="film"><div class="name"><span>zeven</span></div><div class="mark"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+<script src="../../kit/film.js"></script>
+<script>
+film({ w: 1600, h: 900, length: 4, alpha: true, for: ['alpha'], cover: 3.8 }, (f) => {
+  const mark = document.querySelector('.mark'), dots = [...mark.children], R = f.u * 12.4, notes = [60, 62, 64, 67, 69, 72, 76], name = document.querySelector('.name');
+  dots.forEach((d, i) => {
+    const a = ((i - 1) * Math.PI) / 3 + Math.PI / 6, x = i ? Math.cos(a) * R : 0, y = i ? Math.sin(a) * R : 0, t = .1 + i * .13, row = (i - 3) * f.u * 13.5;
+    f.set(d, { x: row, y: -f.h }); f.to(d, t, .62, { y: [-f.h * .75, 0] }, 'bounce');          // drop on one line
+    f.to(d, 1.45 + i * .03, .6, { x, y }, 'inOut');                                             // take their places around the red one
+    f.cue(t + .22, 'pop', { note: notes[i], gain: .7, pan: (i - 3) / 5 });
+  });
+  const wide = name.offsetWidth, gap = f.u * 6, whole = f.u * 36 + gap + wide, left = -whole / 2 + f.u * 18;
+  f.to(mark, 2.05, .75, { x: [0, left], rotate: [0, -60] }, 'inOut');
+  f.scene(name, 2.2); f.to(name.firstElementChild, 2.2, .8, { x: ['-104%', '0%'] }, 'out'); f.set(name, { x: left + f.u * 18 + gap });
+  f.cue(1.75, 'whoosh', { gain: .35, dur: .6 }); f.cue(2.75, 'chime', { note: 76, gain: .8 });
+});
+</script>

@@ -1,0 +1,55 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Tour: a screen that explains itself</title>
+<!-- Software. The screen is real HTML, so it stays sharp when the camera goes in. One job, from beginning to end, with one hand. -->
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;700&family=Archivo+Narrow:wght@700&display=block" rel="stylesheet">
+<style>
+  .film { background: #d8402a; color: #20211c; font: 500 24px/1.3 "Instrument Sans", sans-serif }
+  .win { position: absolute; left: 0; right: 0; top: 33%; bottom: 0; overflow: hidden } .wide .win { top: 0; bottom: 21% } .post .win, .square .win { top: 27% }
+  .cam { position: absolute; left: 0; top: 0; width: 1600px; height: 1000px; transform-origin: 0 0 }
+  .app { position: absolute; inset: 0; background: #f3f3ec; border-radius: 22px; box-shadow: 0 30px 0 #0000001f; overflow: hidden }
+  .side { position: absolute; left: 0; top: 0; bottom: 0; width: 330px; background: #20211c; color: #f3f3ec; padding: 34px 28px }
+  .side b { font-size: 34px; letter-spacing: -.03em; display: block; margin-bottom: 34px } .side span { display: block; opacity: .75; margin-bottom: 14px; font-size: 22px }
+  .day { position: absolute; top: 34px; width: 232px; bottom: 34px; background: #e6e7dd; border-radius: 14px; padding: 18px } .day h4 { margin: 0; font-size: 24px } .day em { font-style: normal; font-size: 19px; color: #54564a }
+  .load { height: 12px; border-radius: 6px; background: #cfd1c3; margin: 12px 0 18px; overflow: hidden } .load i { display: block; height: 100%; width: 100%; background: #2b7a4b; transform-origin: 0 0 }
+  .job { background: #fff; border-radius: 10px; padding: 14px 16px; margin-bottom: 12px; font-size: 20px; line-height: 1.25; border-left: 8px solid var(--c, #2b7a4b) } .job b { display: block; font-size: 22px }
+  .new { position: absolute; left: 28px; top: 300px; width: 274px; color: #20211c; margin: 0 } .side .new b { font-size: 22px; letter-spacing: 0; margin: 0 } .side .new span { opacity: 1; margin: 0; font-size: 20px; min-height: 26px }
+  .hand { position: absolute; left: 0; top: 0; width: 54px; z-index: 5 }
+  .phone { position: absolute; left: 1010px; top: 560px; width: 500px; background: #20211c; color: #f3f3ec; border-radius: 34px; padding: 30px 34px 34px; font-size: 32px; line-height: 1.25; transform-origin: 100% 100% } .phone b { display: block; font-size: 24px; color: #ffcb47; margin-bottom: 6px }
+  .say { position: absolute; left: 7%; top: 14.5%; margin: 0; font: 700 calc(var(--u) * 11.5)/1 "Archivo Narrow", sans-serif; letter-spacing: -.02em; color: #fff; width: 86%; text-wrap: balance } .say .f-in { color: #fff }
+  .wide .say { font-size: calc(var(--u) * 9.4); left: 5%; top: auto; bottom: 5.6%; width: 90% } .square .say, .post .say { top: 5%; font-size: calc(var(--u) * 9.6) }
+</style>
+<div class="film">
+  <div class="win"><div class="cam"><div class="app" data-quiet>
+      <div class="side"><b>Spaak</b><span>Waiting for a day</span></div>
+      <div class="day" style="left:364px"><h4>Mon</h4><em>7 of 8 hours</em><div class="load"><i style="scale:.88 1"></i></div><div class="job">Koga <b>Gear cable</b></div><div class="job">Batavus <b>New tyre</b></div><div class="job" style="--c:#ffcb47">Cargo bike <b>Full service</b></div></div>
+      <div class="day" style="left:612px"><h4>Tue</h4><em>8 of 8 hours</em><div class="load"><i style="background:#d8402a"></i></div><div class="job" style="--c:#ffcb47">Brompton <b>Hinge</b></div><div class="job">Sparta <b>Battery</b></div><div class="job">Trek <b>Brakes</b></div></div>
+      <div class="day wed" style="left:860px"><h4>Wed</h4><em><span class="hrs">4</span> of 8 hours</em><div class="load"><i class="bar"></i></div><div class="job">Cortina <b>Lights</b></div></div>
+      <div class="day" style="left:1108px"><h4>Thu</h4><em>6 of 8 hours</em><div class="load"><i style="scale:.75 1"></i></div><div class="job">Giant <b>Chain</b></div><div class="job" style="--c:#ffcb47">Tandem <b>Wheels</b></div></div>
+      <div class="day" style="left:1356px;width:210px"><h4>Fri</h4><em>3 of 8 hours</em><div class="load"><i style="scale:.38 1"></i></div><div class="job">Cube <b>Fork</b></div></div>
+    </div>
+    <div class="side new-wrap" style="background:none;width:0;height:0;padding:0;overflow:visible"><div class="job new"><span class="who">Mrs Aydin</span><b class="what">Back wheel</b></div></div>
+    <div class="phone"><b>Message to Mrs Aydin</b>Your bike is ready on Wednesday at five.</div>
+    <svg class="hand" viewBox="0 0 24 30" aria-hidden="true"><path d="M3 2 L3 24 L8.6 18.8 L12.4 27.4 L16.4 25.6 L12.6 17.2 L20.4 16.6 Z" fill="#20211c" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/></svg>
+  </div></div>
+  <p class="say">A bike comes in.</p><p class="say">Drop it on a day that has room.</p><p class="say">She already knows.</p><p class="say">Spaak. The bike shop’s week, on one screen.</p>
+</div>
+<script src="../../kit/film.js"></script>
+<script>
+film({ length: 12, bpm: 96, for: ['wide', 'reel'], cover: 6.2, bed: { mood: 'warm', gain: .24 } }, (f) => {
+  const q = (s) => document.querySelector(s), cam = q('.cam'), say = document.querySelectorAll('.say'), T = [0, 2.6, 6.1, 8.7];
+  /* the camera: which point of the screen stands in the middle of the picture, and how close. High pictures get closer, or nobody can read it */
+  const win = q('.win'), W = win.offsetWidth, H = win.offsetHeight, look = (x, y, z) => { const s = z * (f.wide ? f.w / 1920 : f.w / 1080); return { x: W / 2 - x * s, y: H / 2 - y * s, scale: s }; };
+  const V = f.wide ? [look(560, 300, 1.55), look(860, 300, 1.4), look(1190, 660, 1.6), look(800, 500, .76)] : [look(262, 330, 1.95), look(960, 330, 1.75), look(1260, 640, 1.85), look(800, 620, .62)];
+  f.set(cam, V[0]); f.to(cam, 0, 2.4, { scale: V[0].scale * 1.03 }, 'linear'); f.to(cam, 2.7, 1.5, V[1], 'inOut'); f.to(cam, 6, 1.1, V[2], 'inOut'); f.to(cam, 8.6, 1.3, V[3], 'inOut');
+  /* the job is written, picked up and put down */
+  f.type('.who', .25, .035); f.type('.what', 1.05, .035); for (let i = 0; i < 18; i++) f.cue(.25 + i * .07, 'type', { gain: .35 });
+  const job = q('.new'), hand = q('.hand'), from = [28, 300], to = [878, 245], path = (t) => f.ease.inOut(f.clamp((t - 3.3) / 1.5));
+  f.to(job, -.3, .6, { scale: [.7, 1] }, 'back'); const swing = (t) => { const k = path(t); return Math.sin(k * Math.PI) * -5; };
+  f.tick((t) => { const k = path(t), x = f.lerp(from[0], to[0], k), y = f.lerp(from[1], to[1], k) - Math.sin(k * Math.PI) * 90; job.style.left = `${x}px`; job.style.top = `${y}px`; job.style.width = `${f.lerp(274, 196, k)}px`; const up = f.ease.out(f.clamp((t - 2.95) / .25)) - f.ease.out(f.clamp((t - 4.8) / .25)); job.style.rotate = `${swing(t)}deg`; job.style.scale = 1 + up * .07; job.style.boxShadow = `0 ${up * 26}px 0 rgba(0,0,0,${up * .14})`;
+    const come = f.ease.inOut(f.clamp((t - 1.9) / .95)), gone = f.ease.in(f.clamp((t - 5.1) / .8)); hand.style.transform = `translate(${f.lerp(640, x + 150, come) + gone * 500}px, ${f.lerp(900, y + 46, come) + gone * 600}px) scale(${1 - up * .12})`; });
+  f.count('.hrs', 4.85, .5, 4, 6); f.to('.bar', 4.85, .6, { scaleX: [.5, .75] }, 'out'); f.set('.bar', { scaleY: 1 });
+  f.cue(3, 'tick', { gain: .7 }); f.cue(4.8, 'hit', { gain: .8 });
+  f.scene('.phone', 6.2); f.to('.phone', 6.2, .55, { scale: [0, 1], rotate: [8, 0] }, 'back'); f.cue(6.3, 'chime', { note: 81, gain: .6 }); f.cue(6.42, 'chime', { note: 86, gain: .5 });
+  say.forEach((s, i) => { f.scene(s, T[i], i < 3 ? T[i + 1] : f.length); f.to(f.words(s), T[i] + (i ? .1 : -.7), .55, { y: ['108%', '0%'] }, 'out', .05); });
+});
+</script>

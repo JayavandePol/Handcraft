@@ -1,0 +1,10 @@
+{
+  "name": "handcraft-motion",
+  "version": "0.1.0",
+  "description": "Make short films that look directed: videos for social media and ads, product and app films, a logo that moves, and seamless loops for a website. Works with only words, photos, your own clips or nothing at all. Always asks about the sound: silent, your own music with the cuts on the beat, or simple sound made by code. Shows a storyboard, waits for your yes and makes real mp4, webm, gif or transparent files. Run it with /handcraft-motion.",
+  "author": { "name": "JayavandePol" },
+  "homepage": "https://github.com/JayavandePol/Handcraft",
+  "repository": "https://github.com/JayavandePol/Handcraft",
+  "license": "MIT",
+  "keywords": ["video", "motion", "motion design", "animation", "reel", "tiktok", "shorts", "ad", "logo reveal", "product film", "background video", "ffmpeg"]
+}

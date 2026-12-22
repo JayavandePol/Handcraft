@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Cone: one product on a plain ground</title>
+<!-- One thing, cut out, on flat colour. Large words go past behind it, so the thing itself is always in front. -->
+<link href="https://fonts.googleapis.com/css2?family=Chango&family=Gabarito:wght@700&display=block" rel="stylesheet">
+<style>
+  .film { background: #58c4f6; color: #1b2350 }
+  .ground { position: absolute; inset: 0 }
+  .big { position: absolute; left: 0; white-space: nowrap; font: 400 calc(var(--u) * 34)/.9 Chango, sans-serif; letter-spacing: -.02em; will-change: transform }
+  .thing { position: absolute; left: 50%; top: 33%; width: calc(var(--u) * 60); margin-left: calc(var(--u) * -34); transform-origin: 46% 100%; filter: drop-shadow(calc(var(--u) * 2.4) calc(var(--u) * 1.4) 0 #1b235026) }
+  .thing img { width: 100%; display: block }
+  .say { position: absolute; left: 7%; margin: 0; background: #1b2350; color: #fff; padding: .26em .5em .34em; border-radius: calc(var(--u) * 3); width: max-content; font: 700 calc(var(--u) * 8.6)/1.04 Gabarito, sans-serif; letter-spacing: -.015em }
+  .wide .thing { width: calc(var(--u) * 52); top: 10%; margin-left: calc(var(--u) * -10) } .wide .say, .square .say { left: 5% }
+</style>
+<div class="film">
+  <div class="ground" style="background:#58c4f6"></div><div class="ground" style="background:#f8573a"></div><div class="ground" style="background:#ffd34f"></div>
+  <div class="big" data-quiet>one flavour</div><div class="big" data-quiet>every day</div><div class="big" data-quiet>cinnamon</div>
+  <div class="thing"><img src="photo/cone-cut.webp" alt="A hand holding a cone with two scoops of ice cream"></div>
+  <p class="say">One flavour a day.</p><p class="say">Made at six<br>in the morning.</p><p class="say">Today: cinnamon.<br>Until it is gone.</p>
+</div>
+<script src="../../kit/film.js"></script>
+<script>
+film({ length: 10, bpm: 112, for: ['reel'], cover: 8.6, bed: { mood: 'light', gain: .28 } }, (f) => {
+  const at = [0, f.beat(6), f.beat(12)], G = document.querySelectorAll('.ground'), B = document.querySelectorAll('.big'), S = document.querySelectorAll('.say'), thing = document.querySelector('.thing'), end = [at[1], at[2], f.length];
+  G.forEach((g, i) => { f.scene(g, at[i], f.length); if (i) f.to(g, at[i], .5, { clip: ['circle(0% at 50% 40%)', 'circle(125% at 50% 40%)'] }, 'inOut'); });
+  B.forEach((b, i) => { b.style.top = f.wide ? '26%' : f.tall ? '32%' : '30%'; f.scene(b, at[i], end[i] + (i < 2 ? .2 : 0)); const far = b.offsetWidth; f.to(b, at[i] - .3, end[i] - at[i] + .5, { x: [f.w * .06, f.w * .94 - far] }, 'linear'); });
+  S.forEach((s, i) => { s.style.top = f.tall ? '15.5%' : '6%'; f.scene(s, at[i] + (i ? .25 : 0), end[i]); f.to(s, at[i] + (i ? .25 : -.5), .5, { scale: [.4, 1], rotate: [i % 2 ? 7 : -7, i % 2 ? 1.5 : -2] }, 'back'); if (i) f.cue(at[i] + .3, 'pop', { note: 70 + i * 4 }); });
+  /* the hand: comes up, takes a step on every beat, leans in for the taste */
+  f.to(thing, -.35, .9, { y: ['70%', '0%'] }, 'back');
+  f.tick((t) => { const beat = t / f.beat(1), n = Math.floor(beat), k = f.ease.back(f.clamp((beat - n) * 2)), side = (m) => (m % 2 ? 1 : -1) * (m < 1 ? 1 : 4.2), near = f.ease.inOut(f.clamp((t - at[2] + .1) / .7)) - f.ease.inOut(f.clamp((t - at[2] - 1.5) / .8));
+    thing.firstElementChild.style.transform = `rotate(${f.lerp(side(n - 1), side(n), k)}deg) scale(${1 + near * .55}) translateY(${near * 5}%)`; thing.firstElementChild.style.transformOrigin = '46% 100%'; });
+  for (let b = 1; b < 18; b++) f.cue(f.beat(b), b % 6 === 0 ? 'hit' : 'tick', { gain: b % 6 === 0 ? .8 : .3 }); f.cue(at[1] + .1, 'whoosh', { gain: .5 }); f.cue(at[2] + .1, 'whoosh', { gain: .5 }); f.cue(at[2] + 2.4, 'chime', { note: 79, gain: .5 });
+});
+</script>

@@ -52,6 +52,12 @@
       "source": "./plugins/handcraft-slides",
       "description": "Make a presentation as a PowerPoint file you can edit: a pitch, a talk on a stage, a report to read or a workshop. Asks who listens and what they have to decide, shows the story as one sentence per slide, and builds after your yes. Eight complete deck styles, or your own brand, with real charts, tables and speaker notes. Run it with /handcraft-slides.",
       "category": "design"
+    },
+    {
+      "name": "handcraft-motion",
+      "source": "./plugins/handcraft-motion",
+      "description": "Make short films that look directed: videos for social media and ads, product and app films, a logo that moves, and seamless loops for a website. Works with only words, photos, your own clips or nothing at all. Always asks about the sound: silent, your own music with the cuts on the beat, or simple sound made by code. Shows a storyboard, waits for your yes and makes real mp4, webm, gif or transparent files. Run it with /handcraft-motion.",
+      "category": "design"
     }
   ]
 }

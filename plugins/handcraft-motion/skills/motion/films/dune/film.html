@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Dune: a loop for the top of a website</title>
+<!-- Drawn, no photo: marram grass in the evening wind. Every movement fits a whole number of times in the loop, so it has no seam. -->
+<style>.film { background: #b9d3da } canvas { position: absolute; inset: 0; width: 100%; height: 100% }</style>
+<div class="film"><canvas aria-hidden="true"></canvas></div>
+<script src="../../kit/film.js"></script>
+<script>
+film({ w: 1600, h: 900, fps: 24, length: 8, loop: true, for: ['site'], sound: false }, (f) => {
+  const c = document.querySelector('canvas'), g = c.getContext('2d'); c.width = f.w; c.height = f.h; const r = f.random(8), W = f.w, H = f.h, TAU = Math.PI * 2;
+  /* wind: waves that run over the dune. n = how often in one loop, k = how many on the screen */
+  const waves = [[1, .8, 1, 0], [2, 1.7, .45, 1.7], [3, 3.1, .16, 4.2]], wind = (x, z, t) => waves.reduce((s, [n, k, a, p]) => s + a * Math.sin(TAU * ((n * t) / f.length - k * (x / W) + z * .35) + p), 0);
+  const ridge = (l, x) => H * (.58 + l * .15) + Math.sin(x / W * 3.1 + l * 2.2) * H * .055 + Math.sin(x / W * 7.7 + l * 4.1) * H * .014;
+  const sand = ['#cfc09a', '#dccb9f', '#c9b27c'], greens = [['#8d9a72', '#a3a877'], ['#6d7d4c', '#939a55', '#b9ae66'], ['#3f5130', '#5a6b38', '#8b8d45', '#c2ad5f']];
+  const blades = [0, 1, 2].map((l) => Array.from({ length: [260, 330, 400][l] }, () => { const tuft = r() * W * 1.08 - W * .04, x = tuft + (r() - .5) * W * .035, down = r() ** 1.6; return { x, y: ridge(l, x) + down * H * (.05 + l * .13) + 6, h: H * (.06 + l * .075) * (.55 + r() * .75), lean: (r() - .5) * .7, z: r(), w: (1.7 + l * 2.1) * (.6 + r() * .7), c: greens[l][Math.floor(r() * greens[l].length)] }; }).sort((a, b) => a.y - b.y));
+  f.tick((t) => {
+    g.fillStyle = '#b9d3da'; g.fillRect(0, 0, W, H); g.fillStyle = '#f7e3a1'; g.beginPath(); g.arc(W * .73, H * .4, H * .075, 0, TAU); g.fill();
+    g.fillStyle = '#7fa6ad'; g.fillRect(0, H * .47, W, H * .3); g.fillStyle = '#a9c5c6'; for (let i = 0; i < 26; i++) { const y = H * (.476 + i * .0052), b = Math.sin(TAU * (t / f.length) * (1 + i % 3) + i * 1.9), w = W * (.03 + .05 * ((i * 37) % 10) / 10); g.fillRect(W * (((i * 61) % 97) / 97) + b * 14, y, w * (1 + b * .25), 2); }
+    for (let l = 0; l < 3; l++) { g.fillStyle = sand[l]; g.beginPath(); g.moveTo(0, H); for (let x = 0; x <= W; x += 16) g.lineTo(x, ridge(l, x)); g.lineTo(W, H); g.fill();
+      for (const b of blades[l]) { const v = b.lean + .55 + wind(b.x, b.z * .25 + l * .3, t) * (.34 + b.z * .12), dx = Math.sin(v) * b.h, dy = Math.cos(v * .8) * b.h; g.strokeStyle = b.c; g.lineWidth = b.w; g.lineCap = 'round'; g.beginPath(); g.moveTo(b.x, b.y); g.quadraticCurveTo(b.x + dx * .22, b.y - dy * .72, b.x + dx, b.y - dy); g.stroke(); } }
+  });
+});
+</script>

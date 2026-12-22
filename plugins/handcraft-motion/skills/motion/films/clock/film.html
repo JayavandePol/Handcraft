@@ -1,0 +1,44 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Clock: only words</title>
+<!-- Words only. The time is the star: it ticks, then races through the day while the hand of a clock wipes in the next part of it. -->
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@125,900&family=Familjen+Grotesk:wght@700&display=block" rel="stylesheet">
+<style>
+  .film { background: #ffe169; color: #141414; font: 700 calc(var(--u) * 11.6)/1 "Familjen Grotesk", sans-serif; letter-spacing: -.03em }
+  .hour { position: absolute; inset: 0; background: var(--bg); color: var(--ink) }
+  .time { position: absolute; left: 6%; top: 15.5%; font: 900 calc(var(--u) * 44)/.8 Anybody, sans-serif; font-stretch: 125%; letter-spacing: -.05em; font-variant-numeric: tabular-nums }
+  .time span { display: block }
+  .hour p { position: absolute; left: 7%; right: 10%; top: 59%; margin: 0; text-wrap: balance }
+  .hand { position: absolute; left: 50%; top: 50%; width: calc(var(--u) * 1.4); height: 150vmax; margin-left: calc(var(--u) * -.7); background: #101010; transform-origin: 50% 0 }
+  .post .time { font-size: calc(var(--u) * 36); top: 10% } .post .hour p { top: 68% } .square .time { font-size: calc(var(--u) * 32); top: 8% } .square .hour p { top: 72%; font-size: .84em }
+  .wide .time { top: 14% } .wide .hour p { left: 60%; right: 5%; top: 40% }
+</style>
+<div class="film">
+  <section class="hour" style="--bg:#ffe169;--ink:#141414"><div class="time" data-quiet></div><p>You are at work.</p></section>
+  <section class="hour" style="--bg:#8fc9ff;--ink:#0c1b33"><div class="time" data-quiet></div><p>So is everybody else.</p></section>
+  <section class="hour" style="--bg:#ff7a3d;--ink:#2a0d02"><div class="time" data-quiet></div><p>The shops are shut.</p></section>
+  <section class="hour" style="--bg:#121a3e;--ink:#ffe169"><div class="time" data-quiet></div><p>The library is open until one.</p></section>
+  <div class="hand"></div>
+</div>
+<script src="../../kit/film.js"></script>
+<script>
+film({ length: 10, bpm: 120, for: ['reel'], cover: 9.2, bed: { mood: 'light', gain: .22 } }, (f) => {
+  const H = [...document.querySelectorAll('.hour')], wipe = .9, at = [0, f.bar(1), f.bar(2), f.bar(3)], start = [9 * 60, 17 * 60 + 30, 20 * 60, 24 * 60 - 2], hand = document.querySelector('.hand');
+  H.forEach((h, i) => {
+    h.querySelector('.time').innerHTML = '<span></span><span></span>';
+    f.scene(h, at[i] - (i ? .01 : 0), i < 3 ? at[i + 1] + wipe : f.length);
+    f.to(f.words(h.querySelector('p')), at[i] + (i ? .45 : -.6), .6, { y: ['108%', '0%'] }, 'out', .06);
+    if (i) f.cue(at[i] + wipe * .5, 'whoosh', { dur: .9, gain: .5 }), f.cue(at[i] + wipe, 'hit', { gain: .7 });
+  });
+  for (let b = 0; b < 20; b++) if (![4, 5, 8, 9, 12, 13].includes(b)) f.cue(f.beat(b), 'tick', { gain: .35 });
+  f.tick((t) => {
+    /* one minute on every beat, and hours in between */
+    let i = 0; at.forEach((a, k) => { if (t >= a) i = k; }); const beat = Math.floor((t - at[i]) / f.beat(1)); let m = start[i] + beat;
+    if (i) { const k = f.ease.inOut(f.clamp((t - at[i]) / wipe)); if (k < 1) m = Math.round(f.lerp(start[i - 1] + 4, start[i], k)); else m = start[i] + beat - 1; }
+    m = ((m % 1440) + 1440) % 1440; const hh = String(Math.floor(m / 60)).padStart(2, '0'), mm = String(m % 60).padStart(2, '0'); H.forEach((h) => { const s = h.querySelectorAll('.time span'); s[0].textContent = hh; s[1].textContent = mm; });
+    /* the hand turns once, and the new colour follows it. Between two turns it is gone */
+    let a = 0, on = false; H.forEach((h, k) => { if (!k) return; const q = f.ease.inOut(f.clamp((t - at[k]) / wipe)); if (q > 0 && q < 1) { a = q * 360; on = true; } h.style.maskImage = q >= 1 ? 'none' : `conic-gradient(from 0deg, #000 ${q * 360}deg, transparent ${q * 360 + .15}deg)`; });
+    hand.style.transform = `rotate(${180 + a}deg)`; hand.style.visibility = on ? '' : 'hidden';
+  });
+  f.cue(f.bar(3) + 1.5, 'chime', { gain: .6, note: 76 });
+});
+</script>
