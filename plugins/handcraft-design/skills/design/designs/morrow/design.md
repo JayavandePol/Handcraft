@@ -1,12 +1,18 @@
 ---
 name: morrow
-kind: atmosphere
-for: lamps, furniture, interiors, hotels, architecture, scent, anything bought for how a place will feel
-idea: the site where scrolling is one evening in one room, and then you switch the lamps yourself
-carries: one room, rendered once per light, added up live
+lead: scene
+for: lamps, furniture, interior, hotel, architecture, scent, curtains, homeware
+feel: premium, cinematic, warm, quiet, slow
+opens: one room fills the screen at four in the afternoon, and scrolling is its evening
+shows: one place or product and what changes about it, in pictures from one camera
+build: webgl
+motion: 3
+depth: 0
 ---
 
 # Morrow
+**Idea.** The site where scrolling is one evening in one room, and then you switch the lamps yourself.
+
 **The shots.** 1. The room at four in the afternoon, "Lamps for the hours after work". 2. The sun goes gold and Moon comes on. 3. Blue hour, Cap. 4. Night, Brim. 5. *Now you*: three lamps and the clock are yours. 6. Each lamp from close by, with its price and its own switch. 7. Sizes in one table. 8. The showroom opens at sunset: the opening hours of the year as one shape, worked out for today. 9. The next morning, "Good morrow".
 
 **World.** One wall of plaster, a walnut sideboard, a red chair. The page has no colour of its own: it takes the colour of the hour. Text turns from dark to light when the wall does. Funnel Display, light and very large.

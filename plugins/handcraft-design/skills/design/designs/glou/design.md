@@ -1,12 +1,18 @@
 ---
 name: glou
-kind: product
-for: drinks, food, cosmetics, sweets, coffee, soap, anything in a pack that comes in several kinds
-idea: the site where you walk through four rooms of one colour and then fill your own box
-carries: four rendered rooms and one can that turns with any label
+lead: scene
+for: drinks, soda, tea, cold brew, food, cosmetics, sweets, soap, candles, product launch
+feel: premium, cinematic, loud, fresh, playful
+opens: a row of small rooms, each in one colour, that grows until you stand in the first
+shows: a product in several kinds, each in its own set under the same light
+build: canvas
+motion: 3
+depth: 0
 ---
 
 # Glou
+**Idea.** The site where you walk through four rooms of one colour and then fill your own box.
+
 **The shots.** 1. "Tea that goes glou glou" above a row of small rooms. 2. The row grows until the first room fills the screen. 3 to 5. The camera waits in a room and rushes through the wall to the next. 6. The box: twelve places, plus and minus, a price, and it never lets thirteen in. 7. What is in it, as four bands with a can rolling across. 8. For shops. 9. The name, as wide as the page.
 
 **World.** Every flavour is one colour, wall to floor to can, with only the fruit and the metal to break it. Pink paper and bordeaux ink hold them together. Bricolage Grotesque, heavy and lower case, set so tight it nearly gulps.

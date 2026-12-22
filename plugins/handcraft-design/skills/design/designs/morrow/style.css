@@ -1,8 +1,9 @@
 /* Morrow: one room, one evening. The picture owns the colour; the page only follows its light. */
 :root {
-  --paper: #1b1410; --ink: #f6e7d6; --soft: #c4ad98; --line: #4a382c; --day: #b9aa9a; --dark: #2a1c13;
-  --display: 'Funnel Display', system-ui, sans-serif; --body: 'Funnel Sans', system-ui, sans-serif;
-  --display-weight: 300; --tracking: -.045em;
+  --paper: #1b1410; --ink: #f6e7d6; --muted: #c4ad98; --rule: #4a382c; --day: #b9aa9a; --dark: #2a1c13;
+  --font-display: 'Funnel Display', system-ui, sans-serif; --font-body: 'Funnel Sans', system-ui, sans-serif;
+  --surface: #2a1c13; --accent: #f0a55e; --on-accent: #1b1410;
+  --display-weight: 300; --display-leading: .98; --display-tracking: -.045em;
   --edge: clamp(1.25rem, 2.6vw, 2.75rem);
   --menu-paper: #1b1410; --menu-ink: #f6e7d6;
 }
@@ -10,7 +11,7 @@
 /* the top follows the light behind it: dark by day, light by night */
 .top { color: var(--ink); transition: color .5s; }
 .top.on-day { color: #1a0f08; }
-.top__name { font: 400 1.5rem/1 var(--display); letter-spacing: -.04em; }
+.top__name { font: 400 1.5rem/1 var(--font-display); letter-spacing: -.04em; }
 .top.is-solid::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--paper); }
 
 /* ---- the room ---- */
@@ -42,7 +43,7 @@ html:not(.js) :is(.room__still img, .line:first-child) { height: 100svh; } html:
 .desk { display: none; }
 .js .desk { position: absolute; z-index: 4; inset: auto var(--edge) clamp(1rem, 2.6svh, 1.75rem); display: flex; align-items: end; justify-content: space-between; gap: 1rem 3rem; flex-wrap: wrap; }
 .clock { flex: 1 1 16rem; display: flex; align-items: center; gap: 1.25rem; }
-.clock__time { font: 300 2.25rem/1 var(--display); letter-spacing: -.04em; font-variant-numeric: tabular-nums; min-width: 5.6rem; }
+.clock__time { font: 300 2.25rem/1 var(--font-display); letter-spacing: -.04em; font-variant-numeric: tabular-nums; min-width: 5.6rem; }
 .dim { display: flex; gap: 1.5rem; opacity: 0; visibility: hidden; transition: opacity .4s, visibility 0s .4s; }
 .is-yours .dim { opacity: 1; visibility: visible; transition-delay: 0s; }
 .dim label { display: flex; align-items: center; gap: .6rem; } .dim input { width: 6.5rem; }
@@ -78,16 +79,16 @@ input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border: 0; bord
 .sizes h2 { font-size: clamp(2.25rem, 5vw, 5rem); max-width: 19ch; }
 .sizes__scroll { margin-top: clamp(3rem, 8svh, 6rem); overflow-x: auto; }
 .sizes table { width: 100%; min-width: 760px; text-align: left; }
-.sizes th, .sizes td { padding: 1.35rem 1.5rem 1.35rem 0; border-top: 1px solid var(--line); vertical-align: baseline; font-weight: 400; }
-.sizes thead th { border: 0; padding-block: .5rem; color: var(--soft); }
-.sizes tbody th { font: 300 clamp(2rem, 3.6vw, 3.5rem)/1 var(--display); letter-spacing: -.04em; }
+.sizes th, .sizes td { padding: 1.35rem 1.5rem 1.35rem 0; border-top: 1px solid var(--rule); vertical-align: baseline; font-weight: 400; }
+.sizes thead th { border: 0; padding-block: .5rem; color: var(--muted); }
+.sizes tbody th { font: 300 clamp(2rem, 3.6vw, 3.5rem)/1 var(--font-display); letter-spacing: -.04em; }
 .sizes :is(th, td):last-child { text-align: right; padding-right: 0; }
 @media (max-width: 759px) {
   .sizes table { min-width: 0; } .sizes thead { display: none; } .sizes :is(table, tbody, tr, th, td) { display: block; padding: 0; border: 0; }
-  .sizes tr { padding: 1.25rem 0; border-top: 1px solid var(--line); } .sizes tbody th { font-size: 3rem; margin-bottom: .75rem; }
-  .sizes td, .sizes td:last-child { display: flex; justify-content: space-between; gap: 1rem; padding: .3rem 0; text-align: right; } .sizes td::before { content: attr(data-of); color: var(--soft); text-align: left; }
+  .sizes tr { padding: 1.25rem 0; border-top: 1px solid var(--rule); } .sizes tbody th { font-size: 3rem; margin-bottom: .75rem; }
+  .sizes td, .sizes td:last-child { display: flex; justify-content: space-between; gap: 1rem; padding: .3rem 0; text-align: right; } .sizes td::before { content: attr(data-of); color: var(--muted); text-align: left; }
 }
-.sizes__note { margin-top: 2.5rem; margin-left: auto; max-width: 44ch; color: var(--soft); }
+.sizes__note { margin-top: 2.5rem; margin-left: auto; max-width: 44ch; color: var(--muted); }
 
 /* ---- showroom ---- */
 .showroom { display: grid; gap: clamp(2.5rem, 7svh, 5rem) 3rem; padding: 0 var(--edge) clamp(6rem, 16svh, 10rem); }
@@ -96,14 +97,14 @@ input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border: 0; bord
 .showroom__text p { font-size: 1.25rem; max-width: 36ch; }
 @media (min-width: 900px) { .showroom__text { grid-template-columns: 1fr auto; align-items: end; } .showroom__text p { max-width: 28ch; padding-bottom: .6rem; } }
 .year svg { width: 100%; overflow: visible; min-height: 200px; }
-.year figcaption { margin-top: 1rem; color: var(--soft); }
-.year .open { fill: #f0a55e; } .year .grid { stroke: var(--line); } .year .now { stroke: var(--ink); stroke-width: 1.5; } .year text { fill: var(--soft); font: 400 15px var(--body); } .year .now-t { fill: var(--ink); }
+.year figcaption { margin-top: 1rem; color: var(--muted); }
+.year .open { fill: #f0a55e; } .year .grid { stroke: var(--rule); } .year .now { stroke: var(--ink); stroke-width: 1.5; } .year text { fill: var(--muted); font: 400 15px var(--font-body); } .year .now-t { fill: var(--ink); }
 .year [data-svgless] { display: none; }
 .showroom__where { font-size: 1.25rem; } .showroom__where a { display: inline-block; padding-block: .6rem; }
 
 /* ---- the next morning ---- */
 .morning { position: relative; isolation: isolate; min-height: 100svh; display: flex; flex-direction: column; justify-content: space-between; color: var(--dark); background: var(--day); }
 .morning picture { position: absolute; inset: 0; z-index: -1; } .morning img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
-.morning__word { max-width: none; padding: clamp(4.5rem, 9svh, 6rem) var(--edge) 0; font: 300 clamp(3.4rem, 15.4vw, 18rem)/.9 var(--display); letter-spacing: -.06em; }
+.morning__word { max-width: none; padding: clamp(4.5rem, 9svh, 6rem) var(--edge) 0; font: 300 clamp(3.4rem, 15.4vw, 18rem)/.9 var(--font-display); letter-spacing: -.06em; }
 .morning__foot { display: flex; flex-wrap: wrap; gap: .5rem 3rem; padding: 1rem var(--edge); background: var(--paper); color: var(--ink); align-items: center; }
-.morning__foot p:last-child { margin-left: auto; color: var(--soft); } .morning__foot a { display: inline-block; padding-block: .6rem; }
+.morning__foot p:last-child { margin-left: auto; color: var(--muted); } .morning__foot a { display: inline-block; padding-block: .6rem; }

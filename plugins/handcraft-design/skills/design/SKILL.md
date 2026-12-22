@@ -1,6 +1,6 @@
 ---
 name: handcraft-design
-description: Designs and builds websites, landing pages, shops, product pages, portfolios, dashboards and app screens that look made by a studio. Starts from 65 complete designs (photo-led, type-led, drawn, data dashboards, working tools, app screens with sidebars, top bars, tabs and settings, and real-time 3D) plus 86 palettes, and checks the result against generated-looking design. Use when the user asks to design, build, restyle, redesign or review the look of a page, dashboard, component, web app or online shop (also Shopify, WooCommerce and PrestaShop), or asks for photos used well, animation, 3D, a theme, or something that does not look like AI made it. Not for backend work or for visual changes of one line.
+description: Designs and builds websites, landing pages, shops, product pages, portfolios, dashboards and app screens that look made by a studio, up to premium, cinematic pages that scroll like a short film. Starts from 68 complete designs (photo-led, type-led, drawn, data dashboards, working tools, app screens, directed scenes and real-time 3D) plus 86 palettes, renders product pictures when there are no photos, and checks the result against generated-looking design. Use when the user asks to design, build, restyle, redesign or review the look of a page, dashboard, component, web app or online shop (also Shopify, WooCommerce and PrestaShop), wants a premium, luxury, immersive or award-level (Awwwards) site, a brand, launch or campaign page, or asks for photos used well, animation, 3D, a theme, or something that does not look like AI made it. Not for backend work or for visual changes of one line.
 argument-hint: "[what to design, optionally with links or screenshots | review <path> | redesign <path> | themes <words>]"
 ---
 
@@ -10,16 +10,18 @@ Make one page that could only belong to this subject, and build it so well that 
 
 ## What is in here
 
-- **65 themes** in `designs/`. Each is a complete, working page for an invented business, with `design.md` (what it is for, what to take, what never to do) and `preview.webp`. 30 are led by photos, five of them with a person as the picture. 13 are led by data: dashboards, a status page and a team's week in cards. Others are led by type, by drawing, by a working tool such as a bot, an API, an app or an app screen (a sidebar, a top bar, a CRM record, a tree of pages, settings), or by 3D. They set the quality bar and give parts worth taking. They are not templates: never hand back a theme with the names changed.
+- **68 themes** in `designs/`. Each is a complete, working page for an invented business, with `design.md` (what it is for, what to take, what never to do) and `preview.webp`. 30 are led by photos, five of them with a person as the picture. 13 are led by data: dashboards, a status page and a team's week in cards. Others are led by type, by drawing, by a working tool such as a bot, an API, an app or an app screen (a sidebar, a top bar, a CRM record, a tree of pages, settings), or by 3D. Three are **directed pages**, made like a short film: `morrow` (a room through one evening), `glou` (a walk through four rooms of one colour) and `cleat` (a harbour you can use). They set the quality bar and give parts worth taking. They are not templates: never hand back a theme with the names changed.
 - **86 palettes** in `palettes/`: colour and type only, for a theme of your own.
-- **Checks**: `check.mjs` reads the code, `look.mjs` opens the page in Chrome and photographs it.
-- **Kit**: tokens and `base.css`, motion, an app shell (sidebar, icon rail, flyout menus, phone drawer), a print press for pictures, and a three.js stage. Take only what the page uses.
+- **Checks**: `check.mjs` reads the code, `look.mjs` opens the page in Chrome, photographs it stop by stop and measures the contrast of text on the pixels behind it.
+- **Kit**: tokens and `base.css`, motion, an app shell (sidebar, icon rail, flyout menus, phone drawer), scenes that hold while you scroll, a print press for pictures, and a three.js stage. Take only what the page uses.
+- **A photo studio**: `studio.py` renders product pictures in Blender when nobody has photographed the product.
 
 ## Which job
 
 | The user wants | Do |
 |---|---|
 | Something new | The seven steps below |
+| Something premium, cinematic, immersive or award-level; a launch, campaign or flagship page that has to carry a brand | `references/directing.md`: the same seven steps, with one idea, a shot list and the pictures first |
 | `review`, "what do you think" | `references/redesign.md`, Review. Change nothing |
 | "nicer", "more modern", "fix the design" | `references/redesign.md`, Improve |
 | `redesign`, "start over" | `references/redesign.md`, Redesign, then the steps |
@@ -30,7 +32,7 @@ Make one page that could only belong to this subject, and build it so well that 
 
 ## The dials
 
-**Motion** 0 to 3 and **Depth** 0 to 3. "Calm", "more wow", "no animation" or "in 3D" from the user sets them directly. Otherwise `references/direction.md` gives starting points. **Depth 0 is a normal choice, not a lesser one**: most good pages are photos and type. 3D comes in only when it shows what a photo cannot. Say in your closing message where the dials stand.
+**Motion** 0 to 3 and **Depth** 0 to 3. "Calm", "more wow", "no animation" or "in 3D" from the user sets them directly. Otherwise `references/direction.md` gives starting points. A directed page is Motion 3, mostly at Depth 0. **Depth 0 is a normal choice, not a lesser one**: most good pages are photos and type. 3D comes in only when it shows what a photo cannot. Say in your closing message where the dials stand.
 
 ## The seven steps
 
@@ -64,14 +66,15 @@ Write the real text before the layout: `references/craft.md`, Words. One idea pe
 
 ### 5. Build
 ```bash
-node "${CLAUDE_SKILL_DIR}/scripts/theme.mjs" add <name> <dir> --kit motion       # or --kit none, motion,3d, or shell for an app
+node "${CLAUDE_SKILL_DIR}/scripts/theme.mjs" add <name> <dir> --kit motion       # or none, motion,3d, scene for a directed page, shell for an app
 ```
 This writes `tokens.css` and copies `base.css` and what you name in `--kit`. In an existing project you take over the values and only the parts you need.
 
 Order: content in plain HTML → **the first screen, finished at 390 and 1440px, and looked at** → the rest → motion → 3D. The page is complete before anything moves. The real product works at full fidelity: a booking that books, a picker that picks.
 
 Read what you need, when you need it:
-- Photos or people: `references/imagery.md`
+- Photos or people: `references/imagery.md`. No photos of a product: `references/studio.md`
+- A directed page: `references/directing.md`, then `references/scenes.md` for the scroll
 - Motion 1 or more: `references/motion.md`
 - Depth 1 or more: `references/depth.md`; Depth 2 or more: also `references/three.md`
 - A shop: `references/commerce.md`

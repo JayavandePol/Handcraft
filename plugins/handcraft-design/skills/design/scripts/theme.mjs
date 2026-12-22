@@ -6,10 +6,10 @@
  * A palette is only colour and type, for when you make your own theme.
  *
  *   node theme.mjs pick "natural wine bar in Ghent" [--lead photo,person] [--not a,b]
- *       three themes and two palettes. --lead: photo, person, type, drawing, tool, data, 3d
+ *       three themes and two palettes. --lead: photo, person, type, drawing, tool, data, scene, 3d
  *   node theme.mjs list [palettes]
  *   node theme.mjs show <name>                               the design book, picture and code
- *   node theme.mjs add <name> <dir> [--kit motion,3d,shell|none]   write tokens.css and copy the kit
+ *   node theme.mjs add <name> <dir> [--kit motion,scene,3d,shell|none]   write tokens.css and copy the kit
  *   node theme.mjs sheet <palette,palette|family|all> out.html   compare palettes by eye
  *   node theme.mjs check <tokens.css>                        contrast of an edited token file
  *
@@ -111,7 +111,7 @@ const hash = (s) => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c
 const general = new Set('studio shop store club company agency service services tool tools bar house school small local online brand'.split(' ')); // say little about the subject
 /** The values of a full design, on top of the standard set, so that the kit finds every token it asks for. */
 const designTokens = (d) => {
-  const file = join(d.dir, 'tokens.css'), css = readFileSync(existsSync(file) ? file : join(d.dir, 'index.html'), 'utf8'), own = css.match(/:root\s*\{([\s\S]*?)\}/)[1];
+  const file = ['tokens.css', 'style.css', 'index.html'].map((f) => join(d.dir, f)).find((f) => existsSync(f) && /:root\s*\{/.test(readFileSync(f, 'utf8'))), css = readFileSync(file, 'utf8'), own = css.match(/:root\s*\{([\s\S]*?)\}/)[1];
   const value = Object.fromEntries([...own.matchAll(/(--[\w-]+|color-scheme):\s*([^;]+);/g)].map((m) => [m[1], m[2].trim()]));
   if (/^#/.test(value['--surface'] || '') && /^#/.test(value['--ink'] || '') && ratio(hex6(value['--surface']), hex6(value['--ink'])) < 4.5) { value['--ground-2'] = value['--surface']; value['--surface'] = value['--paper']; } // a second ground that carries light text
   const plain = { '--radius': '4px', '--radius-control': '4px', '--dur-enter': '600ms', '--dur-state': '180ms', '--ease': 'var(--ease-out)', 'color-scheme': 'light' };
@@ -133,6 +133,7 @@ const score = (t, brief) => {
   for (const b of brief) if (mood.some((m) => same(m, b))) s += 1;
   return { s, hits };
 };
+const directed = new Set('premium luxury cinematic immersive awwwards flagship campaign filmisch luxe'.split(' '));
 const line = (t, extra = '') => `${t.slug.padEnd(15)} ${t.family.padEnd(11)} ${t.mode.padEnd(6)} ${t.type.display.padEnd(26)} ${t.motion.enter}/${t.motion.scene}`.padEnd(88) + ` ${t.depth}${extra}`;
 const card = (t) => [
   `${t.slug}  (${t.family}, ${t.mode})`,
@@ -148,7 +149,7 @@ const card = (t) => [
 
 const sheetOf = (d, extra = '') => [
   `${d.slug}${extra}`,
-  `  led by     ${{ photo: 'a photo', person: 'a person in a photo', type: 'type', drawing: 'drawing', tool: 'a working tool', data: 'data', '3d': 'a 3D scene' }[d.lead]}   (motion ${d.motion}, depth ${d.depth}, ${d.build})`,
+  `  led by     ${{ photo: 'a photo', person: 'a person in a photo', type: 'type', drawing: 'drawing', tool: 'a working tool', data: 'data', scene: 'a directed scene that scrolls', '3d': 'a 3D scene' }[d.lead]}   (motion ${d.motion}, depth ${d.depth}, ${d.build})`,
   `  feels      ${d.feel}`,
   `  opens with ${d.opens}`,
   `  needs      ${d.shows}`,
@@ -161,10 +162,11 @@ const commands = {
     const brief = words(args.join(' ')); if (!brief.length) die('Give the brief: node theme.mjs pick "what it is, for whom"');
     const recent = readLog().slice(-12).map((l) => l.slug), not = new Set((opt.not || '').split(',')), lead = opt.lead?.split(',');
     const rank = (list) => list.filter((t) => !not.has(t.slug)).map((t) => { const r = score(t, brief); return { t, hits: r.hits, s: r.s - (recent.includes(t.slug) ? 20 : 0) + (hash(brief.join('') + t.slug) % 997) * 1e-4 }; }).sort((x, y) => y.s - x.s); // equal scores: another order for every brief
-    // what fits by name first; the rest is led by something else every time, so that there is a real choice, and 3D only comes in when it fits
+    // what fits by name first; the rest is led by something else every time, so that there is a real choice, and 3D or a directed scene only comes in when it fits
     const list = rank(designs.filter((d) => !lead || lead.includes(d.lead))), out = [], led = (l) => out.some((o) => o.t.lead === l);
-    for (const x of list) if (x.hits.length && out.length < 2) out.push(x);
-    for (const strict of [true, false]) for (const x of list) if (out.length < 3 && !out.includes(x) && (!strict || (!led(x.t.lead) && x.t.lead !== '3d'))) out.push(Object.assign(x, { other: true }));
+    if (!lead && brief.some((w) => directed.has(w))) out.push(...list.filter((x) => words(x.t.feel).includes('cinematic')).slice(0, 1)); // asked for by kind, not by subject
+    for (const x of list) if (x.hits.length && out.length < 2 && !out.includes(x)) out.push(x);
+    for (const strict of [true, false]) for (const x of list) if (out.length < 3 && !out.includes(x) && (!strict || (!led(x.t.lead) && !['3d', 'scene'].includes(x.t.lead)))) out.push(Object.assign(x, { other: true }));
     console.log('THEMES: open the three pictures before you choose\n');
     for (const x of out) console.log(`${sheetOf(x.t, x.other && out[0].hits.length ? '   (another way in)' : '')}${x.hits.length ? `\n  matched    ${x.hits.join(', ')}` : ''}\n`);
     if (!out.some((x) => x.hits.length)) console.log('None of these was made for this subject. Choose on what leads and how it feels, or make your own theme: references/direction.md.\n');
@@ -190,10 +192,11 @@ const commands = {
     writeFileSync(join(dir, 'tokens.css'), d ? designTokens(d) : tokens(t)); console.log('wrote   tokens.css');
     put('base.css', 'base.css');
     if (kit.includes('motion')) { put('motion.css', 'motion.css'); put('motion.js', 'motion.js'); }
+    if (kit.includes('scene')) { put('scene.css', 'scene.css'); put('scene.js', 'scene.js'); }
     if (kit.includes('shell')) { put('shell.css', 'shell.css'); put('shell.js', 'shell.js'); }
     if (kit.includes('3d')) { for (const f of ['stage.js', 'light.js', 'objects.js']) put(f, f); for (const f of readdirSync(join(root, 'kit/scenes'))) put(`scenes/${f}`, `scenes/${f}`); }
     writeLog(t.slug);
-    console.log(`\nIn <head>:\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n<link rel="stylesheet" href="${fonts.replace(/&/g, '&amp;')}">\n<link rel="stylesheet" href="tokens.css">\n<link rel="stylesheet" href="base.css">${kit.includes('motion') ? '\n<link rel="stylesheet" href="motion.css">' : ''}${kit.includes('shell') ? '\n<link rel="stylesheet" href="shell.css">\n<script type="module" src="shell.js"></script>' : ''}`);
+    console.log(`\nIn <head>:\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n<link rel="stylesheet" href="${fonts.replace(/&/g, '&amp;')}">\n<link rel="stylesheet" href="tokens.css">\n<link rel="stylesheet" href="base.css">${kit.includes('motion') ? '\n<link rel="stylesheet" href="motion.css">' : ''}${kit.includes('scene') ? '\n<link rel="stylesheet" href="scene.css">' : ''}${kit.includes('shell') ? '\n<link rel="stylesheet" href="shell.css">\n<script type="module" src="shell.js"></script>' : ''}`);
     if (kit.includes('3d')) console.log(`<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>\n\nDelete the scenes the page does not import.`);
   },
   check() {

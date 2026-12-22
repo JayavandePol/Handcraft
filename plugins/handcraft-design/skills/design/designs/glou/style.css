@@ -1,8 +1,9 @@
 /* Glou: four rooms of one colour. Whatever you touch takes the colour of its fruit. */
 :root {
   --paper: #ffc4cb; --ink: #5c0a1e;
-  --display: 'Bricolage Grotesque', system-ui, sans-serif; --body: 'Bricolage Grotesque', system-ui, sans-serif;
-  --display-weight: 800; --tracking: -.05em;
+  --font-display: 'Bricolage Grotesque', system-ui, sans-serif; --font-body: 'Bricolage Grotesque', system-ui, sans-serif;
+  --surface: #ffe0c7; --muted: #7d1f36; --accent: #5c0a1e; --on-accent: #ffc4cb;
+  --display-weight: 800; --display-leading: .98; --display-tracking: -.05em;
   --edge: clamp(1.25rem, 2.4vw, 2.5rem);
   --menu-paper: #5c0a1e; --menu-ink: #ffc4cb;
 }
@@ -13,11 +14,11 @@ body { font-weight: 500; }
 [data-flavour=plum] { --bg: #5b3da3; --on: #fff; --pale: #e2d6ff; }
 
 .top { transition: color .3s; font-weight: 500; }
-.top__name { font: 800 2rem/1 var(--display); letter-spacing: -.055em; }
+.top__name { font: 800 2rem/1 var(--font-display); letter-spacing: -.055em; }
 .top.on-room { color: #fff; } .top.on-room[data-flavour=lemon] { color: #2b1e00; } .top.is-solid[data-flavour=orange] { color: var(--on); }
 .top.is-solid::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--band, #ffc4cb); }
 .count { margin-left: .5rem; padding: .3rem .7rem; border-radius: 1rem; background: var(--ink); color: var(--paper); font-variant-numeric: tabular-nums; }
-@media (max-width: 759px) { .js .top nav .count { font: 500 1rem/1.3 var(--body); letter-spacing: 0; background: var(--paper); color: var(--ink); align-self: center; } }
+@media (max-width: 759px) { .js .top nav .count { font: 500 1rem/1.3 var(--font-body); letter-spacing: 0; background: var(--paper); color: var(--ink); align-self: center; } }
 
 /* ---- the walk: the strip of rooms grows until you stand in the first, then passes by ---- */
 .walk { --length: 760vh; }
@@ -72,7 +73,7 @@ html:not(.js) .box { min-height: 0; }
 .mix { display: flex; flex-wrap: wrap; gap: 1rem 2.25rem; }
 .mix fieldset { min-width: 8.5rem; } .mix legend { font-weight: 800; }
 .mix button { width: 44px; height: 44px; border: 2px solid currentColor; border-radius: 50%; text-align: center; font-size: 1.375rem; line-height: 1; } .mix button:hover:not(:disabled) { background: color-mix(in srgb, currentColor 18%, transparent); } .mix button:disabled { border-style: dashed; cursor: default; }
-.mix output { display: inline-block; min-width: 2.6rem; text-align: center; font: 800 1.5rem/1 var(--display); font-variant-numeric: tabular-nums; }
+.mix output { display: inline-block; min-width: 2.6rem; text-align: center; font: 800 1.5rem/1 var(--font-display); font-variant-numeric: tabular-nums; }
 .box__buy { display: flex; flex-wrap: wrap; gap: .75rem; }
 .ghost, .buy { min-height: 60px; padding: 0 1.75rem; border-radius: 30px; font-weight: 800; font-size: 1.125rem; } .ghost { border: 2px solid currentColor; }
 .buy { background: #fff; color: #2c0710; } .buy[aria-disabled=true] { background: none; border: 2px dashed currentColor; color: inherit; cursor: default; }
@@ -82,7 +83,7 @@ html:not(.js) .box { min-height: 0; }
 .inside > h2 { padding: clamp(6rem, 16svh, 10rem) var(--edge) clamp(3rem, 8svh, 5rem); font-size: clamp(3rem, 8.6vw, 10rem); line-height: .86; max-width: 11.5ch; box-sizing: content-box; }
 .band { position: relative; overflow: clip; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 1rem 3rem; min-height: clamp(170px, 25svh, 260px); padding: 1.5rem var(--edge); background: var(--bg); color: var(--on); }
 .band h3 { font-size: clamp(2.75rem, 6.4vw, 7rem); line-height: .86; }
-.band dl { display: flex; gap: 2.5rem; } .band dd { font: 800 clamp(1.75rem, 2.8vw, 2.75rem)/1 var(--display); letter-spacing: -.04em; margin-top: .3rem; } .band dt { white-space: nowrap; }
+.band dl { display: flex; gap: 2.5rem; } .band dd { font: 800 clamp(1.75rem, 2.8vw, 2.75rem)/1 var(--font-display); letter-spacing: -.04em; margin-top: .3rem; } .band dt { white-space: nowrap; }
 .band__can { display: none; }
 @media (min-width: 1100px) { .js .band__can { display: block; position: absolute; top: 50%; left: 0; width: auto; height: 94%; aspect-ratio: 420 / 1050; translate: var(--x, 50vw) -50%; } }
 @media (max-width: 899px) { .band { grid-template-columns: 1fr; align-content: space-between; min-height: 0; padding-block: 1.75rem; } .band h3 { font-size: 15vw; } .band dl { justify-content: space-between; gap: 1rem; } .band dt { white-space: normal; font-size: .9375rem; line-height: 1.2; min-height: 2.4em; } }
@@ -90,5 +91,5 @@ html:not(.js) .box { min-height: 0; }
 
 .end { padding: clamp(5rem, 14svh, 9rem) 0 1.25rem; overflow: clip; }
 .end__text { padding: 0 var(--edge); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1.5rem 3rem; } .end h2 { font-size: clamp(2.5rem, 5.4vw, 5.5rem); max-width: 12ch; } .end__text p { font-size: 1.25rem; max-width: 34ch; } .end__text a { font-weight: 800; }
-.end__word { max-width: none; font: 800 25.4vw/.86 var(--display); letter-spacing: -.06em; white-space: nowrap; padding: 3rem 0 0; margin-left: -.02em; text-align: center; padding-bottom: .2em; }
+.end__word { max-width: none; font: 800 25.4vw/.86 var(--font-display); letter-spacing: -.06em; white-space: nowrap; padding: 3rem 0 0; margin-left: -.02em; text-align: center; padding-bottom: .2em; }
 .end__small { padding: 0 var(--edge); }

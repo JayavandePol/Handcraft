@@ -1,6 +1,6 @@
 # Scenes
 
-How to make scroll tell something, and still let everybody through.
+How to make scroll tell something on a directed page, and still let everybody through. Uses `scene.css` and `scene.js`; for one scroll effect on an ordinary page, `motion.md` is enough. Never both on the same section.
 
 ## A held scene
 
@@ -10,7 +10,7 @@ A tall section with a screen that sticks. The section's length is time; `on(p)` 
 <section class="hold" style="--length: 400vh"><div class="hold__view">…</div></section>
 ```
 ```js
-import { hold, only, ramp, $, $$ } from './kit/scene.js';
+import { hold, only, ramp, $, $$ } from './scene.js';
 const scene = hold($('.hold'), (p) => {
   only(lines, Math.min(3, Math.floor(p * 4)));     // one text on, the others off and out of reach
   picture.style.scale = 1 + ramp(p, .1, .4) * .2;  // 0 before .1, 1 after .4, eased in between
@@ -62,7 +62,7 @@ The strongest moment is when the visitor can do what they were just watching.
 
 ## Reduced motion, and no script
 
-- `prefers-reduced-motion`: `base.css` lets every held scene go to its natural height, so each moment stands under the last as a normal section. Give each one its own still picture where the scene had only one.
+- `prefers-reduced-motion`: `scene.css` lets every held scene go to its natural height, so each moment stands under the last as a normal section. Give each one its own still picture where the scene had only one.
 - No script: the same layout, plus whatever needs a script is not shown. A row of dead buttons is worse than none.
 - Look at both. `look.mjs` saves them as `calm.jpg` and `no-script.jpg`.
 
