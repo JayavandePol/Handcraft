@@ -37,6 +37,12 @@
       "source": "./plugins/handcraft-email",
       "description": "Design and build HTML emails that look made by a studio and work in Outlook, Gmail and Apple Mail: newsletters, welcome mails, order and shipping mails, password resets and invitations, with dark mode, a plain-text version and a check before sending. Run it with /handcraft-email.",
       "category": "design"
+    },
+    {
+      "name": "handcraft-launch",
+      "source": "./plugins/handcraft-launch",
+      "description": "Get a finished website ready to go live: titles, share pictures, structured data, sitemap, redirects, 404, forms, links, speed and cookies, checked across the whole site. Asks in which country you are, looks up what your site must have there in official sources, and verifies every quote. Run it with /handcraft-launch.",
+      "category": "development"
     }
   ]
 }

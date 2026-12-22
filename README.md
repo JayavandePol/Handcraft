@@ -15,6 +15,7 @@
   <a href="#writing">writing</a> &nbsp;·&nbsp;
   <a href="#brand">brand</a> &nbsp;·&nbsp;
   <a href="#email">email</a> &nbsp;·&nbsp;
+  <a href="#launch">launch</a> &nbsp;·&nbsp;
   <a href="#add-a-skill">Add a skill</a> &nbsp;·&nbsp;
   <a href="#changelog">Changelog</a>
 </p>
@@ -37,6 +38,7 @@ Then install the skills you want, each on its own:
 /plugin install handcraft-writing@handcraft
 /plugin install handcraft-brand@handcraft
 /plugin install handcraft-email@handcraft
+/plugin install handcraft-launch@handcraft
 ```
 
 Get updates with `/plugin marketplace update handcraft`.
@@ -53,6 +55,7 @@ Get updates with `/plugin marketplace update handcraft`.
 | [**writing**](#writing) | `handcraft-writing@handcraft` | `/handcraft-writing` | Writes texts that sound like a person wrote them, in Dutch, English or German, from a LinkedIn post to a report. |
 | [**brand**](#brand) | `handcraft-brand@handcraft` | `/handcraft-brand` | Makes a brand from the one true thing about a business: name, logo files, colours, type, voice and a brand book. |
 | [**email**](#email) | `handcraft-email@handcraft` | `/handcraft-email` | Designs and builds HTML emails that hold up in Outlook, Gmail and Apple Mail, in light and dark. |
+| [**launch**](#launch) | `handcraft-launch@handcraft` | `/handcraft-launch` | Gets a finished site ready to go live, and looks up in official sources what it must have by law in your country. |
 
 They work alone and better together: brand writes a `brand/` folder with `tokens.css` and `voice.md`, and design, writing and email pick it up by themselves. Type `/handcraft` to see the ones you have, or just ask for what you need: Claude picks the right skill when your request fits.
 
@@ -308,6 +311,30 @@ Emails that say one thing to one reader, and hold together in every inbox. Outlo
 
 <br>
 
+## launch
+
+Everything between a finished site and a live one: it is found, a shared link shows a picture, every form arrives, the old addresses still work, and it has what the law in your country asks for.
+
+```
+/handcraft-launch is my site ready? it is in ./dist
+/handcraft-launch what does my webshop need by law
+/handcraft-launch moved oldname.nl newname.nl
+/handcraft-launch share the home page, WhatsApp shows no picture
+```
+
+### What you get
+
+- **Your country, asked first.** Where the business is registered, who buys, what the site does and how big you are, because the rules hang on all four.
+- **The law, looked up instead of remembered.** The skill holds no rules, only questions: company details, privacy, cookies, prices, ordering, returns, guarantee, accessibility, reviews, your trade, and what is coming. It answers them for you on the day itself, from law texts, regulators and government sites.
+- **Every quote checked.** Each rule needs the exact sentence from two official pages. `law.mjs` opens those pages again and looks for the sentence. Then a second reading tries to prove the first one wrong. What cannot be confirmed is reported as open.
+- **A check of the whole site.** `check.mjs` reads every page, from a folder or a live address: titles, share pictures, structured data, sitemap, links, forms, forgotten filler text, the 404 page. Give it the old site's addresses and it follows every redirect.
+- **What a visitor gives away.** `visit.mjs` opens the site, clicks nothing, and lists the cookies and the companies that were called anyway.
+- **A plan for the day itself**: redirects, DNS without losing your mail, a way back, and what to look at in the week after. Nothing goes live without your yes.
+
+**Good to know.** This is research, not legal advice, and it says so in the report. The checks need Node 22, and Chrome, Edge or Chromium for the visit and the share picture. Some law sites refuse scripts; Claude then reads the page itself and the report says so.
+
+<br>
+
 ## Add a skill
 
 Every skill is its own plugin, so installing one never brings in the others. Plugin and skill are both called `handcraft-<skill>`, so its command is `/handcraft-<skill>`.
@@ -321,6 +348,7 @@ handcraft
     ├── handcraft-writing               handcraft-writing@handcraft
     ├── handcraft-brand                 handcraft-brand@handcraft
     ├── handcraft-email                 handcraft-email@handcraft
+    ├── handcraft-launch                handcraft-launch@handcraft
     └── handcraft-design                handcraft-design@handcraft
         ├── .claude-plugin/plugin.json  name, version and description
         └── skills
@@ -341,6 +369,7 @@ handcraft
 
 ## Changelog
 
+- **launch 0.1.0.** A new skill that checks a whole site before it goes live, asks your country and looks up the legal requirements in official sources.
 - **premium-design 0.1.0.** A new skill for cinematic brand and product pages, with three designs, a scroll kit and a Blender studio.
 - **writing 0.2.0.** German, next to Dutch and English: the tells, the conventions, du or Sie.
 - **writing 0.1.0, brand 0.1.0, email 0.1.0.** Three new skills. design 0.8.2 reads the `brand/` folder that brand makes.
