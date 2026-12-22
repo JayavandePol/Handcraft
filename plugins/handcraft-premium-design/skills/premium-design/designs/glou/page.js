@@ -30,7 +30,8 @@ function tint() {
   const y = 34, w = $('.walk').getBoundingClientRect(), under = bands.find((b) => { const r = b.getBoundingClientRect(); return r.top <= y && r.bottom > y; });
   const still = !walk?.held(), at = still ? rooms.find((r) => { const q = r.getBoundingClientRect(); return q.top <= y && q.bottom > y; }) : inside && w.bottom > y && rooms[here], f = (under || at)?.dataset?.flavour || '';
   top.classList.toggle('on-room', !!f || under === bands.at(-1)); f ? (top.dataset.flavour = f) : delete top.dataset.flavour;
-  top.classList.toggle('is-solid', w.bottom <= y || rushing); view.classList.toggle('is-leaving', w.bottom < innerHeight - 30);
+  const leaving = w.bottom < innerHeight - 30;
+  top.classList.toggle('is-solid', leaving || rushing); view.classList.toggle('is-leaving', leaving);
   top.style.setProperty('--band', under || at ? getComputedStyle(under || at).backgroundColor : '');
 }
 addEventListener('scroll', tint, { passive: true });
