@@ -20,6 +20,7 @@
   <a href="#motion">motion</a> &nbsp;·&nbsp;
   <a href="#compare">compare</a> &nbsp;·&nbsp;
   <a href="#care">care</a> &nbsp;·&nbsp;
+  <a href="#print">print</a> &nbsp;·&nbsp;
   <a href="#add-a-skill">Add a skill</a> &nbsp;·&nbsp;
   <a href="#changelog">Changelog</a>
 </p>
@@ -47,6 +48,7 @@ Then install the skills you want, each on its own:
 /plugin install handcraft-motion@handcraft
 /plugin install handcraft-compare@handcraft
 /plugin install handcraft-care@handcraft
+/plugin install handcraft-print@handcraft
 ```
 
 Get updates with `/plugin marketplace update handcraft`.
@@ -70,6 +72,7 @@ Get updates with `/plugin marketplace update handcraft`.
 | [**motion**](#motion) | `handcraft-motion@handcraft` | `/handcraft-motion` | Makes short films: videos for social media and ads, product films, a logo that moves and loops for a website, as real video files. |
 | [**compare**](#compare) | `handcraft-compare@handcraft` | `/handcraft-compare` | Lays a business next to its competitors: who says what, what it costs, how they look, what nobody says. A designed PDF, and a file the other skills read. |
 | [**care**](#care) | `handcraft-care@handcraft` | `/handcraft-care setup` | Looks after sites that are live: does it open, what changed, what broke, what got old. Tells you only when something is wrong, and makes the month report. |
+| [**print**](#print) | `handcraft-print@handcraft` | `/handcraft-print` | Designs cards, flyers, folders, posters, quotes and other print work, in your style or after references, and makes the files for the printer. |
 
 They work alone and better together: brand writes a `brand/` folder with `tokens.css` and `voice.md`, and design, writing and email pick it up by themselves. Type `/handcraft` to see the ones you have, or just ask for what you need: Claude picks the right skill when your request fits.
 
@@ -472,6 +475,35 @@ A site is never finished. Texts get old, a form falls out after an update, a dom
 
 <br>
 
+## print
+
+Paper cannot be updated. Print asks first, looks up what your printer wants, designs, and checks everything a printer would call you about.
+
+<p align="center">
+  <img src="assets/print/styles.webp" width="100%" alt="The six styles that come with the skill, each as a poster, with folders and business cards under them: a bicycle wheel on yellow, a sailing boat in the mist, a staircase as a working drawing, a runner with large red letters, cut-paper flowers on pink, and a house as a road sign">
+</p>
+
+```
+/handcraft-print a business card for my bakery
+/handcraft-print a trifold, in the style of these photos
+/handcraft-print style
+```
+
+### What you get
+
+- **Questions first**: who prints it, which style, how close to your references, one design or three, which pictures, and whether your text may be changed.
+- **Your style.** Give photos, PDFs or a website. It measures the colours, letters and empty space, and makes its own design from that. Save a style once and use it every time.
+- **Six ready-made styles**, each with a card, a trifold, a poster or flyer, and a quote.
+- **All the usual things**: cards, letterheads, envelopes, vouchers, stickers, flyers, folders with the right panel widths, booklets, menus, posters up to A0, banners, quotes, price lists and reports. Or your own size.
+- **A file for the printer**: CMYK for coated or uncoated paper, bleed, cut size, crop marks if they want them, your own ink values, letters embedded.
+- **A file for yourself**: nine cards on a sheet with cutting lines, or a booklet in the order for folding.
+- **A file you can change**: open it in the browser, click a text, type, save. It warns when something no longer fits.
+- **Checks**: text too near the cut or a fold, colour without bleed, blurry pictures, letters too small, weak contrast, also on a photograph, colours that do not exist in ink, too much ink, and QR codes that are too small.
+
+**Good to know.** The colours it shows are a calculation; for a large run, ask the printer for a proof. It does not certify PDF/X, and does not make layers for foil, lamination or cut-out shapes. It never takes over somebody else's logo, picture or text, and never orders or sends anything. Needs Node 22, and Chrome, Edge or Chromium. The businesses in the examples do not exist.
+
+<br>
+
 ## Add a skill
 
 Every skill is its own plugin, so installing one never brings in the others. Plugin and skill are both called `handcraft-<skill>`, so its command is `/handcraft-<skill>`.
@@ -490,6 +522,7 @@ handcraft
     ├── handcraft-motion                handcraft-motion@handcraft
     ├── handcraft-compare               handcraft-compare@handcraft
     ├── handcraft-care                  handcraft-care@handcraft
+    ├── handcraft-print                 handcraft-print@handcraft
     └── handcraft-design                handcraft-design@handcraft
         ├── .claude-plugin/plugin.json  name, version and description
         └── skills
@@ -510,6 +543,7 @@ handcraft
 
 ## Changelog
 
+- **print 0.1.0.** A new skill for paper and PDF: business cards, letterheads, flyers, folders, booklets, posters, signs and quotes. In your own saved style, after references, or in one of six ready-made styles. Makes a press PDF in four inks with bleed, a PDF to print at home, one to mail, and a file in which you change the texts yourself.
 - **care 0.1.0.** A new skill that looks after websites that are live, your own and those of clients. It starts with a setup, runs in Claude, on your computer or on GitHub, only reports, and makes the report of the month. review 0.2.1 no longer calls a sitemap in order wrong when robots.txt does not name it.
 - **compare 0.1.0.** A new skill that puts a business next to its competitors and shows where it can stand out. design 0.9.2, writing 0.2.1 and brand 0.1.1 read its `market.md`, so that they choose something else than the others.
 - **review 0.2.0.** It now also looks at what no page shows: the sitemap and robots.txt, https and www, the domain name (DNS), and whether mail arrives and nobody else can send it in your name (MX, SPF, DMARC, DKIM).

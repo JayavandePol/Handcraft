@@ -70,6 +70,12 @@
       "source": "./plugins/handcraft-care",
       "description": "Look after websites that are live, your own and those of clients. A setup asks which sites, how it runs (scheduled in Claude, on your computer, on GitHub, or when you ask), how often, what to watch and which report. It checks whether the site opens, whether the important texts, forms and numbers are still there, links, domain, certificate, sitemap and mail, what changed, what got slower and which texts got old. It only reports and never changes a site, and makes a designed month report for a client. Run it with /handcraft-care setup.",
       "category": "design"
+    },
+    {
+      "name": "handcraft-print",
+      "source": "./plugins/handcraft-print",
+      "description": "Design print work and make the files for the printer: business cards, letterheads, vouchers, flyers, folders, booklets, posters, signs, menus, quotes and price lists. In your own style, after references you give, or in one of six ready-made styles. Makes a PDF in four inks with bleed, a PDF to print yourself, one to mail, and a file in which you change the texts yourself, and checks everything a printer would call about. Run it with /handcraft-print.",
+      "category": "design"
     }
   ]
 }

@@ -1,0 +1,10 @@
+{
+  "name": "handcraft-print",
+  "version": "0.1.0",
+  "description": "Design print work and make the files for the printer: business cards, letterheads, vouchers, flyers, folders, booklets, posters, signs, menus, quotes and price lists. In your own style, after references you give, or in one of six ready-made styles. Makes a PDF in four inks with bleed, a PDF to print yourself, one to mail, and a file in which you change the texts yourself, and checks everything a printer would call about. Run it with /handcraft-print.",
+  "author": { "name": "JayavandePol" },
+  "homepage": "https://github.com/JayavandePol/Handcraft",
+  "repository": "https://github.com/JayavandePol/Handcraft",
+  "license": "MIT",
+  "keywords": ["print", "pdf", "business card", "flyer", "folder", "brochure", "poster", "quote", "cmyk", "bleed", "visitekaartje", "drukwerk", "offerte"]
+}
