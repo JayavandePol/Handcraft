@@ -1,0 +1,10 @@
+{
+  "name": "handcraft-intake",
+  "version": "0.1.0",
+  "description": "Interview about a new job and get a brief you can work with: Claude asks the right questions in the chat, a few at a time, digs further when an answer stays vague, and keeps apart what the client said, what you think and what still has to be asked. For websites and shops, brands and print, apps, and texts, film and campaigns. handcraft-proposal continues from it. Run it with /handcraft-intake.",
+  "author": { "name": "JayavandePol" },
+  "homepage": "https://github.com/JayavandePol/Handcraft",
+  "repository": "https://github.com/JayavandePol/Handcraft",
+  "license": "MIT",
+  "keywords": ["intake", "brief", "briefing", "client", "discovery", "interview", "questions", "scope", "requirements", "freelance", "agency"]
+}
