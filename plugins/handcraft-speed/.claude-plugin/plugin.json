@@ -1,0 +1,10 @@
+{
+  "name": "handcraft-speed",
+  "version": "0.1.0",
+  "description": "Make a slow website fast and prove it: opens it on a slow phone, finds what makes people wait, shows one plan, and after your yes fixes it in the code - pictures, letters, scripts, styles and loading order. Then it measures again and checks that the look, texts, links and buttons are still the same. For code in a folder, WordPress and Shopify, and with steps to follow for Wix, Squarespace and other live sites. Run it with /handcraft-speed.",
+  "author": { "name": "JayavandePol" },
+  "homepage": "https://github.com/JayavandePol/Handcraft",
+  "repository": "https://github.com/JayavandePol/Handcraft",
+  "license": "MIT",
+  "keywords": ["speed", "performance", "core web vitals", "lcp", "cls", "inp", "pagespeed", "lighthouse", "webp", "images", "fonts", "wordpress", "shopify", "wix", "squarespace"]
+}
