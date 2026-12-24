@@ -76,6 +76,24 @@
       "source": "./plugins/handcraft-print",
       "description": "Design print work and make the files for the printer: business cards, letterheads, vouchers, flyers, folders, booklets, posters, signs, menus, quotes and price lists. In your own style, after references you give, or in one of six ready-made styles. Makes a PDF in four inks with bleed, a PDF to print yourself, one to mail, and a file in which you change the texts yourself, and checks everything a printer would call about. Run it with /handcraft-print.",
       "category": "design"
+    },
+    {
+      "name": "handcraft-intake",
+      "source": "./plugins/handcraft-intake",
+      "description": "Interview about a new job and get a brief you can work with: Claude asks the right questions in the chat, a few at a time, digs further when an answer stays vague, and keeps apart what the client said, what you think and what still has to be asked. For websites and shops, brands and print, apps, and texts, film and campaigns. handcraft-proposal continues from it. Run it with /handcraft-intake.",
+      "category": "productivity"
+    },
+    {
+      "name": "handcraft-proposal",
+      "source": "./plugins/handcraft-proposal",
+      "description": "Turn a brief or loose notes into a proposal a client says yes to: a designed PDF in the client's own colours, with one price, a few extras, what is not included, the planning and a place to sign. Prices come from your own saved price list, every sum is calculated and approved by you first. In English, Dutch and German. Run it with /handcraft-proposal.",
+      "category": "productivity"
+    },
+    {
+      "name": "handcraft-speed",
+      "source": "./plugins/handcraft-speed",
+      "description": "Make a slow website fast and prove it: opens it on a slow phone, finds what makes people wait, shows one plan, and after your yes fixes it in the code - pictures, letters, scripts, styles and loading order. Then it measures again and checks that the look, texts, links and buttons are still the same. For code in a folder, WordPress and Shopify, and with steps to follow for Wix, Squarespace and other live sites. Run it with /handcraft-speed.",
+      "category": "development"
     }
   ]
 }

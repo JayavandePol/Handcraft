@@ -21,6 +21,9 @@
   <a href="#compare">compare</a> &nbsp;·&nbsp;
   <a href="#care">care</a> &nbsp;·&nbsp;
   <a href="#print">print</a> &nbsp;·&nbsp;
+  <a href="#intake">intake</a> &nbsp;·&nbsp;
+  <a href="#proposal">proposal</a> &nbsp;·&nbsp;
+  <a href="#speed">speed</a> &nbsp;·&nbsp;
   <a href="#add-a-skill">Add a skill</a> &nbsp;·&nbsp;
   <a href="#changelog">Changelog</a>
 </p>
@@ -49,6 +52,9 @@ Then install the skills you want, each on its own:
 /plugin install handcraft-compare@handcraft
 /plugin install handcraft-care@handcraft
 /plugin install handcraft-print@handcraft
+/plugin install handcraft-intake@handcraft
+/plugin install handcraft-proposal@handcraft
+/plugin install handcraft-speed@handcraft
 ```
 
 Get updates with `/plugin marketplace update handcraft`.
@@ -73,6 +79,9 @@ Get updates with `/plugin marketplace update handcraft`.
 | [**compare**](#compare) | `handcraft-compare@handcraft` | `/handcraft-compare` | Lays a business next to its competitors: who says what, what it costs, how they look, what nobody says. A designed PDF, and a file the other skills read. |
 | [**care**](#care) | `handcraft-care@handcraft` | `/handcraft-care setup` | Looks after sites that are live: does it open, what changed, what broke, what got old. Tells you only when something is wrong, and makes the month report. |
 | [**print**](#print) | `handcraft-print@handcraft` | `/handcraft-print` | Designs cards, flyers, folders, posters, quotes and other print work, in your style or after references, and makes the files for the printer. |
+| [**intake**](#intake) | `handcraft-intake@handcraft` | `/handcraft-intake` | Interviews you about a new job, a few questions at a time, and writes a brief that says what is known, what is a guess and what still has to be asked. |
+| [**proposal**](#proposal) | `handcraft-proposal@handcraft` | `/handcraft-proposal` | Makes a proposal as a designed PDF in the colours of the client, with sums from your own price list that you approve first. |
+| [**speed**](#speed) | `handcraft-speed@handcraft` | `/handcraft-speed` | Makes a slow site fast: measures on a slow phone, shows one plan, fixes it after your yes, and proves that nothing else changed. |
 
 They work alone and better together: brand writes a `brand/` folder with `tokens.css` and `voice.md`, and design, writing and email pick it up by themselves. Type `/handcraft` to see the ones you have, or just ask for what you need: Claude picks the right skill when your request fits.
 
@@ -504,6 +513,80 @@ Paper cannot be updated. Print asks first, looks up what your printer wants, des
 
 <br>
 
+## intake
+
+A good first conversation about a new job. Claude asks, you answer for your client, and at the end there is a brief from which somebody can start.
+
+```
+/handcraft-intake a surf school that wants a new website
+/handcraft-intake example.com
+```
+
+### What you get
+
+- **Questions that fit the job**: websites and shops, brands and print, apps, and texts, film and campaigns. Three or four at a time, with answers to choose from. What stands on their site or in your notes is not asked again.
+- **It asks on.** "Modern", "more customers" and "as soon as possible" are not answers yet. How many now, how many would be good? What happens on that day?
+- **Who said it.** The brief keeps apart what the client said, what you know, what is a guess and what nobody knows yet.
+- **What it is not.** Three lists: on the first day, later, and not included. Plus the risks, each with what to do about it.
+- **A short mail** with the questions left for the client, for you to send.
+
+**Good to know.** Everything stays in a folder `clients/` in your project; keep that out of a public repository. The script needs Node 22. Headings come in English, Dutch and German.
+
+<br>
+
+## proposal
+
+They want to know three things: did you understand me, what do I get, what does it cost. In that order, and in their own colours.
+
+<p align="center">
+  <img src="assets/proposal/pages.webp" width="100%" alt="Pages of three proposals for invented clients: a surf school in orange, green and sand, a notary in dark blue and bronze, and a birth card in yellow. The price is drawn as coloured bands, each as tall as its share of the total, and the same bands stand on the cover">
+</p>
+
+```
+/handcraft-proposal prices
+/handcraft-proposal low tide
+```
+
+### What you get
+
+- **Your price list, once.** Rates, packages, terms and details in one private file. After that every proposal is calculated from it, with VAT, discounts and parts to pay, in whole cents.
+- **You approve the numbers.** It shows them first. If one changes after your yes, there is no PDF until you have seen it again.
+- **The colours of the client**, taken from their site or logo and made readable. The price is drawn in them: each part is a band as tall as its share, on the cover too.
+- **One clear price** and a few extras they can tick. Running costs apart, so that nobody finds out in the second month.
+- **What is not included, and what you need from them**, each with a date.
+- **A page to say yes**: a place to sign, and a button that writes the mail.
+- **Two pages for a small job**, six for a larger one. In English, Dutch (je, jullie or u) and German (Sie or ihr).
+- **Checks**: a quote the client never said, a price that is not on your list, something from the brief that was forgotten, a total above their budget, a number used twice.
+
+**Good to know.** It continues from the brief of `handcraft-intake`, and works without one. It is not legal advice, the terms are your own, and it never sends anything. Needs Node 22, and Chrome, Edge or Chromium. The businesses in the examples do not exist.
+
+<br>
+
+## speed
+
+Stand next to somebody with an old phone and a poor connection, and count how long they wait. Then take away what makes them wait.
+
+<p align="center">
+  <img src="assets/speed/film.webp" width="100%" alt="Two rows of telephones, one picture every two seconds. Before: the photo of a swimming surfer fills in slowly and is complete after 13.6 seconds. After: the same page is there within 2 seconds">
+</p>
+
+```
+/handcraft-speed ./dist
+/handcraft-speed example.com / /shop /contact
+```
+
+### What you get
+
+- **Why it is slow**, in order: what holds up the first screen, pictures larger than a phone can show, scripts, letters, the server, a page that jumps.
+- **What a chat window or tracker really costs.** It loads the page with and without it, in turns, and shows the difference. Whether it goes is up to you.
+- **One plan, one yes.** Then it fixes everything in the code: light WebP pictures in the right sizes, loading order, scripts and letters.
+- **Proof.** It measures again and holds before and after next to each other: times, look, texts, links, buttons, forms and what Google reads. "Faster" only when it is clear, and it says so when it is not.
+- **For code in a folder** (HTML, Astro, Next, Nuxt, Vite, Laravel), **WordPress** and **Shopify**. For Wix, Squarespace, Webflow and other sites without code: steps you can follow yourself.
+
+**Good to know.** The times come from one simulated phone and are there to compare with each other; what real visitors get stands in Search Console. It sends nothing, orders nothing and accepts no cookies. Work on a copy of a live WordPress site or Shopify theme. Needs Node 22, and Chrome, Edge or Chromium. The surf school above does not exist, and was made slow on purpose.
+
+<br>
+
 ## Add a skill
 
 Every skill is its own plugin, so installing one never brings in the others. Plugin and skill are both called `handcraft-<skill>`, so its command is `/handcraft-<skill>`.
@@ -523,6 +606,9 @@ handcraft
     ├── handcraft-compare               handcraft-compare@handcraft
     ├── handcraft-care                  handcraft-care@handcraft
     ├── handcraft-print                 handcraft-print@handcraft
+    ├── handcraft-intake                handcraft-intake@handcraft
+    ├── handcraft-proposal              handcraft-proposal@handcraft
+    ├── handcraft-speed                 handcraft-speed@handcraft
     └── handcraft-design                handcraft-design@handcraft
         ├── .claude-plugin/plugin.json  name, version and description
         └── skills
@@ -543,6 +629,9 @@ handcraft
 
 ## Changelog
 
+- **speed 0.1.0.** A new skill that makes a slow site fast: it measures on a slow phone, tries the page without a suspect, fixes the code after one yes, and proves that the look, texts, links and forms are still the same.
+- **proposal 0.1.0.** A new skill that makes proposals in the colours of the client, with every sum from your own price list and approved by you first.
+- **intake 0.1.0.** A new skill that interviews you about a new job and writes the brief. proposal continues from it.
 - **print 0.1.0.** A new skill for paper and PDF: business cards, letterheads, flyers, folders, booklets, posters, signs and quotes. In your own saved style, after references, or in one of six ready-made styles. Makes a press PDF in four inks with bleed, a PDF to print at home, one to mail, and a file in which you change the texts yourself.
 - **care 0.1.0.** A new skill that looks after websites that are live, your own and those of clients. It starts with a setup, runs in Claude, on your computer or on GitHub, only reports, and makes the report of the month. review 0.2.1 no longer calls a sitemap in order wrong when robots.txt does not name it.
 - **compare 0.1.0.** A new skill that puts a business next to its competitors and shows where it can stand out. design 0.9.2, writing 0.2.1 and brand 0.1.1 read its `market.md`, so that they choose something else than the others.
