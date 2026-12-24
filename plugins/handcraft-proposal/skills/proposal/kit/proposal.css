@@ -1,0 +1,46 @@
+/* The proposal: the price drawn as bands, in the colours of the one who gets it. A4, one .a4 per page. */
+@font-face { font-family: Hanken; src: url(hanken-grotesk-ext.woff2) format('woff2'); font-weight: 100 900; unicode-range: U+0100-02BA, U+1E00-1E9F, U+1EF2-1EFF, U+20A0-20AB, U+20AD-20C0; }
+@font-face { font-family: Hanken; src: url(hanken-grotesk.woff2) format('woff2'); font-weight: 100 900; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02DC, U+2000-206F, U+20AC, U+2122, U+2212; }
+@font-face { font-family: Besley; src: url(besley-ext.woff2) format('woff2'); font-weight: 400 900; unicode-range: U+0100-02BA, U+1E00-1E9F, U+1EF2-1EFF; }
+@font-face { font-family: Besley; src: url(besley.woff2) format('woff2'); font-weight: 400 900; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02DC, U+2000-206F, U+20AC, U+2122, U+2212; }
+:root { --head: Hanken, Arial, sans-serif; --heavy: 780; --tight: -.028em; } .book { --head: Besley, Georgia, serif; --heavy: 560; --tight: -.018em; }
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: #888; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font: 400 15.5px/1.52 Hanken, Arial, sans-serif; color: var(--ink); font-variant-numeric: lining-nums; }
+.a4 { position: relative; width: 794px; height: 1123px; background: #fff; overflow: hidden; padding: 64px 64px 76px; break-after: page; } .a4:last-child { break-after: auto; }
+h1, h2, h3 { font-family: var(--head); font-weight: var(--heavy); letter-spacing: var(--tight); text-wrap: balance; } h2 { font-size: 44px; line-height: 1.04; margin-bottom: 30px; } h3 { font-size: 19px; line-height: 1.25; letter-spacing: -.01em; }
+p, li, td { text-wrap: pretty; } ul, ol { list-style: none; } a { color: inherit; } .soft { color: var(--soft); } .num { font-variant-numeric: tabular-nums lining-nums; white-space: nowrap; }
+.foot { position: absolute; left: 64px; right: 64px; bottom: 30px; display: flex; justify-content: space-between; font-size: 11.5px; color: var(--soft); }
+
+/* cover: what they get, and under it the whole price as bands */
+.cover { background: var(--ground); color: var(--on); padding: 0; display: flex; flex-direction: column; } .cover header { padding: 52px 64px 0; display: flex; justify-content: space-between; align-items: start; gap: 40px; font-weight: 600; font-size: 15px; line-height: 1.4; } .cover header p:last-child { text-align: right; font-weight: 400; }
+.cover h1 { padding: 60px 64px 0; font-size: 82px; line-height: .98; max-width: 720px; } .cover h1.long { font-size: 62px; line-height: 1; } .cover h1.longer { font-size: 48px; line-height: 1.05; }
+.cover .stack { margin-top: auto; } .cover .stack i { display: block; } .cover .key { padding: 0 64px 18px; font-size: 13px; }
+.cover .from { position: absolute; left: 64px; right: 64px; bottom: 40px; display: flex; justify-content: space-between; align-items: end; font-size: 14px; line-height: 1.4; } .cover .from img { max-width: 160px; max-height: 58px; display: block; background: #fff; padding: 8px 12px; }
+
+/* what we heard */
+.heard { display: grid; grid-template-columns: 1fr; } .prose { max-width: 540px; font-size: 17px; line-height: 1.55; } .prose p + p { margin-top: 13px; }
+blockquote { font-family: var(--head); font-weight: var(--heavy); font-size: 38px; line-height: 1.12; letter-spacing: var(--tight); color: var(--mark); margin: 46px 0 44px; text-wrap: balance; } blockquote footer { font: 400 14px/1.4 Hanken, Arial, sans-serif; letter-spacing: 0; color: var(--soft); margin-top: 12px; }
+.change { width: 100%; border-collapse: collapse; } .change th { text-align: left; font-size: 14px; font-weight: 700; padding: 0 20px 10px 0; } .change td { width: 50%; vertical-align: top; padding: 14px 24px 14px 0; border-top: 1px solid var(--hair); } .change td:last-child, .change th:last-child { background: var(--wash); padding-left: 20px; } .change th:last-child { padding-top: 12px; } .change th:first-child { padding-top: 12px; } .change td:last-child { font-weight: 600; }
+
+/* what we make, with the colour each part has in the price */
+.parts li { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 20px; padding: 0 0 20px; } .parts li > i { height: 100%; min-height: 40px; } .parts p { margin-top: 3px; max-width: 560px; } .parts h3 { margin-top: -3px; }
+.time { width: 100%; border-collapse: collapse; } .time td { padding: 9px 0; border-top: 1px solid var(--hair); vertical-align: top; } .time td:first-child { width: 190px; font-weight: 700; padding-right: 20px; } .sub { margin: 26px 0 12px; font-size: 25px; }
+
+.airy .parts li { padding-bottom: 32px; } .airy .parts h3 { font-size: 22px; } .airy .parts p { font-size: 16.5px; } .airy .time td { padding-top: 12px; padding-bottom: 12px; } .airy .sub { margin: 40px 0 14px; } .airy .dash li { padding-bottom: 11px; }
+
+/* the price */
+.bill li { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 6px 20px; } .bill { margin: 0 -20px; } .bill b { font-size: 17px; font-weight: 700; line-height: 1.2; display: block; } .bill span { font-size: 13.5px; line-height: 1.35; display: block; max-width: 440px; } .bill .num { font-size: 19px; font-weight: 700; }
+.total { width: 100%; border-collapse: collapse; margin-top: 16px; } .total td { padding: 4px 0; } .total td:last-child { text-align: right; } .total .sum td { padding-top: 8px; font-family: var(--head); font-weight: var(--heavy); letter-spacing: var(--tight); font-size: 34px; line-height: 1.1; } .total .sum td:first-child { font-size: 22px; vertical-align: baseline; }
+.choose li { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; gap: 14px; padding: 11px 0; border-top: 1px solid var(--hair); align-items: start; } .choose li > i { width: 17px; height: 17px; border: 1.6px solid var(--ink); margin-top: 3px; } .choose.plain li { grid-template-columns: minmax(0, 1fr) auto; } .choose .num { font-weight: 700; } .choose p { font-size: 14px; color: var(--soft); }
+
+/* good to know, and the yes */
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 48px; } .dash li { position: relative; padding: 0 0 8px 20px; } .dash li::before { content: ''; position: absolute; left: 0; top: .72em; width: 10px; height: 2px; background: var(--mark); } .dash b { display: block; }
+.yes { background: var(--ground); color: var(--on); } .yes h2 { font-size: 62px; line-height: 1; margin-bottom: 18px; } .yes .foot, .yes .soft { color: inherit; } .yes .prose { max-width: 500px; }
+.card { background: #fff; color: var(--ink); padding: 28px 30px 30px; margin-top: 34px; } .card .soft { color: var(--soft); } .sign { display: grid; grid-template-columns: 1.3fr .8fr 1.5fr; gap: 24px; margin-top: 62px; } .sign span { border-top: 1.5px solid var(--ink); padding-top: 6px; font-size: 13px; }
+.mail { display: inline-block; margin-top: 26px; padding: 13px 22px; background: var(--on); color: var(--ground); font-weight: 700; text-decoration: none; } .who { position: absolute; left: 64px; right: 64px; bottom: 62px; display: flex; justify-content: space-between; align-items: end; gap: 40px; font-size: 14px; line-height: 1.45; }
+
+/* a small job: two pages, no cover */
+.short { padding-top: 0; } .short .top { margin: 0 -64px 32px; padding: 40px 64px 34px; background: var(--ground); color: var(--on); } .short .top p { display: flex; justify-content: space-between; font-size: 14px; } .short h1 { font-size: 46px; line-height: 1.02; margin-top: 26px; } .short .prose { font-size: 16px; } .short .bill { margin-top: 24px; } .short .sub { margin-top: 26px; }
+.small .card { margin-top: 26px; padding: 22px 24px 24px; background: var(--wash); } .small .sign { margin-top: 52px; } .small .mail { background: var(--ground); color: var(--on); margin-top: 18px; } .small h2 { margin-bottom: 22px; } .small .sub { margin: 22px 0 10px; }

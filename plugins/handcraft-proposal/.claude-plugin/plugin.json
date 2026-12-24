@@ -1,0 +1,10 @@
+{
+  "name": "handcraft-proposal",
+  "version": "0.1.0",
+  "description": "Turn a brief or loose notes into a proposal a client says yes to: a designed PDF in the client's own colours, with one price, a few extras, what is not included, the planning and a place to sign. Prices come from your own saved price list, every sum is calculated and approved by you first. In English, Dutch and German. Run it with /handcraft-proposal.",
+  "author": { "name": "JayavandePol" },
+  "homepage": "https://github.com/JayavandePol/Handcraft",
+  "repository": "https://github.com/JayavandePol/Handcraft",
+  "license": "MIT",
+  "keywords": ["proposal", "quote", "offer", "estimate", "pricing", "price list", "freelance", "agency", "client", "pdf", "offerte", "voorstel", "angebot"]
+}

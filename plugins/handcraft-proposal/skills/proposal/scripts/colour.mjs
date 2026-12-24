@@ -1,0 +1,33 @@
+/* colour.mjs: takes the colours of the client's own site, and makes from them what a page needs: a ground, letters you can read, and a band for each part of the price. */
+export const rgb = (h) => { const x = h.replace('#', ''); return [0, 2, 4].map((i) => parseInt((x.length === 3 ? [...x].map((c) => c + c).join('') : x).slice(i, i + 2), 16)); }, hex = (c) => `#${c.map((v) => Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, '0')).join('')}`;
+export const mix = (a, b, t) => hex(rgb(a).map((v, i) => v + (rgb(b)[i] - v) * t));
+const lum = (h) => rgb(h).map((v) => { const s = v / 255; return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4; }).reduce((n, v, i) => n + v * [0.2126, 0.7152, 0.0722][i], 0);
+export const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
+const lab = (h) => { const [r, g, b] = rgb(h).map((v) => { const s = v / 255; return s <= 0.04045 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4; }), l = Math.cbrt(0.4122 * r + 0.5363 * g + 0.0515 * b), m = Math.cbrt(0.2119 * r + 0.6807 * g + 0.1074 * b), s = Math.cbrt(0.0883 * r + 0.2817 * g + 0.63 * b); return [0.2105 * l + 0.7936 * m - 0.0041 * s, 1.978 * l - 2.4286 * m + 0.4506 * s, 0.0259 * l + 0.7828 * m - 0.8087 * s]; }; // OKLab
+export const far = (a, b) => Math.hypot(...lab(a).map((v, i) => v - lab(b)[i])), chroma = (h) => Math.hypot(lab(h)[1], lab(h)[2]), light = (h) => lab(h)[0];
+
+/* runs in the page: which colours were chosen by somebody, and where they are used */
+export const SEE = () => {
+  const c = document.createElement('canvas').getContext('2d', { willReadFrequently: true }), hexOf = (s) => { if (!s || s === 'none') return null; c.clearRect(0, 0, 1, 1); c.fillStyle = '#000'; c.fillStyle = s; c.fillRect(0, 0, 1, 1); const d = c.getImageData(0, 0, 1, 1).data; return d[3] < 200 ? null : `#${[d[0], d[1], d[2]].map((v) => v.toString(16).padStart(2, '0')).join('')}`; }, bag = {}, add = (h, how, n) => { if (!h || !n) return; const b = (bag[h] ??= { colour: h, area: 0, text: 0, button: 0, drawing: 0 }); b[how] += n; }, fonts = {}, limit = innerHeight * 6;
+  add(hexOf(getComputedStyle(document.body).backgroundColor) || hexOf(getComputedStyle(document.documentElement).backgroundColor) || '#ffffff', 'area', innerWidth * innerHeight);
+  for (const e of document.querySelectorAll('body *')) { const r = e.getBoundingClientRect(), s = getComputedStyle(e); if (!r.width || !r.height || r.top > limit || s.visibility === 'hidden' || +s.opacity < 0.2 || e.closest('iframe,[id*=cookie i],[class*=cookie i],[id*=consent i],[class*=consent i]')) continue; const a = r.width * Math.min(r.height, limit); add(hexOf(s.backgroundColor), 'area', a); if (e.matches('button,[role=button],input[type=submit],a[class*=btn i],a[class*=button i]')) add(hexOf(s.backgroundColor), 'button', 1); const t = [...e.childNodes].filter((n) => n.nodeType === 3).map((n) => n.data.trim()).join('').length; if (t) { add(hexOf(s.color), 'text', t * (/^H[1-3]$/.test(e.tagName) ? 6 : 1)); if (/^H[1-3]$/.test(e.tagName)) { const f = s.fontFamily; fonts[f] = (fonts[f] || 0) + parseFloat(s.fontSize) * t; } } if (e instanceof SVGElement && /^(path|rect|circle|polygon)$/.test(e.tagName)) add(hexOf(s.fill), 'drawing', 1); }
+  return { colours: Object.values(bag), font: Object.entries(fonts).sort((a, b) => b[1] - a[1])[0]?.[0] || getComputedStyle(document.body).fontFamily, title: document.title, paper: hexOf(getComputedStyle(document.body).backgroundColor) || '#ffffff' };
+};
+/* runs in the page: a logo or a photo, when there is no site */
+export const PICTURE = async (src) => { const i = new Image(); i.src = src; await i.decode(); const k = Math.min(1, 200 / Math.max(i.naturalWidth || 200, i.naturalHeight || 200)), W = Math.max(1, Math.round((i.naturalWidth || 200) * k)), H = Math.max(1, Math.round((i.naturalHeight || 200) * k)), c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d'); g.drawImage(i, 0, 0, W, H); const d = g.getImageData(0, 0, W, H).data, bins = {}; for (let p = 0; p < d.length; p += 4) { if (d[p + 3] < 200) continue; const key = `${d[p] >> 4},${d[p + 1] >> 4},${d[p + 2] >> 4}`, b = (bins[key] ??= [0, 0, 0, 0]); b[0] += d[p]; b[1] += d[p + 1]; b[2] += d[p + 2]; b[3]++; } return Object.values(bins).sort((a, b) => b[3] - a[3]).slice(0, 60).map((b) => ({ colour: `#${[0, 1, 2].map((n) => Math.round(b[n] / b[3]).toString(16).padStart(2, '0')).join('')}`, area: b[3] / (W * H), text: 0, button: 0, drawing: 0 })); };
+
+/* the colours that belong to somebody: with a hue, used on purpose, and different from each other */
+export function brandColours(seen) {
+  const most = Math.max(...seen.map((c) => c.area), 1), words = Math.max(...seen.map((c) => c.text), 1), score = (c) => Math.min(3, c.button) * 0.6 + Math.sqrt(c.area / most) * 1.4 + Math.sqrt(c.text / words) * 0.5 + Math.min(5, c.drawing) * 0.06 + chroma(c.colour) * 2;
+  const out = []; for (const c of seen.filter((x) => chroma(x.colour) > 0.045 && light(x.colour) > 0.12 && light(x.colour) < 0.95).sort((a, b) => score(b) - score(a))) if (out.every((o) => far(o, c.colour) > 0.11) && !['#0000ee', '#551a8b'].includes(c.colour)) out.push(c.colour); return out.slice(0, 4);
+}
+export const roles = (colours, ink0) => {
+  const list = colours.length ? colours : ['#2b3a42'], ground = list[0], ink = ink0 && contrast(ink0, '#ffffff') > 9 ? ink0 : mix(ground, '#101214', 0.86), on = (h) => { if (contrast(h, '#ffffff') >= 4.5) return '#ffffff'; let d = ink; for (let i = 0; i < 12 && contrast(h, d) < 4.5; i++) d = mix(d, '#000000', 0.25); return d; }; // dark letters keep a touch of their colour
+  let mark = list.find((h) => contrast(h, '#ffffff') >= 4.5) || ground; for (let i = 0; i < 20 && contrast(mark, '#ffffff') < 4.5; i++) mark = mix(mark, '#000000', 0.08);
+  return { ground, on: on(ground), ink, mark, wash: mix(ground, '#ffffff', 0.92), colours: list, onOf: on };
+};
+/* a band for each part: their colours first, then darker and lighter ones of the same; neighbours have to differ */
+export function bands(look, n) {
+  const pool = [...look.colours.slice(1), mix(look.ground, look.ink, 0.22),  ...look.colours.map((c) => mix(c, look.ink, 0.45)), ...look.colours.map((c) => mix(c, '#ffffff', 0.5)), ...look.colours.map((c) => mix(c, '#ffffff', 0.78)), look.ink], out = []; let last = look.ground; const used = {};
+  for (let i = 0; i < n; i++) { const best = pool.map((c, k) => ({ c, v: Math.min(0.32, far(c, last)) * 3 - (used[c] || 0) * 0.5 - k * 0.012 - (c === look.ground ? 9 : 0) })).sort((a, b) => b.v - a.v)[0].c; out.push(best); used[best] = (used[best] || 0) + 1; last = best; } return out;
+}
