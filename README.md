@@ -3,31 +3,65 @@
 </p>
 
 <p align="center">
-  <strong>Handmade skills for Claude Code.</strong><br>
-  Each skill teaches Claude one kind of work, done with care. Install only the ones you want: every command starts with <code>/handcraft</code>.
+  <strong>Claude Code skills that make the work look and read like someone cared.</strong><br>
+  15 skills for websites, texts, brands, emails, slides, video, print and safer code. Free and open source.
 </p>
 
 <p align="center">
-  <a href="#install">Install</a> &nbsp;·&nbsp;
+  <a href="https://github.com/JayavandePol/Handcraft/stargazers"><img src="https://img.shields.io/github/stars/JayavandePol/Handcraft?style=flat-square" alt="GitHub stars"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue?style=flat-square" alt="MIT license"></a>
+</p>
+
+<p align="center">
+  <a href="#try-it-in-a-minute">Try it</a> &nbsp;·&nbsp;
   <a href="#skills">Skills</a> &nbsp;·&nbsp;
-  <a href="#design">design</a> &nbsp;·&nbsp;
-  <a href="#writing">writing</a> &nbsp;·&nbsp;
-  <a href="#brand">brand</a> &nbsp;·&nbsp;
-  <a href="#email">email</a> &nbsp;·&nbsp;
-  <a href="#launch">launch</a> &nbsp;·&nbsp;
-  <a href="#review">review</a> &nbsp;·&nbsp;
-  <a href="#slides">slides</a> &nbsp;·&nbsp;
-  <a href="#motion">motion</a> &nbsp;·&nbsp;
-  <a href="#compare">compare</a> &nbsp;·&nbsp;
-  <a href="#care">care</a> &nbsp;·&nbsp;
-  <a href="#print">print</a> &nbsp;·&nbsp;
-  <a href="#intake">intake</a> &nbsp;·&nbsp;
-  <a href="#proposal">proposal</a> &nbsp;·&nbsp;
-  <a href="#speed">speed</a> &nbsp;·&nbsp;
-  <a href="#secure">secure</a> &nbsp;·&nbsp;
+  <a href="#install">Install</a> &nbsp;·&nbsp;
   <a href="#add-a-skill">Add a skill</a> &nbsp;·&nbsp;
   <a href="#changelog">Changelog</a>
 </p>
+
+<p align="center">
+  <img src="assets/design/wall.webp" width="100%" alt="Sixteen page designs made with handcraft-design, side by side">
+</p>
+
+## Try it in a minute
+
+In Claude Code:
+
+```
+/plugin marketplace add JayavandePol/Handcraft
+/plugin install handcraft-design@handcraft
+```
+
+Then ask:
+
+```
+/handcraft-design a landing page for our tinned fish shop in Lisbon
+```
+
+Like what comes out? A star helps other people find it.
+
+## Skills
+
+| Skill | Install | Command | What it does |
+| :-- | :-- | :-- | :-- |
+| [**design**](#design) | `handcraft-design@handcraft` | `/handcraft-design` | Designs and builds pages, dashboards and app screens that look made by a studio, up to premium pages that scroll like a short film. |
+| [**writing**](#writing) | `handcraft-writing@handcraft` | `/handcraft-writing` | Writes texts that sound like a person wrote them, in Dutch, English or German, from a LinkedIn post to a report. |
+| [**brand**](#brand) | `handcraft-brand@handcraft` | `/handcraft-brand` | Makes a brand from the one true thing about a business: name, logo files, colours, type, voice and a brand book. |
+| [**email**](#email) | `handcraft-email@handcraft` | `/handcraft-email` | Designs and builds HTML emails that hold up in Outlook, Gmail and Apple Mail, in light and dark. |
+| [**launch**](#launch) | `handcraft-launch@handcraft` | `/handcraft-launch` | Gets a finished site ready to go live, and looks up in official sources what it must have by law in your country. |
+| [**review**](#review) | `handcraft-review@handcraft` | `/handcraft-review` | Looks at a website as a stranger would and makes a designed PDF: what is good, and the five fixes that matter most, with proof. |
+| [**slides**](#slides) | `handcraft-slides@handcraft` | `/handcraft-slides` | Makes a presentation as a PowerPoint file you can edit: pitch, talk, report or workshop, in eight complete styles or your own brand. |
+| [**motion**](#motion) | `handcraft-motion@handcraft` | `/handcraft-motion` | Makes short films: videos for social media and ads, product films, a logo that moves and loops for a website, as real video files. |
+| [**compare**](#compare) | `handcraft-compare@handcraft` | `/handcraft-compare` | Lays a business next to its competitors: who says what, what it costs, how they look, what nobody says. A designed PDF, and a file the other skills read. |
+| [**care**](#care) | `handcraft-care@handcraft` | `/handcraft-care setup` | Looks after sites that are live: does it open, what changed, what broke, what got old. Tells you only when something is wrong, and makes the month report. |
+| [**print**](#print) | `handcraft-print@handcraft` | `/handcraft-print` | Designs cards, flyers, folders, posters, quotes and other print work, in your style or after references, and makes the files for the printer. |
+| [**intake**](#intake) | `handcraft-intake@handcraft` | `/handcraft-intake` | Interviews you about a new job, a few questions at a time, and writes a brief that says what is known, what is a guess and what still has to be asked. |
+| [**proposal**](#proposal) | `handcraft-proposal@handcraft` | `/handcraft-proposal` | Makes a proposal as a designed PDF in the colours of the client, with sums from your own price list that you approve first. |
+| [**speed**](#speed) | `handcraft-speed@handcraft` | `/handcraft-speed` | Makes a slow site fast: measures on a slow phone, shows one plan, fixes it after your yes, and proves that nothing else changed. |
+| [**secure**](#secure) | `handcraft-secure@handcraft` | `/handcraft-secure` | Writes code that is safer from the first line, and gives code you have a light check. Not a full audit. |
+
+They work alone and better together: brand writes a `brand/` folder with `tokens.css` and `voice.md`, and design, writing and email pick it up by themselves. Type `/handcraft` to see the ones you have, or just ask for what you need: Claude picks the right skill when your request fits.
 
 <br>
 
@@ -65,28 +99,6 @@ Get updates with `/plugin marketplace update handcraft`.
 > Installed `design@handcraft` before 0.8.0? Remove it with `/plugin uninstall design@handcraft` and install `handcraft-design@handcraft` instead. The skill is the same; its command is now `/handcraft-design`.
 >
 > `handcraft-premium-design` is part of `handcraft-design` since 0.9.0. Run `/plugin marketplace update handcraft` and `/plugin install handcraft-design@handcraft`; that replaces the old one. Is it still in your list? Remove it with `/plugin uninstall handcraft-premium-design@handcraft`.
-
-## Skills
-
-| Skill | Install | Command | What it does |
-| :-- | :-- | :-- | :-- |
-| [**design**](#design) | `handcraft-design@handcraft` | `/handcraft-design` | Designs and builds pages, dashboards and app screens that look made by a studio, up to premium pages that scroll like a short film. |
-| [**writing**](#writing) | `handcraft-writing@handcraft` | `/handcraft-writing` | Writes texts that sound like a person wrote them, in Dutch, English or German, from a LinkedIn post to a report. |
-| [**brand**](#brand) | `handcraft-brand@handcraft` | `/handcraft-brand` | Makes a brand from the one true thing about a business: name, logo files, colours, type, voice and a brand book. |
-| [**email**](#email) | `handcraft-email@handcraft` | `/handcraft-email` | Designs and builds HTML emails that hold up in Outlook, Gmail and Apple Mail, in light and dark. |
-| [**launch**](#launch) | `handcraft-launch@handcraft` | `/handcraft-launch` | Gets a finished site ready to go live, and looks up in official sources what it must have by law in your country. |
-| [**review**](#review) | `handcraft-review@handcraft` | `/handcraft-review` | Looks at a website as a stranger would and makes a designed PDF: what is good, and the five fixes that matter most, with proof. |
-| [**slides**](#slides) | `handcraft-slides@handcraft` | `/handcraft-slides` | Makes a presentation as a PowerPoint file you can edit: pitch, talk, report or workshop, in eight complete styles or your own brand. |
-| [**motion**](#motion) | `handcraft-motion@handcraft` | `/handcraft-motion` | Makes short films: videos for social media and ads, product films, a logo that moves and loops for a website, as real video files. |
-| [**compare**](#compare) | `handcraft-compare@handcraft` | `/handcraft-compare` | Lays a business next to its competitors: who says what, what it costs, how they look, what nobody says. A designed PDF, and a file the other skills read. |
-| [**care**](#care) | `handcraft-care@handcraft` | `/handcraft-care setup` | Looks after sites that are live: does it open, what changed, what broke, what got old. Tells you only when something is wrong, and makes the month report. |
-| [**print**](#print) | `handcraft-print@handcraft` | `/handcraft-print` | Designs cards, flyers, folders, posters, quotes and other print work, in your style or after references, and makes the files for the printer. |
-| [**intake**](#intake) | `handcraft-intake@handcraft` | `/handcraft-intake` | Interviews you about a new job, a few questions at a time, and writes a brief that says what is known, what is a guess and what still has to be asked. |
-| [**proposal**](#proposal) | `handcraft-proposal@handcraft` | `/handcraft-proposal` | Makes a proposal as a designed PDF in the colours of the client, with sums from your own price list that you approve first. |
-| [**speed**](#speed) | `handcraft-speed@handcraft` | `/handcraft-speed` | Makes a slow site fast: measures on a slow phone, shows one plan, fixes it after your yes, and proves that nothing else changed. |
-| [**secure**](#secure) | `handcraft-secure@handcraft` | `/handcraft-secure` | Writes code that is safer from the first line, and gives code you have a light check. Not a full audit. |
-
-They work alone and better together: brand writes a `brand/` folder with `tokens.css` and `voice.md`, and design, writing and email pick it up by themselves. Type `/handcraft` to see the ones you have, or just ask for what you need: Claude picks the right skill when your request fits.
 
 <br>
 
