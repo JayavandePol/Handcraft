@@ -24,6 +24,7 @@
   <a href="#intake">intake</a> &nbsp;·&nbsp;
   <a href="#proposal">proposal</a> &nbsp;·&nbsp;
   <a href="#speed">speed</a> &nbsp;·&nbsp;
+  <a href="#secure">secure</a> &nbsp;·&nbsp;
   <a href="#add-a-skill">Add a skill</a> &nbsp;·&nbsp;
   <a href="#changelog">Changelog</a>
 </p>
@@ -55,6 +56,7 @@ Then install the skills you want, each on its own:
 /plugin install handcraft-intake@handcraft
 /plugin install handcraft-proposal@handcraft
 /plugin install handcraft-speed@handcraft
+/plugin install handcraft-secure@handcraft
 ```
 
 Get updates with `/plugin marketplace update handcraft`.
@@ -82,6 +84,7 @@ Get updates with `/plugin marketplace update handcraft`.
 | [**intake**](#intake) | `handcraft-intake@handcraft` | `/handcraft-intake` | Interviews you about a new job, a few questions at a time, and writes a brief that says what is known, what is a guess and what still has to be asked. |
 | [**proposal**](#proposal) | `handcraft-proposal@handcraft` | `/handcraft-proposal` | Makes a proposal as a designed PDF in the colours of the client, with sums from your own price list that you approve first. |
 | [**speed**](#speed) | `handcraft-speed@handcraft` | `/handcraft-speed` | Makes a slow site fast: measures on a slow phone, shows one plan, fixes it after your yes, and proves that nothing else changed. |
+| [**secure**](#secure) | `handcraft-secure@handcraft` | `/handcraft-secure` | Writes code that is safer from the first line, and gives code you have a light check. Not a full audit. |
 
 They work alone and better together: brand writes a `brand/` folder with `tokens.css` and `voice.md`, and design, writing and email pick it up by themselves. Type `/handcraft` to see the ones you have, or just ask for what you need: Claude picks the right skill when your request fits.
 
@@ -587,6 +590,26 @@ Stand next to somebody with an old phone and a poor connection, and count how lo
 
 <br>
 
+## secure
+
+Build it safe the first time, so the audit later has less to find.
+
+```
+/handcraft-secure a Next.js dashboard where customers manage their mailboxes through DirectAdmin
+/handcraft-secure check app/api
+```
+
+### What you get
+
+- **Rules while writing**, for Next.js and TypeScript, Laravel, Symfony, PHP, WordPress, Shopify, Supabase, Firebase, Docker, AI features, APIs and DirectAdmin frontends, plus error handling and GDPR.
+- **Validation on the server** that decides, and in the browser only for comfort. A permission check on every action.
+- **Careful packages:** versions checked, lock file, a waiting time for new releases.
+- **A light check** of code you have, with file, line and the smallest fix.
+
+**Good to know.** It lowers the risk and proves nothing. For a real audit use Cloudflare's [security-audit skill](https://github.com/cloudflare/security-audit-skill); several rules here are rewritten from it (MIT).
+
+<br>
+
 ## Add a skill
 
 Every skill is its own plugin, so installing one never brings in the others. Plugin and skill are both called `handcraft-<skill>`, so its command is `/handcraft-<skill>`.
@@ -609,6 +632,7 @@ handcraft
     ├── handcraft-intake                handcraft-intake@handcraft
     ├── handcraft-proposal              handcraft-proposal@handcraft
     ├── handcraft-speed                 handcraft-speed@handcraft
+    ├── handcraft-secure                handcraft-secure@handcraft
     └── handcraft-design                handcraft-design@handcraft
         ├── .claude-plugin/plugin.json  name, version and description
         └── skills
@@ -629,6 +653,7 @@ handcraft
 
 ## Changelog
 
+- **secure 0.1.0.** A new skill with security rules for writing code, and a light check of code you have.
 - **speed 0.1.0.** A new skill that makes a slow site fast: it measures on a slow phone, tries the page without a suspect, fixes the code after one yes, and proves that the look, texts, links and forms are still the same.
 - **proposal 0.1.0.** A new skill that makes proposals in the colours of the client, with every sum from your own price list and approved by you first.
 - **intake 0.1.0.** A new skill that interviews you about a new job and writes the brief. proposal continues from it.

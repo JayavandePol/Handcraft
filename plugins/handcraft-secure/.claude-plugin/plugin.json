@@ -1,0 +1,10 @@
+{
+  "name": "handcraft-secure",
+  "version": "0.1.0",
+  "description": "Write code that is safer from the first line: rules for Next.js and TypeScript, Laravel, Symfony, PHP, WordPress, Shopify, Supabase, Firebase, Docker, AI features, APIs and DirectAdmin frontends, with server-side validation, a permission check on every action and careful dependencies. Also gives existing code a light check. Not a full audit. Run it with /handcraft-secure.",
+  "author": { "name": "JayavandePol" },
+  "homepage": "https://github.com/JayavandePol/Handcraft",
+  "repository": "https://github.com/JayavandePol/Handcraft",
+  "license": "MIT",
+  "keywords": ["security", "secure coding", "validation", "authorization", "nextjs", "typescript", "laravel", "symfony", "php", "api", "directadmin", "owasp", "supply chain"]
+}
